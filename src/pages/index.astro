@@ -14,7 +14,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                  class="relative w-full -mt-20 overflow-hidden bg-dark-background text-dark-on-background min-h-[92vh] flex items-center justify-center">
             <!-- Carrusel de fotografías a pleno color (ADR-004): sin scrims, sin opacidad, sin escala.
                  Las fotos 2 a 4 parten con «hidden» y loading="lazy": no se descargan hasta que
-                 hero-carousel.js las muestra después del evento load (nunca con movimiento reducido). -->
+                 hero-carousel.js las habilita (D-05, Épica 10 · It. 02): la foto 2 después del evento load
+                 y las fotos 3 y 4 cuando entra la foto anterior (7 s antes de su turno). Nunca con movimiento reducido. -->
             <picture class="hero-slide is-active absolute inset-0">
                 <source media="(orientation: portrait)"
                         srcset="/images/inicio/hero-01-mobile.webp"
@@ -186,7 +187,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Ramos de Novia"
-                                 src="/images/servicio-novias.webp" loading="lazy"/>
+                                 src="/images/servicio-novias.webp"
+                                 srcset="/images/servicio-novias-480.webp 480w, /images/servicio-novias-720.webp 720w, /images/servicio-novias.webp 928w"
+                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">01</span>
                         </div>
                         <div class="flex flex-col p-space-3 flex-grow justify-between">
@@ -220,7 +224,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Decoración de Eventos"
-                                 src="/images/servicio-eventos.webp" loading="lazy"/>
+                                 src="/images/servicio-eventos.webp"
+                                 srcset="/images/servicio-eventos-480.webp 480w, /images/servicio-eventos-720.webp 720w, /images/servicio-eventos.webp 928w"
+                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">02</span>
                         </div>
                         <div class="flex flex-col p-space-3 flex-grow justify-between">
@@ -254,7 +261,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Suscripción Residencial"
-                                 src="/images/servicio-suscripcion.webp" loading="lazy"/>
+                                 src="/images/servicio-suscripcion.webp"
+                                 srcset="/images/servicio-suscripcion-480.webp 480w, /images/servicio-suscripcion-720.webp 720w, /images/servicio-suscripcion.webp 928w"
+                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">03</span>
                         </div>
                         <div class="flex flex-col p-space-3 flex-grow justify-between">
@@ -288,7 +298,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Novias MaGu"
-                                 src="/images/servicio-magu.webp" loading="lazy"/>
+                                 src="/images/servicio-magu.webp"
+                                 srcset="/images/servicio-magu-480.webp 480w, /images/servicio-magu-720.webp 720w, /images/servicio-magu.webp 928w"
+                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">04</span>
                         </div>
                         <div class="flex flex-col p-space-3 flex-grow justify-between">
@@ -329,7 +342,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="relative z-10 w-full aspect-[4/5] rounded-xl overflow-hidden shadow-xl bg-surface-container">
                             <img class="w-full h-full object-cover"
                                  alt="Florist artist hands delicately preparing freshly cut stems of peonies, garden roses, and eucalyptus with vintage floral shears on a rustic wooden studio worktable, wrapped in recyclable kraft paper."
-                                 src="/images/suscripcion-taller.webp" loading="lazy"/>
+                                 src="/images/suscripcion-taller.webp"
+                                 srcset="/images/suscripcion-taller-480.webp 480w, /images/suscripcion-taller-720.webp 720w, /images/suscripcion-taller.webp 928w"
+                                 sizes="(min-width: 1024px) 576px, calc(100vw - 40px)"
+                                 width="928" height="1152" loading="lazy"/>
                         </div>
                         <!-- Overlapping Accent Pill / Badge -->
                         <div class="absolute -bottom-4 -right-4 md:bottom-6 md:-right-6 z-20 bg-surface p-space-3 rounded-xl shadow-lg max-w-xs hidden sm:flex items-center gap-space-2">
@@ -422,7 +438,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="md:col-span-7 group relative aspect-[16/11] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Editorial close up still life of seasonal stems, delicate buttercup ranunculus, botanical white parrot tulips and olive branches in warm morning shadow."
-                             src="/images/galeria-1.webp" loading="lazy"/>
+                             src="/images/galeria-1.webp"
+                             srcset="/images/galeria-1-480.webp 480w, /images/galeria-1-800.webp 800w, /images/galeria-1.webp 1248w"
+                             sizes="(min-width: 1024px) 687px, (min-width: 768px) 411px, calc(100vw - 40px)"
+                             width="1248" height="848" loading="lazy"/>
                         <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
                         <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
                             <div>
@@ -444,7 +463,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="md:col-span-5 group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Sculptural floral centerpiece on raw textured gres pottery vase, asymmetrical botanical branches, moody shadows on beige linen table, art museum gallery feel."
-                             src="/images/galeria-2.webp" loading="lazy"/>
+                             src="/images/galeria-2.webp"
+                             srcset="/images/galeria-2-480.webp 480w, /images/galeria-2-720.webp 720w, /images/galeria-2.webp 928w"
+                             sizes="(min-width: 1024px) 481px, (min-width: 768px) 285px, calc(100vw - 40px)"
+                             width="928" height="1152" loading="lazy"/>
                         <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
                         <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
                             <div>
@@ -466,7 +488,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="md:col-span-5 group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Unstructured organic wild bridal bouquet with trailing ribbons, garden roses, sweet peas, delicate ferns, soft romantic daylight in Chilean countryside estate."
-                             src="/images/galeria-3.webp" loading="lazy"/>
+                             src="/images/galeria-3.webp"
+                             srcset="/images/galeria-3-480.webp 480w, /images/galeria-3-720.webp 720w, /images/galeria-3.webp 928w"
+                             sizes="(min-width: 1024px) 481px, (min-width: 768px) 285px, calc(100vw - 40px)"
+                             width="928" height="1152" loading="lazy"/>
                         <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
                         <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
                             <div>
@@ -490,7 +515,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="md:col-span-7 group relative aspect-[16/11] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Massive suspended aerial floral cloud installation floating from modern industrial ceiling, dried and fresh botanical foliage, hydrangeas, gypsophila and eucalyptus."
-                             src="/images/galeria-4.webp" loading="lazy"/>
+                             src="/images/galeria-4.webp"
+                             srcset="/images/galeria-4-480.webp 480w, /images/galeria-4-800.webp 800w, /images/galeria-4.webp 1248w"
+                             sizes="(min-width: 1024px) 687px, (min-width: 768px) 411px, calc(100vw - 40px)"
+                             width="1248" height="848" loading="lazy"/>
                         <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
                         <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
                             <div>

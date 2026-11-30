@@ -14,14 +14,18 @@ const { paginaActiva = null } = Astro.props;
         <!-- Logotipo - PNG & TEXTO -->
         <div class="flex items-center">
             <a class="flex items-center gap-3 sm:gap-4 group" data-path="inicio" href="/">
-                <!-- Logotipo PNG — variante original (modo claro) -->
-                <img src="/logos/la-jardinera-original.png"
+                <!-- Logotipo WebP — variante original (modo claro); 88 y 132 px = 2× y 3× de los 44 px (Épica 10 · It. 02) -->
+                <img src="/logos/la-jardinera-original-88.webp"
+                     srcset="/logos/la-jardinera-original-88.webp 88w, /logos/la-jardinera-original-132.webp 132w"
+                     sizes="44px"
                      alt="Logotipo La Jardinera"
                      class="h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 block dark:hidden"
                      width="44"
                      height="44"/>
-                <!-- Logotipo PNG — variante blanca (modo oscuro) -->
-                <img src="/logos/la-jardinera-blanco.png"
+                <!-- Logotipo WebP — variante blanca (modo oscuro) -->
+                <img src="/logos/la-jardinera-blanco-88.webp"
+                     srcset="/logos/la-jardinera-blanco-88.webp 88w, /logos/la-jardinera-blanco-132.webp 132w"
+                     sizes="44px"
                      alt="Logotipo La Jardinera"
                      class="h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 hidden dark:block"
                      width="44"

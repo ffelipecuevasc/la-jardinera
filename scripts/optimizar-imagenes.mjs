@@ -1,0 +1,187 @@
+/**
+ * @file optimizar-imagenes.mjs
+ * @description Épica 10 · Iteración 02: logotipos, favicon, recompresión y variantes de imágenes con sharp.
+ *
+ * Uso (argumentos sin guion inicial, por el hook de comandos):
+ *   node scripts/optimizar-imagenes.mjs logos                      → logotipos WebP 88/132 y juego de favicon
+ *   node scripts/optimizar-imagenes.mjs recomprimir                → recomprime con calidad 80 la lista del PLAN
+ *   node scripts/optimizar-imagenes.mjs recomprimir <ruta> <calidad> → recomprime una sola imagen (por ejemplo, a 85)
+ *   node scripts/optimizar-imagenes.mjs variantes                  → genera las variantes de ancho del PLAN
+ *   node scripts/optimizar-imagenes.mjs todo                       → logos + recomprimir + variantes
+ *
+ * Reglas:
+ * - Lee solo del disco; sin red. Solo escribe dentro de `public/` y `referencia/it02-originales/`.
+ * - Antes de reemplazar un archivo copia el original a `referencia/it02-originales/<ruta relativa a public>`
+ *   (una sola vez: nunca sobrescribe esa copia).
+ * - Recompresión y variantes parten siempre de la copia original, para no recomprimir dos veces.
+ * - Nunca amplía: una variante solo se genera si su ancho es menor que el ancho real del original.
+ * - Si la recompresión pesa más que el archivo original, se deja el original.
+ */
+
+import { copyFile, mkdir, stat, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC = join(RAIZ, 'public');
+const ORIGINALES = join(RAIZ, 'referencia', 'it02-originales');
+const CALIDAD = 80;
+const FONDO_APPLE = '#F8F7F3'; // Token `background` claro (DESIGN.md §2.2).
+
+const PLAN = {
+    recomprimir: [
+        'images/galeria-2.webp', 'images/servicio-novias.webp', 'images/servicio-magu.webp', 'images/galeria-3.webp',
+        ...['sf1', 'sf2', 'sf5', 'sf7', 'gcf1', 'ddm1', 'ddm3', 'ddm4', 'ddm5', 'rdn1', 'rdn2', 'rdn3', 'rdn4', 'rdn5',
+            'rdn6', 'flra1', 'flra2', 'flra3', 'flra4', 'flra5', 'flra6', 'nmg1', 'nmg6', 'nmg7']
+            .map((n) => `images/galeria/${n}.webp`),
+        ...['suscripcion', 'gift-cards', 'novias', 'ramos-de-autor', 'matrimonios', 'novios-rio', 'eventos', 'condolencias']
+            .map((n) => `images/servicios/${n}.webp`),
+        ...['plan-esencial', 'plan-premiere', 'plan-luxe'].map((n) => `images/suscripcion/${n}.webp`),
+    ],
+    variantes: {
+        'images/servicio-novias.webp': [480, 720],
+        'images/servicio-eventos.webp': [480, 720],
+        'images/servicio-suscripcion.webp': [480, 720],
+        'images/servicio-magu.webp': [480, 720],
+        'images/suscripcion-taller.webp': [480, 720],
+        'images/galeria-2.webp': [480, 720],
+        'images/galeria-3.webp': [480, 720],
+        'images/galeria-1.webp': [480, 800],
+        'images/galeria-4.webp': [480, 800],
+        ...Object.fromEntries(['suscripcion', 'gift-cards', 'novias', 'ramos-de-autor', 'matrimonios', 'novios-rio',
+            'eventos', 'condolencias'].map((n) => [`images/servicios/${n}.webp`, [400, 720]])),
+        ...Object.fromEntries(['plan-esencial', 'plan-premiere', 'plan-luxe']
+            .map((n) => [`images/suscripcion/${n}.webp`, [400, 800]])),
+        ...Object.fromEntries(['sf7', 'gcf1', 'ddm1', 'ddm3', 'ddm4', 'ddm5', 'nmg1', 'nmg6', 'nmg7']
+            .map((n) => [`images/galeria/${n}.webp`, [800]])),
+    },
+};
+
+/** Ruta absoluta dentro de `public/` o `referencia/it02-originales/`; aborta si sale de ahí. */
+function rutaSegura(base, rel) {
+    const abs = resolve(base, rel);
+    if (!abs.startsWith(base + sep)) throw new Error(`Ruta fuera de ${relative(RAIZ, base)}: ${rel}`);
+    return abs;
+}
+
+/** Copia el original a referencia/ (una sola vez) y devuelve la ruta de esa copia. */
+async function respaldar(rel) {
+    const origen = rutaSegura(PUBLIC, rel);
+    const copia = rutaSegura(ORIGINALES, rel);
+    if (!existsSync(copia)) {
+        await mkdir(dirname(copia), { recursive: true });
+        await copyFile(origen, copia);
+    }
+    return copia;
+}
+
+/** Fuente para procesar: la copia original si existe; si no, el archivo de public/. */
+function fuente(rel) {
+    const copia = rutaSegura(ORIGINALES, rel);
+    return existsSync(copia) ? copia : rutaSegura(PUBLIC, rel);
+}
+
+async function recomprimir(rel, calidad = CALIDAD) {
+    const copia = await respaldar(rel);
+    const destino = rutaSegura(PUBLIC, rel);
+    const antes = (await stat(copia)).size;
+    const { width, height } = await sharp(copia).metadata();
+    const datos = await sharp(copia).webp({ quality: calidad, effort: 6 }).toBuffer();
+    if (datos.length >= antes) {
+        await copyFile(copia, destino);
+        console.log(`${rel}\t${width}x${height}\t${antes}\t${antes}\tq${calidad}\tSE CONSERVA EL ORIGINAL (nueva: ${datos.length})`);
+        return;
+    }
+    await writeFile(destino, datos);
+    console.log(`${rel}\t${width}x${height}\t${antes}\t${datos.length}\tq${calidad}`);
+}
+
+async function variantes(rel, anchos) {
+    const src = fuente(rel);
+    const { width, height } = await sharp(src).metadata();
+    for (const ancho of anchos) {
+        const nombre = rel.replace(/\.webp$/, `-${ancho}.webp`);
+        if (ancho >= width) {
+            console.log(`${nombre}\tOMITIDA: el original mide ${width} px de ancho (no se amplía)`);
+            continue;
+        }
+        const info = await sharp(src).resize({ width: ancho, withoutEnlargement: true })
+            .webp({ quality: CALIDAD, effort: 6 }).toFile(rutaSegura(PUBLIC, nombre));
+        console.log(`${nombre}\t${info.width}x${info.height}\t${info.size}\t(de ${width}x${height})`);
+    }
+}
+
+/** Envuelve un PNG en un contenedor ICO de una sola imagen. */
+function pngAIco(png, lado) {
+    const cabecera = Buffer.alloc(22);
+    cabecera.writeUInt16LE(0, 0); // reservado
+    cabecera.writeUInt16LE(1, 2); // tipo: ícono
+    cabecera.writeUInt16LE(1, 4); // cantidad de imágenes
+    cabecera.writeUInt8(lado >= 256 ? 0 : lado, 6); // ancho
+    cabecera.writeUInt8(lado >= 256 ? 0 : lado, 7); // alto
+    cabecera.writeUInt8(0, 8); // paleta
+    cabecera.writeUInt8(0, 9); // reservado
+    cabecera.writeUInt16LE(1, 10); // planos
+    cabecera.writeUInt16LE(32, 12); // bits por píxel
+    cabecera.writeUInt32LE(png.length, 14); // tamaño de los datos
+    cabecera.writeUInt32LE(22, 18); // desplazamiento de los datos
+    return Buffer.concat([cabecera, png]);
+}
+
+async function logos() {
+    for (const variante of ['la-jardinera-original', 'la-jardinera-blanco']) {
+        const src = rutaSegura(PUBLIC, `logos/${variante}.png`);
+        for (const ancho of [88, 132]) {
+            const info = await sharp(src).resize({ width: ancho, withoutEnlargement: true })
+                .webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile(rutaSegura(PUBLIC, `logos/${variante}-${ancho}.webp`));
+            console.log(`logos/${variante}-${ancho}.webp\t${info.width}x${info.height}\t${info.size}`);
+        }
+    }
+
+    const logo = rutaSegura(PUBLIC, 'logos/la-jardinera-original.png');
+    const transparente = { r: 0, g: 0, b: 0, alpha: 0 };
+
+    const png32 = await sharp(logo).resize(32, 32, { fit: 'contain', background: transparente }).png().toBuffer();
+    // favicon.ico es nuevo en la It. 02 (antes el ícono era el PNG del logotipo): no hay original que respaldar.
+    const ico = pngAIco(png32, 32);
+    await writeFile(rutaSegura(PUBLIC, 'favicon.ico'), ico);
+    console.log(`favicon.ico\t32x32\t${ico.length}`);
+
+    const i192 = await sharp(logo).resize(192, 192, { fit: 'contain', background: transparente }).png()
+        .toFile(rutaSegura(PUBLIC, 'logos/icono-192.png'));
+    console.log(`logos/icono-192.png\t192x192\t${i192.size}`);
+
+    // apple-touch-icon: fondo opaco (iOS rellena la transparencia con negro) y margen de 12 px.
+    const interior = await sharp(logo).resize(156, 156, { fit: 'contain', background: FONDO_APPLE }).toBuffer();
+    const apple = await sharp({ create: { width: 180, height: 180, channels: 3, background: FONDO_APPLE } })
+        .composite([{ input: interior, left: 12, top: 12 }]).flatten({ background: FONDO_APPLE }).png()
+        .toFile(rutaSegura(PUBLIC, 'logos/apple-touch-icon.png'));
+    console.log(`logos/apple-touch-icon.png\t180x180\t${apple.size}`);
+}
+
+const [accion, ruta, calidad] = process.argv.slice(2);
+switch (accion) {
+    case 'logos':
+        await logos();
+        break;
+    case 'recomprimir':
+        if (ruta) {
+            await recomprimir(ruta, Number(calidad) || CALIDAD);
+        } else {
+            for (const rel of PLAN.recomprimir) await recomprimir(rel);
+        }
+        break;
+    case 'variantes':
+        for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
+        break;
+    case 'todo':
+        await logos();
+        for (const rel of PLAN.recomprimir) await recomprimir(rel);
+        for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
+        break;
+    default:
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|todo>');
+        process.exitCode = 1;
+}
