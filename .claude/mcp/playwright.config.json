@@ -1,0 +1,56 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {
+      "channel": "msedge",
+      "headless": true
+    },
+    "contextOptions": {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "locale": "es-CL",
+      "timezoneId": "America/Santiago",
+      "serviceWorkers": "block"
+    },
+    "initScript": [
+      "./inicio-pagina.js"
+    ]
+  },
+  "saveSession": false,
+  "webmcp": false,
+  "codegen": "none",
+  "console": {
+    "level": "warning"
+  },
+  "imageResponses": "allow",
+  "timeouts": {
+    "action": 5000,
+    "navigation": 30000
+  },
+  "network": {
+    "allowedOrigins": [
+      "http://127.0.0.1:4331",
+      "http://localhost:4331",
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com"
+    ],
+    "blockedOrigins": [
+      "https://lajardinerafloreria.cl",
+      "https://www.lajardinerafloreria.cl",
+      "http://lajardinerafloreria.cl",
+      "http://www.lajardinerafloreria.cl",
+      "https://wa.me",
+      "https://api.whatsapp.com",
+      "https://web.whatsapp.com",
+      "https://www.instagram.com",
+      "https://www.facebook.com",
+      "https://maps.app.goo.gl",
+      "https://felipecuevas.dev",
+      "https://dash.cloudflare.com",
+      "https://accounts.google.com"
+    ]
+  }
+}

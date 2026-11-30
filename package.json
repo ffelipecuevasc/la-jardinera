@@ -25,6 +25,7 @@
   },
   "packageManager": "pnpm@11.24.0",
   "devDependencies": {
+    "@playwright/mcp": "0.0.86",
     "astro": "7.4.0",
     "autoprefixer": "^10.6.1",
     "postcss": "^8.5.30",

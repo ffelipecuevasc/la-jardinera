@@ -31,3 +31,11 @@ referencia/
 
 # Tipos y caché que genera Astro
 .astro/
+
+# Secretos y variables locales (nunca se suben)
+.env*
+!.env.example
+.dev.vars*
+
+# Salida del navegador del agente (capturas, instantáneas, consola)
+.playwright-mcp/

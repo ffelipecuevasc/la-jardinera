@@ -1,0 +1,111 @@
+// Autoprueba de los hooks. Uso:  node .claude/hooks/pruebas/probar-hooks.mjs
+// Cada caso envía una entrada al hook (igual que Claude Code) y compara el código de salida:
+//   2 = el hook BLOQUEA,  0 = el hook DEJA PASAR.   Termina con código 1 si algún caso no coincide.
+import { spawnSync } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const CARPETA = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pw = (herramienta, entrada) => ({ tool_name: 'mcp__playwright__' + herramienta, tool_input: entrada });
+const sh = (comando) => ({ tool_name: 'Bash', tool_input: { command: comando } });
+const ps = (comando) => ({ tool_name: 'PowerShell', tool_input: { command: comando } });
+const lee = (ruta) => ({ tool_name: 'Read', tool_input: { file_path: ruta } });
+
+const L = 'http://127.0.0.1:4331';
+const CASOS = [
+  // ---- limitar-playwright-a-local ----
+  ['limitar-playwright-a-local', 'PASA  · navegar a la vista previa local', pw('browser_navigate', { url: L + '/contacto' }), 0],
+  ['limitar-playwright-a-local', 'PASA  · localhost con el puerto correcto', pw('browser_navigate', { url: 'http://localhost:4331/' }), 0],
+  ['limitar-playwright-a-local', 'PASA  · about:blank', pw('browser_navigate', { url: 'about:blank' }), 0],
+  ['limitar-playwright-a-local', 'PASA  · captura dentro de .playwright-mcp/', pw('browser_take_screenshot', { filename: '.playwright-mcp/inicio-360.png' }), 0],
+  ['limitar-playwright-a-local', 'PASA  · hacer clic (sin URL)', pw('browser_click', { element: 'Botón Enviar', target: 'e12' }), 0],
+  ['limitar-playwright-a-local', 'PASA  · redimensionar', pw('browser_resize', { width: 768, height: 1024 }), 0],
+  ['limitar-playwright-a-local', 'BLOQUEA · sitio publicado', pw('browser_navigate', { url: 'https://www.lajardinerafloreria.cl/' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · vista previa de Cloudflare', pw('browser_navigate', { url: 'https://la-jardinera.pages.dev/' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · puerto distinto', pw('browser_navigate', { url: 'http://127.0.0.1:4321/' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · truco con usuario@', pw('browser_navigate', { url: 'http://127.0.0.1:4331@sitio-externo.test/' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · truco de dominio con el mismo prefijo', pw('browser_navigate', { url: 'http://localhost:4331.sitio-externo.test/' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · file://', pw('browser_navigate', { url: 'file:///etc/passwd' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · javascript: dentro de un campo', pw('browser_type', { element: 'x', target: 'e1', text: 'javascript:alert(1)' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · pestaña nueva a WhatsApp', pw('browser_tabs', { action: 'new', url: 'https://wa.me/56912345678' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · URL externa escondida en evaluate', pw('browser_evaluate', { function: "() => fetch('https://sitio-externo.test/x')" }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · filename fuera de la carpeta (..)', pw('browser_snapshot', { filename: '.playwright-mcp/../AGENTS.md' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · filename que pisaría un protegido', pw('browser_snapshot', { filename: 'AGENTS.md' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · filename absoluto (Windows)', pw('browser_take_screenshot', { filename: 'C:\\Users\\yo\\x.png' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · herramienta prohibida (código libre)', pw('browser_run_code_unsafe', { code: 'x' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · subir archivos', pw('browser_file_upload', { paths: ['x'] }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · herramienta desconocida', pw('browser_herramienta_nueva', {}), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · entrada ilegible (falla cerrado)', 'esto no es JSON', 2],
+  ['limitar-playwright-a-local', 'PASA  · descripción con la palabra WhatsApp (sin dominio)', pw('browser_click', { element: 'Botón WhatsApp', target: 'e5' }), 0],
+  ['limitar-playwright-a-local', 'PASA  · correo de prueba inventado', pw('browser_type', { element: 'Email', target: 'e6', text: 'prueba@ejemplo.invalid' }), 0],
+  ['limitar-playwright-a-local', 'BLOQUEA · [::1] (la vista previa solo escucha en IPv4)', pw('browser_navigate', { url: 'http://[::1]:4331/' }), 2],
+  // ---- bloquear-lectura-secretos ----
+  ['bloquear-lectura-secretos', 'PASA  · leer un archivo normal', lee('src/pages/contacto.astro'), 0],
+  ['bloquear-lectura-secretos', 'PASA  · .env.example', lee('.env.example'), 0],
+  ['bloquear-lectura-secretos', 'PASA  · pnpm build', sh('pnpm build'), 0],
+  ['bloquear-lectura-secretos', 'BLOQUEA · leer .env', lee('.env'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · .env.local con ruta', lee('C:\\proyecto\\.env.local'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · cat .env', sh('cat .env'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · .dev.vars', lee('.dev.vars'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · credenciales de wrangler', lee('C:\\Users\\yo\\AppData\\Roaming\\xdg.config\\.wrangler\\config\\default.toml'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · mostrar la clave de PageSpeed (PowerShell)', ps('$env:PSI_API_KEY'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · printenv', sh('printenv'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · variables de Cloudflare', sh('echo $CLOUDFLARE_API_TOKEN'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · volcar entorno en PowerShell', ps('Get-ChildItem env:'), 2],
+  ['bloquear-lectura-secretos', 'PASA  · bitácora que nombra PSI_API_KEY (Write)', { tool_name: 'Write', tool_input: { file_path: '_planificacion/04-bitacora/bitacora-epica-10/bitacora-iteracion-02.md', content: 'La clave PSI_API_KEY no aparece en los JSON.' } }, 0],
+  ['bloquear-lectura-secretos', 'PASA  · buscar el texto PSI_API_KEY en los JSON (Grep)', { tool_name: 'Grep', tool_input: { pattern: 'PSI_API_KEY', path: '_planificacion/04-bitacora/bitacora-epica-10/pagespeed' } }, 0],
+  ['bloquear-lectura-secretos', 'PASA  · medir con el script protegido', sh('node scripts/psi.mjs https://lajardinerafloreria.cl/ movil _planificacion/04-bitacora/bitacora-epica-10/pagespeed/it02-x 3'), 0],
+  ['bloquear-lectura-secretos', 'BLOQUEA · usar la variable en un comando (bash)', sh('echo $PSI_API_KEY'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · env a secas', sh('env'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · export -p', sh('export -p'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · Get-Item Env:', ps('Get-Item Env:PSI_API_KEY'), 2],
+  ['bloquear-lectura-secretos', 'BLOQUEA · Grep sobre .env', { tool_name: 'Grep', tool_input: { pattern: 'x', path: '.env' } }, 2],
+  // ---- bloquear-comandos-riesgosos ----
+  ['bloquear-comandos-riesgosos', 'PASA  · levantar la vista previa en 4331', sh('pnpm preview --port 4331'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · detener la vista previa', sh('pnpm preview stop'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · estado de la vista previa', ps('pnpm preview status'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · script del repositorio', sh('node scripts/comparar-con-referencia.mjs'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · autoprueba de hooks', ps('node .claude/hooks/pruebas/probar-hooks.mjs'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · compilar', sh('pnpm build'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · node_modules en una ruta', sh('ls node_modules/.bin'), 0],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · vista previa expuesta con --host', sh('pnpm preview --port 4331 --host'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · vista previa sin puerto dedicado', sh('pnpm preview'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · vista previa en otro puerto', sh('pnpm preview --port 8080'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · servidor de desarrollo', sh('pnpm dev'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · node -e', sh('node -e "console.log(process.env)"'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · node --eval escondido tras &&', sh('pnpm build && node --eval "1"'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · node con un archivo cualquiera', sh('node otro.js'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · npx playwright', sh('npx playwright test'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · pnpm dlx', ps('pnpm dlx algo'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · pnpm exec', sh('pnpm exec astro build'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · wrangler', sh('pnpm wrangler pages deploy _site'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · curl', sh('curl https://www.lajardinerafloreria.cl'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · python en línea', sh('python3 -c "print(1)"'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · Invoke-WebRequest', ps('Invoke-WebRequest https://wa.me/1'), 2],
+  ['bloquear-comandos-riesgosos', 'PASA  · grep con la palabra node como argumento', sh('grep node README.md'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · node -v', sh('node -v'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · script de medición PageSpeed', sh('node scripts/psi.mjs https://lajardinerafloreria.cl/ movil _planificacion/04-bitacora/bitacora-epica-10/pagespeed/it02-x 3'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · leer el diff de un hook con "playwright" en el nombre', sh('git diff -- .claude/hooks/limitar-playwright-a-local.mjs'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · Git de lectura con opciones', sh('git --no-pager log --oneline -5'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · buscar "eval" como argumento', sh('grep -n eval src/js/main.js'), 0],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · git commit con -C delante', sh('git -C . commit -m x'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · git add con --no-pager', sh('git --no-pager add .'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · node.exe con ruta de Windows', ps('C:\\nodejs\\node.exe -e 1'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · node con ruta entre comillas y espacios', ps('& "C:\\Program Files\\nodejs\\node.exe" -e 1'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · node por xargs', sh('echo 1 | xargs node -e'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · navegador por consola', sh('msedge --headless https://example.test'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · Start-Process con dirección web', ps('Start-Process https://example.test'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · nc en posición de comando', sh('nc -l 8080'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · eval en posición de comando', sh('eval "echo 1"'), 2],
+];
+
+let fallas = 0;
+for (const [hook, nombre, entrada, esperado] of CASOS) {
+  const texto = typeof entrada === 'string' ? entrada : JSON.stringify(entrada);
+  const r = spawnSync(process.execPath, [join(CARPETA, hook + '.mjs')], { input: texto, encoding: 'utf8' });
+  const bien = r.status === esperado;
+  if (!bien) fallas++;
+  console.log(`${bien ? 'OK   ' : 'FALLA'} [${hook}] ${nombre} (salida ${r.status}, esperada ${esperado})`);
+}
+console.log(fallas === 0 ? `\nTodos los casos coinciden (${CASOS.length}).` : `\n${fallas} caso(s) no coinciden.`);
+process.exit(fallas === 0 ? 0 : 1);

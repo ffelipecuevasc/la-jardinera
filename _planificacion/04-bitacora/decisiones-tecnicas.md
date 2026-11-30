@@ -1,4 +1,4 @@
-﻿
+
 ## Automatización de SVGs (Build Tool)
 Se creó un script de Node.js en la carpeta scripts/replace-icons.js para inyectar SVGs puros extrayendo las clases relativas a Tailwind de los spans originales (heredando propiedades interactivas y dimensiones). Esta decisión garantiza el 100% de fidelidad de diseño estático y se ha preservado de manera estándar como una herramienta automatizada (Build Tool) vital para procesar y optimizar velozmente todo futuro archivo HTML generado para las siguientes vistas de este proyecto Multi-Page (MPA).
 
@@ -403,3 +403,97 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   y regla 1, tinte `/60`), §12.2 y §13, y la fila DT-20 de `_planificacion/README.md` §12. Texto exacto en el reporte de
   cierre de la It. 02.
 * **Límite:** verificado en Chrome *headless*; celular real, Safari y Firefox siguen 🕒 PENDIENTE.
+
+## ADR-005 — Navegador automatizado (Playwright MCP) para el agente
+
+* **Estado:** Aprobada (30-11-2026). Decisiones del desarrollador en el chat de diseño (29-11-2026): Edge en Windows, el
+  agente levanta la vista previa, navegador solo local, hooks en Node, `wrangler` y Cloudflare siguen prohibidos, registro
+  en ADR + `.claude/README.md` + propuestas a los archivos protegidos. El desarrollador incorporó los archivos al
+  proyecto; la verificación en su Windows y en la vista previa de Cloudflare queda registrada en DT-38.
+
+### Contexto
+
+* `AGENTS.md` §7 exige render real en 7 viewports, en claro y oscuro, pero el agente no tenía navegador: esos ítems
+  quedaban como `🕒 PENDIENTE`.
+* El proyecto Manzagrafica (RDA-025) ya resolvió el problema con Playwright MCP, hooks y permisos. Se reutiliza su
+  método, no sus archivos: acá no hay base de datos ni cuentas de usuarias, pero sí un formulario que abre WhatsApp, un
+  sitio publicado en `lajardinerafloreria.cl` y una cuenta de Cloudflare que `AGENTS.md` §3 declara fuera de alcance.
+* **Medido [render]** el 29-11-2026 en un entorno de pruebas (Linux, Chrome; no en el repositorio ni en el Windows del
+  desarrollador): `astro preview` escucha solo en `127.0.0.1`; `@playwright/mcp` 0.0.86 acepta un `filename` explícito
+  que se resuelve contra la raíz del proyecto (no contra `--output-dir`) y sobrescribe archivos del proyecto, incluidos
+  los protegidos; navegar a producción con `allowedOrigins` y `blockedOrigins` termina en `ERR_BLOCKED_BY_CLIENT`; el
+  formulario de `/contacto` se envía con datos inventados sin abrir WhatsApp.
+
+### Decisión
+
+* **Instalación fija:** `@playwright/mcp` en `devDependencies` con versión exacta (`0.0.86`), lanzado con
+  `node node_modules/@playwright/mcp/cli.js` (`.mcp.json`). Nada de `npx` ni `@latest`.
+* **Navegador:** Microsoft Edge instalado, sin cabeza, aislado, sin sesión guardada, `serviceWorkers: block`,
+  360×800, `es-CL`, `America/Santiago`, consola en nivel `warning`, `--no-webmcp`
+  (`.claude/mcp/playwright.config.json`).
+* **Servidor:** el agente compila y levanta `pnpm preview --port 4331` (puerto dedicado, solo `127.0.0.1`) y lo detiene
+  con `pnpm preview stop`. `pnpm dev` queda para el desarrollador.
+* **Barreras en capas:** (1) `allowedOrigins` al servidor local y a Google Fonts; (2) `blockedOrigins` explícito a
+  producción, mensajería y paneles; (3) hook que solo deja navegar a `127.0.0.1:4331` y restringe `filename` a
+  `.playwright-mcp/`; (4) permisos: `browser_run_code_unsafe`, `browser_file_upload` y `browser_drop` en `deny`;
+  `browser_evaluate`, `browser_network_request` y `browser_drag` en `ask`.
+* **Formularios sin abrir WhatsApp:** `.claude/mcp/inicio-pagina.js` reemplaza `window.open` (devuelve un objeto
+  verdadero para que `contact-form.js` no caiga en `window.location.href`), intercepta clics en enlaces externos,
+  `mailto:` y `tel:` y deja la URL en la consola como `[LJ-GUARDIA]`. Datos de prueba inventados, nunca de clientas.
+* **Secretos y Cloudflare:** hook que bloquea `.env`, `.dev.vars`, credenciales de wrangler y variables con claves;
+  `wrangler`, el panel y los tokens de Cloudflare siguen prohibidos (se refuerza el `deny` existente).
+* **Consola:** hook que bloquea `node -e/-p`, `npx`, `pnpm dlx/exec`, `curl`, `ssh` y servidores expuestos. `node` no
+  se bloquea entero: los `scripts/*.mjs` del proyecto siguen funcionando.
+* **Hooks en Node (`.mjs`)** y no en Python: el proyecto ya exige Node `>= 22.22` y no se agrega otra dependencia. Los
+  tres bloquean con salida 2 (ver la enmienda del 30-11-2026); la autoprueba es
+  `node .claude/hooks/pruebas/probar-hooks.mjs` (55 casos al aprobarse; 81 tras la enmienda).
+
+### Alternativas descartadas
+
+* **Probar solo en la vista previa de Cloudflare:** abre el sitio publicado a un agente con navegador; el desarrollador
+  lo descartó (navegador solo local).
+* **`pnpm dev` para las pruebas del agente:** sirve un artefacto distinto del publicado; se prefiere `preview` del
+  `build`.
+* **`deny` de `node *`:** rompería `scripts/*.mjs`; se reemplaza por un hook que acota qué `node` se permite.
+* **Confiar en `--allowed-origins`:** el propio paquete advierte que no es una barrera de seguridad y que no cubre
+  redirecciones.
+* **Chrome en vez de Edge:** posible (`"channel": "chrome"`); se eligió Edge por estar instalado en Windows.
+
+### Consecuencias
+
+* `AGENTS.md` §2, §3 (punto 5), §4 y §7, `README.md`, `.gitignore`, `package.json` y `pnpm-lock.yaml` se actualizan con
+  este ADR. `.claude/**` y `.mcp.json` solo los edita el desarrollador.
+* El paquete depende de una versión de `playwright` en pre-publicación (`1.66.0-alpha-2026-11-18`) y se instala también
+  en el build de Cloudflare Pages: actualizarlo exige repetir la autoprueba de hooks y revisar la lista de herramientas
+  (DT-37).
+* Los hooks no protegen frente a otros agentes (Antigravity, Codex): la regla queda escrita también en `AGENTS.md` §3.
+* Lo no medido: Edge, PowerShell y rutas de Windows (DT-38), y que `allowedOrigins` bloquee un `fetch` hecho desde
+  `browser_evaluate` ([inferido]).
+
+### Enmienda — 30-11-2026 (auditoría de solo lectura de Claude Code)
+
+* **«Falla cerrado» corregido.** Claude Code solo bloquea con código de salida 2; si un hook se cae, no encuentra `node`
+  o agota el tiempo, la llamada pasaba. Cada comando de hook en `settings.json` termina ahora en `|| exit 2`. Efecto:
+  si `node` deja de funcionar, el agente queda sin herramientas de archivos y de consola hasta que el desarrollador lo
+  arregle.
+* **Menos falsos positivos:** el hook de secretos revisa solo la ruta en `Read`, `Write`, `Edit`, `Grep` y `Glob` (una
+  bitácora puede nombrar `PSI_API_KEY`) y bloquea la variable solo al usarla en un comando; las menciones de dominios
+  en el navegador exigen un dominio, no una palabra suelta («Botón WhatsApp»); `node`, `eval` y `nc` se revisan solo en
+  posición de comando; los archivos con «playwright» en el nombre (`limitar-playwright-a-local.mjs`) no se bloquean.
+* **Huecos cerrados:** Git que escribe con opciones antes del verbo (`git -C . commit`), `node.exe` con ruta
+  calificada o entre comillas, navegadores por consola (`chrome`, `msedge`, `Start-Process https://…`), volcados de
+  entorno (`env`, `export -p`, `Get-Item Env:`), clic del medio en el script de inicio y `[::1]` fuera de los hosts
+  permitidos. La autoprueba pasa a 81 casos.
+* **Medición de PageSpeed (Épica 10), opción A decidida por el desarrollador:** `scripts/psi.mjs` llama solo a la API
+  de Google, mide solo `lajardinerafloreria.cl` y `*.la-jardinera.pages.dev`, escribe solo `.json` bajo
+  `_planificacion/04-bitacora/`, lee `PSI_API_KEY` por dentro y aborta si la ve en una salida. El agente puede
+  ejecutarlo (`allow`) pero no editarlo (`deny` de `Edit`). Las 4 categorías y la estrategia `mobile`/`desktop` son las
+  de la Iteración 01. **Alternativas descartadas:** excepción en el hook para `curl` a `googleapis.com` (debilita la
+  barrera) y que el desarrollador mida a mano (contradice D-03 de la Épica 10).
+* **Límites aceptados:** el agente puede crear un script con `Write` y ejecutarlo con `node` (hoy exige confirmación; con
+  `bypassPermissions` no, y no debe usarse); `WebFetch` y `WebSearch` no pasan por el hook del navegador; Windows,
+  PowerShell y Edge siguen sin verificar (DT-38).
+* **Pendiente:** las especificaciones de la Épica 10 que dicen «con `curl`» (`definicion-epica.md` §6.1 e
+  `iteracion-01.md` a `iteracion-06.md`) deben pasar a `node scripts/psi.mjs`; y `pnpm dlx` (herramientas de imagen de
+  la Iteración 02) sigue bloqueado: decidir entre `sharp` como `devDependency` exacta o comandos que ejecute el
+  desarrollador.

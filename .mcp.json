@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "node_modules/@playwright/mcp/cli.js",
+        "--config",
+        ".claude/mcp/playwright.config.json",
+        "--output-dir",
+        ".playwright-mcp",
+        "--no-webmcp"
+      ]
+    }
+  }
+}

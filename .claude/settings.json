@@ -1,5 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledMcpjsonServers": [
+    "playwright"
+  ],
   "permissions": {
     "deny": [
       "Edit(/AGENTS.md)",
@@ -42,7 +45,74 @@
       "Bash(yarn *)",
       "Bash(git restore *)",
       "Bash(git apply *)",
-      "Bash(git update-index *)"
+      "Bash(git update-index *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push)",
+      "PowerShell(git push *)",
+      "PowerShell(git pull)",
+      "PowerShell(git pull *)",
+      "PowerShell(git merge *)",
+      "PowerShell(git rebase)",
+      "PowerShell(git rebase *)",
+      "PowerShell(git reset)",
+      "PowerShell(git reset *)",
+      "PowerShell(git revert *)",
+      "PowerShell(git checkout *)",
+      "PowerShell(git switch *)",
+      "PowerShell(git branch -d *)",
+      "PowerShell(git branch -D *)",
+      "PowerShell(git stash)",
+      "PowerShell(git stash *)",
+      "PowerShell(git tag *)",
+      "PowerShell(git cherry-pick *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git mv *)",
+      "PowerShell(git rm *)",
+      "PowerShell(gh pr *)",
+      "PowerShell(gh release *)",
+      "PowerShell(wrangler *)",
+      "PowerShell(npx wrangler *)",
+      "PowerShell(pnpm dlx wrangler *)",
+      "PowerShell(npm *)",
+      "PowerShell(yarn *)",
+      "PowerShell(git restore *)",
+      "PowerShell(git apply *)",
+      "PowerShell(git update-index *)",
+      "Edit(/.mcp.json)",
+      "Edit(/.env*)",
+      "Edit(/.dev.vars*)",
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(/.dev.vars)",
+      "Read(/.dev.vars.*)",
+      "Read(**/.wrangler/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.npmrc)",
+      "Read(~/.netrc)",
+      "mcp__playwright__browser_run_code_unsafe",
+      "mcp__playwright__browser_file_upload",
+      "mcp__playwright__browser_drop",
+      "Bash(npx *)",
+      "Bash(pnpm dlx *)",
+      "Bash(pnpm exec *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rsync *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "PowerShell(npx *)",
+      "PowerShell(pnpm dlx *)",
+      "PowerShell(pnpm exec *)",
+      "PowerShell(ssh *)",
+      "PowerShell(scp *)",
+      "PowerShell(rsync *)",
+      "PowerShell(curl *)",
+      "PowerShell(wget *)",
+      "PowerShell(Invoke-WebRequest *)",
+      "PowerShell(Invoke-RestMethod *)",
+      "Edit(/scripts/psi.mjs)"
     ],
     "allow": [
       "Bash(pnpm build)",
@@ -54,14 +124,98 @@
       "Bash(git log *)",
       "Bash(git show *)",
       "Bash(git blame *)",
-      "Bash(git ls-files *)"
+      "Bash(git ls-files *)",
+      "PowerShell(pnpm build)",
+      "PowerShell(pnpm run build:cf)",
+      "PowerShell(git status)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "PowerShell(git show *)",
+      "PowerShell(git blame *)",
+      "PowerShell(git ls-files *)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_navigate_back",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_resize",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_hover",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_fill_form",
+      "mcp__playwright__browser_select_option",
+      "mcp__playwright__browser_press_key",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_find",
+      "mcp__playwright__browser_tabs",
+      "mcp__playwright__browser_close",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_network_requests",
+      "mcp__playwright__browser_handle_dialog",
+      "mcp__playwright__browser_emulate_media",
+      "Bash(pnpm preview --port 4331)",
+      "Bash(pnpm preview stop)",
+      "Bash(pnpm preview status)",
+      "Bash(pnpm preview logs)",
+      "Bash(node scripts/comparar-con-referencia.mjs *)",
+      "Bash(node scripts/instantanea-referencia.mjs *)",
+      "Bash(node .claude/hooks/pruebas/probar-hooks.mjs)",
+      "PowerShell(pnpm preview --port 4331)",
+      "PowerShell(pnpm preview stop)",
+      "PowerShell(pnpm preview status)",
+      "PowerShell(pnpm preview logs)",
+      "PowerShell(node scripts/comparar-con-referencia.mjs *)",
+      "PowerShell(node scripts/instantanea-referencia.mjs *)",
+      "PowerShell(node .claude/hooks/pruebas/probar-hooks.mjs)",
+      "Bash(node scripts/psi.mjs *)",
+      "PowerShell(node scripts/psi.mjs *)"
     ],
     "ask": [
       "Edit(/package.json)",
       "Edit(/pnpm-lock.yaml)",
       "Edit(/tailwind.config.js)",
       "Edit(/_planificacion/01-vision/**)",
-      "Edit(/_planificacion/02-arquitectura/**)"
+      "Edit(/_planificacion/02-arquitectura/**)",
+      "Edit(/astro.config.mjs)",
+      "Edit(/.gitignore)",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_network_request",
+      "mcp__playwright__browser_drag"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Grep|Glob|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/bloquear-lectura-secretos.mjs\" || exit 2",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/bloquear-comandos-riesgosos.mjs\" || exit 2",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__playwright__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/limitar-playwright-a-local.mjs\" || exit 2",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

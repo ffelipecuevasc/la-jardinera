@@ -72,6 +72,8 @@ dependencias de iconografía externa.
 ```text
 .
 ├── astro.config.mjs · postcss.config.cjs
+├── .mcp.json                  # Servidor MCP del navegador del agente (Playwright, solo local)
+├── .claude/                   # Permisos, hooks y configuración de Claude Code (protegida; ver .claude/README.md)
 ├── AGENTS.md                  # Reglas para agentes de IA (Claude Code, Antigravity)
 ├── DESIGN.md                  # Sistema de diseño: única fuente de la verdad visual
 ├── README.md                  # Este documento
@@ -140,7 +142,11 @@ dependencias de iconografía externa.
 |:--------------|:-------------------------------------------------------------------|
 | `pnpm dev`    | Servidor de desarrollo de Astro con recarga en caliente.           |
 | `pnpm preview`| Sirve `_site/` tal como se publicará.                              |
+| `pnpm preview --port 4331` | Igual, en el puerto que usa el navegador del agente. `pnpm preview stop` lo detiene. |
 | `pnpm run build:cf` | `astro build`: genera `_site/` para Cloudflare Pages.        |
+
+El navegador automatizado del agente (Playwright MCP) solo abre esa vista previa local: ver `.claude/README.md` y el
+ADR-005 de `_planificacion/04-bitacora/decisiones-tecnicas.md`.
 
 ---
 
@@ -211,6 +217,9 @@ El proyecto se desarrolla con apoyo de agentes de IA bajo reglas estrictas:
    bitácoras de ejecución. Cada cambio nace de una iteración especificada y termina con una bitácora verificable.
 3. Los agentes **no** editan `AGENTS.md`, `README.md` ni `DESIGN.md`, y **no** ejecutan operaciones de Git que
    modifiquen el repositorio: *commits*, *push* y *merge* son responsabilidad exclusiva del desarrollador.
+4. El agente de Claude Code dispone de un navegador automatizado (Playwright MCP) para el render real, restringido a la
+   vista previa local `http://127.0.0.1:4331`, con hooks y permisos en `.claude/` (ADR-005). No abre el sitio publicado,
+   WhatsApp ni cuentas de Cloudflare o Google, y no lee secretos.
 
 ---
 

@@ -41,7 +41,9 @@ Si alguno de estos documentos se contradice con otro, **detente y reporta el con
 |:-------------------------------------------------------|:---------------------------------------------------------------|
 | `AGENTS.md`, `README.md`, `DESIGN.md`                   | **Solo lectura, sin excepción.** Puedes proponer cambios, nunca aplicarlos. |
 | `_planificacion/README.md`                              | **Solo lectura, sin excepción.** Puedes proponer cambios, nunca aplicarlos. |
-| `CLAUDE.md`, `CLAUDE.local.md`, `.claude/**`            | Prohibido crearlos o editarlos.                                |
+| `CLAUDE.md`, `CLAUDE.local.md`, `.claude/**`, `.mcp.json` | Prohibido crearlos o editarlos.                              |
+| `scripts/psi.mjs`                                       | Solo lectura para el agente: lo edita el desarrollador; el agente solo lo ejecuta (ADR-005). |
+| `.env*`, `.dev.vars*`, credenciales de wrangler y claves de API | Prohibido leerlos, mostrarlos o copiarlos. Si una tarea los necesita, pide al desarrollador que ejecute el paso. |
 | `_planificacion/01-vision/**`, `_planificacion/02-arquitectura/**` | Solo con autorización explícita del desarrollador en el chat. |
 | `package.json`, `pnpm-lock.yaml`, `tailwind.config.js`  | Solo con autorización explícita del desarrollador en el chat. |
 | Bitácoras de iteraciones ya cerradas                   | Registro histórico: no se reescriben.                          |
@@ -75,7 +77,13 @@ El control de versiones y la publicación son responsabilidad exclusiva del desa
 3. Para mover o renombrar archivos versionados, **propón** el comando `git mv` correspondiente; no lo ejecutes.
 4. **Prohibido** desplegar: nada de `wrangler`, ni cambios en el panel de Cloudflare. El sitio se publica solo, desde
    la rama `main`, mediante Cloudflare Pages.
-5. Al cerrar una tarea, sugiere UN mensaje de commit de una sola línea, en español de Chile, con el formato
+5. **Navegador del agente (Playwright MCP):** solo puede abrir `http://127.0.0.1:4331` (la vista previa local).
+   Prohibido abrir el sitio publicado (`lajardinerafloreria.cl`), las vistas previas `*.pages.dev`, WhatsApp, redes
+   sociales y cualquier cuenta o panel (Cloudflare, Google). Los formularios se prueban con datos inventados; nunca
+   con datos de clientas. No uses `npx`, `pnpm dlx`, `node -e` ni descargas desde la consola. Detalle: ADR-005.
+   Esta regla es del navegador del agente: la medición de PageSpeed (`node scripts/psi.mjs`) la hace Google desde sus
+   servidores y sí puede apuntar a producción y a las vistas previas.
+6. Al cerrar una tarea, sugiere UN mensaje de commit de una sola línea, en español de Chile, con el formato
    `Épica NN - Iteración NN: <descripción>.` y un máximo de 200 caracteres contados con el prefijo. Sin cuerpo ni
    viñetas. Fuera de una iteración, usa `Épica NN - <descripción>.`.
 
@@ -96,12 +104,15 @@ El control de versiones y la publicación son responsabilidad exclusiva del desa
 | `pnpm install`| Instala dependencias (solo si el desarrollador lo pide).             |
 | `pnpm dev`    | Servidor de desarrollo de Astro (recarga en caliente).               |
 | `pnpm preview`| Sirve `_site/` tal como se publicará.                                |
+| `pnpm preview --port 4331` | Vista previa que usa el navegador del agente (solo `127.0.0.1`). Se detiene con `pnpm preview stop`. |
 | `pnpm run build:cf` | `astro build`: genera `_site/` para Cloudflare Pages. |
+| `node scripts/psi.mjs <url> <movil\|escritorio> <prefijo> [corridas]` | Medición con la API de PageSpeed Insights (Épica 10); lee `PSI_API_KEY` por dentro. |
 
 Notas:
 
 - El aviso `Browserslist: caniuse-lite is outdated` es conocido. **No** ejecutes `npx update-browserslist-db`.
-- Para probar en navegador usa `pnpm dev` o, tras compilar, `pnpm preview`.
+- Para probar en el navegador del agente: `pnpm build`, luego `pnpm preview --port 4331` y, al terminar, `pnpm preview stop`.
+  `pnpm dev` queda para el desarrollador.
 - **No se usan frameworks de interfaz** (React, Vue, Preact, etc.) ni islas hidratadas: Astro solo genera HTML en
   compilación. Tailwind 4 queda fuera hasta una épica dedicada.
 
@@ -162,8 +173,9 @@ Notas:
 - Búsquedas de invariantes en `_site/**/*.html`: 0 `style="`, 0 `onclick`, 0 `<style>`, exactamente 1 `<script>` sin `src`
   (el de arranque del tema, idéntico en las 6 páginas), 0 `href="#"` en navegación y footer, IDs únicos.
 - Render real en 320×640, 360×740, 412×915, 768×1024, 740×360, 1024×768 y 1280×800, en modo claro y oscuro,
-  cuando hay cambios visuales. Si no dispones de un navegador automatizable, **no lo inventes**: deja el ítem como
-  `🕒 PENDIENTE` con la lista de comprobaciones manuales.
+  cuando hay cambios visuales, con el navegador del agente (§3, punto 5; modo oscuro con el botón de tema del sitio).
+  Si la herramienta no está disponible, **no lo inventes**: deja el ítem como `🕒 PENDIENTE` con la lista de
+  comprobaciones manuales.
 - Consola del navegador sin errores.
 
 ---
