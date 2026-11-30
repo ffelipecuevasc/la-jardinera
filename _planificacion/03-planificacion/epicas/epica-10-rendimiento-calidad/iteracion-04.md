@@ -40,8 +40,9 @@ borran del disco. Git es de solo lectura.
    integrada, en las 5 páginas (la It. 03 tocó el layout común): «después» de la It. 03 y «antes» de esta iteración en
    la Galería [medido].
 2. Por video: bytes, resolución, duración, códec y tasa de bits; tamaño en que se muestra en 360×740 y 1280×800.
-3. Bytes descargados por la Galería en los primeros 10 s de carga, en 360×740 y 1280×800 (Chrome *headless*, solo red)
-   [medido].
+3. Bytes descargados por la Galería en los primeros 10 s de carga, en 360×740 y 1280×800 (navegador del agente sobre la vista previa local: sirve para
+   saber qué recursos se piden y en qué orden; los bytes de los primeros 10 s se toman del `network-requests` de los JSON
+   de PageSpeed, porque en local no hay compresión ni red limitada) [medido].
 4. Comportamiento actual de la ampliación (`gallery.js`) con videos e imágenes.
 
 ### Tarea 1: Pósteres y carga

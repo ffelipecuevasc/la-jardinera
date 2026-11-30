@@ -11,12 +11,13 @@ integrada (`bddc413`) y sin cambios pendientes. No inventes decisiones ni cifras
 **Autorización explícita de esta iteración:** puedes editar `SiteHeader.astro`, `BaseLayout.astro` (solo los `<link>` del
 favicon; el script del tema no se toca), `index.astro`, `galeria.astro`, `servicios.astro`, `suscripcion-floral.astro`
 (**solo** los 3 planes y sus atributos; el hero queda para la It. 05), `hero-carousel.js`, `public/logos/`,
-`public/images/` (recompresión y variantes nuevas), `public/favicon.ico`, la bitácora de la iteración y
-`estado-actual.md`. Las herramientas de imagen se ejecutan con `pnpm dlx` y versión fija, sin agregarlas a
-`package.json`. Antes de reemplazar cualquier imagen o logotipo, copia el original a `referencia/it02-originales/`
+`public/images/` (recompresión y variantes nuevas), `public/favicon.ico`, `scripts/optimizar-imagenes.mjs`,
+`package.json` y `pnpm-lock.yaml` (solo la `devDependency` `sharp`, ya agregada por el desarrollador), la bitácora de la
+iteración y `estado-actual.md`. Las imágenes se procesan con `scripts/optimizar-imagenes.mjs` (usa `sharp` 0.35.5);
+`pnpm dlx` está bloqueado. Antes de reemplazar cualquier imagen o logotipo, copia el original a `referencia/it02-originales/`
 (carpeta ignorada por Git), conservando la ruta relativa, y no lo borres. Git es de solo lectura. La medición de
-rendimiento es solo PageSpeed Insights vía API (D-03 de la épica, §6.1 de la definición); Chrome *headless* con perfil
-aislado solo para red y render, sin puntajes.
+rendimiento es solo PageSpeed Insights vía API (D-03 de la épica, §6.1 de la definición); el navegador del agente solo
+sobre la vista previa local para render y red, sin puntajes.
 
 ---
 
@@ -62,7 +63,9 @@ aislado solo para red y render, sin puntajes.
    y permite comparar la vista previa con la producción de la It. 01 [medido]. En vista previa, SEO y Best Practices no
    son comparables (DT-28).
 3. Bytes de imagen de la carga inicial de cada página, en móvil y escritorio, a partir del `network-requests` de esos
-   JSON; si hace falta el detalle por viewport (360×740 y 1280×800), con Chrome *headless* solo para red [medido].
+   JSON; si hace falta el detalle por viewport (360×740 y 1280×800), con el navegador del agente sobre
+   `pnpm preview --port 4331` (mismo build, sin CDN de Cloudflare); los bytes de producción o de la vista previa salen de
+   los JSON [medido].
 4. Para cada imagen que se tocará: ruta, bytes, dimensiones reales, tamaño con que se muestra (ancho CSS medido en
    360, 768 y 1280 px) y dónde más se usa (la modal de Servicios usa `mainImage` de `src/js/data/services.js`; la
    ampliación de la Galería usa `data-src`). Los archivos que se usan en ampliación o modal **conservan sus
@@ -80,6 +83,7 @@ aislado solo para red y render, sin puntajes.
 2. **Favicon:** `public/favicon.ico` (32 px), `public/logos/icono-192.png` y `public/logos/apple-touch-icon.png`
    (180 px, con fondo opaco tomado de un token de `DESIGN.md`; el desarrollador aprueba el aspecto). Reemplaza el
    `<link rel="icon">` actual de `BaseLayout.astro` (PNG de 306 KB) por los tres enlaces (`sizes` incluido).
+   `favicon.ico` se arma con Node envolviendo un PNG de 32 px en un contenedor ICO (`sharp` no escribe ICO).
 3. Verifica que ninguna página vuelva a pedir `la-jardinera-original.png` ni `la-jardinera-blanco.png` (los PNG
    originales se quedan en el disco, sin referencia). Registra los bytes de ambos logotipos por página antes y después.
 
@@ -131,7 +135,7 @@ sigue visible. No cambies el LCP: `hero-01` conserva `fetchpriority="high"`.
 3. Bytes de imagen en la carga inicial, antes y después, por página y viewport (tabla).
 4. Render en los 7 viewports × 2 temas: sin diferencias visibles fuera de lo decidido (logotipo, favicon y
    encuadres), incluidas la modal de Servicios y la ampliación de la Galería con imágenes y videos.
-5. Carrusel del Inicio: fotos 2 a 4 no se piden antes del LCP (lista de peticiones en Chrome *headless*, solo red),
+5. Carrusel del Inicio: fotos 2 a 4 no se piden antes del LCP (lista de peticiones del navegador del agente sobre la vista previa local),
    ninguna transición muestra una foto a medio cargar, y el comportamiento del ADR-004 es igual al de la It. 01.
 6. Sin puntajes locales (D-03 de la épica): el «después» de PageSpeed se mide en la vista previa al inicio de la
    Iteración 03 (Tarea 0).

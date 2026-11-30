@@ -69,8 +69,9 @@ contenido y mismos módulos Vanilla.
 * **Reglas de `AGENTS.md` §5:** cero JS y CSS en línea (regla 2), imágenes `.webp` en `public/images/` con `width`,
   `height`, `alt` y `loading="lazy"` bajo el pliegue (regla 9), accesibilidad (regla 10). Si una mejora exige cambiar
   una regla, se entrega como propuesta y espera la decisión del desarrollador.
-* **Sin dependencias nuevas en `package.json`** salvo decisión explícita del desarrollador. Las herramientas de
-  optimización (por ejemplo `sharp`) se ejecutan con `pnpm dlx` y versión fija.
+* **Sin dependencias nuevas en `package.json`** salvo decisión explícita del desarrollador. Decisión del 30-11-2026
+  (ADR-005): `sharp` `0.35.5` exacta como `devDependency` (la misma versión que ya resuelve Astro) y un script
+  `scripts/optimizar-imagenes.mjs`; `pnpm dlx` está bloqueado por los hooks.
 * **Diseño:** colores, tamaños y espaciados solo de `DESIGN.md` / `tailwind.config.js`. Una imagen recomprimida no debe
   verse distinta a simple vista en los 7 viewports.
 * **Contraste del hero del Inicio:** calibrado en la Épica 09 · It. 02 (tinte `/60`, 416 mediciones). Si cambia una foto
@@ -127,7 +128,7 @@ sola vez.
 |:---|:---------|:---------|:-------|
 | D-01 | Metas de la épica | **b) Metas por dispositivo**, por página y en producción (mediana de 3 corridas): Performance de escritorio ≥ 95, Performance móvil ≥ 85, Accesibilidad 100, Best Practices 100, SEO 100 y CLS ≤ 0,1 en ambos dispositivos. El FCP se registra sin umbral. `01-vision/objetivos-y-metricas.md` §2 se actualiza al cierre con una propuesta -/+ (Iteración 06, Tarea 5). | Decidido (25-10-2026) |
 | D-02 | Nombre de la rama | `feat/rendimiento-calidad`, creada desde `main@def7edb` (el commit de planificación de esta épica, posterior a la fusión `0a59e02`). | Decidido (25-10-2026) |
-| D-03 | Método de medición | **Solo PageSpeed Insights**, ejecutado por Claude Code mediante su API oficial (mismo motor que `pagespeed.web.dev`). Los JSON crudos se guardan en el repositorio. Sin Lighthouse local para puntajes. Chrome *headless* con perfil aislado queda permitido solo para inventario de red y render (bytes, orden y prioridad de descarga, capturas), sin puntajes ni métricas de rendimiento. Detalle en §6.1. | Decidido (25-10-2026) |
+| D-03 | Método de medición | **Solo PageSpeed Insights**, ejecutado por Claude Code con `node scripts/psi.mjs` (API oficial, mismo motor que `pagespeed.web.dev`). Los JSON crudos se guardan en el repositorio. Sin Lighthouse local para puntajes. El navegador del agente (Playwright MCP, ADR-005) queda permitido solo sobre la vista previa local `http://127.0.0.1:4331` (render, orden y prioridad de descarga, capturas), sin puntajes ni métricas de rendimiento y sin abrir producción ni las vistas previas de Cloudflare; los bytes en producción o en la vista previa salen del `network-requests` de los JSON de PageSpeed. Detalle en §6.1. | Decidido (25-10-2026) |
 | D-04 | Páginas medidas | Las 5 indexables (Inicio, Servicios, Suscripción Floral, Galería, Contacto). La 404 queda fuera. | Decidido (25-10-2026) |
 | D-05 | DT-30 (Node.js 22) | **a) Fuera** de esta épica: destino Mantenimiento, antes de abril de 2027. | Decidido (25-10-2026) |
 | D-06 | Destino de DT-31, DT-32 y DT-33 | Se decide en la It. 06 con los resultados de Accesibilidad. | Pendiente de definir |
@@ -136,8 +137,8 @@ sola vez.
 
 | Aspecto | Regla |
 |:--------|:------|
-| Herramienta | API oficial de PageSpeed Insights v5 (`https://www.googleapis.com/pagespeedonline/v5/runPagespeed`), con las 4 categorías (`performance`, `accessibility`, `best-practices`, `seo`) y `strategy` `mobile` o `desktop`. La ejecuta Claude Code con `curl` (sin dependencias nuevas). |
-| Clave de API | Opcional. Si la cuota sin clave se agota (HTTP 429), el desarrollador define la variable de entorno `PSI_API_KEY` en su sesión. La clave **nunca** se escribe en archivos, bitácoras ni mensajes, ni queda dentro de los JSON guardados. |
+| Herramienta | API oficial de PageSpeed Insights v5 (`https://www.googleapis.com/pagespeedonline/v5/runPagespeed`), con las 4 categorías (`performance`, `accessibility`, `best-practices`, `seo`) y `strategy` `mobile` o `desktop`. La ejecuta Claude Code con `node scripts/psi.mjs <url> <movil|escritorio> <prefijo> [corridas] [pausa]` (script protegido, sin dependencias; solo mide `lajardinerafloreria.cl` y `*.la-jardinera.pages.dev`). |
+| Clave de API | Opcional. Si la cuota sin clave se agota (HTTP 429), el desarrollador define la variable de entorno `PSI_API_KEY` en su sesión. La clave **nunca** se escribe en archivos, bitácoras ni mensajes, ni queda dentro de los JSON guardados. El script la lee por dentro; el agente no la nombra en ningún comando (lo impide un hook). |
 | Corridas | 3 por página y dispositivo, **secuenciales** (nunca en paralelo), con al menos 15 s entre corridas. Se informa la mediana de cada métrica y el detalle de cada corrida. Una corrida con error se repite y se registra el error. |
 | Páginas | Las 5 de D-04: `/`, `/servicios`, `/suscripcion-floral`, `/galeria` y `/contacto`. |
 | Dónde | Línea base (It. 01): producción, `https://lajardinerafloreria.cl` (la rama aún tiene el mismo código que `main`). Iteraciones 02 a 05: la vista previa de la rama en Cloudflare Pages tras el push del desarrollador, **solo en las páginas tocadas**. Cierre: vista previa de la rama y producción tras la fusión, en las 5 páginas. |
@@ -172,9 +173,22 @@ sola vez.
 |:-------|:-----------|
 | Las cifras de PageSpeed varían entre corridas (se vio 92 y 97 en escritorio con el mismo sitio) | 3 corridas y mediana; ninguna conclusión con 1 sola corrida. |
 | La API de PageSpeed limita la cuota sin clave (HTTP 429) | Corridas secuenciales con pausa; si se agota, el desarrollador define `PSI_API_KEY` en su sesión, sin escribirla en archivos. |
-| Sin Lighthouse local no hay cifras antes del push | Dentro de cada iteración se verifica con bytes y render (Chrome *headless*); los puntajes se miden en la vista previa al inicio de la iteración siguiente. |
+| Sin Lighthouse local no hay cifras antes del push | Dentro de cada iteración se verifica con bytes y render (navegador del agente sobre la vista previa local); los puntajes se miden en la vista previa al inicio de la iteración siguiente. |
 | Una imagen recomprimida pierde calidad visible | Comparación visual antes/después por imagen y aprobación del desarrollador para las fotos del hero. |
 | Las fuentes propias cambian el aspecto del texto | Mismas familias, pesos y estilos; comparación de render en los 7 viewports. |
 | La meta de Performance móvil ≥ 95 no es alcanzable con un sitio de fotografía en una red 4G lenta emulada | D-01 decide la meta antes de empezar; la brecha se registra con su causa. |
 | Cambiar la carga de los videos rompe la reproducción o la ampliación de la Galería | Pruebas de reproducción al entrar en pantalla y de la ampliación en los 7 viewports. |
 | Una optimización exige cambiar una regla de `AGENTS.md` | Se entrega como propuesta y espera la decisión del desarrollador. |
+
+---
+
+## 9. Enmienda — 30-11-2026 (ADR-005)
+
+* **Medición:** PageSpeed Insights se ejecuta con `node scripts/psi.mjs` en lugar de `curl`, que los hooks del ADR-005
+  bloquean. El script lee la clave por dentro y el agente no la nombra en ningún comando.
+* **Navegador del agente:** solo abre la vista previa local `http://127.0.0.1:4331` (`pnpm preview --port 4331`); no abre
+  producción ni las vistas previas `*.pages.dev`. Reemplaza a Chrome *headless* en D-03, en los riesgos y en las
+  iteraciones 02 y 04.
+* **Imágenes:** `sharp` `0.35.5` exacta como `devDependency` y `scripts/optimizar-imagenes.mjs` en lugar de `pnpm dlx`,
+  bloqueado por los hooks.
+* **Historial:** `iteracion-01.md` ya se ejecutó con `curl` y Chrome *headless*; se conserva sin cambios como registro.
