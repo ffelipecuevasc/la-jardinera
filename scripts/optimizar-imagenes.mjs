@@ -7,6 +7,7 @@
  *   node scripts/optimizar-imagenes.mjs recomprimir                → recomprime con calidad 80 la lista del PLAN
  *   node scripts/optimizar-imagenes.mjs recomprimir <ruta> <calidad> → recomprime una sola imagen (por ejemplo, a 85)
  *   node scripts/optimizar-imagenes.mjs variantes                  → genera las variantes de ancho del PLAN
+ *   node scripts/optimizar-imagenes.mjs posteres                   → pósteres WebP de los videos de la Galería (It. 04)
  *   node scripts/optimizar-imagenes.mjs todo                       → logos + recomprimir + variantes
  *
  * Reglas:
@@ -161,6 +162,36 @@ async function logos() {
     console.log(`logos/apple-touch-icon.png\t180x180\t${apple.size}`);
 }
 
+/**
+ * Épica 10 · Iteración 04: pósteres de los 10 videos de la Galería.
+ * Fuente: fotograma elegido por el desarrollador en `referencia/it04-videos/posters/` (PNG extraído con ffmpeg).
+ * Destino: `public/images/galeria/posters/<video>.webp`, con el mismo ancho y alto que el video publicado.
+ */
+const POSTERES_ORIGEN = join(RAIZ, 'referencia', 'it04-videos', 'posters');
+const POSTERES = {
+    sf3: ['sf3-f0.png', 720, 1280],
+    sf6: ['sf6-f0.png', 360, 640],
+    sfv: ['sfv-f0.png', 960, 540],
+    gcf2: ['gcf2-t0.33.png', 540, 960],
+    ddm2: ['ddm2-f0.png', 540, 960],
+    rdn7: ['rdn7-f0.png', 540, 962],
+    nmg2: ['nmg2-f0.png', 540, 960],
+    nmg3: ['nmg3-f0.png', 720, 1280],
+    nmg4: ['nmg4-t0.66.png', 540, 960],
+    nmg5: ['nmg5-f0.png', 540, 960],
+};
+
+async function posteres() {
+    await mkdir(join(PUBLIC, 'images', 'galeria', 'posters'), { recursive: true });
+    for (const [video, [archivo, ancho, alto]] of Object.entries(POSTERES)) {
+        const src = rutaSegura(POSTERES_ORIGEN, archivo);
+        const destino = rutaSegura(PUBLIC, `images/galeria/posters/${video}.webp`);
+        const info = await sharp(src).resize(ancho, alto, { fit: 'cover' })
+            .webp({ quality: CALIDAD, effort: 6 }).toFile(destino);
+        console.log(`images/galeria/posters/${video}.webp\t${info.width}x${info.height}\t${info.size}\t(de ${archivo})`);
+    }
+}
+
 const [accion, ruta, calidad] = process.argv.slice(2);
 switch (accion) {
     case 'logos':
@@ -176,12 +207,15 @@ switch (accion) {
     case 'variantes':
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
+    case 'posteres':
+        await posteres();
+        break;
     case 'todo':
         await logos();
         for (const rel of PLAN.recomprimir) await recomprimir(rel);
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
     default:
-        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|todo>');
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|todo>');
         process.exitCode = 1;
 }

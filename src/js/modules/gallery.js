@@ -1,7 +1,7 @@
 /**
  * @file gallery.js
- * @description Orquestador de interactividad, rendimiento y accesibilidad WCAG 2.1 para la Página de Galería:
- * - IntersectionObserver para pausar videos de cuadrícula fuera del viewport y ahorrar GPU/batería.
+ * @description Orquestador de interactividad y accesibilidad WCAG 2.1 para la Página de Galería:
+ * - La reproducción y pausa de los videos de las tarjetas vive en galeria-videos.js (Épica 10 · Iteración 04).
  * - Lightbox multimodal dinámico (imágenes y videos) con controles nativos accesibles.
  * - Silenciado inmediato de audio al cerrar (corrección de fuga acústica QA).
  * - Focus Trap estricto con ciclado en controles del visor y restauración de foco al botón de apertura.
@@ -16,49 +16,7 @@ export function initGallery() {
     // Guard clause: verificar presencia en la vista actual
     if (!lightbox || cards.length === 0) return;
 
-    initGridVideoObserver(cards);
     initLightboxController(lightbox, cards);
-}
-
-/**
- * Optimiza la reproducción de videos en la cuadrícula de acordeón.
- * Pausa la reproducción cuando el video sale del viewport y la reanuda cuando entra.
- * @param {HTMLElement[]} cards
- */
-function initGridVideoObserver(cards) {
-    const gridVideos = [];
-    cards.forEach((card) => {
-        const v = card.querySelector('video');
-        if (v) gridVideos.push(v);
-    });
-
-    if (gridVideos.length === 0) return;
-
-    if ('IntersectionObserver' in window) {
-        const videoObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                const video = entry.target;
-                if (entry.isIntersecting) {
-                    video.play().catch(() => {
-                        // Reproducción automática controlada por el navegador
-                    });
-                } else {
-                    video.pause();
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        gridVideos.forEach((video) => videoObserver.observe(video));
-
-        // Pausar reproducción cuando la pestaña pasa a segundo plano
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') {
-                gridVideos.forEach((v) => v.pause());
-            }
-        });
-    }
 }
 
 /**

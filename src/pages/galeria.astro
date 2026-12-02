@@ -28,6 +28,19 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <p class="font-body-md text-body-md lg:font-body-lg lg:text-body-lg text-on-surface-variant font-light max-w-2xl leading-relaxed">
                 Una exposición visual de nuestros trabajos más representativos. Cada entrega responde a la arquitectura natural de la flor, su temporalidad en el sur de Chile y el diálogo armónico con el espacio que habita.
             </p>
+            <!-- Control global del movimiento de los videos (WCAG 2.2.2, D-03 b de la Épica 10 · It. 04). En el flujo: no desplaza el diseño al iniciar. -->
+            <button id="gallery-videos-toggle" type="button"
+                    class="mt-space-4 inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-space-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label-md text-label-md uppercase tracking-widest hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+                <svg class="gallery-videos-icon-pause w-6 h-6" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                     width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+                <svg class="gallery-videos-icon-play w-6 h-6 hidden" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                     width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span class="gallery-videos-label">Pausar videos</span>
+            </button>
         </div>
     </section>
 
@@ -70,7 +83,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sf3.mp4" aria-label="Ampliar Video demostrativo de Suscripción floral">
-                    <video src="/images/galeria/sf3.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/sf3.mp4" poster="/images/galeria/posters/sf3.webp" width="720" height="1280" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -86,7 +99,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sf6.mp4" aria-label="Ampliar Video de preparación de Suscripción floral">
-                    <video src="/images/galeria/sf6.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/sf6.mp4" poster="/images/galeria/posters/sf6.webp" width="360" height="640" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -102,7 +115,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sfv.mp4" aria-label="Ampliar Video de entrega de Suscripción floral">
-                    <video src="/images/galeria/sfv.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/sfv.mp4" poster="/images/galeria/posters/sfv.webp" width="960" height="540" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -143,7 +156,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/gcf2.mp4" aria-label="Ampliar Presentación en video de Gift Cards">
-                    <video src="/images/galeria/gcf2.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/gcf2.mp4" poster="/images/galeria/posters/gcf2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -184,7 +197,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/ddm2.mp4" aria-label="Ampliar Video de montaje para Decoración de Mesas">
-                    <video src="/images/galeria/ddm2.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/ddm2.mp4" poster="/images/galeria/posters/ddm2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -289,7 +302,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/rdn7.mp4" aria-label="Ampliar Video de novia con ramo de flores de autor">
-                    <video src="/images/galeria/rdn7.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/rdn7.mp4" poster="/images/galeria/posters/rdn7.webp" width="540" height="962" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -406,7 +419,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg2.mp4" aria-label="Ampliar Video editorial de novia con arreglo MaGu">
-                    <video src="/images/galeria/nmg2.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/nmg2.mp4" poster="/images/galeria/posters/nmg2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -414,7 +427,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg3.mp4" aria-label="Ampliar Video de sesión fotográfica Novias MaGu">
-                    <video src="/images/galeria/nmg3.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/nmg3.mp4" poster="/images/galeria/posters/nmg3.webp" width="720" height="1280" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -422,7 +435,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg4.mp4" aria-label="Ampliar Video de estilismo floral para Novias MaGu">
-                    <video src="/images/galeria/nmg4.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/nmg4.mp4" poster="/images/galeria/posters/nmg4.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
@@ -430,7 +443,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     </div>
                 </button>
                 <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg5.mp4" aria-label="Ampliar Video detalle de ramo de novia MaGu">
-                    <video src="/images/galeria/nmg5.mp4" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
+                    <video src="/images/galeria/nmg5.mp4" poster="/images/galeria/posters/nmg5.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>

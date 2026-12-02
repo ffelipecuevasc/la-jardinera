@@ -4,6 +4,7 @@ import { initCarousel } from './modules/carousel.js';
 import { initModal } from './modules/modal.js';
 import { initSubscription } from './modules/subscription.js';
 import { initGallery } from './modules/gallery.js';
+import { initGaleriaVideos } from './modules/galeria-videos.js';
 import { initContactForm } from './modules/contact-form.js';
 import { initHeroCarousel } from './modules/hero-carousel.js';
 
@@ -15,6 +16,7 @@ const modules = [
     { fn: 'initModal',        init: initModal        },
     { fn: 'initSubscription', init: initSubscription },
     { fn: 'initGallery',      init: initGallery      },
+    { fn: 'initGaleriaVideos', init: initGaleriaVideos },
     { fn: 'initContactForm',  init: initContactForm  },
     { fn: 'initHeroCarousel', init: initHeroCarousel },
 ];
