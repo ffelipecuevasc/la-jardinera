@@ -497,3 +497,22 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   `iteracion-01.md` a `iteracion-06.md`) deben pasar a `node scripts/psi.mjs`; y `pnpm dlx` (herramientas de imagen de
   la Iteración 02) sigue bloqueado: decidir entre `sharp` como `devDependency` exacta o comandos que ejecute el
   desarrollador.
+
+### Enmienda — 30-11-2026 (Épica 10 · Iteraciones 02 y 03)
+
+* **Vista previa en Windows:** `pnpm preview --port 4331` escucha solo en `[::1]` y `127.0.0.1:4331` rechaza la conexión
+  (medido en la máquina del desarrollador, Iteración 02). El agente navega con `http://localhost:4331`, que el hook
+  `limitar-playwright-a-local` ya admitía; `[::1]` escrito literal sigue bloqueado. `AGENTS.md` §3 (punto 5) y §4 pasan a decir
+  `localhost`. Esto corrige el «solo `127.0.0.1`» de las secciones Contexto y Decisión, medido en Linux el 29-11-2026 y
+  conservado como historial. Que `localhost` resuelva a `[::1]` en esa máquina es [inferido].
+* **Falso positivo del hook de comandos:** `bloquear-comandos-riesgosos.mjs` bloqueaba todo comando que contuviera
+  `playwright`, también `ls .playwright-mcp/…` y `grep … playwright.config.json`. Ahora se bloquea el nombre `playwright`
+  después de quitar tres textos inofensivos: `.playwright-mcp`, `playwright.config.*` y `limitar-playwright-a-local`. Una
+  ruta como `.playwright-mcp/../node_modules/.bin/playwright` sigue bloqueada porque el nombre queda. La autoprueba suma 5
+  casos (86 en total).
+* **Imágenes (pendiente de la enmienda anterior, resuelto):** se eligió `sharp` `0.35.5` exacta como `devDependency`, en
+  vez de `pnpm dlx`, que sigue bloqueado. Las imágenes se procesan con `scripts/optimizar-imagenes.mjs` (sin red; escribe
+  solo en `public/` y `referencia/it02-originales/`), creado por el agente en la Iteración 02.
+* **Especificaciones de la Épica 10:** las de las Iteraciones 02 y 04 y la definición de la épica usan `node scripts/psi.mjs`;
+  las demás se revisan al abrir cada iteración (la de la Iteración 01 es historial y no se edita).
+* **Registro:** DT-39 a DT-44 y la actualización de DT-38 están en `_planificacion/README.md` §12.

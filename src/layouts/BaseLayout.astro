@@ -43,10 +43,11 @@ if (indexable && !entrada) {
     <link rel="icon" type="image/png" href="/logos/icono-192.png" sizes="192x192"/>
     <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png" sizes="180x180"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600;1,700&amp;family=Noto+Serif:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap"
-          rel="stylesheet"/>
+    <link as="font" crossorigin="" href="/fonts/montserrat-v31-latin.woff2" rel="preload" type="font/woff2"/>
+    <link as="font" crossorigin="" href="/fonts/noto-serif-v33-latin.woff2" rel="preload" type="font/woff2"/>
+    {paginaActiva === 'inicio' && (
+        <link as="font" crossorigin="" href="/fonts/montserrat-italic-v31-latin.woff2" rel="preload" type="font/woff2"/>
+    )}
 </head>
 <body class={bodyClass}>
 <SiteHeader paginaActiva={paginaActiva} />

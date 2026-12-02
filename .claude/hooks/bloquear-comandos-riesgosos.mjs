@@ -19,7 +19,6 @@ const PROHIBIDOS = [
   [new RegExp(String.raw`\bgit\b(?:\s+-{1,2}[\w-]+(?:[= ]\S+)?)*\s+(?:add|commit|push|pull|merge|rebase|reset|revert|checkout|switch|stash|tag|cherry-pick|clean|mv|rm|restore|apply|update-index)\b`, 'i'),
     'Git que modifica el repositorio (AGENTS.md §3), también con opciones antes del verbo (git -C . commit)'],
   [/\bwrangler\b/i, 'wrangler (Cloudflare): el despliegue y el panel son del desarrollador (AGENTS.md §3)'],
-  [/(?<!limitar-)\bplaywright\b/i, 'Playwright por consola: el navegador solo se usa por el servidor MCP configurado'],
   [/\b(?:chrome|msedge|chromium|firefox)(?:\.exe)?\b/i, 'navegador por consola: se usa solo el servidor MCP configurado'],
   [/\b(?:Start-Process|start|xdg-open|explorer(?:\.exe)?)\b[^\n]*https?:\/\//i, 'abrir una dirección web desde la consola'],
   [/\b(?:npx|bunx|pnpx)\b/i, 'npx/bunx/pnpx descargan y ejecutan paquetes sin revisión'],
@@ -31,6 +30,16 @@ const PROHIBIDOS = [
   [new RegExp(EN_COMANDO + String.raw`(?:eval|Invoke-Expression|iex)(?=\s|$)`, 'i'), 'ejecución de texto como código'],
   [/\bastro\s+dev\b|\bpnpm\s+(?:run\s+)?dev\b/i, 'servidor de desarrollo: para probar se usa "pnpm preview --port ' + PUERTO + '"'],
 ];
+// Playwright por consola: se bloquea el nombre "playwright" después de quitar tres textos inofensivos que lo contienen:
+// la carpeta de salida del navegador (.playwright-mcp), los archivos playwright.config.* y el hook limitar-playwright-a-local.
+// ".playwright-mcp/../node_modules/.bin/playwright" sigue bloqueado: al quitar la carpeta, el nombre queda.
+const SIN_TEXTOS_INOFENSIVOS = orden
+  .replace(/\.playwright-mcp\b/gi, ' ')
+  .replace(/\bplaywright\.config(?:\.\w+)*/gi, ' ')
+  .replace(/\blimitar-playwright-a-local(?:\.mjs)?/gi, ' ');
+if (/\bplaywright\b/i.test(SIN_TEXTOS_INOFENSIVOS))
+  bloquear(HOOK, 'comando no permitido en este proyecto: Playwright por consola: el navegador solo se usa por el servidor MCP configurado.');
+
 for (const [patron, nombre] of PROHIBIDOS) {
   if (patron.test(orden)) bloquear(HOOK, 'comando no permitido en este proyecto: ' + nombre + '.');
 }

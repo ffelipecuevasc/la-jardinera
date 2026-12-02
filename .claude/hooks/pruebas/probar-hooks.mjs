@@ -38,7 +38,7 @@ const CASOS = [
   ['limitar-playwright-a-local', 'BLOQUEA · entrada ilegible (falla cerrado)', 'esto no es JSON', 2],
   ['limitar-playwright-a-local', 'PASA  · descripción con la palabra WhatsApp (sin dominio)', pw('browser_click', { element: 'Botón WhatsApp', target: 'e5' }), 0],
   ['limitar-playwright-a-local', 'PASA  · correo de prueba inventado', pw('browser_type', { element: 'Email', target: 'e6', text: 'prueba@ejemplo.invalid' }), 0],
-  ['limitar-playwright-a-local', 'BLOQUEA · [::1] (la vista previa solo escucha en IPv4)', pw('browser_navigate', { url: 'http://[::1]:4331/' }), 2],
+  ['limitar-playwright-a-local', 'BLOQUEA · [::1] escrito literal (se navega con localhost)', pw('browser_navigate', { url: 'http://[::1]:4331/' }), 2],
   // ---- bloquear-lectura-secretos ----
   ['bloquear-lectura-secretos', 'PASA  · leer un archivo normal', lee('src/pages/contacto.astro'), 0],
   ['bloquear-lectura-secretos', 'PASA  · .env.example', lee('.env.example'), 0],
@@ -97,6 +97,11 @@ const CASOS = [
   ['bloquear-comandos-riesgosos', 'BLOQUEA · Start-Process con dirección web', ps('Start-Process https://example.test'), 2],
   ['bloquear-comandos-riesgosos', 'BLOQUEA · nc en posición de comando', sh('nc -l 8080'), 2],
   ['bloquear-comandos-riesgosos', 'BLOQUEA · eval en posición de comando', sh('eval "echo 1"'), 2],
+  ['bloquear-comandos-riesgosos', 'PASA  · listar la carpeta de salida del navegador', sh('ls .playwright-mcp/it02-antes'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · contar capturas con PowerShell', ps('(Get-ChildItem .playwright-mcp\\it02-antes).Count'), 0],
+  ['bloquear-comandos-riesgosos', 'PASA  · buscar en playwright.config.json', sh('grep -n ico .claude/mcp/playwright.config.json'), 0],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · ejecutable de Playwright tras la carpeta de salida', sh('.playwright-mcp/../node_modules/.bin/playwright test'), 2],
+  ['bloquear-comandos-riesgosos', 'BLOQUEA · playwright tras un playwright.config', sh('cat .claude/mcp/playwright.config.json; playwright test'), 2],
 ];
 
 let fallas = 0;

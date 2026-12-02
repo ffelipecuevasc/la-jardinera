@@ -77,7 +77,7 @@ El control de versiones y la publicación son responsabilidad exclusiva del desa
 3. Para mover o renombrar archivos versionados, **propón** el comando `git mv` correspondiente; no lo ejecutes.
 4. **Prohibido** desplegar: nada de `wrangler`, ni cambios en el panel de Cloudflare. El sitio se publica solo, desde
    la rama `main`, mediante Cloudflare Pages.
-5. **Navegador del agente (Playwright MCP):** solo puede abrir `http://127.0.0.1:4331` (la vista previa local).
+5. **Navegador del agente (Playwright MCP):** solo puede abrir `http://localhost:4331` (la vista previa local).
    Prohibido abrir el sitio publicado (`lajardinerafloreria.cl`), las vistas previas `*.pages.dev`, WhatsApp, redes
    sociales y cualquier cuenta o panel (Cloudflare, Google). Los formularios se prueban con datos inventados; nunca
    con datos de clientas. No uses `npx`, `pnpm dlx`, `node -e` ni descargas desde la consola. Detalle: ADR-005.
@@ -104,7 +104,7 @@ El control de versiones y la publicación son responsabilidad exclusiva del desa
 | `pnpm install`| Instala dependencias (solo si el desarrollador lo pide).             |
 | `pnpm dev`    | Servidor de desarrollo de Astro (recarga en caliente).               |
 | `pnpm preview`| Sirve `_site/` tal como se publicará.                                |
-| `pnpm preview --port 4331` | Vista previa que usa el navegador del agente (solo `127.0.0.1`). Se detiene con `pnpm preview stop`. |
+| `pnpm preview --port 4331` | Vista previa que usa el navegador del agente (`localhost`, solo local). Se detiene con `pnpm preview stop`. |
 | `pnpm run build:cf` | `astro build`: genera `_site/` para Cloudflare Pages. |
 | `node scripts/psi.mjs <url> <movil\|escritorio> <prefijo> [corridas]` | Medición con la API de PageSpeed Insights (Épica 10); lee `PSI_API_KEY` por dentro. |
 
@@ -146,8 +146,9 @@ Notas:
 8. **Rutas absolutas desde la raíz:** páginas sin extensión (`/servicios`) y recursos de `public/` sin el prefijo
    (`/images/...`). Prohibido `./public/`. La 404 no usa `<base href="/">`: con rutas absolutas se resuelve
    igual en rutas anidadas (`/servicios/xyz`).
-9. **Imágenes** en `.webp` bajo `public/images/` (servidas como `/images/...`), con `width`, `height`, `alt` descriptivo y `loading="lazy"` bajo el
-   pliegue. Contenedores con `aspect-*` para CLS = 0.
+9. **Imágenes** en `.webp` bajo `public/images/` (servidas como `/images/...`), con `width`, `height` reales, `alt`
+   descriptivo y `loading="lazy"` bajo el pliegue; variantes de ancho con `srcset`/`sizes` generadas con
+   `scripts/optimizar-imagenes.mjs`. Contenedores con `aspect-*` para CLS = 0.
 10. **Accesibilidad:** objetivos táctiles de 44 × 44 px, foco visible, `aria-*` sincronizados, trampas de foco en
     modales, contraste WCAG 2.1 AA verificado en modo claro **y** oscuro.
 
