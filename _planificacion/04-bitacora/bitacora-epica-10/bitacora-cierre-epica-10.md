@@ -1,0 +1,188 @@
+# Bitácora de Cierre - Épica 10
+
+**Épica:** Rendimiento y Calidad Lighthouse (`feat/rendimiento-calidad`)
+**Fecha de cierre (agente):** 02-12-2026
+**Agente:** Claude Code
+**Estado:** ✅ Completada con reservas. 🕒 PENDIENTES: 12 corridas tras el push de la It. 06, `alt` de
+`suscripcion-taller`, medición en producción tras la fusión; **DT-38 bloquea la fusión** (prueba de humo de los hooks, le
+corresponde al desarrollador). Brecha registrada: Suscripción Floral móvil 81 (meta 85).
+
+Rótulos: [medido], [código], [render], [inferido], [informado], como en las bitácoras de la épica.
+
+## 1. Resumen de la épica
+
+| It. | Entregable | Resultado |
+|:--|:--|:--|
+| 01 | Línea base y diagnóstico | 30 corridas en producción (Lighthouse 13.5.0); logotipo doble y DT-27 confirmadas [medido]. |
+| 02 | Imágenes | Logotipos 537.306 → 14.724 B por página; 31 imágenes 8.229.094 → 4.317.856 B; 0 `<img>` sin dimensiones; nueva base en `df62ce5d` (13.6.0) [medido]. |
+| 03 | Fuentes y CSS bloqueantes | 6 WOFF2 autoalojadas, 0 peticiones a Google Fonts, `preload` de 2 a 3 fuentes [código + medido]. |
+| 04 | Galería | 10 videos con `preload="none"` y póster; 48.766.823 → ~1.648.000 B de video en los primeros 10 s; botón global de pausa [medido + render]. |
+| 05 | Suscripción Floral y variantes | Hero con pausa y fundido de 5 s; código muerto retirado; variantes del mapa y del carrusel móvil [código + medido]. |
+| 06 | Medición final, accesibilidad y cierre | Accesibilidad del Inicio y Servicios corregida en código; DT-45; reservas de la It. 05 cerradas [render + medido]. |
+
+## 2. Balance antes y después (PageSpeed Insights, medianas de 3 corridas) [medido]
+
+Base oficial: It. 02 (`df62ce5d`, Lighthouse 13.6.0). Final: It. 06 Tarea 0 (`0d09c90b`, código de la It. 05, 13.6.0).
+La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es comparable por la versión.
+
+| Página | Perf móvil It. 01 → It. 02 → **It. 06** | Perf escritorio It. 01 → It. 02 → **It. 06** | LCP móvil ms It. 02 → It. 06 | LCP escritorio ms It. 02 → It. 06 | CLS móvil It. 01 → It. 06 (máx.) |
+|:--|:--|:--|:--|:--|:--|
+| Inicio | 68 → 80 → **85** | 92 → 98 → **99** | 4.763 → 3.902 | 1.131 → 755 | 0,074 → 0 |
+| Servicios | 86 → 82 → **91** | 97 → 98 → **100** | 4.843 → 3.304 | 1.186 → 522 | 0 → 0 |
+| Suscripción Floral | 72 → 76 → **81** | 93 → 93 → **99** | 7.116 → 4.951 | 1.748 → 961 | 0,006 → 0 |
+| Galería | 80 → 97 → **99** | 98 → 100 → **100** | 1.706 → 1.534 | 440 → 415 | 0,02 → 0,001 |
+| Contacto | 86 → 99 → **97** | 99 → 100 → **100** | 1.517 → 1.554 | 410 → 243 | 0,048 → 0 |
+
+* **Bytes [medido]:** logotipos 537.306 → 14.724 B por página; imágenes recomprimidas 8.229.094 → 4.317.856 B; video en la
+  carga inicial de la Galería 48.766.823 → ~1.648.000 B; CSS 46.947 → 48.514 B (incluye los `@font-face` autoalojados).
+* **Accesibilidad:** 91 / 98 / 100 / 100 / 100 en la base; las causas de Inicio y Servicios se corrigieron en la It. 06.
+  El 100 se confirma con las 12 corridas tras el push (🕒).
+* **SEO y Best Practices:** solo valen en producción (en vista previa, `noindex` y DT-28). 🕒 Tras la fusión.
+
+## 3. Resultado frente a las metas de D-01
+
+| Meta | Resultado |
+|:--|:--|
+| Performance escritorio ≥ 95 | ✅ 5 de 5 (99 a 100) [medido, vista previa]. |
+| Performance móvil ≥ 85 | 4 de 5. Inicio 85 por mediana (85 / 84 / 85). **Suscripción Floral 81 / 81 / 81: brecha de 4**, causa probable [inferido] `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) compitiendo desde el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Decisión del desarrollador: D-01 a), brecha registrada; corrección candidata en la épica siguiente. |
+| Accesibilidad 100 | 3 de 5 medidas; Inicio y Servicios corregidas en código y render, 🕒 confirmación en PageSpeed tras el push. |
+| Best Practices 100 y SEO 100 | 🕒 Producción tras la fusión. |
+| CLS ≤ 0,1 | ✅ 10 de 10 celdas (máximo 0,001) [medido]. |
+
+## 4. DoD de la épica (`definicion-epica.md` §7)
+
+| Casilla | Estado | Evidencia |
+|:--|:--|:--|
+| Línea base (It. 01) y medición final con el mismo método | ✅ | It. 01 (30 corridas), base de la It. 02 por el cambio de Lighthouse, final en la It. 06 (30 corridas) [medido]. |
+| Metas de D-01 cumplidas o brecha registrada | ✅ con brecha | §3. |
+| DT-22, DT-23, DT-24, DT-25, DT-26, DT-29 y DT-36 resueltas con evidencia | ✅ con reserva | DT-22, 23 (It. 02), 26 (It. 04), 29, 36 (It. 05); DT-24 y DT-25 en código y render (It. 06), PageSpeed 🕒. |
+| DT-21, DT-27 y DT-35 resueltas o con desviación y destino | ✅ | DT-35 resuelta; DT-21 resuelta salvo Suscripción Floral; DT-27 con brecha y destino (§3). |
+| DT-28 y DT-31 a DT-33 con decisión | ✅ | D-09 a) y D-10 a) del 02-12-2026: DT-28 limitación aceptada; DT-31 limitación aceptada; DT-32 a la épica siguiente; DT-33 resuelta por medición (14,22 a 18,10:1). |
+| Movimiento > 5 s con pausa y movimiento reducido | ✅ | Carrusel del Inicio (Épica 09), videos (It. 04), hero de Suscripción Floral (It. 05); intervalos cronometrados en la It. 06 [render]. |
+| Sin regresiones visuales en 7 viewports × 2 temas | ✅ con reserva | Comparaciones por iteración; en la It. 06, geometría idéntica en 12 de 12 combinaciones medidas y render de Inicio y Suscripción Floral en los viewports pendientes. No todas las páginas en las 14 combinaciones con captura. |
+| Invariantes de `AGENTS.md` §5 y script del tema | ✅ | `5b490c26…` en las 6 páginas en cada iteración [medido]. |
+| Documentos protegidos actualizados mediante propuestas -/+ | 🕒 | Propuestas en §10; las aplica el desarrollador. |
+| Producción verificada tras la fusión | 🕒 PENDIENTE | 30 corridas `it06-produccion-*` tras la fusión. |
+
+## 5. Deuda técnica
+
+### 5.1 Resuelta en la épica
+
+DT-21 (salvo Suscripción Floral móvil, ver DT-27), DT-22, DT-23, DT-24, DT-25 (🕒 confirmación de PageSpeed), DT-26, DT-29,
+DT-33, DT-35, DT-36, DT-39, DT-40, DT-42 (4 de 5 `alt`; `suscripcion-taller` 🕒), DT-45, DT-47 y DT-48.
+
+### 5.2 Pasa a la épica siguiente o queda documentada
+
+| DT | Destino | Motivo |
+|:--|:--|:--|
+| DT-27 | Épica siguiente | Brecha de Suscripción Floral móvil (81); variantes móviles del hero. |
+| DT-28 | Limitación aceptada | Solo vistas previas; en producción 204. |
+| DT-31 | Limitación aceptada | Panel en 740×360 sin capa tenue visible; se cierra con hamburguesa, Escape o enlace. |
+| DT-32 | Épica siguiente | Foco al cruzar a ≥ 1024 px con el panel abierto. |
+| DT-41 | Desarrollador | Retirar con `git rm public/logos/la-jardinera-vino-oro-B-crema-y-rubor.png` (lo ejecuta el desarrollador). |
+| DT-43 | Épica siguiente | `icono-192.png`, ahorro no medido. |
+| DT-46 | Con la clienta | Marca de agua en `nmg4.mp4`. |
+| DT-49 | Épica siguiente | Anillo `ring-primary-fixed` sobre fondos claros (1,00 a 3,09:1). |
+| DT-50 (nueva) | Épica siguiente | Enlaces de ícono de 30 a 40 px, bajo los 44 px de §5.10. |
+| DT-30 | Mantenimiento | Node 22, antes de abril de 2027. |
+| DT-37, DT-44 | Herramientas | `@playwright/mcp` alfa; autoprueba de hooks. |
+| DT-38 | **Antes de la fusión** | Prueba de humo de los hooks en Windows (desarrollador). |
+| DT-11, DT-12 | Oportunista / diseño | Sin cambio. |
+
+## 6. Decisiones (02-12-2026, desarrollador)
+
+D-01 a) a D-12 a) de `iteracion-06.md` §1.2, con D-04 b) y D-08 b); D-07 autorizó solo L-1 a L-8. D-06 de la épica queda
+decidida con D-10 a).
+
+## 7. Lecciones aprendidas
+
+1. **La mediana sola engaña.** Suscripción Floral pasó de 88 / 76 / 78 a 81 / 81 / 81: con c1/c2/c3 se vio que la varianza
+   venía de la prioridad de `hero-2` a `hero-4`, no del código de la página.
+2. **Una versión de Lighthouse cambia la base.** El salto de 13.5.0 a 13.6.0 obligó a rehacer la línea base en la It. 02.
+3. **Imágenes ocultas también compiten.** `hidden` hasta `load` evitó que `hero-3` y `hero-4` se pidieran, pero la
+   siguiente foto sigue pesando en la red simulada si no tiene variante móvil.
+4. **El navegador del agente no es un cronómetro.** `browser_wait_for` no sigue el reloj; los tiempos fiables salieron
+   de `performance.now()` dentro de la página (L-4).
+5. **Capturar un carrusel exige esperar el cambio, no el estado.** La primera pasada de contraste capturó la foto
+   siguiente; dos fotos con cifras idénticas delataron el error.
+6. **Tailwind lee el contenido.** Palabras sueltas en `alt` en inglés generaban `.table` y `.shadow` en el CSS.
+7. **Lo que mide PageSpeed no es todo:** `target-size` pasa con 24 px, pero el proyecto exige 44 px (DT-50).
+
+## 8. Pruebas manuales del desarrollador (lista de comprobación)
+
+- [ ] DT-38: prueba de humo de los hooks en Windows antes de fusionar.
+- [ ] Celular real: hero del Inicio y de Suscripción Floral (pausa, fundido, movimiento reducido del sistema).
+- [ ] Lector de pantalla (NVDA o TalkBack): reseñas («Calificación de 5 de 5 estrellas» y nombre como encabezado), los 4
+      enlaces «Ver … en la Galería» y «Descubrir más servicios».
+- [ ] Teclado: foco en la modal de Servicios (DT-33) en el navegador habitual.
+- [ ] Inicio entre 768 y 1023 px: distintivo «Florería Fresca» sin desborde horizontal.
+- [ ] Safari o dispositivo Apple, si se consigue.
+- [ ] Producción tras la fusión: SEO 100, Best Practices 100 y consola sin el error del *beacon*.
+
+## 9. Siguiente paso
+
+1. Commit y push del desarrollador → 12 corridas `it06-cierre-vista-previa-*` (Claude Code, con la URL que indique).
+2. Confirmación del `alt` de `suscripcion-taller`.
+3. DT-38 → fusión a `main` → 30 corridas `it06-produccion-*` → 🔒 Cerrada.
+
+## 10. Propuestas para archivos protegidos
+
+### Propuesta de edición — `_planificacion/01-vision/objetivos-y-metricas.md`
+**Sección:** §2 Métricas técnicas
+**Motivo:** D-01 y D-03 de la épica (25-10-2026) fijaron metas por dispositivo, CLS ≤ 0,1, FCP sin umbral y PageSpeed
+Insights como herramienta.
+```diff
+- | **Performance**          | $\ge 95$           | Lighthouse       | Precarga de fuentes (`<link rel="preload">` + `display=swap`). Imagen del Hero como `eager`, el resto de imágenes bajo el pliegue con `loading="lazy"`.                  |
++ | **Performance**          | Móvil $\ge 85$ · escritorio $\ge 95$ | PageSpeed Insights (mediana de 3 corridas, por página, en producción) | Precarga de fuentes (`<link rel="preload">` + `display=swap`). Imagen del Hero como `eager`, el resto de imágenes bajo el pliegue con `loading="lazy"`.                  |
+- | **Accesibilidad (a11y)** | $100$              | Lighthouse / axe | Todo botón debe tener `aria-label`. Contrastes verificados (On-Primary vs Primary). Modales con bloqueo de scroll y atrapamiento de foco.                                |
++ | **Accesibilidad (a11y)** | $100$              | PageSpeed Insights | Todo botón debe tener `aria-label`. Contrastes verificados (On-Primary vs Primary). Modales con bloqueo de scroll y atrapamiento de foco.                                |
+- | **Best Practices**       | $100$              | Lighthouse       | Consola limpia (Cero errores de JS, cero warnings de Tailwind). Uso de extensiones correctas en módulos importados (`.js`).                                              |
++ | **Best Practices**       | $100$              | PageSpeed Insights (producción) | Consola limpia (Cero errores de JS, cero warnings de Tailwind). Uso de extensiones correctas en módulos importados (`.js`).                                              |
+- | **Tiempo (FCP)**         | $\le 1.2\text{ s}$ | Network Tab      | Las imágenes estáticas pesadas deben ser convertidas a formato `.webp` u optimizadas, referenciadas siempre localmente.                                                  |
++ | **Tiempo (FCP)**         | Se registra, sin umbral | PageSpeed Insights | Las imágenes estáticas pesadas deben ser convertidas a formato `.webp` u optimizadas, referenciadas siempre localmente.                                                  |
+- | **Estabilidad (CLS)**    | $0$                | Lighthouse       | Toda etiqueta `<img>` sin excepción debe contar con las clases de Tailwind de aspecto (ej. `aspect-[4/5]`) o estar en un contenedor estricto que evite saltos de diseño. |
++ | **Estabilidad (CLS)**    | $\le 0.1$ (objetivo de código: $0$) | PageSpeed Insights | Toda etiqueta `<img>` sin excepción debe contar con las clases de Tailwind de aspecto (ej. `aspect-[4/5]`) o estar en un contenedor estricto que evite saltos de diseño. |
+```
+
+### Propuesta de edición — `_planificacion/README.md`
+**Sección:** §12 Registro de deuda técnica abierta
+**Motivo:** cierre de la Épica 10. Complementa la propuesta de la bitácora de la It. 05 §6 (DT-29, DT-36 y filas DT-45 a
+DT-49), que esta reemplaza en las filas DT-45 a DT-49.
+```diff
+- | DT-21 | Rendimiento móvil por debajo del umbral. Línea base de Lighthouse en producción (16-10-2026, bitácora de la Épica 08 · It. 01, §9): Performance móvil de 68 a 83 en las 5 páginas con contenido (mediana 74; 75 a 85 en las tres URL de la 404) y LCP móvil de 2,9 a 6,4 s; Performance de escritorio de 92 a 97 en esas 5 páginas. Umbral de `01-vision/objetivos-y-metricas.md` §2: Performance ≥ 95. Origen no confirmado: el diagnóstico solo en lectura y sus hipótesis están en la §9 de esa bitácora. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar; fuera de la Épica 08, que exige paridad) |
++ | DT-21 | ✅ **Resuelta con brecha** (02-12-2026, Épica 10 · It. 06). Performance móvil (PageSpeed, mediana de 3, vista previa `0d09c90b`): Inicio 85, Servicios 91, Suscripción Floral 81, Galería 99, Contacto 97; escritorio 99 a 100. Meta de D-01 (móvil ≥ 85) cumplida salvo Suscripción Floral, que sigue en DT-27. | Media | Resuelta (Épica 10) |
+- | DT-24 | Accesibilidad del Inicio (Lighthouse 91). Confirmado por código (16-10-2026): `src/js/modules/carousel.js` L28 genera `aria-label` en un `<div>` sin `role` en cada tarjeta de reseña (atributo ARIA prohibido; es la causa probable de esa auditoría, hipótesis); 4 enlaces solo de ícono sin texto ni `aria-label` en "Imágenes de nuestros ramos" (`index.html` L614, L636, L660 y L683). "Los enlaces idénticos tienen la misma finalidad" es una revisión manual de Lighthouse, no ubicada. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-24 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). `carousel.js`: estrellas con `role="img"` y SVG con `aria-hidden`; `index.astro`: `aria-label` «Ver … en la Galería» en los 4 enlaces de ícono. Verificada en render; Accesibilidad 100 en PageSpeed tras el push 🕒. | Media | Resuelta (Épica 10 · It. 06) |
+- | DT-25 | Orden de encabezados. Confirmado por código (16-10-2026): `index.html` salta de `<h1>` (L259) a `<h4>` (L318 y L334) y `carousel.js` L42 inyecta un `<h4>` por reseña bajo el `<h2>` "Experiencias" (L714); `servicios.html` salta de `<h1>` (L259) a `<h3>` (L288) y `404.html` de `<h1>` (L196) a `<h3>` (L239, footer). Lighthouse marca la auditoría en esas tres páginas (Accesibilidad 91, 98 y 98). | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-25 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Beneficios del Inicio `<h4>` → `<p>`, reseñas `<h4>` → `<h3>`, tarjetas de Servicios `<h3>` → `<h2>` y footer `<h3>` → `<h2>`, con las mismas clases. Árbol sin saltos en las 6 páginas y geometría idéntica [render]. | Media | Resuelta (Épica 10 · It. 06) |
+- | DT-27 | Suscripción Floral frente a la referencia anterior a Astro en Lighthouse (Épica 08 · Iteración 08, 19-10-2026, bitácora §13.3; medianas de 3 corridas, Chrome 155 headless): Performance de escritorio 93 → 89 (tolerancia −3 del DoD) y CLS móvil 0,000 → 0,015 (tolerancia +0,01) no cumplen; Performance móvil 78 → 69 cumple por 1 punto (tolerancia −10) y el LCP móvil sube de 4,43 a 8,45 s con el mismo elemento (`hero-1.webp`). Hipótesis sin verificar: en producción Chrome marca con prioridad High el logotipo PNG (DT-22) y `hero-2` a `hero-4` (DT-23) antes del LCP y la simulación las suma; el desplazamiento de 0,015 es el mismo elemento y valor de 1 de las 3 corridas de la referencia. Aceptada como reserva al cerrar la Épica 08 (decisión del desarrollador, 19-10-2026). | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-27 | Suscripción Floral móvil bajo la meta de D-01: 81 / 81 / 81 en la vista previa `0d09c90b` (Épica 10 · It. 06; escritorio 99, CLS 0). Causa probable [inferido]: `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) pedido en el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Corrección candidata: variantes móviles de las 4 fotos del hero. Brecha registrada por decisión del desarrollador (02-12-2026). | Media | Épica siguiente (rendimiento) |
+- | DT-28 | Web Analytics en las vistas previas `*.pages.dev`: la petición `rum` del *beacon* de Cloudflare falla (error de CORS en Chrome headless en la referencia `f6f82bf4`, 2 errores de consola por corrida) y deja Best Practices de la referencia en 96; el desarrollador la había observado antes como 404 en vistas previas. En producción responde 204 y la consola queda limpia (medido el 19-10-2026). `curl -sI` (HEAD) da 404 en todos los sitios, así que no distingue. Sin efecto en producción; evaluar si se acepta o se desactiva el *beacon* en las vistas previas. | Baja | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-28 | Web Analytics en las vistas previas `*.pages.dev`: la petición `rum` del *beacon* de Cloudflare falla y deja Best Practices en 96 en las vistas previas; en producción responde 204. **Limitación aceptada** (decisión del desarrollador, 02-12-2026, Épica 10 · It. 06). | Baja | Limitación aceptada |
+- | DT-31 | En 740×360 el panel móvil (`max-h-[calc(100dvh-5rem)]`) cubre todo el viewport bajo la barra: no queda capa tenue donde tocar; se cierra con la hamburguesa, Escape o un enlace (H-12, Épica 09 · It. 03). | Baja | Por decidir |
++ | DT-31 | En 740×360 el panel móvil (`max-h-[calc(100dvh-5rem)]`) cubre todo el viewport bajo la barra: no queda capa tenue donde tocar; se cierra con la hamburguesa, Escape o un enlace (H-12, Épica 09 · It. 03). **Limitación aceptada** (02-12-2026). | Baja | Limitación aceptada |
+- | DT-32 | Al cruzar a ≥ 1024 px con el foco en un enlace del panel móvil, el enlace se oculta y el foco queda en `body` (H-13, Épica 09 · It. 03; ya ocurría antes). | Baja | Por decidir |
++ | DT-32 | Al cruzar a ≥ 1024 px con el foco en un enlace del panel móvil, el enlace se oculta y el foco queda en `body` (H-13, Épica 09 · It. 03; ya ocurría antes). | Baja | Épica siguiente |
+- | DT-33 | Anillo de foco del botón de cierre de la modal de Servicios: `outline: auto` del navegador, visible en ambos temas, contraste no medido de forma concluyente (H-14, Épica 09 · It. 04). | Baja | Por decidir |
++ | DT-33 | ✅ **Resuelta por medición** (02-12-2026, Épica 10 · It. 06). `outline: auto` de Chrome en dos tonos: 18,10:1 en claro y 14,22:1 en oscuro contra el fondo de la modal [render + medido]. Otros navegadores no medidos. | Baja | Resuelta |
+- | DT-35 | Lighthouse de la Épica 09 (24-10-2026, [informado]): CLS móvil de 0,074 en 2 de 3 corridas, causa no determinada; +367 KiB en móvil y +736 KiB en escritorio por las fotos 2 a 4 del carrusel. El LCP de escritorio se midió de nuevo el 25-10-2026 (3 corridas: 1,0 s en la rama y 1,2 s en producción) y no es un problema. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-35 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). CLS móvil del Inicio 0 en 6 de 6 corridas (It. 05 y 06); fotos 2 a 4 tras `load` y variantes móviles (It. 02 y 05). | Media | Resuelta |
+- | DT-39 | CLS móvil de Contacto de 0,048, hallazgo de la Épica 10 · Iteración 01 (la ubicación exacta y la causa están por confirmar en esa bitácora). Queda bajo 0,1, pero no cumple CLS = 0 (`AGENTS.md` §5, regla 9). | Media | Épica 10 — Rendimiento y calidad Lighthouse (iteración por decidir) |
++ | DT-39 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). CLS móvil de Contacto 0 en 6 de 6 corridas (It. 05 y 06), tras las fuentes autoalojadas (It. 03). | Media | Resuelta |
+- | DT-40 | `nmg2.mp4` de la Galería (22.715.000 B) falló con `net::ERR_CONNECTION_FAILED` en una medición de la Épica 10; no es una cancelación `ERR_ABORTED`, que es normal (Épica 07). Causa no determinada; se revisa junto con DT-26 (carga de los videos). | Media | Épica 10 — Rendimiento y calidad Lighthouse (con DT-26) |
++ | DT-40 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Con `preload="none"` (It. 04) `nmg2.mp4` no se pide al cargar: 0 de 6 corridas, 3 videos y ~1,65 MB, sin errores de red. | Media | Resuelta |
+- | DT-42 | `alt` en inglés: las 4 fotos editoriales del Inicio (`galeria-1` a `galeria-4`) y `suscripcion-taller` tienen el texto alternativo en inglés, contra `AGENTS.md` §0 (contenido en español de Chile); lo leen los lectores de pantalla. Textos propuestos en la bitácora de la Épica 10 · Iteración 02, §6. | Media | Por decidir |
++ | DT-42 | `alt` en inglés. **Resuelta en 4 de 5** (02-12-2026, Épica 10 · It. 06): `galeria-1` a `galeria-4` en español. 🕒 `suscripcion-taller`: texto propuesto en la bitácora de la It. 06, §3, pendiente de confirmación. | Media | Épica 10 · It. 06 (cierre) |
++ | DT-45 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Distintivo «Florería Fresca» con `md:right-0 lg:-right-6`: sin desborde en 768, 900 y 1023 px; saliente de 24 px conservado desde 1024 px. | Baja | Resuelta |
++ | DT-46 | `nmg4.mp4` de la Galería (video de la clienta) muestra la marca de agua «CapCut» arriba a la derecha desde el original. | Baja | Por decidir con la clienta |
++ | DT-47 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 05). Regla `.accordion-grid` sin uso en `input.css` (acordeón inexistente). | Baja | Resuelta |
++ | DT-48 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). «Descubrir más» con `aria-label="Descubrir más servicios"` (contiene el texto visible, WCAG 2.5.3). 🕒 Confirmación de PageSpeed tras el push. | Media | Resuelta |
++ | DT-49 | Anillo de foco `ring-primary-fixed` (#B4F1C1) de los botones de pausa del Inicio y de Suscripción Floral: ≥ 4,25:1 contra el botón, pero 1,00 a 3,09:1 contra la tarjeta clara o fotos claras (bitácora de la Épica 10 · It. 05, §4.2). | Baja | Épica siguiente |
++ | DT-50 | Enlaces solo de ícono de «Imágenes de nuestros ramos» (Inicio): `w-10 h-10`, y en render miden 40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px (`flex` los encoge); bajo los 44 px de `AGENTS.md` §5, regla 10. PageSpeed no lo marca (`target-size` usa 24 px). Hallazgo de la Épica 10 · It. 06. | Media | Épica siguiente |
+```
+
+### Propuesta de edición — `DESIGN.md`
+**Sección:** §12.4 Movimiento reducido
+**Motivo:** la propuesta de la bitácora de la It. 05 §6 sigue vigente (hero de Suscripción Floral); los intervalos
+quedaron cronometrados en la It. 06 (5 s y 7 s). Sin otra propuesta: los cambios de etiqueta de encabezado no cambian
+clases ni tokens.

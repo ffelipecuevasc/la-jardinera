@@ -1,7 +1,7 @@
 # Iteración 06: Medición final, accesibilidad pendiente y cierre de la Épica 10
 
-> **Estado:** ⏳ Planificada (reescrita el 02-12-2026 con los resultados de las Iteraciones 01 a 05). Pendiente de
-> aprobación y de las decisiones ❓ de la §1.2.
+> **Estado:** ✅ Completada con reservas (02-12-2026; ver `bitacora-iteracion-06.md`). Decisiones de la §1.2 tomadas
+> por el desarrollador el 02-12-2026 (D-04 b, D-08 b, las demás a).
 > **Despliegue que se mide en la Tarea 0:** `https://0d09c90b.la-jardinera.pages.dev/` (código de la It. 05,
 > `b74030c`; el push posterior solo sumó documentos) [informado].
 
@@ -42,11 +42,11 @@ No hay optimizaciones de rendimiento nuevas salvo que ❓ D-01 active la Tarea 1
 
 | Página | It. 01 (producción, Lighthouse 13.5.0) [doc] | It. 02 (`df62ce5d`, 13.6.0, línea base oficial) [doc] | It. 05 «antes» (`64426e65`) [doc] | Meta D-01 |
 |:--|:--|:--|:--|:--|
-| Inicio | ver bitácora It. 01 | 80 · 98 | 81 · 100 | ≥ 85 · ≥ 95 |
-| Servicios | ver bitácora It. 01 | 82 · 98 | 94 · 100 | ≥ 85 · ≥ 95 |
-| Suscripción Floral | ver bitácora It. 01 | 76 · 93 | 78 · 97 | ≥ 85 · ≥ 95 |
-| Galería | ver bitácora It. 01 | 97 · 100 | 100 · 100 | ≥ 85 · ≥ 95 |
-| Contacto | ver bitácora It. 01 | 99 · 100 | 97 · 100 | ≥ 85 · ≥ 95 |
+| Inicio | 68 · 92 (`it01-produccion-inicio-*`) [medido] | 80 · 98 | 81 · 100 | ≥ 85 · ≥ 95 |
+| Servicios | 86 · 97 [medido] | 82 · 98 | 94 · 100 | ≥ 85 · ≥ 95 |
+| Suscripción Floral | 72 · 93 [medido] | 76 · 93 | 78 · 97 | ≥ 85 · ≥ 95 |
+| Galería | 80 · 98 [medido] | 97 · 100 | 100 · 100 | ≥ 85 · ≥ 95 |
+| Contacto | 86 · 99 [medido] | 99 · 100 | 97 · 100 | ≥ 85 · ≥ 95 |
 
 La It. 02 reemplazó a la It. 01 como base de comparación por el cambio de Lighthouse (13.5.0 → 13.6.0) [doc]; la It. 01
 se cita solo como referencia histórica en el balance.

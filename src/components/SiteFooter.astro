@@ -25,9 +25,9 @@ const { paginaActiva = null } = Astro.props;
                     </a>.
                 </span>
             </div>
-            <div class="flex flex-col gap-space-2"><h3
+            <div class="flex flex-col gap-space-2"><h2
                     class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">
-                Navegación</h3>
+                Navegación</h2>
                 <nav class="flex flex-col gap-space-1" data-active-classes="text-primary font-semibold">{NAVEGACION.map((item) => (
                     <a aria-current={item.clave === paginaActiva ? 'page' : undefined}
                        class={item.clave === paginaActiva
@@ -38,8 +38,8 @@ const { paginaActiva = null } = Astro.props;
             </div>
             <!-- COLUMNA 3: Contacto y RRSS -->
             <div class="flex flex-col gap-space-2">
-                <h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Contacto
-                    y RRSS</h3>
+                <h2 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Contacto
+                    y RRSS</h2>
                 <div class="flex flex-col gap-space-2 font-body-sm text-body-sm text-on-surface-variant mt-1">
                     <!-- Teléfono -->
                     <a href="tel:+56997702832"
@@ -108,8 +108,8 @@ const { paginaActiva = null } = Astro.props;
 
             <!-- COLUMNA 4: Medios de Pago -->
             <div class="flex flex-col gap-space-2">
-                <h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Medios de
-                    Pago</h3>
+                <h2 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Medios de
+                    Pago</h2>
                 <p class="font-body-sm text-body-sm text-on-surface-variant">
                     Aceptamos pagos en varios formatos y transferencias bancarias:
                 </p>

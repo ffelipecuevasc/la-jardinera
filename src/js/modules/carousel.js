@@ -14,7 +14,7 @@ export function initCarousel() {
     // sin ella, scrollLeft nunca iguala exactamente al máximo.
     const EDGE_TOLERANCE = 2;
 
-    const starSvg = `<svg class="text-[16px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+    const starSvg = `<svg aria-hidden="true" class="text-[16px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
 
     const getInitial = (name) => name.trim().charAt(0).toUpperCase();
 
@@ -25,7 +25,7 @@ export function initCarousel() {
     <div role="listitem" class="flex flex-col justify-between bg-surface p-space-4 rounded-xl shadow-sm border border-outline-variant/20 flex-none min-w-[300px] w-[85vw] md:w-[380px] snap-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
         <div>
             <div class="flex items-center justify-between mb-space-3">
-                <div class="flex items-center text-warning gap-0.5" aria-label="Calificación de ${review.rating} de 5 estrellas">
+                <div class="flex items-center text-warning gap-0.5" role="img" aria-label="Calificación de ${review.rating} de 5 estrellas">
                     ${stars}
                 </div>
                 <img src="/icons/google.svg" alt="Google" class="h-4 w-auto opacity-90" width="97" height="32" loading="lazy"/>
@@ -39,7 +39,7 @@ export function initCarousel() {
                 ${getInitial(review.author)}
             </div>
             <div class="flex flex-col min-w-0">
-                <h4 class="font-label-md text-label-md text-on-surface truncate">${review.author}</h4>
+                <h3 class="font-label-md text-label-md text-on-surface truncate">${review.author}</h3>
                 <span class="font-body-xs text-body-xs text-on-surface-variant">${review.date}</span>
             </div>
         </div>

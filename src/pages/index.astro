@@ -98,7 +98,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </svg>
                             <span><strong>Valdivia</strong>, Región de Los Ríos, Chile</span>
                         </div>
-                        <a aria-label="Desplazarse a servicios"
+                        <a aria-label="Descubrir más servicios"
                            class="flex items-center min-h-11 gap-2 text-neutral-50 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed font-label-sm text-label-sm uppercase tracking-widest transition-colors"
                            href="#servicios">
                             <span>Descubrir Más</span>
@@ -138,8 +138,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </svg>
                         </div>
                         <div>
-                            <h4 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">
-                                Despacho en el Día</h4>
+                            <p class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">
+                                Despacho en el Día</p>
                             <p class="font-body-sm text-body-sm text-on-surface-variant">
                                 Entregas gratuitas en todo el radio urbano de Valdivia.
                             </p>
@@ -154,8 +154,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </svg>
                         </div>
                         <div>
-                            <h4 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">
-                                Pagos Seguros &amp; Facturación</h4>
+                            <p class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">
+                                Pagos Seguros &amp; Facturación</p>
                             <p class="font-body-sm text-body-sm text-on-surface-variant">
                                 Redbanc, efectivo y transferencias bancarias.
                             </p>
@@ -352,7 +352,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                  width="928" height="1152" loading="lazy"/>
                         </div>
                         <!-- Overlapping Accent Pill / Badge -->
-                        <div class="absolute -bottom-4 -right-4 md:bottom-6 md:-right-6 z-20 bg-surface p-space-3 rounded-xl shadow-lg max-w-xs hidden sm:flex items-center gap-space-2">
+                        <div class="absolute -bottom-4 -right-4 md:bottom-6 md:right-0 lg:-right-6 z-20 bg-surface p-space-3 rounded-xl shadow-lg max-w-xs hidden sm:flex items-center gap-space-2">
                             <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container flex-shrink-0">
                                 <svg class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                      width="24" height="24" viewBox="0 0 24 24">
@@ -441,7 +441,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <!-- Category A: Ramos de Novia (7 cols) -->
                     <div class="md:col-span-7 group relative aspect-[16/11] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                             alt="Editorial close up still life of seasonal stems, delicate buttercup ranunculus, botanical white parrot tulips and olive branches in warm morning shadow."
+                             alt="Primer plano de flores de temporada: ranúnculos, tulipanes loro blancos y ramas de olivo con luz de mañana."
                              src="/images/galeria-1.webp"
                              srcset="/images/galeria-1-480.webp 480w, /images/galeria-1-800.webp 800w, /images/galeria-1.webp 1248w"
                              sizes="(min-width: 1024px) 687px, (min-width: 768px) 411px, calc(100vw - 40px)"
@@ -455,8 +455,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                     tulipanes holandeses y ramas de olivo silvestre.</p>
                             </div>
                             <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
-                               href="/galeria#ramos-de-novia">
-                                <svg class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                               href="/galeria#ramos-de-novia" aria-label="Ver Ramos de Novia en la Galería">
+                                <svg aria-hidden="true" class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                      width="24" height="24" viewBox="0 0 24 24">
                                     <path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/>
                                 </svg>
@@ -466,7 +466,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <!-- Category B: Decoraciones de Mesa (5 cols) -->
                     <div class="md:col-span-5 group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                             alt="Sculptural floral centerpiece on raw textured gres pottery vase, asymmetrical botanical branches, moody shadows on beige linen table, art museum gallery feel."
+                             alt="Centro de mesa escultórico en florero de gres, con ramas asimétricas sobre un mantel de lino beige."
                              src="/images/galeria-2.webp"
                              srcset="/images/galeria-2-480.webp 480w, /images/galeria-2-720.webp 720w, /images/galeria-2.webp 928w"
                              sizes="(min-width: 1024px) 481px, (min-width: 768px) 285px, calc(100vw - 40px)"
@@ -480,8 +480,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                     para matrimonios, cenas y diferentes eventos.</p>
                             </div>
                             <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
-                               href="/galeria#decoracion-mesas">
-                                <svg class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                               href="/galeria#decoracion-mesas" aria-label="Ver Decoraciones de Mesa en la Galería">
+                                <svg aria-hidden="true" class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                      width="24" height="24" viewBox="0 0 24 24">
                                     <path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/>
                                 </svg>
@@ -491,7 +491,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <!-- Category C: Suscripción Floral (5 cols) -->
                     <div class="md:col-span-5 group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                             alt="Unstructured organic wild bridal bouquet with trailing ribbons, garden roses, sweet peas, delicate ferns, soft romantic daylight in Chilean countryside estate."
+                             alt="Ramo de novia silvestre con cintas, rosas de jardín, arvejillas y helechos, a la luz del día en el campo."
                              src="/images/galeria-3.webp"
                              srcset="/images/galeria-3-480.webp 480w, /images/galeria-3-720.webp 720w, /images/galeria-3.webp 928w"
                              sizes="(min-width: 1024px) 481px, (min-width: 768px) 285px, calc(100vw - 40px)"
@@ -507,8 +507,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 </p>
                             </div>
                             <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
-                               href="/galeria#suscripcion-floral">
-                                <svg class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                               href="/galeria#suscripcion-floral" aria-label="Ver Suscripciones Florales en la Galería">
+                                <svg aria-hidden="true" class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                      width="24" height="24" viewBox="0 0 24 24">
                                     <path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/>
                                 </svg>
@@ -518,7 +518,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <!-- Category D: Floristería (7 cols) -->
                     <div class="md:col-span-7 group relative aspect-[16/11] rounded-xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                             alt="Massive suspended aerial floral cloud installation floating from modern industrial ceiling, dried and fresh botanical foliage, hydrangeas, gypsophila and eucalyptus."
+                             alt="Instalación floral suspendida del techo, con follaje seco y fresco, hortensias, paniculata y eucalipto."
                              src="/images/galeria-4.webp"
                              srcset="/images/galeria-4-480.webp 480w, /images/galeria-4-800.webp 800w, /images/galeria-4.webp 1248w"
                              sizes="(min-width: 1024px) 687px, (min-width: 768px) 411px, calc(100vw - 40px)"
@@ -533,8 +533,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 </p>
                             </div>
                             <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
-                               href="/galeria#floristeria">
-                                <svg class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                               href="/galeria#floristeria" aria-label="Ver Floristería en la Galería">
+                                <svg aria-hidden="true" class="text-[20px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                      width="24" height="24" viewBox="0 0 24 24">
                                     <path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z"/>
                                 </svg>
