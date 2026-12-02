@@ -8,6 +8,7 @@
  *   node scripts/optimizar-imagenes.mjs recomprimir <ruta> <calidad> → recomprime una sola imagen (por ejemplo, a 85)
  *   node scripts/optimizar-imagenes.mjs variantes                  → genera las variantes de ancho del PLAN
  *   node scripts/optimizar-imagenes.mjs posteres                   → pósteres WebP de los videos de la Galería (It. 04)
+ *   node scripts/optimizar-imagenes.mjs variantes-it05             → variantes del mapa y del carrusel móvil del Inicio (It. 05)
  *   node scripts/optimizar-imagenes.mjs todo                       → logos + recomprimir + variantes
  *
  * Reglas:
@@ -57,6 +58,15 @@ const PLAN = {
             .map((n) => [`images/suscripcion/${n}.webp`, [400, 800]])),
         ...Object.fromEntries(['sf7', 'gcf1', 'ddm1', 'ddm3', 'ddm4', 'ddm5', 'nmg1', 'nmg6', 'nmg7']
             .map((n) => [`images/galeria/${n}.webp`, [800]])),
+    },
+    // Épica 10 · Iteración 05: mapa de Suscripción Floral (D-09) y fotos verticales del carrusel del Inicio (D-08).
+    // Mismo recorte que el original; solo cambia el ancho.
+    variantesIt05: {
+        'images/suscripcion/mapa.webp': [400, 800],
+        'images/inicio/hero-01-mobile.webp': [540, 828],
+        'images/inicio/hero-02-mobile.webp': [540],
+        'images/inicio/hero-03-mobile.webp': [540, 828],
+        'images/inicio/hero-04-mobile.webp': [540],
     },
 };
 
@@ -210,12 +220,15 @@ switch (accion) {
     case 'posteres':
         await posteres();
         break;
+    case 'variantes-it05':
+        for (const [rel, anchos] of Object.entries(PLAN.variantesIt05)) await variantes(rel, anchos);
+        break;
     case 'todo':
         await logos();
         for (const rel of PLAN.recomprimir) await recomprimir(rel);
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
     default:
-        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|todo>');
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|todo>');
         process.exitCode = 1;
 }

@@ -12,18 +12,25 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
     <!-- 1. HERO BANNER DINÁMICO -->
     <section class="h-[80vh] md:h-[600px] relative overflow-hidden flex items-center justify-center">
         <!-- Capas de Imagen para Cross-fade Carousel -->
+        <!-- Fundido cada 5 s (DT-36, patrón del ADR-004). Las fotos 2 a 4 parten con «hidden» y loading="lazy":
+             no se descargan hasta que subscription.js las habilita después del evento load (DT-27).
+             Nunca con movimiento reducido. -->
         <div id="banner-carousel" class="absolute inset-0 z-0 bg-dark-background">
-            <img src="/images/suscripcion/hero-1.webp" alt="Ramo de suscripción floral 1" width="720"
-                 height="1280" fetchpriority="high"
+            <img src="/images/suscripcion/hero-1.webp"
+                 alt="Mano sosteniendo un ramo de flores de temporada envuelto en papel kraft"
+                 width="2752" height="1536" fetchpriority="high"
                  class="absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000"/>
-            <img src="/images/suscripcion/hero-2.webp" alt="Ramo de suscripción floral 2" width="720"
-                 height="1280" loading="lazy"
+            <img src="/images/suscripcion/hero-2.webp"
+                 alt="Florista de La Jardinera cortando tallos de flores en el taller"
+                 width="2752" height="1536" loading="lazy" hidden
                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
-            <img src="/images/suscripcion/hero-3.webp" alt="Ramo de suscripción floral 3" width="720"
-                 height="1280" loading="lazy"
+            <img src="/images/suscripcion/hero-3.webp"
+                 alt="Ramo de rosas, alstroemerias y follaje envuelto en papel kraft"
+                 width="2752" height="1536" loading="lazy" hidden
                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
-            <img src="/images/suscripcion/hero-4.webp" alt="Ramo de suscripción floral 4" width="1440"
-                 height="1621" loading="lazy"
+            <img src="/images/suscripcion/hero-4.webp"
+                 alt="Mesa con tulipanes, vela roja, tetera de plata y tazas de té"
+                 width="2752" height="1536" loading="lazy" hidden
                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
         </div>
 
@@ -49,6 +56,21 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                 completo cuando las flores pasan a formar parte de la vida cotidiana.
             </p>
         </div>
+
+        <!-- Pausa/reanudación del fundido (WCAG 2.2.2, patrón del ADR-004). Oculto hasta que subscription.js
+             confirma que hay rotación: sin JS o con movimiento reducido no se muestra. -->
+        <button id="subscription-hero-toggle" type="button"
+                aria-label="Pausar presentación de imágenes"
+                class="hidden absolute bottom-space-2 right-space-2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/20 bg-dark-background/45 text-dark-on-background hover:bg-dark-background/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-colors">
+            <svg class="subscription-hero-icon-pause w-6 h-6" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <svg class="subscription-hero-icon-play w-6 h-6 hidden" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        </button>
     </section>
 
     <!-- 2. SECCIÓN ASIMÉTRICA: CONDICIONES DEL SERVICIO Y ZONAS DE ENVÍO -->
@@ -126,6 +148,8 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                 <a href="https://maps.app.goo.gl/QNm6ycWU6qznkFZR7" target="_blank" rel="noopener noreferrer"
                    class="relative block w-full rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-outline-variant/30 dark:border-dark-surface-variant group aspect-video bg-surface-container-low">
                     <img src="/images/suscripcion/mapa.webp"
+                         srcset="/images/suscripcion/mapa-400.webp 400w, /images/suscripcion/mapa-800.webp 800w, /images/suscripcion/mapa.webp 1069w"
+                         sizes="(min-width: 1024px) 560px, calc(100vw - 40px)"
                          alt="Mapa estilizado de zona de envío de suscripción floral" width="1069" height="1072"
                          loading="lazy"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
