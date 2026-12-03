@@ -114,7 +114,7 @@ contenido y mismos módulos Vanilla.
 | 02 | Imágenes: logotipos y favicon, dimensiones declaradas, recompresión y carga de las fotos 2 a 4 del carrusel | DT-22 y DT-23 resueltas; bytes de imagen antes y después por página; sin cambios visibles. | Sí |
 | 03 | Fuentes y CSS que bloquean el renderizado | Menos tiempo de bloqueo medido; CLS por fuentes corregido si la It. 01 lo confirma (DT-35); tipografía idéntica a la vista. | Sí |
 | 04 | Galería: videos con carga diferida y control del movimiento | DT-26 resuelta; bytes de la carga inicial de la Galería antes y después; videos que cumplen WCAG 2.2.2. | Sí |
-| 05 | Suscripción Floral: hero, LCP y código muerto | DT-36, DT-27 y DT-29 resueltas o con desviación registrada. | Sí |
+| 05 | Suscripción Floral: hero, LCP y código muerto; variantes del mapa y del carrusel móvil del Inicio | DT-36, DT-27 y DT-29 resueltas o con desviación registrada; reservas de la It. 04 cerradas; Inicio móvil ≥ 85 o brecha registrada. | Sí |
 | 06 | Accesibilidad y calidad transversal + cierre de la épica | DT-24 y DT-25 resueltas; DT-28 y DT-31 a DT-33 decididas; medición final con el mismo método; bitácora de cierre y propuestas -/+. | Sí |
 
 La It. 01 va primero porque las demás dependen de saber qué pesa más en cada página. Imágenes (02) va antes que fuentes
@@ -190,7 +190,7 @@ sola vez.
 
 * **Medición:** PageSpeed Insights se ejecuta con `node scripts/psi.mjs` en lugar de `curl`, que los hooks del ADR-005
   bloquean. El script lee la clave por dentro y el agente no la nombra en ningún comando.
-* **Navegador del agente:** solo abre la vista previa local `http://127.0.0.1:4331` (`pnpm preview --port 4331`); no abre
+* **Navegador del agente:** solo abre la vista previa local `http://localhost:4331` (`pnpm preview --port 4331`); no abre
   producción ni las vistas previas `*.pages.dev`. Reemplaza a Chrome *headless* en D-03, en los riesgos y en las
   iteraciones 02 y 04.
 * **Imágenes:** `sharp` `0.35.5` exacta como `devDependency` y `scripts/optimizar-imagenes.mjs` en lugar de `pnpm dlx`,

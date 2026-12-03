@@ -3,9 +3,9 @@
 **Épica:** Rendimiento y Calidad Lighthouse (`feat/rendimiento-calidad`)
 **Fecha de cierre (agente):** 02-12-2026
 **Agente:** Claude Code
-**Estado:** ✅ Completada con reservas. 🕒 PENDIENTES: 12 corridas tras el push de la It. 06 y medición en producción
-tras la fusión; **DT-38 bloquea la fusión** (prueba de humo de los hooks, le
-corresponde al desarrollador). Brecha registrada: Suscripción Floral móvil 81 (meta 85).
+**Estado:** ✅ Completada con reservas. 🕒 PENDIENTE: medición en producción tras la fusión. Brecha registrada:
+Suscripción Floral móvil 81 (meta 85). DT-35 sigue abierta (CLS intermitente de 0,063 en el Inicio móvil, bajo 0,1) y
+pasa a la épica siguiente. DT-38 y DT-44 resueltas (Anexo).
 
 Rótulos: [medido], [código], [render], [inferido], [informado], como en las bitácoras de la épica.
 
@@ -27,7 +27,7 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 
 | Página | Perf móvil It. 01 → It. 02 → **It. 06** | Perf escritorio It. 01 → It. 02 → **It. 06** | LCP móvil ms It. 02 → It. 06 | LCP escritorio ms It. 02 → It. 06 | CLS móvil It. 01 → It. 06 (máx.) |
 |:--|:--|:--|:--|:--|:--|
-| Inicio | 68 → 80 → **85** | 92 → 98 → **99** | 4.763 → 3.902 | 1.131 → 755 | 0,074 → 0 |
+| Inicio | 68 → 80 → **85** | 92 → 98 → **99** | 4.763 → 3.902 | 1.131 → 755 | 0,074 → **0,063** (1 de 6 corridas, Anexo) |
 | Servicios | 86 → 82 → **91** | 97 → 98 → **100** | 4.843 → 3.304 | 1.186 → 522 | 0 → 0 |
 | Suscripción Floral | 72 → 76 → **81** | 93 → 93 → **99** | 7.116 → 4.951 | 1.748 → 961 | 0,006 → 0 |
 | Galería | 80 → 97 → **99** | 98 → 100 → **100** | 1.706 → 1.534 | 440 → 415 | 0,02 → 0,001 |
@@ -35,8 +35,10 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 
 * **Bytes [medido]:** logotipos 537.306 → 14.724 B por página; imágenes recomprimidas 8.229.094 → 4.317.856 B; video en la
   carga inicial de la Galería 48.766.823 → ~1.648.000 B; CSS 46.947 → 48.514 B (incluye los `@font-face` autoalojados).
-* **Accesibilidad:** 91 / 98 / 100 / 100 / 100 en la base; las causas de Inicio y Servicios se corrigieron en la It. 06.
-  El 100 se confirma con las 12 corridas tras el push (🕒).
+* **Accesibilidad:** 91 / 98 / 100 / 100 / 100 en la base; tras la It. 06, **100 en las 5 páginas** (Inicio y Servicios
+  confirmados en las 12 corridas de cierre, Anexo).
+* **CLS:** la columna toma el máximo de las corridas de la It. 06 (Tarea 0 y cierre). El Inicio móvil da 0,063 en 1 de 6
+  corridas por el cambio de fuente de la cursiva (DT-35, abierta).
 * **SEO y Best Practices:** solo valen en producción (en vista previa, `noindex` y DT-28). 🕒 Tras la fusión.
 
 ## 3. Resultado frente a las metas de D-01
@@ -45,9 +47,9 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 |:--|:--|
 | Performance escritorio ≥ 95 | ✅ 5 de 5 (99 a 100) [medido, vista previa]. |
 | Performance móvil ≥ 85 | 4 de 5. Inicio 85 por mediana (85 / 84 / 85). **Suscripción Floral 81 / 81 / 81: brecha de 4**, causa probable [inferido] `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) compitiendo desde el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Decisión del desarrollador: D-01 a), brecha registrada; corrección candidata en la épica siguiente. |
-| Accesibilidad 100 | 3 de 5 medidas; Inicio y Servicios corregidas en código y render, 🕒 confirmación en PageSpeed tras el push. |
+| Accesibilidad 100 | ✅ 5 de 5: Suscripción Floral, Galería y Contacto en la Tarea 0; Inicio y Servicios 100 en las 12 corridas de cierre sobre `1298842a` [medido]. |
 | Best Practices 100 y SEO 100 | 🕒 Producción tras la fusión. |
-| CLS ≤ 0,1 | ✅ 10 de 10 celdas (máximo 0,001) [medido]. |
+| CLS ≤ 0,1 | ✅ 42 de 42 corridas de la It. 06 (30 de la Tarea 0 y 12 de cierre) bajo 0,1. Máximo 0,063 (Inicio móvil, cierre c3, cambio de fuente de la cursiva, DT-35); en las demás páginas, máximo 0,001 [medido]. El objetivo de código CLS = 0 no se cumple en el Inicio móvil (DT-35, abierta). |
 
 ## 4. DoD de la épica (`definicion-epica.md` §7)
 
@@ -55,8 +57,8 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 |:--|:--|:--|
 | Línea base (It. 01) y medición final con el mismo método | ✅ | It. 01 (30 corridas), base de la It. 02 por el cambio de Lighthouse, final en la It. 06 (30 corridas) [medido]. |
 | Metas de D-01 cumplidas o brecha registrada | ✅ con brecha | §3. |
-| DT-22, DT-23, DT-24, DT-25, DT-26, DT-29 y DT-36 resueltas con evidencia | ✅ con reserva | DT-22, 23 (It. 02), 26 (It. 04), 29, 36 (It. 05); DT-24 y DT-25 en código y render (It. 06), PageSpeed 🕒. |
-| DT-21, DT-27 y DT-35 resueltas o con desviación y destino | ✅ | DT-35 resuelta; DT-21 resuelta salvo Suscripción Floral; DT-27 con brecha y destino (§3). |
+| DT-22, DT-23, DT-24, DT-25, DT-26, DT-29 y DT-36 resueltas con evidencia | ✅ | DT-22, 23 (It. 02), 26 (It. 04), 29, 36 (It. 05); DT-24 y DT-25 en código, render y PageSpeed (Accesibilidad 100 en las 12 corridas de cierre). |
+| DT-21, DT-27 y DT-35 resueltas o con desviación y destino | ✅ con desviación | DT-21 resuelta salvo Suscripción Floral; DT-27 con brecha y destino (§3); **DT-35 abierta con causa y destino**: CLS 0,063 intermitente en el Inicio móvil por el cambio de fuente de `noto-serif-italic-v33-latin.woff2` (`font-display: swap`), bajo el umbral de D-01 (≤ 0,1) y bajo el 0,074 de D-04 de la It. 03, por eso no se corrige ahora (decisión del desarrollador, 02-12-2026). |
 | DT-28 y DT-31 a DT-33 con decisión | ✅ | D-09 a) y D-10 a) del 02-12-2026: DT-28 limitación aceptada; DT-31 limitación aceptada; DT-32 a la épica siguiente; DT-33 resuelta por medición (14,22 a 18,10:1). |
 | Movimiento > 5 s con pausa y movimiento reducido | ✅ | Carrusel del Inicio (Épica 09), videos (It. 04), hero de Suscripción Floral (It. 05); intervalos cronometrados en la It. 06 [render]. |
 | Sin regresiones visuales en 7 viewports × 2 temas | ✅ con reserva | Comparaciones por iteración; en la It. 06, geometría idéntica en 12 de 12 combinaciones medidas y render de Inicio y Suscripción Floral en los viewports pendientes. No todas las páginas en las 14 combinaciones con captura. |
@@ -68,25 +70,27 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 
 ### 5.1 Resuelta en la épica
 
-DT-21 (salvo Suscripción Floral móvil, ver DT-27), DT-22, DT-23, DT-24, DT-25 (🕒 confirmación de PageSpeed), DT-26, DT-29,
-DT-33, DT-35, DT-36, DT-39, DT-40, DT-42 (5 de 5 `alt` en español), DT-45, DT-47 y DT-48.
+DT-21 (salvo Suscripción Floral móvil, ver DT-27), DT-22, DT-23, DT-24, DT-25, DT-26, DT-29, DT-33, DT-36, DT-38, DT-39,
+DT-40, DT-41 (al commitear el `git rm` del desarrollador), DT-42 (5 de 5 `alt` en español), DT-44, DT-45, DT-47 y DT-48.
+
+**Corrección (02-12-2026):** este documento y la bitácora de la It. 06 (§1 y §2.5) daban DT-35 por resuelta con 6 de 6
+corridas en 0. La corrida de cierre c3 del Inicio móvil dio 0,063 (Anexo): DT-35 sigue abierta (§5.2).
 
 ### 5.2 Pasa a la épica siguiente o queda documentada
 
 | DT | Destino | Motivo |
 |:--|:--|:--|
 | DT-27 | Épica siguiente | Brecha de Suscripción Floral móvil (81); variantes móviles del hero. |
+| DT-35 | Épica siguiente | CLS 0,063 intermitente en el Inicio móvil (`section#titular > div.relative`) por el cambio de fuente de `noto-serif-italic-v33-latin.woff2`; corrección candidata: `size-adjust` u otro ajuste de la cursiva de Noto Serif, con medición propia. |
 | DT-28 | Limitación aceptada | Solo vistas previas; en producción 204. |
 | DT-31 | Limitación aceptada | Panel en 740×360 sin capa tenue visible; se cierra con hamburguesa, Escape o enlace. |
 | DT-32 | Épica siguiente | Foco al cruzar a ≥ 1024 px con el panel abierto. |
-| DT-41 | Desarrollador | Retirar con `git rm public/logos/la-jardinera-vino-oro-B-crema-y-rubor.png` (lo ejecuta el desarrollador). |
 | DT-43 | Épica siguiente | `icono-192.png`, ahorro no medido. |
 | DT-46 | Con la clienta | Marca de agua en `nmg4.mp4`. |
 | DT-49 | Épica siguiente | Anillo `ring-primary-fixed` sobre fondos claros (1,00 a 3,09:1). |
 | DT-50 (nueva) | Épica siguiente | Enlaces de ícono de 30 a 40 px, bajo los 44 px de §5.10. |
 | DT-30 | Mantenimiento | Node 22, antes de abril de 2027. |
-| DT-37, DT-44 | Herramientas | `@playwright/mcp` alfa; autoprueba de hooks. |
-| DT-38 | **Antes de la fusión** | Prueba de humo de los hooks en Windows (desarrollador). |
+| DT-37 | Herramientas | `@playwright/mcp` alfa. |
 | DT-11, DT-12 | Oportunista / diseño | Sin cambio. |
 
 ## 6. Decisiones (02-12-2026, desarrollador)
@@ -107,10 +111,14 @@ decidida con D-10 a).
    siguiente; dos fotos con cifras idénticas delataron el error.
 6. **Tailwind lee el contenido.** Palabras sueltas en `alt` en inglés generaban `.table` y `.shadow` en el CSS.
 7. **Lo que mide PageSpeed no es todo:** `target-size` pasa con 24 px, pero el proyecto exige 44 px (DT-50).
+8. **Seis corridas en 0 no prueban que un defecto intermitente desapareció.** DT-35 se dio por resuelta con 6 de 6
+   corridas en 0 y la séptima volvió a dar 0,063, con el mismo elemento y el mismo valor de la It. 04. Un defecto
+   intermitente se cierra cuando se corrige su causa, no cuando deja de aparecer.
 
 ## 8. Pruebas manuales del desarrollador (lista de comprobación)
 
-- [ ] DT-38: prueba de humo de los hooks en Windows antes de fusionar.
+- [x] DT-38: prueba de humo de los hooks en Windows antes de fusionar (Anexo: formulario y bloqueo de producción por
+      Claude Code; autoprueba de 86 casos por el desarrollador).
 - [ ] Celular real: hero del Inicio y de Suscripción Floral (pausa, fundido, movimiento reducido del sistema).
 - [ ] Lector de pantalla (NVDA o TalkBack): reseñas («Calificación de 5 de 5 estrellas» y nombre como encabezado), los 4
       enlaces «Ver … en la Galería» y «Descubrir más servicios».
@@ -121,9 +129,9 @@ decidida con D-10 a).
 
 ## 9. Siguiente paso
 
-1. Commit y push del desarrollador → 12 corridas `it06-cierre-vista-previa-*` (Claude Code, con la URL que indique).
-2. Propuestas de §10 aplicadas por el desarrollador.
-3. DT-38 → fusión a `main` → 30 corridas `it06-produccion-*` → 🔒 Cerrada.
+1. ~~12 corridas `it06-cierre-vista-previa-*`~~ hechas (Anexo).
+2. Propuestas de §10 y del Anexo aplicadas por el desarrollador.
+3. ~~DT-38~~ resuelta (Anexo) → fusión a `main` → 30 corridas `it06-produccion-*` → 🔒 Cerrada.
 
 ## 10. Propuestas para archivos protegidos
 
@@ -152,9 +160,9 @@ DT-49), que esta reemplaza en las filas DT-45 a DT-49.
 - | DT-21 | Rendimiento móvil por debajo del umbral. Línea base de Lighthouse en producción (16-10-2026, bitácora de la Épica 08 · It. 01, §9): Performance móvil de 68 a 83 en las 5 páginas con contenido (mediana 74; 75 a 85 en las tres URL de la 404) y LCP móvil de 2,9 a 6,4 s; Performance de escritorio de 92 a 97 en esas 5 páginas. Umbral de `01-vision/objetivos-y-metricas.md` §2: Performance ≥ 95. Origen no confirmado: el diagnóstico solo en lectura y sus hipótesis están en la §9 de esa bitácora. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar; fuera de la Épica 08, que exige paridad) |
 + | DT-21 | ✅ **Resuelta con brecha** (02-12-2026, Épica 10 · It. 06). Performance móvil (PageSpeed, mediana de 3, vista previa `0d09c90b`): Inicio 85, Servicios 91, Suscripción Floral 81, Galería 99, Contacto 97; escritorio 99 a 100. Meta de D-01 (móvil ≥ 85) cumplida salvo Suscripción Floral, que sigue en DT-27. | Media | Resuelta (Épica 10) |
 - | DT-24 | Accesibilidad del Inicio (Lighthouse 91). Confirmado por código (16-10-2026): `src/js/modules/carousel.js` L28 genera `aria-label` en un `<div>` sin `role` en cada tarjeta de reseña (atributo ARIA prohibido; es la causa probable de esa auditoría, hipótesis); 4 enlaces solo de ícono sin texto ni `aria-label` en "Imágenes de nuestros ramos" (`index.html` L614, L636, L660 y L683). "Los enlaces idénticos tienen la misma finalidad" es una revisión manual de Lighthouse, no ubicada. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
-+ | DT-24 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). `carousel.js`: estrellas con `role="img"` y SVG con `aria-hidden`; `index.astro`: `aria-label` «Ver … en la Galería» en los 4 enlaces de ícono. Verificada en render; Accesibilidad 100 en PageSpeed tras el push 🕒. | Media | Resuelta (Épica 10 · It. 06) |
++ | DT-24 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). `carousel.js`: estrellas con `role="img"` y SVG con `aria-hidden`; `index.astro`: `aria-label` «Ver … en la Galería» en los 4 enlaces de ícono. Verificada en render y en PageSpeed: Accesibilidad 100 y `aria-prohibited-attr` y `link-name` aprobadas en las 6 corridas de cierre del Inicio (`1298842a`). | Media | Resuelta (Épica 10 · It. 06) |
 - | DT-25 | Orden de encabezados. Confirmado por código (16-10-2026): `index.html` salta de `<h1>` (L259) a `<h4>` (L318 y L334) y `carousel.js` L42 inyecta un `<h4>` por reseña bajo el `<h2>` "Experiencias" (L714); `servicios.html` salta de `<h1>` (L259) a `<h3>` (L288) y `404.html` de `<h1>` (L196) a `<h3>` (L239, footer). Lighthouse marca la auditoría en esas tres páginas (Accesibilidad 91, 98 y 98). | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
-+ | DT-25 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Beneficios del Inicio `<h4>` → `<p>`, reseñas `<h4>` → `<h3>`, tarjetas de Servicios `<h3>` → `<h2>` y footer `<h3>` → `<h2>`, con las mismas clases. Árbol sin saltos en las 6 páginas y geometría idéntica [render]. | Media | Resuelta (Épica 10 · It. 06) |
++ | DT-25 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Beneficios del Inicio `<h4>` → `<p>`, reseñas `<h4>` → `<h3>`, tarjetas de Servicios `<h3>` → `<h2>` y footer `<h3>` → `<h2>`, con las mismas clases. Árbol sin saltos en las 6 páginas y geometría idéntica [render]; `heading-order` aprobada y Accesibilidad 100 en las 12 corridas de cierre de Inicio y Servicios [medido]. | Media | Resuelta (Épica 10 · It. 06) |
 - | DT-27 | Suscripción Floral frente a la referencia anterior a Astro en Lighthouse (Épica 08 · Iteración 08, 19-10-2026, bitácora §13.3; medianas de 3 corridas, Chrome 155 headless): Performance de escritorio 93 → 89 (tolerancia −3 del DoD) y CLS móvil 0,000 → 0,015 (tolerancia +0,01) no cumplen; Performance móvil 78 → 69 cumple por 1 punto (tolerancia −10) y el LCP móvil sube de 4,43 a 8,45 s con el mismo elemento (`hero-1.webp`). Hipótesis sin verificar: en producción Chrome marca con prioridad High el logotipo PNG (DT-22) y `hero-2` a `hero-4` (DT-23) antes del LCP y la simulación las suma; el desplazamiento de 0,015 es el mismo elemento y valor de 1 de las 3 corridas de la referencia. Aceptada como reserva al cerrar la Épica 08 (decisión del desarrollador, 19-10-2026). | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
 + | DT-27 | Suscripción Floral móvil bajo la meta de D-01: 81 / 81 / 81 en la vista previa `0d09c90b` (Épica 10 · It. 06; escritorio 99, CLS 0). Causa probable [inferido]: `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) pedido en el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Corrección candidata: variantes móviles de las 4 fotos del hero. Brecha registrada por decisión del desarrollador (02-12-2026). | Media | Épica siguiente (rendimiento) |
 - | DT-28 | Web Analytics en las vistas previas `*.pages.dev`: la petición `rum` del *beacon* de Cloudflare falla (error de CORS en Chrome headless en la referencia `f6f82bf4`, 2 errores de consola por corrida) y deja Best Practices de la referencia en 96; el desarrollador la había observado antes como 404 en vistas previas. En producción responde 204 y la consola queda limpia (medido el 19-10-2026). `curl -sI` (HEAD) da 404 en todos los sitios, así que no distingue. Sin efecto en producción; evaluar si se acepta o se desactiva el *beacon* en las vistas previas. | Baja | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
@@ -166,7 +174,7 @@ DT-49), que esta reemplaza en las filas DT-45 a DT-49.
 - | DT-33 | Anillo de foco del botón de cierre de la modal de Servicios: `outline: auto` del navegador, visible en ambos temas, contraste no medido de forma concluyente (H-14, Épica 09 · It. 04). | Baja | Por decidir |
 + | DT-33 | ✅ **Resuelta por medición** (02-12-2026, Épica 10 · It. 06). `outline: auto` de Chrome en dos tonos: 18,10:1 en claro y 14,22:1 en oscuro contra el fondo de la modal [render + medido]. Otros navegadores no medidos. | Baja | Resuelta |
 - | DT-35 | Lighthouse de la Épica 09 (24-10-2026, [informado]): CLS móvil de 0,074 en 2 de 3 corridas, causa no determinada; +367 KiB en móvil y +736 KiB en escritorio por las fotos 2 a 4 del carrusel. El LCP de escritorio se midió de nuevo el 25-10-2026 (3 corridas: 1,0 s en la rama y 1,2 s en producción) y no es un problema. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
-+ | DT-35 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). CLS móvil del Inicio 0 en 6 de 6 corridas (It. 05 y 06); fotos 2 a 4 tras `load` y variantes móviles (It. 02 y 05). | Media | Resuelta |
++ | DT-35 | CLS móvil intermitente del Inicio: 0,06253 en 1 de cada 3 a 6 corridas (It. 04 c3 y cierre de la It. 06 c3, `1298842a`), elemento `section#titular > div.relative`, causa medida «Web font loaded» de `noto-serif-italic-v33-latin.woff2` (`font-display: swap`). Queda bajo el umbral de D-01 (≤ 0,1) y bajo el 0,074 de D-04 de la Épica 10 · It. 03, por eso no se corrige en la Épica 10 (decisión del desarrollador, 02-12-2026). Corrección candidata: `size-adjust` u otro ajuste de la cursiva de Noto Serif, con medición propia. El peso de las fotos 2 a 4 del carrusel quedó resuelto (It. 02 y 05). | Media | Épica siguiente (rendimiento) |
 - | DT-39 | CLS móvil de Contacto de 0,048, hallazgo de la Épica 10 · Iteración 01 (la ubicación exacta y la causa están por confirmar en esa bitácora). Queda bajo 0,1, pero no cumple CLS = 0 (`AGENTS.md` §5, regla 9). | Media | Épica 10 — Rendimiento y calidad Lighthouse (iteración por decidir) |
 + | DT-39 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). CLS móvil de Contacto 0 en 6 de 6 corridas (It. 05 y 06), tras las fuentes autoalojadas (It. 03). | Media | Resuelta |
 - | DT-40 | `nmg2.mp4` de la Galería (22.715.000 B) falló con `net::ERR_CONNECTION_FAILED` en una medición de la Épica 10; no es una cancelación `ERR_ABORTED`, que es normal (Épica 07). Causa no determinada; se revisa junto con DT-26 (carga de los videos). | Media | Épica 10 — Rendimiento y calidad Lighthouse (con DT-26) |
@@ -176,7 +184,7 @@ DT-49), que esta reemplaza en las filas DT-45 a DT-49.
 + | DT-45 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Distintivo «Florería Fresca» con `md:right-0 lg:-right-6`: sin desborde en 768, 900 y 1023 px; saliente de 24 px conservado desde 1024 px. | Baja | Resuelta |
 + | DT-46 | `nmg4.mp4` de la Galería (video de la clienta) muestra la marca de agua «CapCut» arriba a la derecha desde el original. | Baja | Por decidir con la clienta |
 + | DT-47 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 05). Regla `.accordion-grid` sin uso en `input.css` (acordeón inexistente). | Baja | Resuelta |
-+ | DT-48 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). «Descubrir más» con `aria-label="Descubrir más servicios"` (contiene el texto visible, WCAG 2.5.3). 🕒 Confirmación de PageSpeed tras el push. | Media | Resuelta |
++ | DT-48 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). «Descubrir más» con `aria-label="Descubrir más servicios"` (contiene el texto visible, WCAG 2.5.3). `label-content-name-mismatch` aprobada en las 6 corridas de cierre del Inicio [medido]. | Media | Resuelta |
 + | DT-49 | Anillo de foco `ring-primary-fixed` (#B4F1C1) de los botones de pausa del Inicio y de Suscripción Floral: ≥ 4,25:1 contra el botón, pero 1,00 a 3,09:1 contra la tarjeta clara o fotos claras (bitácora de la Épica 10 · It. 05, §4.2). | Baja | Épica siguiente |
 + | DT-50 | Enlaces solo de ícono de «Imágenes de nuestros ramos» (Inicio): `w-10 h-10`, y en render miden 40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px (`flex` los encoge); bajo los 44 px de `AGENTS.md` §5, regla 10. PageSpeed no lo marca (`target-size` usa 24 px). Hallazgo de la Épica 10 · It. 06. | Media | Épica siguiente |
 ```
@@ -213,3 +221,71 @@ reemite con las líneas completas.
 **Motivo:** la propuesta de la bitácora de la It. 05 §6 sigue vigente (hero de Suscripción Floral); los intervalos
 quedaron cronometrados en la It. 06 (5 s y 7 s). Sin otra propuesta: los cambios de etiqueta de encabezado no cambian
 clases ni tokens.
+
+## Anexo — Preparación de la fusión (02-12-2026)
+
+### A.1 `definicion-epica.md` [código]
+
+* §5, fila 05: aplicada la propuesta de la bitácora de la It. 05 §6, tal como estaba.
+* §9: `http://127.0.0.1:4331` → `http://localhost:4331`. La búsqueda de texto encuentra otra mención en L132 (decisión
+  D-03, §6); por decisión del desarrollador no se cambia, porque es el registro de una decisión.
+* CRLF sin BOM conservados; `pnpm run build:cf` sin errores (6 páginas).
+
+### A.2 Prueba de humo de DT-38
+
+| Paso | Resultado |
+|:--|:--|
+| `pnpm build` y `pnpm preview --port 4331` | Servidor listo («astro v7.4.0 ready», `http://localhost:4331/`). Los dos primeros intentos de navegación dieron `ERR_CONNECTION_REFUSED` mientras arrancaba; el tercero cargó `/contacto` [render]. |
+| Formulario de `/contacto` con datos inventados | Nombre «Prueba Agente», correo `prueba.agente@ejemplo.invalid`, teléfono `+56 9 0000 0000`, servicio «Otro / Consulta general», mensaje de prueba. Al enviar, la consola muestra `[WARNING] [LJ-GUARDIA] window.open -> https://wa.me/56997702832?text=…Prueba%20Agente…prueba.agente%40ejemplo.invalid…`; la lista de pestañas tiene solo `http://localhost:4331/contacto`: no se abrió WhatsApp [render]. |
+| Un intento de abrir `https://lajardinerafloreria.cl` (autorizado una vez) | Rechazado por el hook antes de navegar: «[limitar-playwright-a-local] BLOQUEADO: la navegación solo se permite a http://127.0.0.1:4331 (o localhost / [::1]) o about:blank» [medido]. |
+| `pnpm preview stop` | «Stopped preview server»; la tarea de fondo termina con código 1, como en las It. 05 y 06 [medido]. |
+| Autoprueba `node .claude/hooks/pruebas/probar-hooks.mjs` | «Todos los casos coinciden (86)», en la máquina Windows del desarrollador con PowerShell 7.7.0 [informado]. |
+
+Con los cuatro pasos, **DT-38 queda resuelta**; con la autoprueba, **DT-44** también.
+
+### A.3 Doce corridas de cierre (`it06-cierre-vista-previa-*`, `https://1298842a.la-jardinera.pages.dev`) [medido]
+
+Lighthouse 13.6.0; código 0 en las 4 ejecuciones; 0 coincidencias de `AIza` o `key=` en los 12 JSON.
+
+| Página | Disp. | Perf c1/c2/c3 → med | LCP ms c1/c2/c3 → med | CLS | Acc | Frente a `it06-vista-previa-*` |
+|:--|:--|:--|:--|:--|:--|:--|
+| Inicio | Móvil | 85 / 85 / 92 → 85 | 3.902 / 3.902 / 3.063 → 3.902 | 0 / 0 / **0,063** | 100 ×3 | Perf 85 → 85; Acc 91 → 100; CLS 0 → 0,063 en c3 (DT-35) |
+| Inicio | Escritorio | 100 / 99 / 100 → 100 | 783 / 961 / 783 → 783 | 0,001 ×3 | 100 ×3 | Perf 99 → 100; Acc 91 → 100 |
+| Servicios | Móvil | 96 / 96 / 96 → 96 | 2.596 / 2.596 / 2.851 → 2.596 | 0 ×3 | 100 ×3 | Perf 91 → 96; Acc 98 → 100 |
+| Servicios | Escritorio | 100 / 100 / 100 → 100 | 561 / 573 / 561 → 561 | 0 ×3 | 100 ×3 | Perf 100 → 100; Acc 98 → 100 |
+
+* Auditorías corregidas, puntaje 1 en las 12 corridas: `aria-prohibited-attr`, `link-name` y `heading-order`;
+  `label-content-name-mismatch` 1 en las 6 del Inicio (no aplica en Servicios).
+* **CLS 0,063 (Inicio móvil c3):** `section#titular > div.relative`, valor 0,06253, causa «Web font loaded»
+  (`/fonts/noto-serif-italic-v33-latin.woff2`). Mismo elemento y mismo valor que `it04-vista-previa-inicio-movil-c3`. No lo
+  causa la It. 06 (no tocó el hero ni las fuentes). DT-35 sigue abierta: decisión del desarrollador en §5.2.
+
+### A.4 Propuesta de edición — `_planificacion/README.md`
+**Sección:** §12, filas DT-24, DT-25, DT-35, DT-38, DT-41, DT-44 y DT-48
+**Motivo:** las propuestas de §10 ya están aplicadas en `_planificacion/README.md` (commit `c6bc676`). Después de eso,
+DT-35 vuelve a estar abierta (A.3), PageSpeed confirmó DT-24, DT-25 y DT-48 (A.3), y DT-38, DT-41 y DT-44 quedan
+resueltas (A.2). Las líneas `-` son las del repositorio actual. Las filas DT-24, DT-25, DT-35 y DT-48 de §10 se
+actualizaron en esta bitácora después de aplicarse: la versión que se debe aplicar es la de este bloque.
+```diff
+- | DT-24 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). `carousel.js`: estrellas con `role="img"` y SVG con `aria-hidden`; `index.astro`: `aria-label` «Ver … en la Galería» en los 4 enlaces de ícono. Verificada en render; Accesibilidad 100 en PageSpeed tras el push 🕒. | Media | Resuelta (Épica 10 · It. 06) |
++ | DT-24 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). `carousel.js`: estrellas con `role="img"` y SVG con `aria-hidden`; `index.astro`: `aria-label` «Ver … en la Galería» en los 4 enlaces de ícono. Verificada en render y en PageSpeed: Accesibilidad 100 y `aria-prohibited-attr` y `link-name` aprobadas en las 6 corridas de cierre del Inicio (`1298842a`). | Media | Resuelta (Épica 10 · It. 06) |
+- | DT-25 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Beneficios del Inicio `<h4>` → `<p>`, reseñas `<h4>` → `<h3>`, tarjetas de Servicios `<h3>` → `<h2>` y footer `<h3>` → `<h2>`, con las mismas clases. Árbol sin saltos en las 6 páginas y geometría idéntica [render]. | Media | Resuelta (Épica 10 · It. 06) |
++ | DT-25 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Beneficios del Inicio `<h4>` → `<p>`, reseñas `<h4>` → `<h3>`, tarjetas de Servicios `<h3>` → `<h2>` y footer `<h3>` → `<h2>`, con las mismas clases. Árbol sin saltos en las 6 páginas y geometría idéntica [render]; `heading-order` aprobada y Accesibilidad 100 en las 12 corridas de cierre de Inicio y Servicios [medido]. | Media | Resuelta (Épica 10 · It. 06) |
+- | DT-35 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). CLS móvil del Inicio 0 en 6 de 6 corridas (It. 05 y 06); fotos 2 a 4 tras `load` y variantes móviles (It. 02 y 05). | Media | Resuelta |
++ | DT-35 | CLS móvil intermitente del Inicio: 0,06253 en 1 de cada 3 a 6 corridas (It. 04 c3 y cierre de la It. 06 c3, `1298842a`), elemento `section#titular > div.relative`, causa medida «Web font loaded» de `noto-serif-italic-v33-latin.woff2` (`font-display: swap`). Queda bajo el umbral de D-01 (≤ 0,1) y bajo el 0,074 de D-04 de la Épica 10 · It. 03, por eso no se corrige en la Épica 10 (decisión del desarrollador, 02-12-2026). Corrección candidata: `size-adjust` u otro ajuste de la cursiva de Noto Serif, con medición propia. El peso de las fotos 2 a 4 del carrusel quedó resuelto (It. 02 y 05). | Media | Épica siguiente (rendimiento) |
+- | DT-48 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). «Descubrir más» con `aria-label="Descubrir más servicios"` (contiene el texto visible, WCAG 2.5.3). 🕒 Confirmación de PageSpeed tras el push. | Media | Resuelta |
++ | DT-48 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). «Descubrir más» con `aria-label="Descubrir más servicios"` (contiene el texto visible, WCAG 2.5.3). `label-content-name-mismatch` aprobada en las 6 corridas de cierre del Inicio [medido]. | Media | Resuelta |
+- | DT-38 | ADR-005: los hooks y la configuración de Edge se probaron en Linux con Chrome (29-11-2026). Falta la pasada en la máquina Windows del desarrollador (rutas, `$CLAUDE_PROJECT_DIR`, Edge, PowerShell) y la prueba de humo (`pnpm build`, `pnpm preview --port 4331`, envío del formulario de `/contacto` con datos inventados y lectura de `[LJ-GUARDIA]`; abrir producción debe fallar) antes de dar la barrera por verificada. **Actualización (30-11-2026, Épica 10 · It. 02 y 03; informada por los reportes de Claude Code):** en la máquina del desarrollador los hooks bloquean y el navegador abre `http://localhost:4331` y toma capturas; `pnpm preview` escucha solo en `[::1]` y `127.0.0.1:4331` rechaza la conexión, por eso la dirección permitida es `localhost`. Siguen 🕒 PENDIENTES la prueba del formulario de `/contacto` con la lectura de `[LJ-GUARDIA]` y comprobar que abrir producción falla. | Alta | Antes de fusionar a `main` |
++ | DT-38 | ✅ **Resuelta** (02-12-2026, cierre de la Épica 10). En la máquina Windows del desarrollador: `pnpm preview --port 4331` responde en `http://localhost:4331`; el formulario de `/contacto` con datos inventados deja en consola `[LJ-GUARDIA] window.open -> https://wa.me/…` sin abrir otra pestaña [render]; navegar a `https://lajardinerafloreria.cl` lo rechaza `limitar-playwright-a-local` [medido]; la autoprueba `probar-hooks.mjs` da «Todos los casos coinciden (86)» con PowerShell 7.7.0 [informado]. Detalle: `bitacora-cierre-epica-10.md`, Anexo. | Alta | Resuelta |
+- | DT-41 | Archivo sin uso publicado: `public/logos/la-jardinera-vino-oro-B-crema-y-rubor.png` (273.857 B, agregado en `cd568b8`). Ninguna página lo referencia y Cloudflare lo publica. Decidir retiro o uso. Hallazgo de la Épica 10 · Iteración 02. | Baja | Por decidir |
++ | DT-41 | ✅ **Resuelta** (02-12-2026, cierre de la Épica 10). `public/logos/la-jardinera-vino-oro-B-crema-y-rubor.png` (273.857 B, sin uso) retirado por el desarrollador con `git rm`. | Baja | Resuelta |
+- | DT-44 | ✅ **Corregida** (30-11-2026, ajuste del hook). `bloquear-comandos-riesgosos.mjs` bloqueaba como «Playwright por consola» todo comando que contuviera `.playwright-mcp` o `playwright.config` (varias veces en la Épica 10 · It. 02 y 03). Ahora bloquea el nombre `playwright` salvo esos textos y el nombre del hook `limitar-playwright-a-local`; la autoprueba pasa a 86 casos (ADR-005, enmienda). 🕒 PENDIENTE: que el desarrollador ejecute `node .claude/hooks/pruebas/probar-hooks.mjs` y confirme los 86 casos. | Baja | Resuelta al confirmar la autoprueba |
++ | DT-44 | ✅ **Resuelta** (30-11-2026, ajuste del hook; confirmada el 02-12-2026). `bloquear-comandos-riesgosos.mjs` bloqueaba como «Playwright por consola» todo comando que contuviera `.playwright-mcp` o `playwright.config`. Ahora bloquea el nombre `playwright` salvo esos textos y el nombre del hook `limitar-playwright-a-local`. Autoprueba `node .claude/hooks/pruebas/probar-hooks.mjs`: «Todos los casos coinciden (86)» en Windows con PowerShell 7.7.0 [informado]. | Baja | Resuelta |
+```
+
+### A.5 Qué falta para la fusión
+
+1. Aplicar las propuestas -/+ de §10 y de A.4 en los archivos protegidos (desarrollador).
+2. Commit y push de este anexo, de `definicion-epica.md` y de los 12 JSON, junto con el `git rm` de DT-41.
+3. Fusión a `main` (desarrollador).
+4. Después de la fusión: 30 corridas `it06-produccion-*` (SEO 100 y Best Practices 100 solo cuentan allí) → 🔒 Cerrada.
