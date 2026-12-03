@@ -1,8 +1,9 @@
 # Épica 10: Rendimiento y Calidad Lighthouse
 
-> **Estado:** ✅ Completada con reservas (02-12-2026; ver `bitacora-cierre-epica-10.md`). Iteraciones 01 a 06
-> ejecutadas; D-01 a D-06 decididas. 🕒 Pendientes: 12 corridas tras el push de la It. 06, DT-38 antes de la fusión
-> y medición en producción tras ella. Brecha: Suscripción Floral móvil 81.
+> **Estado:** 🔒 Cerrada (03-12-2026, Completada con reservas; ver `bitacora-cierre-epica-10.md`). Iteraciones 01 a 06
+> ejecutadas; D-01 a D-06 decididas; producción verificada tras la fusión (Anexo B de la bitácora de cierre). Reservas:
+> DT-27 (Suscripción Floral móvil 82 en producción, meta 85), DT-35 (CLS intermitente de 0,063 en el Inicio móvil,
+> bajo 0,1) y Safari y dispositivo Apple sin probar (el desarrollador no dispone de esos equipos).
 > **Origen:** deuda técnica de `_planificacion/README.md` §12 con destino «Épica 10» (DT-21 a DT-29, DT-35 y DT-36),
 > hoja de ruta de `README.md` §15 y mediciones de PageSpeed Insights del cierre de la Épica 09 (24 y 25-10-2026).
 > **Prerrequisitos:** Épica 09 fusionada a `main` (cumplido, 25-10-2026, `0a59e02`); planificación de esta épica
@@ -106,7 +107,7 @@ contenido y mismos módulos Vanilla.
 
 ---
 
-## 5. Plan de Iteraciones (propuesta del asesor, pendiente de aprobación)
+## 5. Plan de Iteraciones (propuesta del asesor, aprobada y ejecutada)
 
 | It. | Entregable | Resultado verificable | Obligatoria |
 |:----|:-----------|:----------------------|:-----------:|
@@ -156,8 +157,8 @@ sola vez.
 * [x] Línea base registrada con el método de D-03 (It. 01) y medición final con el mismo método (It. 06).
 * [x] Metas de D-01 cumplidas, o la brecha registrada con números, causa y decisión del desarrollador. (Brecha:
   Suscripción Floral móvil 81, D-01 a de la It. 06.)
-* [x] DT-22, DT-23, DT-24, DT-25, DT-26, DT-29 y DT-36 resueltas con evidencia. (DT-24 y DT-25: 🕒 confirmación de
-  PageSpeed tras el push de la It. 06.)
+* [x] DT-22, DT-23, DT-24, DT-25, DT-26, DT-29 y DT-36 resueltas con evidencia. (DT-24 y DT-25: confirmadas en
+  PageSpeed en las 12 corridas de cierre y en producción.)
 * [x] DT-21, DT-27 y DT-35 resueltas o con desviación registrada y destino.
 * [x] DT-28 y DT-31 a DT-33 con decisión del desarrollador registrada.
 * [x] Todo movimiento automático de más de 5 s tiene control de pausa y respeta `prefers-reduced-motion` (WCAG 2.2.2,
@@ -166,8 +167,9 @@ sola vez.
   oscuro, fuera de lo que cada iteración cambia. (Con reserva: no todas las páginas tienen captura en las 14
   combinaciones; ver la bitácora de cierre §4.)
 * [x] Invariantes de `AGENTS.md` §5 intactos, incluido el script del tema (ADR-003, SHA-256 `5b490c26…`).
-* [ ] Documentos protegidos actualizados por el desarrollador mediante propuestas -/+.
-* [ ] Producción verificada tras la fusión (SEO 100, Best Practices 100 y las cifras de la medición final).
+* [x] Documentos protegidos actualizados por el desarrollador mediante propuestas -/+.
+* [x] Producción verificada tras la fusión (SEO 100, Best Practices 100 y las cifras de la medición final). (Con brecha:
+  Suscripción Floral móvil 82; ver la bitácora de cierre, Anexo B.)
 
 ---
 

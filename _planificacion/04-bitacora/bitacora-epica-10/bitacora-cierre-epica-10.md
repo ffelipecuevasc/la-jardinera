@@ -3,10 +3,10 @@
 **Épica:** Rendimiento y Calidad Lighthouse (`feat/rendimiento-calidad`)
 **Fecha de cierre (agente):** 02-12-2026
 **Agente:** Claude Code
-**Estado:** ✅ Completada con reservas; producción verificada tras la fusión el 03-12-2026 (Anexo B). Brecha registrada:
-Suscripción Floral móvil 82 en producción (meta 85). DT-35 sigue abierta (CLS intermitente de 0,063 en el Inicio móvil,
-bajo 0,1) y pasa a la épica siguiente. DT-38 y DT-44 resueltas (Anexo). DT-51 nueva (Anexo B). El cierre 🔒 lo declara
-el desarrollador.
+**Estado:** 🔒 Cerrada (03-12-2026, Completada con reservas); producción verificada tras la fusión el 03-12-2026
+(Anexo B). Reservas: Suscripción Floral móvil 82 en producción (meta 85, DT-27); DT-35 abierta (CLS intermitente de
+0,063 en el Inicio móvil, bajo 0,1), pasa a la épica siguiente; Safari y dispositivo Apple sin probar (§8). DT-38 y DT-44
+resueltas (Anexo). DT-51 nueva (Anexo B).
 
 Rótulos: [medido], [código], [render], [inferido], [informado], como en las bitácoras de la épica.
 
@@ -80,7 +80,7 @@ Accesibilidad, Best Practices y SEO: 100 en las 30 corridas.
 | Movimiento > 5 s con pausa y movimiento reducido | ✅ | Carrusel del Inicio (Épica 09), videos (It. 04), hero de Suscripción Floral (It. 05); intervalos cronometrados en la It. 06 [render]. |
 | Sin regresiones visuales en 7 viewports × 2 temas | ✅ con reserva | Comparaciones por iteración; en la It. 06, geometría idéntica en 12 de 12 combinaciones medidas y render de Inicio y Suscripción Floral en los viewports pendientes. No todas las páginas en las 14 combinaciones con captura. |
 | Invariantes de `AGENTS.md` §5 y script del tema | ✅ | `5b490c26…` en las 6 páginas en cada iteración [medido]. |
-| Documentos protegidos actualizados mediante propuestas -/+ | 🕒 | Propuestas en §10; las aplica el desarrollador. |
+| Documentos protegidos actualizados mediante propuestas -/+ | ✅ | Propuestas de §10, A.4 y B.6 aplicadas por el desarrollador (`_planificacion/README.md` §12 en `bb28acc`). |
 | Producción verificada tras la fusión | ✅ con brecha | 30 corridas `it06-produccion-*` (03-12-2026, Lighthouse 13.6.0): SEO, Best Practices y Accesibilidad 100 en las 30; escritorio 99 a 100; móvil 4 de 5 (Suscripción Floral 82, DT-27); CLS máx. 0,0018; consola sin errores (DT-28) [medido]. Recurso nuevo antes del LCP `email-decode.min.js`, aceptado por el desarrollador (DT-51). Pruebas manuales sin errores [informado]. Anexo B. |
 
 ## 5. Deuda técnica
@@ -97,7 +97,7 @@ corridas en 0. La corrida de cierre c3 del Inicio móvil dio 0,063 (Anexo): DT-3
 
 | DT | Destino | Motivo |
 |:--|:--|:--|
-| DT-27 | Épica siguiente | Brecha de Suscripción Floral móvil (81); variantes móviles del hero. |
+| DT-27 | Épica siguiente | Brecha de Suscripción Floral móvil (81 en vista previa, 82 en producción, Anexo B); variantes móviles del hero. |
 | DT-35 | Épica siguiente | CLS 0,063 intermitente en el Inicio móvil (`section#titular > div.relative`) por el cambio de fuente de `noto-serif-italic-v33-latin.woff2`; corrección candidata: `size-adjust` u otro ajuste de la cursiva de Noto Serif, con medición propia. |
 | DT-28 | Limitación aceptada | Solo vistas previas; en producción 204. |
 | DT-31 | Limitación aceptada | Panel en 740×360 sin capa tenue visible; se cierra con hamburguesa, Escape o enlace. |
@@ -142,7 +142,8 @@ decidida con D-10 a).
       enlaces «Ver … en la Galería» y «Descubrir más servicios» [informado].
 - [x] Teclado: foco en la modal de Servicios (DT-33) en el navegador habitual [informado].
 - [x] Inicio entre 768 y 1023 px: distintivo «Florería Fresca» sin desborde horizontal [informado].
-- [ ] Safari o dispositivo Apple, si se consigue.
+- [ ] Safari o dispositivo Apple, si se consigue. **Reserva:** Safari y dispositivo Apple sin probar; reserva aceptada por
+      el desarrollador (no dispone de esos equipos). Se retomará si hay acceso a uno [informado].
 - [x] Producción tras la fusión: SEO 100, Best Practices 100 y consola sin el error del *beacon* (Anexo B [medido]; consola
       de producción del desarrollador [informado]).
 
