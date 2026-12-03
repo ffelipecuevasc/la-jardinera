@@ -3,9 +3,10 @@
 **Épica:** Rendimiento y Calidad Lighthouse (`feat/rendimiento-calidad`)
 **Fecha de cierre (agente):** 02-12-2026
 **Agente:** Claude Code
-**Estado:** ✅ Completada con reservas. 🕒 PENDIENTE: medición en producción tras la fusión. Brecha registrada:
-Suscripción Floral móvil 81 (meta 85). DT-35 sigue abierta (CLS intermitente de 0,063 en el Inicio móvil, bajo 0,1) y
-pasa a la épica siguiente. DT-38 y DT-44 resueltas (Anexo).
+**Estado:** ✅ Completada con reservas; producción verificada tras la fusión el 03-12-2026 (Anexo B). Brecha registrada:
+Suscripción Floral móvil 82 en producción (meta 85). DT-35 sigue abierta (CLS intermitente de 0,063 en el Inicio móvil,
+bajo 0,1) y pasa a la épica siguiente. DT-38 y DT-44 resueltas (Anexo). DT-51 nueva (Anexo B). El cierre 🔒 lo declara
+el desarrollador.
 
 Rótulos: [medido], [código], [render], [inferido], [informado], como en las bitácoras de la épica.
 
@@ -39,16 +40,32 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
   confirmados en las 12 corridas de cierre, Anexo).
 * **CLS:** la columna toma el máximo de las corridas de la It. 06 (Tarea 0 y cierre). El Inicio móvil da 0,063 en 1 de 6
   corridas por el cambio de fuente de la cursiva (DT-35, abierta).
-* **SEO y Best Practices:** solo valen en producción (en vista previa, `noindex` y DT-28). 🕒 Tras la fusión.
+* **SEO y Best Practices:** solo valen en producción (en vista previa, `noindex` y DT-28). En producción, **100 en las 30
+  corridas** (Anexo B).
+
+### 2.1 Producción tras la fusión (03-12-2026, `https://lajardinerafloreria.cl`, Lighthouse 13.6.0) [medido]
+
+Medianas de 3 corridas; detalle por corrida en el Anexo B. Comparable con la It. 02 y la It. 06 (misma versión); con la
+It. 01 (13.5.0), solo como referencia.
+
+| Página | Perf móvil It. 01 → It. 02 → It. 06 → **prod.** | Perf escritorio It. 01 → It. 02 → It. 06 → **prod.** | LCP móvil ms It. 06 → prod. | LCP escritorio ms It. 06 → prod. | CLS máx. prod. (móvil / escritorio) |
+|:--|:--|:--|:--|:--|:--|
+| Inicio | 68 → 80 → 85 → **87** | 92 → 98 → 99 → **100** | 3.902 → 3.605 | 755 → 668 | 0 / 0,0011 |
+| Servicios | 86 → 82 → 91 → **93** | 97 → 98 → 100 → **100** | 3.304 → 3.158 | 522 → 567 | 0 / 0,0001 |
+| Suscripción Floral | 72 → 76 → 81 → **82** | 93 → 93 → 99 → **99** | 4.951 → 4.654 | 961 → 962 | 0 / 0,0003 |
+| Galería | 80 → 97 → 99 → **100** | 98 → 100 → 100 → **100** | 1.534 → 1.541 | 415 → 243 | 0,0006 / 0,0006 |
+| Contacto | 86 → 99 → 97 → **100** | 99 → 100 → 100 → **100** | 1.554 → 901 | 243 → 430 | 0,0018 / 0,0001 |
+
+Accesibilidad, Best Practices y SEO: 100 en las 30 corridas.
 
 ## 3. Resultado frente a las metas de D-01
 
 | Meta | Resultado |
 |:--|:--|
-| Performance escritorio ≥ 95 | ✅ 5 de 5 (99 a 100) [medido, vista previa]. |
-| Performance móvil ≥ 85 | 4 de 5. Inicio 85 por mediana (85 / 84 / 85). **Suscripción Floral 81 / 81 / 81: brecha de 4**, causa probable [inferido] `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) compitiendo desde el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Decisión del desarrollador: D-01 a), brecha registrada; corrección candidata en la épica siguiente. |
+| Performance escritorio ≥ 95 | ✅ 5 de 5 (99 a 100) [medido, vista previa]; en producción, 5 de 5 (99 a 100) [medido, Anexo B]. |
+| Performance móvil ≥ 85 | **Producción [medido, Anexo B]: 4 de 5** (Inicio 87, Servicios 93, Galería 100, Contacto 100); **Suscripción Floral 82 / 82 / 82: le faltan 3 puntos** (DT-27). Vista previa: 4 de 5. Inicio 85 por mediana (85 / 84 / 85). **Suscripción Floral 81 / 81 / 81: brecha de 4**, causa probable [inferido] `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) compitiendo desde el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Decisión del desarrollador: D-01 a), brecha registrada; corrección candidata en la épica siguiente. |
 | Accesibilidad 100 | ✅ 5 de 5: Suscripción Floral, Galería y Contacto en la Tarea 0; Inicio y Servicios 100 en las 12 corridas de cierre sobre `1298842a` [medido]. |
-| Best Practices 100 y SEO 100 | 🕒 Producción tras la fusión. |
+| Best Practices 100 y SEO 100 | ✅ 5 de 5 en producción: 100 en las 30 corridas; `errors-in-console` con 0 errores e `is-crawlable` aprobada en las 30 [medido, Anexo B]. |
 | CLS ≤ 0,1 | ✅ 42 de 42 corridas de la It. 06 (30 de la Tarea 0 y 12 de cierre) bajo 0,1. Máximo 0,063 (Inicio móvil, cierre c3, cambio de fuente de la cursiva, DT-35); en las demás páginas, máximo 0,001 [medido]. El objetivo de código CLS = 0 no se cumple en el Inicio móvil (DT-35, abierta). |
 
 ## 4. DoD de la épica (`definicion-epica.md` §7)
@@ -64,7 +81,7 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 | Sin regresiones visuales en 7 viewports × 2 temas | ✅ con reserva | Comparaciones por iteración; en la It. 06, geometría idéntica en 12 de 12 combinaciones medidas y render de Inicio y Suscripción Floral en los viewports pendientes. No todas las páginas en las 14 combinaciones con captura. |
 | Invariantes de `AGENTS.md` §5 y script del tema | ✅ | `5b490c26…` en las 6 páginas en cada iteración [medido]. |
 | Documentos protegidos actualizados mediante propuestas -/+ | 🕒 | Propuestas en §10; las aplica el desarrollador. |
-| Producción verificada tras la fusión | 🕒 PENDIENTE | 30 corridas `it06-produccion-*` tras la fusión. |
+| Producción verificada tras la fusión | ✅ con brecha | 30 corridas `it06-produccion-*` (03-12-2026, Lighthouse 13.6.0): SEO, Best Practices y Accesibilidad 100 en las 30; escritorio 99 a 100; móvil 4 de 5 (Suscripción Floral 82, DT-27); CLS máx. 0,0018; consola sin errores (DT-28) [medido]. Recurso nuevo antes del LCP `email-decode.min.js`, aceptado por el desarrollador (DT-51). Pruebas manuales sin errores [informado]. Anexo B. |
 
 ## 5. Deuda técnica
 
@@ -89,6 +106,7 @@ corridas en 0. La corrida de cierre c3 del Inicio móvil dio 0,063 (Anexo): DT-3
 | DT-46 | Con la clienta | Marca de agua en `nmg4.mp4`. |
 | DT-49 | Épica siguiente | Anillo `ring-primary-fixed` sobre fondos claros (1,00 a 3,09:1). |
 | DT-50 (nueva) | Épica siguiente | Enlaces de ícono de 30 a 40 px, bajo los 44 px de §5.10. |
+| DT-51 (nueva) | Por decidir | `email-decode.min.js` inyectado por Cloudflare en producción (Anexo B). |
 | DT-30 | Mantenimiento | Node 22, antes de abril de 2027. |
 | DT-37 | Herramientas | `@playwright/mcp` alfa. |
 | DT-11, DT-12 | Oportunista / diseño | Sin cambio. |
@@ -119,13 +137,14 @@ decidida con D-10 a).
 
 - [x] DT-38: prueba de humo de los hooks en Windows antes de fusionar (Anexo: formulario y bloqueo de producción por
       Claude Code; autoprueba de 86 casos por el desarrollador).
-- [ ] Celular real: hero del Inicio y de Suscripción Floral (pausa, fundido, movimiento reducido del sistema).
-- [ ] Lector de pantalla (NVDA o TalkBack): reseñas («Calificación de 5 de 5 estrellas» y nombre como encabezado), los 4
-      enlaces «Ver … en la Galería» y «Descubrir más servicios».
-- [ ] Teclado: foco en la modal de Servicios (DT-33) en el navegador habitual.
-- [ ] Inicio entre 768 y 1023 px: distintivo «Florería Fresca» sin desborde horizontal.
+- [x] Celular real: hero del Inicio y de Suscripción Floral (pausa, fundido, movimiento reducido del sistema) [informado].
+- [x] Lector de pantalla (NVDA o TalkBack): reseñas («Calificación de 5 de 5 estrellas» y nombre como encabezado), los 4
+      enlaces «Ver … en la Galería» y «Descubrir más servicios» [informado].
+- [x] Teclado: foco en la modal de Servicios (DT-33) en el navegador habitual [informado].
+- [x] Inicio entre 768 y 1023 px: distintivo «Florería Fresca» sin desborde horizontal [informado].
 - [ ] Safari o dispositivo Apple, si se consigue.
-- [ ] Producción tras la fusión: SEO 100, Best Practices 100 y consola sin el error del *beacon*.
+- [x] Producción tras la fusión: SEO 100, Best Practices 100 y consola sin el error del *beacon* (Anexo B [medido]; consola
+      de producción del desarrollador [informado]).
 
 ## 9. Siguiente paso
 
@@ -289,3 +308,78 @@ actualizaron en esta bitácora después de aplicarse: la versión que se debe ap
 2. Commit y push de este anexo, de `definicion-epica.md` y de los 12 JSON, junto con el `git rm` de DT-41.
 3. Fusión a `main` (desarrollador).
 4. Después de la fusión: 30 corridas `it06-produccion-*` (SEO 100 y Best Practices 100 solo cuentan allí) → 🔒 Cerrada.
+
+## Anexo B — Producción tras la fusión (03-12-2026)
+
+### B.1 Método [medido]
+
+* `node scripts/psi.mjs https://lajardinerafloreria.cl/<página> <movil|escritorio> …/pagespeed/it06-produccion-<página>-<dispositivo> 3`,
+  un comando por combinación (10 comandos, 30 corridas), con código 0 en los 10 y sin HTTP 429.
+* Lighthouse **13.6.0** en las 30 corridas, la misma versión que la base de la It. 02 y la vista previa de la It. 06. La
+  It. 01 usó 13.5.0: no es comparable y solo sirve como referencia.
+* Clave de la API: 0 coincidencias del patrón completo `AIza[0-9A-Za-z_-]{35}` en los 30 JSON [medido]. La búsqueda por
+  prefijo `AIza` encontró 6 coincidencias, todas dentro de cadenas base64 de imagen, que no corresponden a la clave.
+
+### B.2 Las 30 corridas [medido]
+
+| Página | Disp. | Perf c1/c2/c3 → med | LCP ms c1/c2/c3 → med | CLS c1/c2/c3 | Acc / BP / SEO | Meta D-01 |
+|:--|:--|:--|:--|:--|:--|:--|
+| Inicio | Móvil | 87 / 87 / 87 → 87 | 3.602 / 3.605 / 3.605 → 3.605 | 0 / 0 / 0 | 100 / 100 / 100 ×3 | ✅ |
+| Inicio | Escritorio | 100 / 100 / 100 → 100 | 668 / 668 / 668 → 668 | 0,0011 ×3 | 100 / 100 / 100 ×3 | ✅ |
+| Servicios | Móvil | 93 / 93 / 97 → 93 | 3.158 / 3.158 / 2.554 → 3.158 | 0 / 0 / 0 | 100 / 100 / 100 ×3 | ✅ |
+| Servicios | Escritorio | 100 / 100 / 100 → 100 | 567 / 562 / 567 → 567 | 0 / 0,0001 / 0 | 100 / 100 / 100 ×3 | ✅ |
+| Suscripción Floral | Móvil | 82 / 82 / 82 → 82 | 4.654 / 4.654 / 4.659 → 4.654 | 0 / 0 / 0 | 100 / 100 / 100 ×3 | ❌ le faltan 3 puntos (DT-27) |
+| Suscripción Floral | Escritorio | 99 / 99 / 99 → 99 | 962 / 962 / 962 → 962 | 0,0003 ×3 | 100 / 100 / 100 ×3 | ✅ |
+| Galería | Móvil | 100 / 99 / 100 → 100 | 1.541 / 1.559 / 1.541 → 1.541 | 0,0006 ×3 | 100 / 100 / 100 ×3 | ✅ |
+| Galería | Escritorio | 100 / 100 / 100 → 100 | 243 / 243 / 243 → 243 | 0,0006 ×3 | 100 / 100 / 100 ×3 | ✅ |
+| Contacto | Móvil | 100 / 100 / 100 → 100 | 901 / 902 / 901 → 901 | 0,0018 / 0 / 0,0018 | 100 / 100 / 100 ×3 | ✅ |
+| Contacto | Escritorio | 100 / 100 / 100 → 100 | 430 / 430 / 430 → 430 | 0,0001 ×3 | 100 / 100 / 100 ×3 | ✅ |
+
+Frente a `it06-vista-previa-*` (mediana de Perf móvil): Inicio 85 → 87, Servicios 91 → 93, Suscripción Floral 81 → 82,
+Galería 99 → 100, Contacto 97 → 100; en escritorio, sin bajas. La tabla de §2.1 compara con la It. 01 y la It. 02.
+
+### B.3 Auditorías revisadas [medido]
+
+* `errors-in-console`: aprobada, con 0 errores, en las 30 corridas. El error del *beacon* (DT-28) no aparece en
+  producción, y Best Practices da 100 en las 30. El desarrollador tampoco vio el error en la consola de producción
+  [informado].
+* `is-crawlable` (indexación, SEO): aprobada en las 30 corridas; SEO 100.
+* CLS: máximo 0,0018 (Contacto móvil). Inicio móvil en 0 en 3 de 3 corridas; eso **no** cierra DT-35, porque su causa
+  (cambio de fuente de la cursiva) sigue sin corregir (lección 8 de §7).
+* Único recurso que bloquea el render: `/_astro/BaseLayout.*.css`, igual que en la vista previa.
+
+### B.4 Recurso nuevo antes del LCP: DT-51
+
+* `/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js` se pide en las 5 páginas de producción y en ninguna
+  de las vistas previas: ~1.245 B (1.243 a 1.249 B), prioridad Medium; en móvil termina entre 120 y 196 ms (Contacto,
+  Suscripción Floral e Inicio), lejos del LCP, sin bloquear el render y sin efecto en las metas: todas las páginas
+  móviles suben frente a la vista previa [medido].
+* No es código del repositorio: 0 menciones de `cdn-cgi` o `email-decode` en `src/` [código]. Causa probable
+  [inferido]: *Email Address Obfuscation* (Scrape Shield) de Cloudflare, que solo actúa en el dominio propio y oculta
+  los correos de `SiteFooter.astro` (en todas las páginas) y `contacto.astro`. Con esa función, los correos pueden verse
+  como «[email protected]» si JavaScript no está disponible.
+* Decisión del desarrollador (03-12-2026): se acepta como recurso de la plataforma y se registra como DT-51 (Baja, por
+  decidir). Desactivar la función es una decisión del desarrollador en el panel de Cloudflare.
+
+### B.5 Estado de la deuda tras la medición
+
+| DT | Estado |
+|:--|:--|
+| DT-21 | ✅ Resuelta con brecha: móvil 87 / 93 / 82 / 100 / 100 y escritorio 99 a 100 en producción. |
+| DT-27 | Abierta: Suscripción Floral móvil 82 / 82 / 82, le faltan 3 puntos para la meta; pasa a la épica siguiente. |
+| DT-28 | Limitación aceptada, confirmada en producción (30 corridas con Best Practices 100 y 0 errores de consola). |
+| DT-35 | Sin cambio: abierta, pasa a la épica siguiente. |
+| DT-51 | Nueva, por decidir (B.4). |
+
+### B.6 Propuesta de edición — `_planificacion/README.md`
+**Sección:** §12 Registro de deuda técnica abierta
+**Motivo:** cifras de producción tras la fusión de la Épica 10 (Anexo B) y fila nueva DT-51. DT-35 no cambia.
+```diff
+- | DT-21 | ✅ **Resuelta con brecha** (02-12-2026, Épica 10 · It. 06). Performance móvil (PageSpeed, mediana de 3, vista previa `0d09c90b`): Inicio 85, Servicios 91, Suscripción Floral 81, Galería 99, Contacto 97; escritorio 99 a 100. Meta de D-01 (móvil ≥ 85) cumplida salvo Suscripción Floral, que sigue en DT-27. | Media | Resuelta (Épica 10) |
++ | DT-21 | ✅ **Resuelta con brecha** (03-12-2026, cierre de la Épica 10, producción tras la fusión). Performance móvil (PageSpeed, Lighthouse 13.6.0, mediana de 3, `lajardinerafloreria.cl`): Inicio 87, Servicios 93, Suscripción Floral 82, Galería 100, Contacto 100; escritorio 99 a 100; Accesibilidad, Best Practices y SEO 100 en las 30 corridas. Meta de D-01 (móvil ≥ 85) cumplida salvo Suscripción Floral, que sigue en DT-27. Detalle: `bitacora-cierre-epica-10.md`, Anexo B. | Media | Resuelta (Épica 10) |
+- | DT-27 | Suscripción Floral móvil bajo la meta de D-01: 81 / 81 / 81 en la vista previa `0d09c90b` (Épica 10 · It. 06; escritorio 99, CLS 0). Causa probable [inferido]: `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) pedido en el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Corrección candidata: variantes móviles de las 4 fotos del hero. Brecha registrada por decisión del desarrollador (02-12-2026). | Media | Épica siguiente (rendimiento) |
++ | DT-27 | Suscripción Floral móvil bajo la meta de D-01: 82 / 82 / 82 en producción tras la fusión (03-12-2026, Lighthouse 13.6.0; LCP 4.654 ms; escritorio 99, CLS 0), le faltan 3 puntos; 81 / 81 / 81 en la vista previa `0d09c90b` (Épica 10 · It. 06). Causa probable [inferido]: `hero-1` de 2752 px sin versión móvil y `hero-2` (306.831 B) pedido en el `load`; LCP real ~1,3 s frente a 4,95 s simulado. Corrección candidata: variantes móviles de las 4 fotos del hero. Brecha registrada por decisión del desarrollador (02-12-2026). | Media | Épica siguiente (rendimiento) |
+- | DT-28 | Web Analytics en las vistas previas `*.pages.dev`: la petición `rum` del *beacon* de Cloudflare falla y deja Best Practices en 96 en las vistas previas; en producción responde 204. **Limitación aceptada** (decisión del desarrollador, 02-12-2026, Épica 10 · It. 06). | Baja | Limitación aceptada |
++ | DT-28 | Web Analytics en las vistas previas `*.pages.dev`: la petición `rum` del *beacon* de Cloudflare falla y deja Best Practices en 96 en las vistas previas; en producción responde 204. **Limitación aceptada** (decisión del desarrollador, 02-12-2026, Épica 10 · It. 06). Confirmado en producción tras la fusión (03-12-2026): Best Practices 100 y `errors-in-console` con 0 errores en las 30 corridas `it06-produccion-*`. | Baja | Limitación aceptada |
++ | DT-51 | `email-decode.min.js` (`/cdn-cgi/scripts/…/cloudflare-static/`) inyectado solo en el dominio propio, no en las vistas previas: ~1.245 B, prioridad Medium, termina entre 120 y 196 ms, antes del LCP, sin bloqueo del render y sin efecto en las metas (hallazgo del cierre de la Épica 10, 03-12-2026, Anexo B de `bitacora-cierre-epica-10.md`). No es código del repositorio. Causa probable [inferido]: *Email Address Obfuscation* (Scrape Shield) de Cloudflare; con esa función, los correos pueden verse como «[email protected]» sin JavaScript. Desactivarla es una decisión del desarrollador en el panel de Cloudflare. | Baja | Por decidir |
+```
