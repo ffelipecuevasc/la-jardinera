@@ -17,6 +17,7 @@ deducción sin medición directa; **[informado]** = dato del desarrollador.
 * **Tarea 0 (30 corridas sobre `0d09c90b`, verificada contra `b74030c`):** Inicio móvil 85 / 84 / 85 → **85** (cumple por
   mediana, con una corrida en 84); Suscripción Floral móvil 81 / 81 / 81 → **81** (brecha de 4 frente a D-01, registrada
   según D-01 a); las otras 8 celdas cumplen. CLS ≤ 0,001 en las 30. DT-35, DT-39 y DT-40 se cierran [medido].
+  * Nota posterior (03-12-2026): DT-35 quedó abierta; ver `bitacora-cierre-epica-10.md`, Anexo A.3 y §5.2.
 * **Accesibilidad:** DT-24 (`role="img"` en las estrellas y `aria-label` en los 4 enlaces de ícono), DT-25 (encabezados
   según D-03), DT-48 («Descubrir más servicios») y los 5 `alt` de DT-42. Árbol de encabezados sin saltos en las 6
   páginas [render]. Geometría idéntica antes y después en 12 de 12 combinaciones medidas [render].
@@ -93,6 +94,7 @@ iteración; confirmación en las 12 corridas tras el push).
 ### 2.5 DT-35, DT-39 y DT-40 [medido]
 
 * **DT-35 (CLS del Inicio móvil):** 0 / 0 / 0 (escritorio 0,001 ×3); con la It. 05, 6 de 6 corridas en 0. Se cierra.
+  * Nota posterior (03-12-2026): DT-35 quedó abierta; ver `bitacora-cierre-epica-10.md`, Anexo A.3 y §5.2.
 * **DT-39 (CLS de Contacto móvil, 0,048 en la It. 01):** 0 / 0 / 0, y 0 / 0 / 0 en la It. 05. Se cierra.
 * **DT-40 (`nmg2.mp4`):** en las 6 corridas de la Galería se piden 3 videos (1.647.953 a 1.647.989 B), ninguno es
   `nmg2.mp4`, sin errores de red. Se cierra.
