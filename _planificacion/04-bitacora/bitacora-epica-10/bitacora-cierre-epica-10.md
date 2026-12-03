@@ -3,8 +3,8 @@
 **Épica:** Rendimiento y Calidad Lighthouse (`feat/rendimiento-calidad`)
 **Fecha de cierre (agente):** 02-12-2026
 **Agente:** Claude Code
-**Estado:** ✅ Completada con reservas. 🕒 PENDIENTES: 12 corridas tras el push de la It. 06, `alt` de
-`suscripcion-taller`, medición en producción tras la fusión; **DT-38 bloquea la fusión** (prueba de humo de los hooks, le
+**Estado:** ✅ Completada con reservas. 🕒 PENDIENTES: 12 corridas tras el push de la It. 06 y medición en producción
+tras la fusión; **DT-38 bloquea la fusión** (prueba de humo de los hooks, le
 corresponde al desarrollador). Brecha registrada: Suscripción Floral móvil 81 (meta 85).
 
 Rótulos: [medido], [código], [render], [inferido], [informado], como en las bitácoras de la épica.
@@ -69,7 +69,7 @@ La It. 01 (producción, 13.5.0) se cita como referencia histórica: no es compar
 ### 5.1 Resuelta en la épica
 
 DT-21 (salvo Suscripción Floral móvil, ver DT-27), DT-22, DT-23, DT-24, DT-25 (🕒 confirmación de PageSpeed), DT-26, DT-29,
-DT-33, DT-35, DT-36, DT-39, DT-40, DT-42 (4 de 5 `alt`; `suscripcion-taller` 🕒), DT-45, DT-47 y DT-48.
+DT-33, DT-35, DT-36, DT-39, DT-40, DT-42 (5 de 5 `alt` en español), DT-45, DT-47 y DT-48.
 
 ### 5.2 Pasa a la épica siguiente o queda documentada
 
@@ -122,7 +122,7 @@ decidida con D-10 a).
 ## 9. Siguiente paso
 
 1. Commit y push del desarrollador → 12 corridas `it06-cierre-vista-previa-*` (Claude Code, con la URL que indique).
-2. Confirmación del `alt` de `suscripcion-taller`.
+2. Propuestas de §10 aplicadas por el desarrollador.
 3. DT-38 → fusión a `main` → 30 corridas `it06-produccion-*` → 🔒 Cerrada.
 
 ## 10. Propuestas para archivos protegidos
@@ -172,13 +172,40 @@ DT-49), que esta reemplaza en las filas DT-45 a DT-49.
 - | DT-40 | `nmg2.mp4` de la Galería (22.715.000 B) falló con `net::ERR_CONNECTION_FAILED` en una medición de la Épica 10; no es una cancelación `ERR_ABORTED`, que es normal (Épica 07). Causa no determinada; se revisa junto con DT-26 (carga de los videos). | Media | Épica 10 — Rendimiento y calidad Lighthouse (con DT-26) |
 + | DT-40 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Con `preload="none"` (It. 04) `nmg2.mp4` no se pide al cargar: 0 de 6 corridas, 3 videos y ~1,65 MB, sin errores de red. | Media | Resuelta |
 - | DT-42 | `alt` en inglés: las 4 fotos editoriales del Inicio (`galeria-1` a `galeria-4`) y `suscripcion-taller` tienen el texto alternativo en inglés, contra `AGENTS.md` §0 (contenido en español de Chile); lo leen los lectores de pantalla. Textos propuestos en la bitácora de la Épica 10 · Iteración 02, §6. | Media | Por decidir |
-+ | DT-42 | `alt` en inglés. **Resuelta en 4 de 5** (02-12-2026, Épica 10 · It. 06): `galeria-1` a `galeria-4` en español. 🕒 `suscripcion-taller`: texto propuesto en la bitácora de la It. 06, §3, pendiente de confirmación. | Media | Épica 10 · It. 06 (cierre) |
++ | DT-42 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Los 5 `alt` en inglés (`galeria-1` a `galeria-4` y `suscripcion-taller`) pasan a español con textos aprobados por el desarrollador. Efecto lateral: Tailwind dejó de generar `.table` y `.shadow` a partir de ese texto (CSS −263 B). | Media | Resuelta |
 + | DT-45 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). Distintivo «Florería Fresca» con `md:right-0 lg:-right-6`: sin desborde en 768, 900 y 1023 px; saliente de 24 px conservado desde 1024 px. | Baja | Resuelta |
 + | DT-46 | `nmg4.mp4` de la Galería (video de la clienta) muestra la marca de agua «CapCut» arriba a la derecha desde el original. | Baja | Por decidir con la clienta |
 + | DT-47 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 05). Regla `.accordion-grid` sin uso en `input.css` (acordeón inexistente). | Baja | Resuelta |
 + | DT-48 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 06). «Descubrir más» con `aria-label="Descubrir más servicios"` (contiene el texto visible, WCAG 2.5.3). 🕒 Confirmación de PageSpeed tras el push. | Media | Resuelta |
 + | DT-49 | Anillo de foco `ring-primary-fixed` (#B4F1C1) de los botones de pausa del Inicio y de Suscripción Floral: ≥ 4,25:1 contra el botón, pero 1,00 a 3,09:1 contra la tarjeta clara o fotos claras (bitácora de la Épica 10 · It. 05, §4.2). | Baja | Épica siguiente |
 + | DT-50 | Enlaces solo de ícono de «Imágenes de nuestros ramos» (Inicio): `w-10 h-10`, y en render miden 40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px (`flex` los encoge); bajo los 44 px de `AGENTS.md` §5, regla 10. PageSpeed no lo marca (`target-size` usa 24 px). Hallazgo de la Épica 10 · It. 06. | Media | Épica siguiente |
+```
+
+### Propuesta de edición — `_planificacion/README.md` (reemitida y ampliada)
+**Sección:** §12, filas DT-26, DT-29 y DT-36
+**Motivo:** la propuesta de DT-26 de la It. 04 abreviaba la línea `-` con «(…)» y no se puede aplicar literal; se
+reemite con la línea completa y la cifra de PageSpeed. DT-29 y DT-36 repiten la de la It. 05 para tener §12 en un solo
+bloque.
+```diff
+- | DT-26 | Carga inicial de la Galería con 10 `<video>` (`autoplay loop muted playsinline`) sin `preload` ni `poster`: unos 48,7 MB de descarga (`nmg2.mp4` 22,7 MB, `nmg5.mp4` 8,1 MB, `ddm2.mp4` 4,9 MB). Origen: diagnóstico de la Épica 07 (`bitacora-cierre-epica-07.md` §3). Candidata a carga diferida (`preload="none"` con `poster`, solo si el póster existe o se genera como `.webp` con `width`, `height` y `alt`), sin cambiar la apariencia ni la reproducción al entrar en pantalla. Medir los bytes antes y después en render real. Trasladada desde la Tarea 3 (opcional) de la Épica 08 · It. 06. | Media | Épica 10 (rendimiento) |
++ | DT-26 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 04). `preload="none"`, póster WebP y reproducción con `IntersectionObserver`; 7 videos recodificados (48.766.823 → 19.431.174 B en total). PageSpeed (It. 05 y 06, 12 corridas): 3 videos y ~1.648.000 B en la carga inicial, Performance de la Galería 99 a 100. | Media | Resuelta |
+- | DT-29 | Código muerto en `src/js/modules/subscription.js` (L85 y L86): maneja `#show-plans-btn` y `#hide-plans-btn`, que no existen en ninguna versión del sitio; su guarda evita errores. Hallazgo de la Épica 08 · Iteración 08 (19-10-2026). Retirarlo sin cambiar el comportamiento visible. | Baja | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-29 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 05). `initPlansAccordion()` completo retirado de `subscription.js` (todo dependía de botones inexistentes) y `.accordion-grid` retirado de `input.css`, sin uso en ningún archivo. | Baja | Resuelta |
+- | DT-36 | Hero de Suscripción Floral (`initHeroCrossFade()` en `subscription.js`, `#banner-carousel`): fundido automático de 4 fotos cada 4 s, anterior a la Épica 09, sin botón de pausa (WCAG 2.2.2, nivel A) y sin respetar `prefers-reduced-motion` (`DESIGN.md`, principio 4 y §12.4); un lector de pantalla lee las 4 fotos. Detectado el 25-10-2026 (cierre de la Épica 09). Corrección decidida por el desarrollador: intervalo de 5 s, botón de pausa/reproducir de 44×44 px según el patrón del Inicio (ADR-004), foto fija con movimiento reducido, solo la foto visible expuesta a lectores de pantalla y lo que falte al medir. | Media | Épica 10 — Rendimiento y calidad Lighthouse (por planificar) |
++ | DT-36 | ✅ **Resuelta** (02-12-2026, Épica 10 · It. 05; intervalo cronometrado en la It. 06: 5.004 a 5.012 ms). Fundido cada 5 s, botón `#subscription-hero-toggle` de 44 px con el patrón del ADR-004, movimiento reducido con foto fija y sin descargar las fotos 2 a 4, una sola imagen expuesta y `alt` reales. | Media | Resuelta |
+```
+
+### Propuesta de edición — `DESIGN.md` (reemitida)
+**Sección:** §13, carrusel del Hero
+**Motivo:** la propuesta de la It. 02 tomaba solo un fragmento de la línea (L621) y no se puede aplicar literal. Se
+reemite con las líneas completas.
+```diff
+-   `loading="lazy"` y parten con `hidden` hasta después del evento `load`. La composición deja el centro (que cubre la
+-   tarjeta, §11.7) con luminosidad media o baja y el interés visual en los bordes.
++   `loading="lazy"` y parten con `hidden`: la foto 2 se habilita después del evento `load` y las fotos 3 y 4 cuando entra
++   la anterior (D-05, Épica 10 · Iteración 02); el avance espera a que la foto entrante esté decodificada. En los
++   viewports verticales el `<source>` usa variantes de 540 y 828 px (`srcset`, Épica 10 · Iteración 05). La composición
++   deja el centro (que cubre la tarjeta, §11.7) con luminosidad media o baja y el interés visual en los bordes.
 ```
 
 ### Propuesta de edición — `DESIGN.md`

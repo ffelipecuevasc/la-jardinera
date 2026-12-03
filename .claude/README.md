@@ -12,10 +12,10 @@ configuración del navegador automatizado (Playwright MCP). La decisión complet
 | `../.mcp.json` | Declara el servidor `playwright` (versión fijada en `devDependencies`). Protegido. |
 | `mcp/playwright.config.json` | Navegador Edge sin cabeza, aislado, sin sesión guardada, 360×800, `es-CL`, orígenes permitidos. |
 | `mcp/inicio-pagina.js` | Script que corre en cada página: evita que formularios y enlaces abran WhatsApp, correo o teléfono; deja la URL como `console.warn` con el prefijo `[LJ-GUARDIA]`. |
-| `hooks/limitar-playwright-a-local.mjs` | El navegador solo puede ir a `http://127.0.0.1:4331` (o `localhost`), y `filename` solo dentro de `.playwright-mcp/`. Bloquea con salida 2. |
+| `hooks/limitar-playwright-a-local.mjs` | El navegador solo puede ir a `http://localhost:4331`, y `filename` solo dentro de `.playwright-mcp/`. Bloquea con salida 2. |
 | `hooks/bloquear-lectura-secretos.mjs` | Impide leer o mostrar `.env`, `.dev.vars`, credenciales de wrangler, claves SSH y variables con claves. En herramientas de archivos solo revisa la ruta, no el contenido: una bitácora puede nombrar `PSI_API_KEY`. |
 | `hooks/bloquear-comandos-riesgosos.mjs` | Consola: sin `node -e`, `npx`, `pnpm dlx/exec`, `wrangler`, `curl`, `ssh`; vista previa solo con `--port 4331` y sin `--host`; Git que escribe aunque lleve opciones antes del verbo; navegadores por consola. |
-| `hooks/pruebas/probar-hooks.mjs` | Autoprueba: 81 casos que deben bloquear (salida 2) o pasar (salida 0). |
+| `hooks/pruebas/probar-hooks.mjs` | Autoprueba: 86 casos que deben bloquear (salida 2) o pasar (salida 0). |
 | `../scripts/psi.mjs` | Medición con la API de PageSpeed Insights (Épica 10). Protegido: el agente lo ejecuta, no lo edita. Lee `PSI_API_KEY` por dentro. |
 
 ## Cómo se prueba un cambio en los hooks
@@ -31,8 +31,8 @@ Una prueba manual suelta (Git Bash): `echo '{"tool_name":"Bash","tool_input":{"c
 
 0. Una sola vez, por el desarrollador: `pnpm install` (instala `@playwright/mcp`) y tener Microsoft Edge instalado. Sin eso el servidor MCP no arranca (`CONNECTION_CLOSED`).
 1. `pnpm build` (genera `_site/`).
-2. `pnpm preview --port 4331` (queda en segundo plano, solo en `127.0.0.1`).
-3. El agente navega a `http://127.0.0.1:4331/…` con las herramientas `browser_*` (tamaños con `browser_resize`; claro/oscuro con el botón de tema del sitio o `browser_emulate_media`).
+2. `pnpm preview --port 4331` (queda en segundo plano, solo en el equipo local; en Windows escucha en `[::1]`).
+3. El agente navega a `http://localhost:4331/…` con las herramientas `browser_*` (tamaños con `browser_resize`; claro/oscuro con el botón de tema del sitio o `browser_emulate_media`).
 4. Al terminar: `pnpm preview stop`.
 
 Formularios: se llenan con **datos inventados** (nunca de clientas reales). Al enviar, no se abre WhatsApp: la URL que se

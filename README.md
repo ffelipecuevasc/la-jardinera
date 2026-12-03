@@ -56,7 +56,7 @@ dependencias de iconografía externa.
 | Estructura             | Astro `7.x` (salida estática)                | Seis páginas en `src/pages/` compiladas a HTML; sin enrutador ni JS de interfaz en el cliente |
 | Estilos                | Tailwind CSS `3.4.x`                         | Vía PostCSS, procesado por Astro; CSS con *hash* en `_site/_astro/` |
 | Interactividad         | JavaScript Vanilla (ES6+)                    | Módulos cargados desde un orquestador único (`main.js`)    |
-| Tipografías            | Noto Serif y Montserrat                      | Google Fonts                                               |
+| Tipografías            | Noto Serif y Montserrat                      | Autoalojadas en `public/fonts/` (WOFF2 variables, SIL OFL) |
 | Gestor de paquetes     | pnpm `11.24.0`                               | Requiere Node.js `>= 22.22`                                |
 | Control de versiones   | Git + GitHub                                 | Rama de producción: `main`                                 |
 | Hosting y CDN          | Cloudflare Pages                             | Despliegue continuo desde GitHub                           |
@@ -82,6 +82,7 @@ dependencias de iconografía externa.
 ├── _site/                     # Salida de astro build (pnpm run build:cf), publicada por Cloudflare (ignorada por Git)
 ├── public/
 │   ├── _redirects             # /public/* → /:splat (301, URLs antiguas)
+│   ├── fonts/                 # Montserrat y Noto Serif (WOFF2 variables) y sus licencias OFL
 │   ├── robots.txt
 │   ├── icons/                 # Logotipos de terceros en SVG
 │   ├── logos/                 # Logotipo de La Jardinera (variante clara y blanca)
@@ -191,11 +192,11 @@ sin cookies ni rastreo entre sitios, por lo que no requiere banner de consentimi
 
 | Métrica                  | Objetivo                    |
 |:-------------------------|:----------------------------|
-| Lighthouse Performance   | 95 o más                    |
+| Performance (PageSpeed Insights) | Móvil 85 o más · escritorio 95 o más |
 | Lighthouse Accessibility | 100                         |
 | Lighthouse Best Practices| 100                         |
-| First Contentful Paint   | 1,2 s o menos               |
-| Cumulative Layout Shift  | 0                           |
+| First Contentful Paint   | Se registra, sin umbral     |
+| Cumulative Layout Shift  | 0,1 o menos (objetivo de código: 0) |
 
 Reglas de código que sostienen estas métricas:
 
@@ -218,7 +219,7 @@ El proyecto se desarrolla con apoyo de agentes de IA bajo reglas estrictas:
 3. Los agentes **no** editan `AGENTS.md`, `README.md` ni `DESIGN.md`, y **no** ejecutan operaciones de Git que
    modifiquen el repositorio: *commits*, *push* y *merge* son responsabilidad exclusiva del desarrollador.
 4. El agente de Claude Code dispone de un navegador automatizado (Playwright MCP) para el render real, restringido a la
-   vista previa local `http://127.0.0.1:4331`, con hooks y permisos en `.claude/` (ADR-005). No abre el sitio publicado,
+   vista previa local `http://localhost:4331`, con hooks y permisos en `.claude/` (ADR-005). No abre el sitio publicado,
    WhatsApp ni cuentas de Cloudflare o Google, y no lee secretos.
 
 ---
@@ -239,7 +240,7 @@ El proyecto se desarrolla con apoyo de agentes de IA bajo reglas estrictas:
 2. **Épica 08 — Migración estructural a Astro** (completada con reservas, 21-10-2026): layout, header, footer y SEO como componentes únicos,
    generados como HTML estático en compilación, con el mismo contenido, diseño y despliegue en Cloudflare Pages.
 3. **Épica 09 — Revisión móvil** (completada con reservas, 25-10-2026): textos de la clienta, carrusel del hero, hero móvil, trampa de foco del panel, modales de Servicios y tema en la primera visita.
-4. **Épica 10 — Rendimiento y calidad Lighthouse** (por planificar): imágenes, videos y encabezados señalados por Lighthouse.
+4. **Épica 10 — Rendimiento y calidad Lighthouse** (completada con reservas, 02-12-2026): imágenes, fuentes, videos, hero de Suscripción Floral y accesibilidad, medidos con PageSpeed Insights; queda la brecha de Suscripción Floral móvil.
 
 ---
 

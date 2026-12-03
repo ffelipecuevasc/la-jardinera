@@ -1,8 +1,8 @@
 # Épica 10: Rendimiento y Calidad Lighthouse
 
 > **Estado:** ✅ Completada con reservas (02-12-2026; ver `bitacora-cierre-epica-10.md`). Iteraciones 01 a 06
-> ejecutadas; D-01 a D-06 decididas. 🕒 Pendientes: 12 corridas tras el push de la It. 06, `alt` de
-> `suscripcion-taller`, DT-38 antes de la fusión y medición en producción tras ella. Brecha: Suscripción Floral móvil 81.
+> ejecutadas; D-01 a D-06 decididas. 🕒 Pendientes: 12 corridas tras el push de la It. 06, DT-38 antes de la fusión
+> y medición en producción tras ella. Brecha: Suscripción Floral móvil 81.
 > **Origen:** deuda técnica de `_planificacion/README.md` §12 con destino «Épica 10» (DT-21 a DT-29, DT-35 y DT-36),
 > hoja de ruta de `README.md` §15 y mediciones de PageSpeed Insights del cierre de la Épica 09 (24 y 25-10-2026).
 > **Prerrequisitos:** Épica 09 fusionada a `main` (cumplido, 25-10-2026, `0a59e02`); planificación de esta épica

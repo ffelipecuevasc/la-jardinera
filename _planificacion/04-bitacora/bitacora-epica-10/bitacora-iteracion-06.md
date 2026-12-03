@@ -5,7 +5,7 @@
 **Objetivo:** Medición final, accesibilidad pendiente (DT-24, DT-25, DT-48, DT-42), DT-45, reservas de la It. 05 y cierre
 de la Épica 10.
 **Estado:** ✅ Completada con reservas: 12 corridas de PageSpeed tras el push 🕒 PENDIENTES (URL del desarrollador);
-`alt` de `suscripcion-taller` 🕒 PENDIENTE de confirmación; Suscripción Floral móvil 81 registrada como brecha (D-01 a);
+Suscripción Floral móvil 81 registrada como brecha (D-01 a);
 medición en producción tras la fusión 🕒 PENDIENTE; DT-38 bloquea la fusión (le corresponde al desarrollador).
 
 Rótulos: **[medido]** = cifra de un JSON de PageSpeed o de una medición local; **[código]** = leído de las fuentes o del
@@ -18,7 +18,7 @@ deducción sin medición directa; **[informado]** = dato del desarrollador.
   mediana, con una corrida en 84); Suscripción Floral móvil 81 / 81 / 81 → **81** (brecha de 4 frente a D-01, registrada
   según D-01 a); las otras 8 celdas cumplen. CLS ≤ 0,001 en las 30. DT-35, DT-39 y DT-40 se cierran [medido].
 * **Accesibilidad:** DT-24 (`role="img"` en las estrellas y `aria-label` en los 4 enlaces de ícono), DT-25 (encabezados
-  según D-03), DT-48 («Descubrir más servicios») y 4 de 5 `alt` de DT-42. Árbol de encabezados sin saltos en las 6
+  según D-03), DT-48 («Descubrir más servicios») y los 5 `alt` de DT-42. Árbol de encabezados sin saltos en las 6
   páginas [render]. Geometría idéntica antes y después en 12 de 12 combinaciones medidas [render].
 * **DT-45:** el Inicio ya no desborda (772 → 768 px en 768; 904 → 900 en 900; 1027 → 1023 en 1023); el distintivo
   conserva su saliente de 24 px desde 1024 px [render].
@@ -106,7 +106,7 @@ los encabezados que cambia D-03.
 ## 3. Cambios realizados (por archivo)
 
 Decisiones del desarrollador (02-12-2026): D-01 a), D-02 a), D-03 a), D-04 b), D-05 a), D-06 a), D-07 a) (L-1 a L-8),
-D-08 b), D-09 a), D-10 a), D-11 a) con `suscripcion-taller` pendiente de confirmar, D-12 a).
+D-08 b), D-09 a), D-10 a), D-11 a) (`suscripcion-taller` confirmado por el desarrollador el mismo día), D-12 a).
 
 * `src/js/modules/carousel.js` (CRLF, **con BOM conservado**): estrellas de cada reseña con `role="img"` (el
   `aria-label` ya existía) y SVG de estrella con `aria-hidden="true"`; nombre de la reseña `<h4>` → `<h3>`, mismas clases.
@@ -116,17 +116,17 @@ D-08 b), D-09 a), D-10 a), D-11 a) con `suscripcion-taller` pendiente de confirm
   * 4 enlaces de ícono: `aria-label` «Ver Ramos de Novia en la Galería», «Ver Decoraciones de Mesa en la Galería», «Ver
     Suscripciones Florales en la Galería» y «Ver Floristería en la Galería»; su SVG con `aria-hidden="true"` (DT-24).
   * Distintivo «Florería Fresca»: `md:-right-6` → `md:right-0 lg:-right-6` (DT-45).
-  * `alt` de `galeria-1` a `galeria-4` con los textos aprobados (DT-42).
+  * `alt` de `galeria-1` a `galeria-4` y de `suscripcion-taller` con los textos aprobados (DT-42).
 * `src/pages/servicios.astro` (CRLF, sin BOM): 8 títulos de tarjeta `<h3>` → `<h2>`, mismas clases; `<h3 id="modal-title">`
   sin cambios.
 * `src/components/SiteFooter.astro` (CRLF, sin BOM): «Navegación», «Contacto y RRSS» y «Medios de Pago» `<h3>` → `<h2>`,
   mismas clases (6 páginas).
 
-**Pendiente de confirmación:** `alt` de `suscripcion-taller` (`index.astro`). Es otra foto que `hero-2` de Suscripción
-Floral (SHA-256 `a7b30b21…` frente a `4245c126…`, 928×1152 frente a 2752×1536 y otro motivo: manos cerrando un sobre de
-papel kraft con el sello de La Jardinera, contra una florista cortando tallos). El `alt` actual en inglés no describe la
-foto. Propuesta (93 caracteres): «Manos cerrando un sobre de papel kraft con el sello de La Jardinera, junto a flores
-blancas.» No se editó.
+**`suscripcion-taller`:** se comprobó primero que es otra foto que `hero-2` de Suscripción Floral (SHA-256 `a7b30b21…`
+frente a `4245c126…`, 928×1152 frente a 2752×1536 y otro motivo: manos cerrando un sobre de papel kraft con el sello de
+La Jardinera, contra una florista cortando tallos). El `alt` en inglés no describía la foto. Texto aprobado por el
+desarrollador (02-12-2026, 93 caracteres): «Manos cerrando un sobre de papel kraft con el sello de La Jardinera, junto a
+flores blancas.»
 
 ## 4. Verificación de criterios de aceptación
 
@@ -225,9 +225,8 @@ Ningún archivo protegido se modificó. Las propuestas -/+ de la épica (`_plani
 1. **12 corridas de PageSpeed tras el push** (Inicio y Servicios × móvil y escritorio × 3, prefijo
    `it06-cierre-vista-previa-…`), sobre la URL que indique el desarrollador. Criterio: Accesibilidad 100,
    `label-content-name-mismatch` con puntaje 1 y Performance dentro del rango c1–c3 de §2.2.
-2. **`alt` de `suscripcion-taller`:** confirmar el texto de §3 para editarlo.
-3. **Producción tras la fusión:** 30 corridas `it06-produccion-*`.
-4. **DT-38** antes de fusionar (desarrollador).
+2. **Producción tras la fusión:** 30 corridas `it06-produccion-*`.
+3. **DT-38** antes de fusionar (desarrollador).
 
 ## 8. Mensaje de commit sugerido
 

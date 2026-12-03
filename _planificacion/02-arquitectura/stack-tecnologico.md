@@ -30,6 +30,8 @@ reflejar el 100% de los tokens definidos en `DESIGN.md` (raíz del repositorio).
 * ❌ **Prohibido:** Estilos en línea (`style="..."`).
 * ❌ **Prohibido:** Enlazar Tailwind mediante CDN (`<script src="https://cdn.tailwindcss.com"></script>`).
 * ✅ **Obligatorio:** Importar `src/css/input.css` una sola vez, en el *frontmatter* de `BaseLayout.astro`.
+* ✅ **Obligatorio:** Fuentes autoalojadas: `@font-face` en `src/css/input.css` y archivos en `public/fonts/`; `preload`
+  solo de las del texto sobre el pliegue. ❌ Sin hojas ni `preconnect` a Google Fonts.
 * ✅ **Obligatorio:** `build.inlineStylesheets: 'never'` y `vite.build.assetsInlineLimit: 0` en `astro.config.mjs`.
 * ✅ **Obligatorio:** `compressHTML: false` en `astro.config.mjs`: con la compresión por defecto, Astro elimina el espacio
   entre un texto y la etiqueta en línea siguiente (`Nombre <span>*</span>` pasaría a `Nombre<span>*</span>`).

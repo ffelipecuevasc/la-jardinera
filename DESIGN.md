@@ -33,14 +33,15 @@ orgánico, cálido y editorial, con fotografía botánica protagonista y una int
 
 ### 1.1 Familias
 
-| Rol                     | Familia        | Pesos cargados (Google Fonts)                         |
+| Rol                     | Familia        | Pesos cargados (autoalojadas en `public/fonts/`)      |
 |:------------------------|:---------------|:------------------------------------------------------|
 | Display y titulares     | **Noto Serif** | 400, 600 · itálica 400, 600                           |
 | Cuerpo e interfaz       | **Montserrat** | 300, 400, 500, 600, 700 · itálica 400, 600, 700       |
 
-**Restricción de pesos:** usar un peso no cargado (por ejemplo, `font-bold` en Noto Serif o `font-light italic` en
-Montserrat) obliga al navegador a sintetizar el trazo, con resultado degradado. Antes de usar otro peso, se amplía el
-`<link>` de Google Fonts del `<head>` de `src/layouts/BaseLayout.astro`, único para las 6 páginas.
+**Restricción de pesos:** usar un peso no cargado (por ejemplo, `font-bold` en Noto Serif, que llega hasta 600) obliga al
+navegador a sintetizar el trazo, con resultado degradado. Antes de usar otro peso, se amplía el
+rango de peso del `@font-face` correspondiente en `src/css/input.css` (archivos variables de `public/fonts/`, Montserrat
+v31 y Noto Serif v33, licencia SIL OFL). La cursiva de Montserrat parte en 400: `font-light italic` usa la cara de 400.
 
 ### 1.2 Escala (tokens `fontSize`)
 
@@ -587,8 +588,7 @@ Haz radial que barre el texto (`background-clip: text`) durante 3,6 s en vaivén
 | Efecto                    | Implementación                                                         |
 |:--------------------------|:-----------------------------------------------------------------------|
 | Cambio de tema            | View Transitions API con recorte diagonal (`reveal-light` / `reveal-dark`, 0,7 s, `--expo-out`) |
-| Acordeón                  | `.accordion-grid` (`grid-template-rows: 0fr → 1fr`, 700 ms)             |
-| Cross-fade del Hero de Suscripción | `opacity` con `duration-1000`, ciclo de 4 s pausado fuera de pantalla |
+| Cross-fade del Hero de Suscripción | `opacity` con `duration-1000`, ciclo de 5 s con botón de pausa, pausado con la pestaña oculta o fuera de pantalla; con movimiento reducido, foto 1 fija y sin botón (ADR-004) |
 | Carrusel del Hero del Inicio | `.hero-slide` con `transform` horizontal, 1000 ms `--expo-out`, 7 s entre el inicio de dos transiciones, botón de pausa, pausado con la pestaña oculta o fuera de pantalla; con movimiento reducido, foto 1 fija y sin botón (ADR-004) |
 | Elevación de tarjetas     | `hover:-translate-y-1` + sombra, 300 ms                                |
 | Zoom de imagen            | `group-hover:scale-105`, 700 ms `ease-out`                             |
@@ -601,6 +601,11 @@ Haz radial que barre el texto (`background-clip: text`) durante 3,6 s en vaivén
 ### 12.4 Movimiento reducido
 
 Todo efecto continuo o de desplazamiento declara su alternativa en `@media (prefers-reduced-motion: reduce)`.
+El hero de Suscripción Floral cambia de foto con un fundido cada 5 s, con el botón de pausa del Inicio (ADR-004). Con
+movimiento reducido muestra solo la primera foto, sin botón y sin descargar las demás.
+Los videos de la Galería no usan `autoplay`: llevan `preload="none"` y póster, se reproducen al acercarse a la pantalla
+y tienen un botón global «Pausar videos» / «Reproducir videos» (patrón del ADR-004, 44 px de alto). Con movimiento
+reducido parten en pausa y solo muestran el póster.
 
 ---
 
@@ -609,17 +614,26 @@ Todo efecto continuo o de desplazamiento declara su alternativa en `@media (pref
 - **Íconos:** SVG en línea con `fill="currentColor"` (o `stroke="currentColor"`), dimensionados con `w-*`/`h-*`.
   Decorativos con `aria-hidden="true"`; los botones solo-ícono llevan `aria-label`. Fuentes: Material Design Icons,
   MDI (Pictogrammers), Lucide Lab y SVG Logos, con su comentario de licencia cuando corresponde.
-- **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/`. Siempre con `width`,
-  `height` y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue; `loading="lazy"` para el resto.
-  Contenedor con `aspect-*` y `object-cover` para CLS = 0.
+- **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/` (540 px de ancho, H.264
+  y póster WebP en `public/images/galeria/posters/`, del mismo tamaño que el video). Siempre con `width`,
+  `height` (los del archivo de `src`) y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue;
+  `loading="lazy"` para el resto. Variantes adaptables con sufijo de ancho (`-400`, `-480`, `-720`, `-800`) generadas
+  con `scripts/optimizar-imagenes.mjs` (calidad 80, sin ampliar) y servidas con `srcset`/`sizes`; la ampliación de la
+  Galería y la modal de Servicios usan siempre el archivo completo. Contenedor con `aspect-*` y `object-cover` para
+  CLS = 0.
+- **Logotipo y favicon:** header con `la-jardinera-{original,blanco}-88.webp` y `-132.webp` (`srcset`, `sizes="44px"`);
+  favicon `favicon.ico` (32 px), `logos/icono-192.png` y `logos/apple-touch-icon.png` (180 px, fondo `#F8F7F3`).
 - **`<picture>`:** se usa **solo** para dirección de arte por orientación (`media="(orientation: portrait)"`), nunca para
   el tema claro/oscuro (§2.8). El `width` y `height` declarados son siempre los reales del archivo.
   **Hero del Inicio (carrusel, ADR-004):** 8 archivos en `public/images/inicio/`, `hero-01` a `hero-04` con sufijo
   `-desktop` (2752×1536, ≈ 16:9, ≤ 300 KB) y `-mobile` (1536×2752, ≈ 9:16, ≤ 200 KB). Excepción (D-09): `hero-02-mobile`
   y `hero-04-mobile` miden 864×1536, porque sus originales solo existen en 2752×1536 y su versión vertical es el recorte
   central nativo, sin agrandar. Solo el `<img>` de `hero-01` lleva `fetchpriority="high"`; las fotos 2 a 4 llevan
-  `loading="lazy"` y parten con `hidden` hasta después del evento `load`. La composición deja el centro (que cubre la
-  tarjeta, §11.7) con luminosidad media o baja y el interés visual en los bordes.
+  `loading="lazy"` y parten con `hidden`: la foto 2 se habilita después del evento `load` y las fotos 3 y 4 cuando entra
+  la anterior (D-05, Épica 10 · Iteración 02); el avance espera a que la foto entrante esté decodificada. La composición deja el centro (que cubre la
+  tarjeta, §11.7) con luminosidad media o baja y el interés visual en los bordes. Variantes móviles adaptables (Épica 10 · It. 05):
+  `hero-01-mobile` y `hero-03-mobile` en 828 px y las cuatro en 540 px (`-mobile-828`, `-mobile-540`), con `srcset`/`sizes`
+  solo en el `<source>` vertical.
 
 ---
 
@@ -658,3 +672,6 @@ Todo efecto continuo o de desplazamiento declara su alternativa en `@media (pref
 - **Épica 09 · Iteración 03:** trampa de foco del panel móvil (§9.2, SM-02) y modal de servicio con columna `min-h-0`,
   botón de cierre de 44 px y desplazamiento reiniciado al abrir (§8.1).
 - **Épica 09 · Iteración 04:** modal de servicio en dos columnas en horizontal bajo 768 px (§8.1).
+- **Épica 10:** fuentes autoalojadas (§1.1), variantes de imágenes, logotipo y favicon (§13), videos de la Galería con
+  carga diferida y botón global de pausa (§12.4, §13) y hero de Suscripción Floral con pausa y movimiento reducido (§12.2, §12.4).
+  Se retira la regla `.accordion-grid`, sin uso (§12.2).
