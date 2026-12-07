@@ -40,7 +40,7 @@ cursiva del titular (DT-35).
 
 1. `git status`, `git log -3 --oneline`; confirmar la fusión de la Épica 10.
 2. `pnpm run build:cf`: código 0, número de archivos en `_site/` y bytes del CSS compilado [medido].
-3. SHA-256 del script del tema (ADR-003) [medido].
+3. SHA-256 del script del tema (ADR-003) [medido]. Referencia de la Épica 11: `65a74ed8017d1a2f7c9d3801bce83298ae616a88aecdd4159233980137958a67` (700 caracteres con LF; el cuerpo no cambia desde `ca37863`). La cifra `5b490c26…` de las Épicas 08 a 10 no se reproduce con 16 variantes de extracción y queda como registro histórico; la comprobación es igualdad antes y después de cada tarea y entre las 6 páginas.
 4. Capturas de referencia de las 6 páginas en 1280×800 y 360×740, ambos temas, para la comparación de la Tarea 5.
 5. Fuentes por página: archivos `.woff2` pedidos y sus bytes, y cuáles llevan `preload`, en la vista previa local [medido].
 
@@ -71,7 +71,7 @@ Entregar en la respuesta, con el formato de `AGENTS.md` §2, y esperar su aplica
    | `display-hero-mobile` | 40 / 48 | 44 / 48, -0.02em |
    | `headline-xl` | 48 / 56, -0.015em | 52 / 56, -0.02em |
    | `headline-xl-mobile` | 32 / 40 | 36 / 40, -0.015em |
-   | `headline-md` | 24 / 32 | 27 / 31, -0.01em |
+   | `headline-md` | 24 / 32 | 25 / 29, -0.01em |
 
 3. **`tailwind.config.js` · `borderRadius`:** `full` vuelve al valor por defecto de Tailwind (`9999px`), con el
    resultado de D-01-I01. Se agrega `2xl` (1 rem) como radio de tarjetas e imágenes (hoy `xl`, 0,5 rem).
@@ -102,7 +102,9 @@ Entregar en la respuesta, con el formato de `AGENTS.md` §2, y esperar su aplica
 ### Tarea 4: Botones y radios [código]
 
 1. Los botones de `DESIGN.md` §11.3 (primario, marca, secundario, contorno, tonal y vidrio) pasan de `rounded-lg` a
-   `rounded-full`, con alto mínimo de 48 px. Mismo texto, colores y foco.
+   `rounded-full`. Alto mínimo de 48 px (`min-h-12`) solo en los que ya miden 44 px o más y no son del hero; los 2 del
+   hero (It. 03), los 8 «Ver más» de Servicios (32 px) y los 3 CTAs de planes (40 px) (It. 05) conservan su altura
+   (D-05-I01). Mismo texto, colores y foco.
 2. Botones de ícono del header y footer: círculo real; mínimo 44 px en móvil (`w-11 h-11`).
 3. Tarjetas e imágenes con `rounded-xl` pasan a `rounded-2xl`, salvo la tarjeta del hero (`rounded-3xl`, que se ajusta
    en la It. 03).
@@ -114,7 +116,9 @@ Entregar en la respuesta, con el formato de `AGENTS.md` §2, y esperar su aplica
    tipografía, radio, peso y superficie [render].
 3. Contraste del cuerpo con peso 400 y de los textos sobre la nueva `surface` en ambos temas [medido]. Bytes de fuente por página antes (Tarea 0) y después, y CSS compilado antes y después [medido].
 4. Ningún titular corta palabras ni desborda en 320 px con la nueva escala [render].
-5. Invariantes de `AGENTS.md` §5 y SHA-256 del script del tema.
+5. Invariantes de `AGENTS.md` §5 y SHA-256 del script del tema (igual al de la Tarea 0).
+6. Render del texto de marca del header (`fx-spotlight`, `headline-md` de 25 px) en 1024, 1100 y 1279 px, claro y
+   oscuro: «Suscripción Floral» en una sola línea y sin solapamiento (DT-02) [render].
 
 ### Tarea 6: Registro
 
@@ -145,7 +149,7 @@ verificación en la It. 02 y la It. 07») y mensaje de commit:
     * **Entonces** hay 0 `font-light` en párrafos de cuerpo y el contraste del cuerpo es ≥ 4,5:1 en ambos temas.
 * **Escenario 3: Formas**
     * **Dado** cualquier botón del sitio,
-    * **Entonces** es una píldora de al menos 48 px de alto (44 px los de ícono en móvil) con foco visible.
+    * **Entonces** es una píldora (círculo los de ícono) con foco visible. Los que ya medían 44 px o más tienen al menos 48 px de alto (44 px los de ícono en móvil), salvo los 2 del hero (It. 03); los 8 «Ver más» de Servicios y los 3 CTAs de planes conservan su altura hasta la It. 05 (D-05-I01).
 * **Escenario 4: Superficies del navegador**
     * **Cuando** se selecciona texto o se enfoca un campo,
     * **Entonces** la selección, el cursor y el foco usan los colores de la marca en ambos temas.

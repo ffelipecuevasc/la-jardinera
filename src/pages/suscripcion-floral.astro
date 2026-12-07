@@ -38,7 +38,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
         <div class="absolute inset-0 z-[1] bg-black/30 pointer-events-none" aria-hidden="true"></div>
 
         <!-- Caja de Texto Central (Glassmorphism) -->
-        <div class="relative z-10 bg-surface/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md rounded-xl p-space-6 lg:p-space-8 shadow-xl max-w-3xl text-center mx-4 border border-outline-variant/30 dark:border-dark-surface-variant flex flex-col items-center gap-4">
+        <div class="relative z-10 bg-surface/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md rounded-2xl p-space-6 lg:p-space-8 shadow-xl max-w-3xl text-center mx-4 border border-outline-variant/30 dark:border-dark-surface-variant flex flex-col items-center gap-4">
             <div class="flex items-center justify-center gap-2">
                 <span class="w-8 h-[1px] bg-primary/40"></span>
                 <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
@@ -146,7 +146,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <div class="w-24 h-[1.5px] bg-primary/40 transition-all duration-500 group-hover:w-32"></div>
                 </div>
                 <a href="https://maps.app.goo.gl/QNm6ycWU6qznkFZR7" target="_blank" rel="noopener noreferrer"
-                   class="relative block w-full rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-outline-variant/30 dark:border-dark-surface-variant group aspect-video bg-surface-container-low">
+                   class="relative block w-full rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-outline-variant/30 dark:border-dark-surface-variant group aspect-video bg-surface-container-low">
                     <img src="/images/suscripcion/mapa.webp"
                          srcset="/images/suscripcion/mapa-400.webp 400w, /images/suscripcion/mapa-800.webp 800w, /images/suscripcion/mapa.webp 1069w"
                          sizes="(min-width: 1024px) 560px, calc(100vw - 40px)"
@@ -187,7 +187,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
                 <!-- TARJETA 1: PLAN ESENCIAL -->
                 <article
-                        class="plan-card group relative flex flex-col bg-surface dark:bg-dark-surface-container-low rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-outline-variant/30 dark:border-dark-surface-variant overflow-hidden">
+                        class="plan-card group relative flex flex-col bg-surface dark:bg-dark-surface-container-low rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-outline-variant/30 dark:border-dark-surface-variant overflow-hidden">
                     <div class="w-full aspect-[4/3] overflow-hidden bg-surface-container-low">
                         <img src="/images/suscripcion/plan-esencial.webp"
                              srcset="/images/suscripcion/plan-esencial-400.webp 400w, /images/suscripcion/plan-esencial-800.webp 800w, /images/suscripcion/plan-esencial.webp 2400w"
@@ -202,7 +202,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Esencial</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-outline-variant/30 dark:border-dark-surface-variant">
-                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-semibold">$15.000</span>
+                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium">$15.000</span>
                             <span class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">/mes</span>
                         </p>
                         <ul class="space-y-space-2 text-on-surface-variant dark:text-dark-on-surface-variant font-body-sm text-body-sm my-space-3 flex-grow">
@@ -235,7 +235,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                             </li>
                         </ul>
                         <a href="/contacto?service=Plan%20Esencial"
-                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors px-space-4 py-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors px-space-4 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             Seleccionar Plan
                         </a>
                     </div>
@@ -243,7 +243,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
                 <!-- TARJETA 2: PLAN PREMIERE (DESTACADA · MÁS POPULAR) -->
                 <article
-                        class="plan-card group relative z-10 flex flex-col bg-surface dark:bg-dark-surface-container-low rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 ring-2 ring-primary overflow-hidden md:-mt-space-3 md:mb-space-3">
+                        class="plan-card group relative z-10 flex flex-col bg-surface dark:bg-dark-surface-container-low rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 ring-2 ring-primary overflow-hidden md:-mt-space-3 md:mb-space-3">
                     <div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container-low">
                         <img src="/images/suscripcion/plan-premiere.webp"
                              srcset="/images/suscripcion/plan-premiere-400.webp 400w, /images/suscripcion/plan-premiere-800.webp 800w, /images/suscripcion/plan-premiere.webp 2400w"
@@ -265,7 +265,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Premiere</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-primary/20">
-                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-semibold">$30.000</span>
+                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium">$30.000</span>
                             <span class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">/mes</span>
                         </p>
                         <ul class="space-y-space-2 text-on-surface dark:text-dark-on-background font-body-sm text-body-sm my-space-3 flex-grow">
@@ -307,7 +307,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                             </li>
                         </ul>
                         <a href="/contacto?service=Plan%20Premiere"
-                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-white dark:text-neutral-950 bg-primary hover:bg-primary/90 transition-colors px-space-4 py-3 rounded-lg shadow-md group/cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-white dark:text-neutral-950 bg-primary hover:bg-primary/90 transition-colors px-space-4 py-3 rounded-full shadow-md group/cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
                             Seleccionar Plan
                             <svg class="w-4 h-4 transition-transform group-hover/cta:translate-x-1" fill="currentColor"
                                  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
@@ -319,7 +319,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
                 <!-- TARJETA 3: PLAN LUXE -->
                 <article
-                        class="plan-card group relative flex flex-col bg-surface dark:bg-dark-surface-container-low rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-outline-variant/30 dark:border-dark-surface-variant overflow-hidden">
+                        class="plan-card group relative flex flex-col bg-surface dark:bg-dark-surface-container-low rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-outline-variant/30 dark:border-dark-surface-variant overflow-hidden">
                     <div class="w-full aspect-[4/3] overflow-hidden bg-surface-container-low">
                         <img src="/images/suscripcion/plan-luxe.webp"
                              srcset="/images/suscripcion/plan-luxe-400.webp 400w, /images/suscripcion/plan-luxe-800.webp 800w, /images/suscripcion/plan-luxe.webp 2400w"
@@ -334,7 +334,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Luxe</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-outline-variant/30 dark:border-dark-surface-variant">
-                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-semibold">$45.000</span>
+                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium">$45.000</span>
                             <span class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">/mes</span>
                         </p>
                         <ul class="space-y-space-2 text-on-surface-variant dark:text-dark-on-surface-variant font-body-sm text-body-sm my-space-3 flex-grow">
@@ -376,7 +376,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                             </li>
                         </ul>
                         <a href="/contacto?service=Plan%20Luxe"
-                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors px-space-4 py-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors px-space-4 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             Seleccionar Plan
                         </a>
                     </div>

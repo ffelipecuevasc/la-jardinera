@@ -25,12 +25,12 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <h1 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface tracking-tight max-w-3xl mb-space-3">
                 Galería de <span class="italic text-primary">Imágenes</span>
             </h1>
-            <p class="font-body-md text-body-md lg:font-body-lg lg:text-body-lg text-on-surface-variant font-light max-w-2xl leading-relaxed">
+            <p class="font-body-md text-body-md lg:font-body-lg lg:text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
                 Una exposición visual de nuestros trabajos más representativos. Cada entrega responde a la arquitectura natural de la flor, su temporalidad en el sur de Chile y el diálogo armónico con el espacio que habita.
             </p>
             <!-- Control global del movimiento de los videos (WCAG 2.2.2, D-03 b de la Épica 10 · It. 04). En el flujo: no desplaza el diseño al iniciar. -->
             <button id="gallery-videos-toggle" type="button"
-                    class="mt-space-4 inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-space-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label-md text-label-md uppercase tracking-widest hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+                    class="mt-space-4 inline-flex items-center justify-center gap-2 min-h-12 min-w-11 px-space-3 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label-md text-label-md uppercase tracking-widest hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
                 <svg class="gallery-videos-icon-pause w-6 h-6" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                      width="24" height="24" viewBox="0 0 24 24">
                     <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
@@ -59,64 +59,64 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         Suscripción Floral
                     </h2>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md font-light leading-relaxed">
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md leading-relaxed">
                     Flores de corte semanal que evolucionan día a día en el hogar. La belleza concebida como un hábito sereno y constante.
                 </p>
             </div>
 
             <!-- Carrusel Expansible -->
             <div class="flex w-full space-x-2 md:space-x-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-smooth">
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf1.webp" aria-label="Ampliar Ramo de flores frescas para Suscripción floral">
-                    <img src="/images/galeria/sf1.webp" alt="Ramo de flores frescas para Suscripción floral" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf1.webp" aria-label="Ampliar Ramo de flores frescas para Suscripción floral">
+                    <img src="/images/galeria/sf1.webp" alt="Ramo de flores frescas para Suscripción floral" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf2.webp" aria-label="Ampliar Arreglo floral de temporada para Suscripción floral">
-                    <img src="/images/galeria/sf2.webp" alt="Arreglo floral de temporada para Suscripción floral" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf2.webp" aria-label="Ampliar Arreglo floral de temporada para Suscripción floral">
+                    <img src="/images/galeria/sf2.webp" alt="Arreglo floral de temporada para Suscripción floral" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sf3.mp4" aria-label="Ampliar Video demostrativo de Suscripción floral">
-                    <video src="/images/galeria/sf3.mp4" poster="/images/galeria/posters/sf3.webp" width="720" height="1280" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sf3.mp4" aria-label="Ampliar Video demostrativo de Suscripción floral">
+                    <video src="/images/galeria/sf3.mp4" poster="/images/galeria/posters/sf3.webp" width="720" height="1280" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf5.webp" aria-label="Ampliar Flores frescas de autor para Suscripción floral">
-                    <img src="/images/galeria/sf5.webp" alt="Flores frescas de autor para Suscripción floral" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf5.webp" aria-label="Ampliar Flores frescas de autor para Suscripción floral">
+                    <img src="/images/galeria/sf5.webp" alt="Flores frescas de autor para Suscripción floral" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sf6.mp4" aria-label="Ampliar Video de preparación de Suscripción floral">
-                    <video src="/images/galeria/sf6.mp4" poster="/images/galeria/posters/sf6.webp" width="360" height="640" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sf6.mp4" aria-label="Ampliar Video de preparación de Suscripción floral">
+                    <video src="/images/galeria/sf6.mp4" poster="/images/galeria/posters/sf6.webp" width="360" height="640" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf7.webp" aria-label="Ampliar Composición floral elegante para Suscripción floral">
-                    <img src="/images/galeria/sf7.webp" srcset="/images/galeria/sf7-800.webp 800w, /images/galeria/sf7.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Composición floral elegante para Suscripción floral" width="1440" height="1621" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/sf7.webp" aria-label="Ampliar Composición floral elegante para Suscripción floral">
+                    <img src="/images/galeria/sf7.webp" srcset="/images/galeria/sf7-800.webp 800w, /images/galeria/sf7.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Composición floral elegante para Suscripción floral" width="1440" height="1621" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sfv.mp4" aria-label="Ampliar Video de entrega de Suscripción floral">
-                    <video src="/images/galeria/sfv.mp4" poster="/images/galeria/posters/sfv.webp" width="960" height="540" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/sfv.mp4" aria-label="Ampliar Video de entrega de Suscripción floral">
+                    <video src="/images/galeria/sfv.mp4" poster="/images/galeria/posters/sfv.webp" width="960" height="540" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
@@ -140,24 +140,24 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         Gift Cards
                     </h2>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md font-light leading-relaxed">
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md leading-relaxed">
                     Experiencias que trascienden el momento de recibirlas: la posibilidad de elegir tiempo, presencia y color.
                 </p>
             </div>
 
             <!-- Carrusel Expansible -->
             <div class="flex w-full space-x-2 md:space-x-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-smooth">
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/gcf1.webp" aria-label="Ampliar Gift Card física y digital para obsequios florales">
-                    <img src="/images/galeria/gcf1.webp" srcset="/images/galeria/gcf1-800.webp 800w, /images/galeria/gcf1.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Gift Card física y digital para obsequios florales" width="1440" height="1440" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/gcf1.webp" aria-label="Ampliar Gift Card física y digital para obsequios florales">
+                    <img src="/images/galeria/gcf1.webp" srcset="/images/galeria/gcf1-800.webp 800w, /images/galeria/gcf1.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Gift Card física y digital para obsequios florales" width="1440" height="1440" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/gcf2.mp4" aria-label="Ampliar Presentación en video de Gift Cards">
-                    <video src="/images/galeria/gcf2.mp4" poster="/images/galeria/posters/gcf2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/gcf2.mp4" aria-label="Ampliar Presentación en video de Gift Cards">
+                    <video src="/images/galeria/gcf2.mp4" poster="/images/galeria/posters/gcf2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
@@ -181,48 +181,48 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         Decoración de Mesas
                     </h2>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md font-light leading-relaxed">
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md leading-relaxed">
                     Composiciones asimétricas, gres cerámico y flores de estación dispuestas para acompañar celebraciones y conversaciones íntimas.
                 </p>
             </div>
 
             <!-- Carrusel Expansible -->
             <div class="flex w-full space-x-2 md:space-x-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-smooth">
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm1.webp" aria-label="Ampliar Centro de mesa floral con arreglos de autor">
-                    <img src="/images/galeria/ddm1.webp" srcset="/images/galeria/ddm1-800.webp 800w, /images/galeria/ddm1.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Centro de mesa floral con arreglos de autor" width="1440" height="1440" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm1.webp" aria-label="Ampliar Centro de mesa floral con arreglos de autor">
+                    <img src="/images/galeria/ddm1.webp" srcset="/images/galeria/ddm1-800.webp 800w, /images/galeria/ddm1.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Centro de mesa floral con arreglos de autor" width="1440" height="1440" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/ddm2.mp4" aria-label="Ampliar Video de montaje para Decoración de Mesas">
-                    <video src="/images/galeria/ddm2.mp4" poster="/images/galeria/posters/ddm2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/ddm2.mp4" aria-label="Ampliar Video de montaje para Decoración de Mesas">
+                    <video src="/images/galeria/ddm2.mp4" poster="/images/galeria/posters/ddm2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm3.webp" aria-label="Ampliar Detalle de ambientación floral para mesa principal">
-                    <img src="/images/galeria/ddm3.webp" srcset="/images/galeria/ddm3-800.webp 800w, /images/galeria/ddm3.webp 1080w" sizes="(min-width: 768px) 600px, 80vw" alt="Detalle de ambientación floral para mesa principal" width="1080" height="1440" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm3.webp" aria-label="Ampliar Detalle de ambientación floral para mesa principal">
+                    <img src="/images/galeria/ddm3.webp" srcset="/images/galeria/ddm3-800.webp 800w, /images/galeria/ddm3.webp 1080w" sizes="(min-width: 768px) 600px, 80vw" alt="Detalle de ambientación floral para mesa principal" width="1080" height="1440" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm4.webp" aria-label="Ampliar Composición floral para mesa de comedor">
-                    <img src="/images/galeria/ddm4.webp" srcset="/images/galeria/ddm4-800.webp 800w, /images/galeria/ddm4.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Composición floral para mesa de comedor" width="1440" height="1919" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm4.webp" aria-label="Ampliar Composición floral para mesa de comedor">
+                    <img src="/images/galeria/ddm4.webp" srcset="/images/galeria/ddm4-800.webp 800w, /images/galeria/ddm4.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Composición floral para mesa de comedor" width="1440" height="1919" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm5.webp" aria-label="Ampliar Decoración floral integral para eventos">
-                    <img src="/images/galeria/ddm5.webp" srcset="/images/galeria/ddm5-800.webp 800w, /images/galeria/ddm5.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Decoración floral integral para eventos" width="1440" height="1920" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/ddm5.webp" aria-label="Ampliar Decoración floral integral para eventos">
+                    <img src="/images/galeria/ddm5.webp" srcset="/images/galeria/ddm5-800.webp 800w, /images/galeria/ddm5.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Decoración floral integral para eventos" width="1440" height="1920" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
@@ -246,64 +246,64 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         Ramos de Novia
                     </h2>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md font-light leading-relaxed">
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md leading-relaxed">
                     Diseños botánicos que se alejan del ramo industrial para celebrar texturas vivas, cintas nobles y el gesto silvestre del sur.
                 </p>
             </div>
 
             <!-- Carrusel Expansible -->
             <div class="flex w-full space-x-2 md:space-x-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-smooth">
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn1.webp" aria-label="Ampliar Ramo de novia en tonos pastel con follaje fino">
-                    <img src="/images/galeria/rdn1.webp" alt="Ramo de novia en tonos pastel con follaje fino" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn1.webp" aria-label="Ampliar Ramo de novia en tonos pastel con follaje fino">
+                    <img src="/images/galeria/rdn1.webp" alt="Ramo de novia en tonos pastel con follaje fino" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn2.webp" aria-label="Ampliar Ramo de novia romántico de estilo silvestre">
-                    <img src="/images/galeria/rdn2.webp" alt="Ramo de novia romántico de estilo silvestre" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn2.webp" aria-label="Ampliar Ramo de novia romántico de estilo silvestre">
+                    <img src="/images/galeria/rdn2.webp" alt="Ramo de novia romántico de estilo silvestre" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn3.webp" aria-label="Ampliar Bouquet floral de novia con rosas seleccionadas">
-                    <img src="/images/galeria/rdn3.webp" alt="Bouquet floral de novia con rosas seleccionadas" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn3.webp" aria-label="Ampliar Bouquet floral de novia con rosas seleccionadas">
+                    <img src="/images/galeria/rdn3.webp" alt="Bouquet floral de novia con rosas seleccionadas" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn4.webp" aria-label="Ampliar Ramo de novia contemporáneo de diseño exclusivo">
-                    <img src="/images/galeria/rdn4.webp" alt="Ramo de novia contemporáneo de diseño exclusivo" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn4.webp" aria-label="Ampliar Ramo de novia contemporáneo de diseño exclusivo">
+                    <img src="/images/galeria/rdn4.webp" alt="Ramo de novia contemporáneo de diseño exclusivo" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn5.webp" aria-label="Ampliar Ramo de novia con peonías y flores delicadas">
-                    <img src="/images/galeria/rdn5.webp" alt="Ramo de novia con peonías y flores delicadas" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn5.webp" aria-label="Ampliar Ramo de novia con peonías y flores delicadas">
+                    <img src="/images/galeria/rdn5.webp" alt="Ramo de novia con peonías y flores delicadas" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn6.webp" aria-label="Ampliar Detalle floral artesanal en ramo de matrimonio">
-                    <img src="/images/galeria/rdn6.webp" alt="Detalle floral artesanal en ramo de matrimonio" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/rdn6.webp" aria-label="Ampliar Detalle floral artesanal en ramo de matrimonio">
+                    <img src="/images/galeria/rdn6.webp" alt="Detalle floral artesanal en ramo de matrimonio" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/rdn7.mp4" aria-label="Ampliar Video de novia con ramo de flores de autor">
-                    <video src="/images/galeria/rdn7.mp4" poster="/images/galeria/posters/rdn7.webp" width="540" height="962" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="video" data-src="/images/galeria/rdn7.mp4" aria-label="Ampliar Video de novia con ramo de flores de autor">
+                    <video src="/images/galeria/rdn7.mp4" poster="/images/galeria/posters/rdn7.webp" width="540" height="962" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
@@ -327,56 +327,56 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         Floristería
                     </h2>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md font-light leading-relaxed">
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md leading-relaxed">
                     Piezas sueltas, floreros escultóricos y ramos dedicados. El lenguaje silvestre del taller en su expresión más pura.
                 </p>
             </div>
 
             <!-- Carrusel Expansible -->
             <div class="flex w-full space-x-2 md:space-x-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-smooth">
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra1.webp" aria-label="Ampliar Arreglo floral silvestre en florero de cerámica">
-                    <img src="/images/galeria/flra1.webp" alt="Arreglo floral silvestre en florero de cerámica" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra1.webp" aria-label="Ampliar Arreglo floral silvestre en florero de cerámica">
+                    <img src="/images/galeria/flra1.webp" alt="Arreglo floral silvestre en florero de cerámica" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra2.webp" aria-label="Ampliar Ramo de flores variadas para regalo">
-                    <img src="/images/galeria/flra2.webp" alt="Ramo de flores variadas para regalo" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra2.webp" aria-label="Ampliar Ramo de flores variadas para regalo">
+                    <img src="/images/galeria/flra2.webp" alt="Ramo de flores variadas para regalo" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra3.webp" aria-label="Ampliar Composición de flores de temporada y verdes nobles">
-                    <img src="/images/galeria/flra3.webp" alt="Composición de flores de temporada y verdes nobles" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra3.webp" aria-label="Ampliar Composición de flores de temporada y verdes nobles">
+                    <img src="/images/galeria/flra3.webp" alt="Composición de flores de temporada y verdes nobles" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra4.webp" aria-label="Ampliar Flores frescas de corte diario en taller">
-                    <img src="/images/galeria/flra4.webp" alt="Flores frescas de corte diario en taller" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra4.webp" aria-label="Ampliar Flores frescas de corte diario en taller">
+                    <img src="/images/galeria/flra4.webp" alt="Flores frescas de corte diario en taller" width="720" height="1278" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra5.webp" aria-label="Ampliar Diseño floral artesanal en tonos vivos">
-                    <img src="/images/galeria/flra5.webp" alt="Diseño floral artesanal en tonos vivos" width="768" height="1363" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra5.webp" aria-label="Ampliar Diseño floral artesanal en tonos vivos">
+                    <img src="/images/galeria/flra5.webp" alt="Diseño floral artesanal en tonos vivos" width="768" height="1363" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra6.webp" aria-label="Ampliar Ramo escultural con flores de autor">
-                    <img src="/images/galeria/flra6.webp" alt="Ramo escultural con flores de autor" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[320px] md:h-[420px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-sm" data-type="image" data-src="/images/galeria/flra6.webp" aria-label="Ampliar Ramo escultural con flores de autor">
+                    <img src="/images/galeria/flra6.webp" alt="Ramo escultural con flores de autor" width="720" height="1280" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
@@ -403,64 +403,64 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         Novias MaGu
                     </h2>
                 </div>
-                <p class="font-body-sm text-body-sm text-dark-neutral-100 max-w-md font-light leading-relaxed">
+                <p class="font-body-sm text-body-sm text-dark-neutral-100 max-w-md leading-relaxed">
                     Navegación floral exclusiva por el río Calle-Calle. Una propuesta visual irrepetible para celebrar matrimonios en el corazón de Valdivia.
                 </p>
             </div>
 
             <!-- Carrusel Expansible con Sombras de Alto Contraste -->
             <div class="flex w-full space-x-2 md:space-x-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-smooth">
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="image" data-src="/images/galeria/nmg1.webp" aria-label="Ampliar Colección Novias MaGu: arreglo floral nupcial">
-                    <img src="/images/galeria/nmg1.webp" srcset="/images/galeria/nmg1-800.webp 800w, /images/galeria/nmg1.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Colección Novias MaGu: arreglo floral nupcial" width="1440" height="1800" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="image" data-src="/images/galeria/nmg1.webp" aria-label="Ampliar Colección Novias MaGu: arreglo floral nupcial">
+                    <img src="/images/galeria/nmg1.webp" srcset="/images/galeria/nmg1-800.webp 800w, /images/galeria/nmg1.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Colección Novias MaGu: arreglo floral nupcial" width="1440" height="1800" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg2.mp4" aria-label="Ampliar Video editorial de novia con arreglo MaGu">
-                    <video src="/images/galeria/nmg2.mp4" poster="/images/galeria/posters/nmg2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg2.mp4" aria-label="Ampliar Video editorial de novia con arreglo MaGu">
+                    <video src="/images/galeria/nmg2.mp4" poster="/images/galeria/posters/nmg2.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg3.mp4" aria-label="Ampliar Video de sesión fotográfica Novias MaGu">
-                    <video src="/images/galeria/nmg3.mp4" poster="/images/galeria/posters/nmg3.webp" width="720" height="1280" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg3.mp4" aria-label="Ampliar Video de sesión fotográfica Novias MaGu">
+                    <video src="/images/galeria/nmg3.mp4" poster="/images/galeria/posters/nmg3.webp" width="720" height="1280" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg4.mp4" aria-label="Ampliar Video de estilismo floral para Novias MaGu">
-                    <video src="/images/galeria/nmg4.mp4" poster="/images/galeria/posters/nmg4.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg4.mp4" aria-label="Ampliar Video de estilismo floral para Novias MaGu">
+                    <video src="/images/galeria/nmg4.mp4" poster="/images/galeria/posters/nmg4.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg5.mp4" aria-label="Ampliar Video detalle de ramo de novia MaGu">
-                    <video src="/images/galeria/nmg5.mp4" poster="/images/galeria/posters/nmg5.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out"></video>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="video" data-src="/images/galeria/nmg5.mp4" aria-label="Ampliar Video detalle de ramo de novia MaGu">
+                    <video src="/images/galeria/nmg5.mp4" poster="/images/galeria/posters/nmg5.webp" width="540" height="960" preload="none" loop muted playsinline class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out"></video>
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="image" data-src="/images/galeria/nmg6.webp" aria-label="Ampliar Ramo de autor para novia en tonos cálidos">
-                    <img src="/images/galeria/nmg6.webp" srcset="/images/galeria/nmg6-800.webp 800w, /images/galeria/nmg6.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Ramo de autor para novia en tonos cálidos" width="1440" height="1715" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="image" data-src="/images/galeria/nmg6.webp" aria-label="Ampliar Ramo de autor para novia en tonos cálidos">
+                    <img src="/images/galeria/nmg6.webp" srcset="/images/galeria/nmg6-800.webp 800w, /images/galeria/nmg6.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Ramo de autor para novia en tonos cálidos" width="1440" height="1715" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>
                     </div>
                 </button>
-                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-xl overflow-hidden shadow-2xl border border-white/10" data-type="image" data-src="/images/galeria/nmg7.webp" aria-label="Ampliar Retrato de novia con ramo de flores naturales">
-                    <img src="/images/galeria/nmg7.webp" srcset="/images/galeria/nmg7-800.webp 800w, /images/galeria/nmg7.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Retrato de novia con ramo de flores naturales" width="1440" height="1440" loading="lazy" class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out" />
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none" aria-hidden="true">
+                <button type="button" class="gallery-carousel-card group relative h-[340px] md:h-[440px] flex-1 hover:grow-[10] focus-visible:grow-[10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all duration-700 ease-in-out cursor-pointer flex-shrink-0 w-[80vw] md:w-auto snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10" data-type="image" data-src="/images/galeria/nmg7.webp" aria-label="Ampliar Retrato de novia con ramo de flores naturales">
+                    <img src="/images/galeria/nmg7.webp" srcset="/images/galeria/nmg7-800.webp 800w, /images/galeria/nmg7.webp 1440w" sizes="(min-width: 768px) 600px, 80vw" alt="Retrato de novia con ramo de flores naturales" width="1440" height="1440" loading="lazy" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out" />
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" aria-hidden="true">
                         <svg class="w-12 h-12 text-white" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
                         </svg>

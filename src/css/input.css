@@ -4,11 +4,11 @@
 
 /* Fuentes autoalojadas (Épica 10 · It. 03). Archivos variables de Google Fonts (Montserrat v31, Noto Serif v33,
    licencia OFL en /fonts/). Rangos de peso y unicode-range idénticos al CSS de Google: la cursiva de Montserrat
-   parte en 400, así que el 300 cursiva sigue resolviéndose con la cara de 400, como antes. */
+   parte en 400. Épica 11 · It. 01: Montserrat sin peso 300 (el cuerpo ya no lo usa) y Noto Serif Display v29 con su respaldo métrico (DT-35). */
 @font-face {
     font-family: 'Montserrat';
     font-style: normal;
-    font-weight: 300 700;
+    font-weight: 400 700;
     font-display: swap;
     src: url('/fonts/montserrat-v31-latin-ext.woff2') format('woff2');
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -17,7 +17,7 @@
 @font-face {
     font-family: 'Montserrat';
     font-style: normal;
-    font-weight: 300 700;
+    font-weight: 400 700;
     font-display: swap;
     src: url('/fonts/montserrat-v31-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -61,6 +61,66 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Noto Serif Display v29 (Épica 11 · It. 01; licencia OFL en /fonts/). La normal declara 400 a 500 igual que el CSS de
+   Google (el archivo trae el eje wght de 100 a 900); la cursiva es estática en 400. Sin 600: font-semibold sintetizaría
+   el trazo (DESIGN.md §1.1). */
+@font-face {
+    font-family: 'Noto Serif Display';
+    font-style: normal;
+    font-weight: 400 500;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url('/fonts/noto-serif-display-v29-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Noto Serif Display';
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url('/fonts/noto-serif-display-italic-v29-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Respaldo métrico de Noto Serif Display (DT-35, Épica 11 · It. 01). Mientras llega Display, el titular se pinta con un
+   Times local reescalado al ancho de Display (size-adjust) y con sus mismas métricas verticales (los overrides se dividen
+   por size-adjust). Así el titular conserva sus saltos de línea y no se desplaza al cambiar de cara. Va entre Display y
+   serif en las familias font-display-* y font-headline-* de titulares grandes (tailwind.config.js). */
+@font-face {
+    font-family: 'Noto Serif Display Fallback';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos'), local('Times');
+    size-adjust: 118%;
+    ascent-override: 90.6%;
+    descent-override: 24.8%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Noto Serif Display Fallback';
+    font-style: normal;
+    font-weight: 500;
+    src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos'), local('Times');
+    size-adjust: 121.5%;
+    ascent-override: 88%;
+    descent-override: 24.1%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Noto Serif Display Fallback';
+    font-style: italic;
+    font-weight: 400;
+    src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Tinos Italic'), local('Times Italic');
+    size-adjust: 111.9%;
+    ascent-override: 95.5%;
+    descent-override: 26.2%;
+    line-gap-override: 0%;
+}
+
 @layer base {
     :root {
         /* Easing de transición exponencial */
@@ -74,7 +134,7 @@
 
         /* Superficies */
         --color-background: 248 247 243; /* #F8F7F3 */
-        --color-surface: 248 250 244; /* #f8faf4 */
+        --color-surface: 252 251 248; /* #FCFBF8 */
         --color-surface-container-low: 241 238 232; /* #F1EEE8 */
         --color-surface-container: 237 239 233; /* #edefe9 */
         --color-surface-container-high: 231 233 227; /* #e7e9e3 */
@@ -94,7 +154,7 @@
         /* Superficies — rampa de elevación: background < surface <
            surface-container-low < surface-container < surface-container-high */
         --color-background: 31 36 33; /* #1F2421 */
-        --color-surface: 33 38 35; /* #212623 */
+        --color-surface: 37 43 39; /* #252B27 */
         --color-surface-container-low: 43 48 45; /* #2B302D */
         --color-surface-container: 51 58 54; /* #333A36 */
         --color-surface-container-high: 61 69 64; /* #3D4540 */
@@ -116,6 +176,32 @@
 
     body {
         overscroll-behavior: none;
+    }
+
+    /* Ajuste de texto (DESIGN.md §1.3): titulares equilibrados y párrafos sin viudas. */
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    /* Superficies del navegador tematizadas (DESIGN.md §12.5): cursor, controles nativos, barra del documento y selección. */
+    html {
+        caret-color: rgb(var(--color-primary));
+        accent-color: rgb(var(--color-primary));
+        scrollbar-color: rgb(var(--color-primary) / 0.35) transparent;
+    }
+
+    ::selection {
+        background-color: color-mix(in srgb, theme('colors.secondary-container') 70%, transparent);
+        color: rgb(var(--color-on-surface));
+    }
+
+    .dark ::selection {
+        background-color: color-mix(in srgb, theme('colors.secondary') 85%, transparent);
+        color: theme('colors.neutral-50');
     }
 
     main > :first-child {

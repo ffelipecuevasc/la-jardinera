@@ -68,7 +68,7 @@ una sola vez, en el componente, para las 3 páginas que lo usan.
 ### Tarea 3: Servicios [código]
 
 Encabezado con `EncabezadoSeccion` (nivel `h1`); tarjetas del catálogo con imagen `rounded-2xl`, título Display, botón
-«Ver más» en píldora de contorno y fondos de tarjeta en `surface` (se evalúan las variantes `primary/10` y
+«Ver más» en píldora de contorno de 48 px de alto (hoy 32 px, D-05-I01 de la It. 01) y fondos de tarjeta en `surface` (se evalúan las variantes `primary/10` y
 `secondary/10` de `DESIGN.md` §11.2 contra el nuevo sistema y se documenta la decisión). Modal: `.modal-prose` con los
 subtítulos en Display y la `Ramita` en vez del rombo dibujado con CSS (si aporta; si no, se conserva el rombo actual).
 
@@ -84,7 +84,7 @@ antes de `load` y sin descargarse con movimiento reducido.
 2. **DT-49:** anillo de foco del botón de pausa según D-03-I05, ≥ 3:1 contra el botón y contra las 4 fotos (y sus
    variantes móviles) en ambos temas [medido]. Contraste del texto del botón ≥ 4,5:1 sobre las mismas fotos.
 3. «Condiciones del servicio» y «Zonas de envío» con íconos de trazo. Tarjetas de planes: precios en Display con
-   `tabular-nums`, plan destacado con anillo `primary` y la insignia «Más popular», botones en píldora.
+   `tabular-nums`, plan destacado con anillo `primary` y la insignia «Más popular», botones en píldora y CTAs de planes de 48 px de alto (hoy 40 px, D-05-I01 de la It. 01).
 
 ### Tarea 5: Galería [código]
 

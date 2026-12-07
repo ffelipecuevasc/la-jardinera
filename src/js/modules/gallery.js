@@ -99,7 +99,7 @@ function initLightboxController(lightbox, cards) {
             video.autoplay = true;
             video.controls = true;
             video.playsInline = true;
-            video.className = 'max-h-[90vh] max-w-[90vw] object-contain rounded-xl shadow-2xl transition-all duration-300';
+            video.className = 'max-h-[90vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl transition-all duration-300';
             lightboxContent.appendChild(video);
             video.play().catch(() => {});
         } else {
@@ -107,7 +107,7 @@ function initLightboxController(lightbox, cards) {
             img.src = src;
             img.alt = altText;
             img.loading = 'eager';
-            img.className = 'max-h-[90vh] max-w-[90vw] object-contain rounded-xl shadow-2xl transition-all duration-300';
+            img.className = 'max-h-[90vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl transition-all duration-300';
             lightboxContent.appendChild(img);
         }
     }

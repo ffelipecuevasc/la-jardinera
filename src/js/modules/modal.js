@@ -199,7 +199,7 @@ function initServiceModal() {
             if (hasGallery) {
                 service.gallery.forEach((imgSrc, index) => {
                     const frame = document.createElement('div');
-                    frame.className = 'group/thumb relative aspect-[4/5] overflow-hidden rounded-xl bg-surface-container border border-outline-variant/20';
+                    frame.className = 'group/thumb relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container border border-outline-variant/20';
 
                     const img = document.createElement('img');
                     img.src = imgSrc;

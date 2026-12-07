@@ -151,7 +151,7 @@ module.exports = {
                 "dark-on-surface-variant": "#BFC5BE",
             },
             borderRadius: {
-                "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"
+                "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem"
             },
             spacing: {
                 "space-1": "0.5rem",
@@ -171,39 +171,39 @@ module.exports = {
             },
             fontFamily: {
                 "label-md": ["Montserrat", "sans-serif"],
-                "headline-lg": ["Noto Serif", "serif"],
-                "display-hero-mobile": ["Noto Serif", "serif"],
+                "headline-lg": ["Noto Serif Display", "Noto Serif Display Fallback", "serif"],
+                "display-hero-mobile": ["Noto Serif Display", "Noto Serif Display Fallback", "serif"],
                 "body-xs": ["Montserrat", "sans-serif"],
                 "body-sm": ["Montserrat", "sans-serif"],
                 "label-lg": ["Montserrat", "sans-serif"],
                 "headline-sm": ["Noto Serif", "serif"],
-                "display-hero": ["Noto Serif", "serif"],
-                "headline-md": ["Noto Serif", "serif"],
+                "display-hero": ["Noto Serif Display", "Noto Serif Display Fallback", "serif"],
+                "headline-md": ["Noto Serif Display", "Noto Serif Display Fallback", "serif"],
                 "body-md": ["Montserrat", "sans-serif"],
                 "label-sm": ["Montserrat", "sans-serif"],
-                "headline-xl-mobile": ["Noto Serif", "serif"],
+                "headline-xl-mobile": ["Noto Serif Display", "Noto Serif Display Fallback", "serif"],
                 "body-lg": ["Montserrat", "sans-serif"],
-                "headline-xl": ["Noto Serif", "serif"]
+                "headline-xl": ["Noto Serif Display", "Noto Serif Display Fallback", "serif"]
             },
             fontSize: {
                 "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
                 "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
-                "display-hero-mobile": ["40px", {
+                "display-hero-mobile": ["44px", {
                     "lineHeight": "48px",
-                    "letterSpacing": "-0.01em",
+                    "letterSpacing": "-0.02em",
                     "fontWeight": "400"
                 }],
                 "body-xs": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
                 "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
                 "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.06em", "fontWeight": "600"}],
                 "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
-                "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
-                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                "display-hero": ["70px", {"lineHeight": "72px", "letterSpacing": "-0.025em", "fontWeight": "500"}],
+                "headline-md": ["25px", {"lineHeight": "29px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
                 "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
                 "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                "headline-xl-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
                 "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.015em", "fontWeight": "400"}]
+                "headline-xl": ["52px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
             }
         }
     },

@@ -76,6 +76,10 @@ Repetir el protocolo de `DESIGN.md` §2.10: 4 fotos × 7 viewports × 2 temas, l
 fondo. Incluir los botones de contorno, el control del carrusel y el anillo de foco del botón de pausa (DT-49). Si algo falla, aplicar la regla de §11.7 (subir a
 `/65`); nunca scrims.
 
+**No se puede omitir ni reducir:** la It. 01 cambió la familia, el peso y la escala del titular y el peso del párrafo del
+hero sin repetir las 416 mediciones (bitácora de la It. 01); esta tarea es la primera medición de contraste del hero
+desde esos cambios. Aquí también los 2 botones del hero pasan a 48 px de alto (`min-h-12`), que la It. 01 dejó pendiente.
+
 ### Tarea 6: Verificación y registro
 
 1. Build; ADR-004 intacto (7 s, 1000 ms, pausa, pestaña oculta, fuera de pantalla, movimiento reducido) [render].

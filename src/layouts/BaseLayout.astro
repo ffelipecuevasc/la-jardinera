@@ -44,9 +44,12 @@ if (indexable && !entrada) {
     <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png" sizes="180x180"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <link as="font" crossorigin="" href="/fonts/montserrat-v31-latin.woff2" rel="preload" type="font/woff2"/>
-    <link as="font" crossorigin="" href="/fonts/noto-serif-v33-latin.woff2" rel="preload" type="font/woff2"/>
+    <link as="font" crossorigin="" href="/fonts/noto-serif-display-v29-latin.woff2" rel="preload" type="font/woff2"/>
     {paginaActiva === 'inicio' && (
         <link as="font" crossorigin="" href="/fonts/montserrat-italic-v31-latin.woff2" rel="preload" type="font/woff2"/>
+    )}
+    {paginaActiva === 'inicio' && (
+        <link as="font" crossorigin="" href="/fonts/noto-serif-display-italic-v29-latin.woff2" rel="preload" type="font/woff2"/>
     )}
 </head>
 <body class={bodyClass}>

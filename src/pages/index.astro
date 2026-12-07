@@ -65,18 +65,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <!-- Tarjeta de vidrio -->
                 <div class="hero-glass flex flex-col items-center text-center gap-space-3 p-space-4 md:p-space-8 rounded-3xl border border-white/20 bg-dark-background/60 backdrop-blur-xl backdrop-saturate-150 shadow-2xl">
                     <!-- Headline -->
-                    <h1 class="font-display-hero text-headline-xl-mobile md:text-headline-xl md:leading-none lg:text-display-hero text-neutral-50 font-semibold md:font-semibold lg:font-semibold max-w-4xl tracking-tight">
+                    <h1 class="font-display-hero text-headline-xl-mobile md:text-headline-xl md:leading-none lg:text-display-hero text-neutral-50 font-medium md:font-medium lg:font-medium max-w-4xl tracking-tight">
                         <span class="fx-starlight">Florería <span class="fx-starlight fx-starlight--accent italic font-normal">La Jardinera</span></span>
                     </h1>
                     <!-- Editorial Paragraph -->
-                    <p class="font-body-md text-body-md md:font-body-lg md:text-body-lg md:leading-relaxed text-neutral-50 max-w-2xl font-light md:font-light">
+                    <p class="font-body-md text-body-md md:font-body-lg md:text-body-lg md:leading-relaxed text-neutral-50 max-w-2xl">
                         <em>Amamos las flores, trabajar y convivir con ellas. Es increíble el efecto que generan cuando las
                             ves,
                             cuando las arreglas, cuando las recibes, cuando las regalas, cuando las dedicas.</em>
                     </p>
                     <!-- CTAs -->
                     <div class="flex flex-wrap items-center justify-center gap-space-3">
-                        <a class="inline-flex items-center justify-center px-space-4 py-3 rounded-lg bg-primary-brand text-neutral-50 font-label-lg text-label-lg uppercase tracking-wider hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed focus-visible:ring-offset-2 focus-visible:ring-offset-dark-background transition-all shadow-md"
+                        <a class="inline-flex items-center justify-center px-space-4 py-3 rounded-full bg-primary-brand text-neutral-50 font-label-lg text-label-lg uppercase tracking-wider hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed focus-visible:ring-offset-2 focus-visible:ring-offset-dark-background transition-all shadow-md"
                            href="#servicios">
                             <span>Explorar Servicios</span>
                             <svg class="text-[18px] ml-2" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24"
@@ -84,7 +84,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 <path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"/>
                             </svg>
                         </a>
-                        <a class="inline-flex items-center justify-center px-space-4 py-3 rounded-lg bg-dark-background/30 text-neutral-50 font-label-lg text-label-lg uppercase tracking-wider hover:bg-dark-background/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all"
+                        <a class="inline-flex items-center justify-center px-space-4 py-3 rounded-full bg-dark-background/30 text-neutral-50 font-label-lg text-label-lg uppercase tracking-wider hover:bg-dark-background/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-all"
                            href="#suscripcion">
                             <span>Suscripción Floral</span>
                         </a>
@@ -187,7 +187,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <!-- Services Grid (4 Cards) -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-4">
                     <!-- Card 1: Novias -->
-                    <a href="/servicios" class="group flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <a href="/servicios" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Ramos de Novia"
@@ -224,7 +224,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </a>
                     <!-- Card 2: Eventos -->
-                    <a href="/servicios" class="group flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <a href="/servicios" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Decoración de Eventos"
@@ -261,7 +261,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </a>
                     <!-- Card 3: Suscripciones -->
-                    <a href="/suscripcion-floral" class="group flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <a href="/suscripcion-floral" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Suscripción Residencial"
@@ -298,7 +298,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </a>
                     <!-- Card 4: Lancha -->
-                    <a href="/servicios" class="group flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <a href="/servicios" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Novias MaGu"
@@ -343,7 +343,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-center">
                     <!-- Left: Imagery storytelling (7 cols) -->
                     <div class="lg:col-span-6 relative">
-                        <div class="relative z-10 w-full aspect-[4/5] rounded-xl overflow-hidden shadow-xl bg-surface-container">
+                        <div class="relative z-10 w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-surface-container">
                             <img class="w-full h-full object-cover"
                                  alt="Manos cerrando un sobre de papel kraft con el sello de La Jardinera, junto a flores blancas."
                                  src="/images/suscripcion-taller.webp"
@@ -375,22 +375,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface tracking-tight mb-space-3">
                             <span class="italic text-primary">Flores frescas</span> a tu puerta.
                         </h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant font-light leading-relaxed mb-space-4">
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
                             Nuestras flores acompañan los pequeños momentos de cada día: el primer café de la mañana,
                             una conversación alrededor de la mesa, la luz de la tarde entrando por una ventana o las
                             horas de trabajo. Las flores transforman la manera en que vivimos.
                         </p>
-                        <p class="font-body-md text-body-md text-on-surface-variant font-light leading-relaxed mb-space-4">
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
                             Después ocurre algo maravilloso, los días pasan y el ramo va cambiando y la composición te
                             mostrará una belleza distinta cada día.
                         </p>
-                        <p class="font-body-md text-body-md text-on-surface-variant font-light leading-relaxed mb-space-4">
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
                             Con el tiempo, casi todas nuestras suscriptoras terminan diciéndonos lo mismo: ya no pueden
                             imaginar su día a día sin flores, les cambia la forma de mirar, les aporta calma, inspiración
                             y una belleza serena que las acompaña. Es un pequeño lujo cotidiano que acaba convirtiéndose
                             en una necesidad.
                         </p>
-                        <p class="font-body-md text-body-md text-on-surface-variant font-light leading-relaxed mb-space-4">
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
                             <strong>Quien empieza a vivir con flores, difícilmente quiere volver a vivir sin
                                 ellas.</strong>
                         </p>
@@ -413,7 +413,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                         <!-- CTA Button -->
                         <a href="/suscripcion-floral"
-                           class="w-full sm:w-auto inline-flex items-center justify-center px-space-6 py-3.5 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg uppercase tracking-wider hover:opacity-90 transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                           class="w-full sm:w-auto inline-flex items-center justify-center px-space-6 py-3.5 rounded-full min-h-12 bg-secondary text-on-secondary font-label-lg text-label-lg uppercase tracking-wider hover:opacity-90 transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             <span>Explorar las suscripciones</span>
                         </a>
                     </div>
@@ -439,7 +439,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <!-- Asymmetric Editorial Mosaic (4 items) -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-space-4">
                     <!-- Category A: Ramos de Novia (7 cols) -->
-                    <div class="md:col-span-7 group relative aspect-[16/11] rounded-xl overflow-hidden bg-surface-container shadow-sm">
+                    <div class="md:col-span-7 group relative aspect-[16/11] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Primer plano de flores de temporada: ranúnculos, tulipanes loro blancos y ramas de olivo con luz de mañana."
                              src="/images/galeria-1.webp"
@@ -464,7 +464,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </div>
                     <!-- Category B: Decoraciones de Mesa (5 cols) -->
-                    <div class="md:col-span-5 group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm">
+                    <div class="md:col-span-5 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Centro de mesa escultórico en florero de gres, con ramas asimétricas sobre un mantel de lino beige."
                              src="/images/galeria-2.webp"
@@ -489,7 +489,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </div>
                     <!-- Category C: Suscripción Floral (5 cols) -->
-                    <div class="md:col-span-5 group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm">
+                    <div class="md:col-span-5 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Ramo de novia silvestre con cintas, rosas de jardín, arvejillas y helechos, a la luz del día en el campo."
                              src="/images/galeria-3.webp"
@@ -516,7 +516,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </div>
                     <!-- Category D: Floristería (7 cols) -->
-                    <div class="md:col-span-7 group relative aspect-[16/11] rounded-xl overflow-hidden bg-surface-container shadow-sm">
+                    <div class="md:col-span-7 group relative aspect-[16/11] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Instalación floral suspendida del techo, con follaje seco y fresco, hortensias, paniculata y eucalipto."
                              src="/images/galeria-4.webp"
@@ -544,7 +544,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
                 <!-- Gallery Action Footnote -->
                 <div class="mt-space-6 flex justify-center">
-                    <a class="inline-flex items-center gap-space-2 px-space-5 py-3 rounded-lg bg-surface text-on-surface hover:bg-surface-container shadow-sm font-label-lg text-label-lg uppercase tracking-wider transition-all"
+                    <a class="inline-flex items-center gap-space-2 px-space-5 py-3 rounded-full min-h-12 bg-surface text-on-surface hover:bg-surface-container shadow-sm font-label-lg text-label-lg uppercase tracking-wider transition-all"
                        href="https://www.instagram.com/lajardinera.floreria/" target="_blank" rel="noopener noreferrer">
                         <span>Ver Colección Completa en Instagram</span>
                         <!-- SVG de Instagram Optimizado con currentColor -->
@@ -643,7 +643,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop">
 
                 <!-- CONTENEDOR PRINCIPAL: isolate + Gradient + Relative + Overflow Hidden -->
-                <div class="relative isolate overflow-hidden bg-gradient-to-br from-primary to-primary-container dark:to-primary-fixed text-on-primary rounded-xl p-space-6 lg:p-space-8 flex flex-col md:flex-row items-center justify-between gap-space-6 shadow-xl">
+                <div class="relative isolate overflow-hidden bg-gradient-to-br from-primary to-primary-container dark:to-primary-fixed text-on-primary rounded-2xl p-space-6 lg:p-space-8 flex flex-col md:flex-row items-center justify-between gap-space-6 shadow-xl">
 
                     <!-- CAPA DE TEXTURA SVG (Ruido Fractal Codificado en Base64 para 100% de compatibilidad) -->
                     <div class="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none bg-noise">
@@ -657,7 +657,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-neutral-50 dark:text-on-primary-fixed leading-tight mb-2">
                             ¿Planeando un evento especial?
                         </h2>
-                        <p class="font-body-md text-body-md text-neutral-100 dark:text-on-primary-fixed-variant font-light leading-relaxed">
+                        <p class="font-body-md text-body-md text-neutral-100 dark:text-on-primary-fixed-variant leading-relaxed">
                             Visítanos en Valdivia para asesorarte en tu evento, o solicita una reunión por
                             videoconferencia para que conversemos.
                         </p>
@@ -666,14 +666,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <!-- BLOQUE DE BOTONES (z-10 para quedar sobre la textura) -->
                     <div class="flex flex-col sm:flex-row gap-space-2 w-full md:w-auto relative z-10">
                         <a href="/contacto"
-                           class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-lg bg-surface dark:bg-surface-container-lowest text-on-surface dark:text-on-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed font-label-lg text-label-lg uppercase tracking-wider transition-all shadow-md">
+                           class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-full min-h-12 bg-surface dark:bg-surface-container-lowest text-on-surface dark:text-on-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed font-label-lg text-label-lg uppercase tracking-wider transition-all shadow-md">
                             <span>Agendar Reunión</span>
                             <svg class="text-[18px] ml-2" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                  width="24" height="24" viewBox="0 0 24 24">
                                 <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
                             </svg>
                         </a>
-                        <a class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-lg bg-surface-container-lowest/20 dark:bg-on-primary-fixed/10 backdrop-blur-md text-neutral-50 dark:text-on-primary-fixed hover:bg-surface-container-lowest/30 dark:hover:bg-on-primary-fixed/20 font-label-lg text-label-lg uppercase tracking-wider transition-all"
+                        <a class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-full min-h-12 bg-surface-container-lowest/20 dark:bg-on-primary-fixed/10 backdrop-blur-md text-neutral-50 dark:text-on-primary-fixed hover:bg-surface-container-lowest/30 dark:hover:bg-on-primary-fixed/20 font-label-lg text-label-lg uppercase tracking-wider transition-all"
                            href="https://wa.me/56997702832" target="_blank" rel="noopener noreferrer">
                             <span>Contactar WhatsApp</span>
                             <!-- Ícono de WhatsApp inyectado y alineado -->

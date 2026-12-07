@@ -22,7 +22,7 @@ export function initCarousel() {
     const generateCardHtml = (review) => {
         const stars = starSvg.repeat(review.rating);
         return `
-    <div role="listitem" class="flex flex-col justify-between bg-surface p-space-4 rounded-xl shadow-sm border border-outline-variant/20 flex-none min-w-[300px] w-[85vw] md:w-[380px] snap-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+    <div role="listitem" class="flex flex-col justify-between bg-surface p-space-4 rounded-2xl shadow-sm border border-outline-variant/20 flex-none min-w-[300px] w-[85vw] md:w-[380px] snap-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
         <div>
             <div class="flex items-center justify-between mb-space-3">
                 <div class="flex items-center text-warning gap-0.5" role="img" aria-label="Calificación de ${review.rating} de 5 estrellas">

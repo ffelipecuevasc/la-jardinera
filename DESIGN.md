@@ -35,24 +35,31 @@ orgánico, cálido y editorial, con fotografía botánica protagonista y una int
 
 | Rol                     | Familia        | Pesos cargados (autoalojadas en `public/fonts/`)      |
 |:------------------------|:---------------|:------------------------------------------------------|
-| Display y titulares     | **Noto Serif** | 400, 600 · itálica 400, 600                           |
-| Cuerpo e interfaz       | **Montserrat** | 300, 400, 500, 600, 700 · itálica 400, 600, 700       |
+| Titulares grandes       | **Noto Serif Display** | 400, 500 · itálica 400                        |
+| Texto serif menor       | **Noto Serif** | 400, 600 · itálica 400, 600                           |
+| Cuerpo e interfaz       | **Montserrat** | 400, 500, 600, 700 · itálica 400, 600, 700            |
 
 **Restricción de pesos:** usar un peso no cargado (por ejemplo, `font-bold` en Noto Serif, que llega hasta 600) obliga al
 navegador a sintetizar el trazo, con resultado degradado. Antes de usar otro peso, se amplía el
 rango de peso del `@font-face` correspondiente en `src/css/input.css` (archivos variables de `public/fonts/`, Montserrat
-v31 y Noto Serif v33, licencia SIL OFL). La cursiva de Montserrat parte en 400: `font-light italic` usa la cara de 400.
+v31, Noto Serif v33 y Noto Serif Display v29, licencia SIL OFL). Noto Serif Display llega hasta 500 y su cursiva es
+estática en 400: `font-semibold` o `font-bold` sobre ella obligan a sintetizar el trazo. La cursiva de Montserrat parte
+en 400.
+
+**Respaldo métrico (DT-35):** `Noto Serif Display Fallback` (normal e itálica) usa una fuente local con `size-adjust` (y
+overrides de métrica si la medición lo exige) para que el titular conserve sus saltos de línea mientras llega Display.
+Va entre `Noto Serif Display` y `serif` en las familias `font-display-*` y `font-headline-*` de titulares grandes.
 
 ### 1.2 Escala (tokens `fontSize`)
 
 | Token                 | Tamaño / interlineado | Tracking   | Peso | Familia asociada      |
 |:----------------------|:----------------------|:-----------|:-----|:----------------------|
-| `display-hero`        | 64 / 72 px            | -0.02em    | 400  | `font-display-hero`   |
-| `display-hero-mobile` | 40 / 48 px            | -0.01em    | 400  | `font-display-hero-mobile` |
-| `headline-xl`         | 48 / 56 px            | -0.015em   | 400  | `font-headline-xl`    |
-| `headline-xl-mobile`  | 32 / 40 px            | -0.01em    | 400  | `font-headline-xl-mobile` |
+| `display-hero`        | 70 / 72 px            | -0.025em   | 500  | `font-display-hero`   |
+| `display-hero-mobile` | 44 / 48 px            | -0.02em    | 400  | `font-display-hero-mobile` |
+| `headline-xl`         | 52 / 56 px            | -0.02em    | 400  | `font-headline-xl`    |
+| `headline-xl-mobile`  | 36 / 40 px            | -0.015em   | 400  | `font-headline-xl-mobile` |
 | `headline-lg`         | 32 / 40 px            | —          | 400  | `font-headline-lg`    |
-| `headline-md`         | 24 / 32 px            | —          | 400  | `font-headline-md`    |
+| `headline-md`         | 25 / 29 px            | -0.01em    | 400  | `font-headline-md`    |
 | `headline-sm`         | 18 / 26 px            | —          | 400  | `font-headline-sm`    |
 | `body-lg`             | 18 / 28 px            | —          | 400  | `font-body-lg`        |
 | `body-md`             | 16 / 24 px            | —          | 400  | `font-body-md`        |
@@ -69,16 +76,17 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
 
 | Elemento                         | Clases                                                                                   |
 |:---------------------------------|:-----------------------------------------------------------------------------------------|
-| H1 del Hero (Inicio)             | `font-display-hero text-headline-xl-mobile md:text-headline-xl md:leading-none lg:text-display-hero font-semibold md:font-semibold lg:font-semibold tracking-tight` + §7 |
+| H1 del Hero (Inicio)             | `font-display-hero text-headline-xl-mobile md:text-headline-xl md:leading-none lg:text-display-hero font-medium md:font-medium lg:font-medium tracking-tight` + §7 |
 | H1 de página interior            | `font-headline-xl text-headline-lg lg:text-headline-xl`                                  |
 | H2 de sección                    | `font-headline-xl text-headline-lg lg:text-headline-xl` o `font-headline-lg text-headline-md lg:text-headline-lg` |
 | H3 de tarjeta                    | `font-headline-md text-headline-md` (o `text-headline-sm lg:text-headline-md`)           |
-| Sobretítulo (kicker)             | `font-label-md text-label-md uppercase tracking-widest text-primary`                     |
+| Sobretítulo (kicker)             | **Prohibido sobre un encabezado** (Épica 11). Solo como etiqueta suelta: `font-label-md text-label-md uppercase tracking-widest text-primary` |
 | Enlace de navegación (escritorio)| `font-label-md text-label-md uppercase tracking-[0.1em] xl:tracking-[0.16em]`            |
 | Enlace de navegación (móvil)     | `font-label-md text-label-md uppercase tracking-wider`                                   |
 | Texto de marca en el header      | `font-headline-md text-headline-sm sm:text-headline-md italic tracking-tight whitespace-nowrap fx-spotlight` |
 | Párrafo principal                | `font-body-md text-body-md text-on-surface-variant leading-relaxed`                      |
 | Texto secundario / metadatos     | `font-body-sm text-body-sm text-on-surface-variant`                                      |
+| Ajuste de texto                  | `h1, h2, h3` con `text-wrap: balance` y `p` con `text-wrap: pretty` (`@layer base` de `input.css`) |
 
 ---
 
@@ -101,7 +109,7 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | Token                    | Uso principal                               | Claro     | Oscuro    |
 |:-------------------------|:--------------------------------------------|:----------|:----------|
 | `background`             | Fondo general de página                     | `#F8F7F3` | `#1F2421` |
-| `surface`                | Tarjetas, paneles, header, panel móvil      | `#F8FAF4` | `#212623` |
+| `surface`                | Tarjetas, paneles, header, panel móvil      | `#FCFBF8` | `#252B27` |
 | `surface-container-low`  | Secciones alternadas, footer                | `#F1EEE8` | `#2B302D` |
 | `surface-container`      | Botones circulares e íconos del header      | `#EDEFE9` | `#333A36` |
 | `surface-container-high` | Hover de botones circulares                 | `#E7E9E3` | `#3D4540` |
@@ -270,12 +278,11 @@ de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `s
 | Clase           | Valor    | Nota                                                                 |
 |:----------------|:---------|:---------------------------------------------------------------------|
 | `rounded`       | 0,125 rem|                                                                      |
-| `rounded-lg`    | 0,25 rem | Botones rectangulares, campos de formulario.                         |
-| `rounded-xl`    | 0,5 rem  | Tarjetas, imágenes, paneles.                                         |
-| `rounded-2xl`   | 1 rem    | Valor por defecto de Tailwind (no redefinido): formulario de contacto, hoja del modal. |
+| `rounded-lg`    | 0,25 rem | Campos de formulario y botones de ícono del visor de la Galería. Los botones de texto son píldoras (`rounded-full`). |
+| `rounded-xl`    | 0,5 rem  | Paneles internos y elementos pequeños.                               |
+| `rounded-2xl`   | 1 rem    | Valor por defecto de Tailwind (no redefinido): tarjetas, imágenes, formulario de contacto, hoja del modal. |
 | `rounded-3xl`   | 1,5 rem  | Valor por defecto de Tailwind (no redefinido). **Solo** la tarjeta de vidrio del Hero (§11.7). |
-| `rounded-full`  | **0,75 rem** | **No es un círculo.** Está redefinido: produce esquinas de 12 px.  |
-| `rounded-[999px]` | píldora/círculo real | Única forma de lograr un círculo verdadero.               |
+| `rounded-full`  | 9999 px (Tailwind por defecto) | Píldoras y círculos reales: botones, íconos, chips. No está redefinido. |
 
 ### 4.4 Sombras
 
@@ -306,8 +313,8 @@ El color de las sombras personalizadas deriva de `neutral-900` (`#35363A`).
 
 Hallazgos abiertos. No bloquean el trabajo, pero ningún componente nuevo debe repetirlos.
 
-1. **`rounded-full` redefinido a 0,75 rem.** Los botones "circulares" del header y footer son cuadrados redondeados.
-   Decisión pendiente: mantenerlo como rasgo de la marca o migrar a `rounded-[999px]`.
+1. **`rounded-full` redefinido a 0,75 rem (resuelto en la Épica 11 · Iteración 01).** `rounded-full` vuelve al valor por
+   defecto de Tailwind: los botones circulares y las píldoras son formas reales.
 2. **Primer plano del botón primario inconsistente.** Conviven `text-white dark:text-neutral-950` (tonos por defecto
    de Tailwind) y `text-neutral-50 dark:text-on-primary`. Estándar propuesto: `text-neutral-50 dark:text-on-primary`.
 3. **Footer con dos variantes (resuelto en la Épica 08 · Iteración 03, 18-10-2026):** el footer es ahora un solo
@@ -354,7 +361,7 @@ brillo lineal recorre el titular. Reemplaza al antiguo resaltador `fx-marker`. S
 del Hero del Inicio (`src/pages/index.astro`).
 
 ```html
-<h1 class="font-display-hero text-headline-xl-mobile md:text-headline-xl md:leading-none lg:text-display-hero text-neutral-50 font-semibold md:font-semibold lg:font-semibold max-w-4xl tracking-tight">
+<h1 class="font-display-hero text-headline-xl-mobile md:text-headline-xl md:leading-none lg:text-display-hero text-neutral-50 font-medium md:font-medium lg:font-medium max-w-4xl tracking-tight">
     <span class="fx-starlight">Florería <span class="fx-starlight fx-starlight--accent italic font-normal">La Jardinera</span></span>
 </h1>
 ```
@@ -378,14 +385,14 @@ El Hero es un bloque de contraste fijo (§3), por eso el efecto usa tokens está
 
 | Elemento          | Peso | Estilo  | Color base            |
 |:------------------|:-----|:--------|:----------------------|
-| "Florería"        | 600  | Redonda | `neutral-50`          |
+| "Florería"        | 500  | Redonda | `neutral-50`          |
 | "La Jardinera"    | 400  | Cursiva | `secondary-container` |
 
 El efecto conserva la tipografía del sistema: **no** cambia familia, tracking ni tamaño.
 
 ### 7.4 Reglas técnicas
 
-1. Tamaños de destellos y desplazamientos en `em`: el efecto escala con el titular (32 px bajo `md`, 48 px desde `md`, 64 px desde `lg`).
+1. Tamaños de destellos y desplazamientos en `em`: el efecto escala con el titular (36 px bajo `md`, 52 px desde `md`, 70 px desde `lg`).
 2. El ciclo desplaza cada capa exactamente un mosaico: el bucle no tiene salto visible.
 3. **Respaldo:** sin soporte de `background-clip: text`, el texto se pinta sólido con `--ink`.
 4. **Movimiento reducido:** se detiene la animación y el brillo se iguala al color base (`--ink-3: var(--ink)`).
@@ -482,7 +489,7 @@ gap-space-6`:
    `font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors`. Enlace activo
    (`aria-current="page"`; la 404 no tiene ninguno): `font-body-sm text-body-sm transition-colors text-primary
    font-semibold`.
-3. Contacto (`tel:`, `mailto:`, Google Maps) con íconos `text-primary` y botones sociales `w-8 h-8 bg-surface-container`,
+3. Contacto (`tel:`, `mailto:`, Google Maps) con íconos `text-primary` y botones sociales `w-11 h-11 lg:w-8 lg:h-8 bg-surface-container`,
    siempre visibles (sin `hidden lg:flex`). El segundo `<path>` del ícono de Facebook lleva
    `class="fill-surface-container"` y nunca un color fijo: el relleno debe coincidir con el fondo del botón en ambos
    temas (en oscuro, 6,64:1 frente al círculo).
@@ -513,13 +520,17 @@ duration-700 ease-out`. Variantes de fondo en Servicios: `bg-primary/10` y `bg-s
 
 | Variante             | Clases base                                                                                   |
 |:---------------------|:----------------------------------------------------------------------------------------------|
-| Primario             | `bg-primary hover:bg-primary/90 text-neutral-50 dark:text-on-primary rounded-lg px-space-4 py-3.5 font-label-lg text-label-lg uppercase tracking-wider shadow-md` |
+| Primario             | `bg-primary hover:bg-primary/90 text-neutral-50 dark:text-on-primary rounded-full min-h-12 px-space-4 py-3.5 font-label-lg text-label-lg uppercase tracking-wider shadow-md` |
 | Marca (solo Hero)    | `bg-primary-brand text-neutral-50 hover:opacity-90`                                           |
 | Secundario           | `bg-secondary text-on-secondary hover:opacity-90`                                             |
 | Contorno             | `text-primary border border-primary/40 hover:bg-primary/10`                                   |
 | Tonal                | `bg-primary/10 hover:bg-primary/20 text-primary`                                              |
 | Vidrio (sobre foto)  | `bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 backdrop-blur-md text-neutral-50` |
 | Ícono (header)       | `w-11 h-11 lg:w-9 lg:h-9 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high` |
+
+**Forma:** todas las variantes son píldoras (`rounded-full`) de 48 px de alto mínimo (`min-h-12`). Excepciones
+transitorias de la Épica 11: los 2 botones del hero conservan 44 px hasta la It. 03, y los 8 botones «Ver más» de las
+tarjetas de Servicios (32 px) y los 3 CTAs de planes de Suscripción Floral (40 px) hasta la It. 05.
 
 **Botón "Vidrio" dentro de la tarjeta del Hero (§11.7):** no lleva `backdrop-blur-md`. La tarjeta ya difumina el fondo y
 un segundo desenfoque anidado no aporta nada y encarece el pintado.
@@ -543,7 +554,7 @@ controles blancos y anillo `focus-visible:ring-white`.
 ### 11.6 Tarjetas de planes (Suscripción)
 
 Plan destacado con `ring-2 ring-primary`, elevación `md:-mt-space-3` e insignia `bg-primary-brand text-neutral-50`
-sobre la foto. Precios `text-primary dark:text-primary-fixed font-semibold`.
+sobre la foto. Precios `text-primary dark:text-primary-fixed font-medium`.
 
 ### 11.7 Tarjeta de vidrio del Hero (Inicio)
 
@@ -606,6 +617,12 @@ movimiento reducido muestra solo la primera foto, sin botón y sin descargar las
 Los videos de la Galería no usan `autoplay`: llevan `preload="none"` y póster, se reproducen al acercarse a la pantalla
 y tienen un botón global «Pausar videos» / «Reproducir videos» (patrón del ADR-004, 44 px de alto). Con movimiento
 reducido parten en pausa y solo muestran el póster.
+
+### 12.5 Superficies del navegador
+
+En `@layer base` de `input.css`, con tokens: `::selection` con `secondary-container` al 70 % y texto `on-surface` (en
+`.dark`, `secondary` al 85 % con texto `neutral-50`); `caret-color` y `accent-color` en `primary`; `scrollbar-color` del
+documento con `primary` al 35 %. Son colores estáticos del navegador: no animan.
 
 ---
 
