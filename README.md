@@ -56,7 +56,7 @@ dependencias de iconografía externa.
 | Estructura             | Astro `7.x` (salida estática)                | Seis páginas en `src/pages/` compiladas a HTML; sin enrutador ni JS de interfaz en el cliente |
 | Estilos                | Tailwind CSS `3.4.x`                         | Vía PostCSS, procesado por Astro; CSS con *hash* en `_site/_astro/` |
 | Interactividad         | JavaScript Vanilla (ES6+)                    | Módulos cargados desde un orquestador único (`main.js`)    |
-| Tipografías            | Noto Serif y Montserrat                      | Autoalojadas en `public/fonts/` (WOFF2 variables, SIL OFL) |
+| Tipografías            | Noto Serif Display, Noto Serif y Montserrat  | Autoalojadas en `public/fonts/` (WOFF2 variables, SIL OFL) |
 | Gestor de paquetes     | pnpm `11.24.0`                               | Requiere Node.js `>= 22.22`                                |
 | Control de versiones   | Git + GitHub                                 | Rama de producción: `main`                                 |
 | Hosting y CDN          | Cloudflare Pages                             | Despliegue continuo desde GitHub                           |
@@ -82,7 +82,7 @@ dependencias de iconografía externa.
 ├── _site/                     # Salida de astro build (pnpm run build:cf), publicada por Cloudflare (ignorada por Git)
 ├── public/
 │   ├── _redirects             # /public/* → /:splat (301, URLs antiguas)
-│   ├── fonts/                 # Montserrat y Noto Serif (WOFF2 variables) y sus licencias OFL
+│   ├── fonts/                 # Montserrat, Noto Serif y Noto Serif Display (WOFF2) y sus licencias OFL
 │   ├── robots.txt
 │   ├── icons/                 # Logotipos de terceros en SVG
 │   ├── logos/                 # Logotipo de La Jardinera (variante clara y blanca)
