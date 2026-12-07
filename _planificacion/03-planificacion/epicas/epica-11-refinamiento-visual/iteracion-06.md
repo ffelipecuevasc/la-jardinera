@@ -1,7 +1,8 @@
 # Iteración 06: Presencia Sutil de Valdivia — Sello de Origen y Voz del Sur
 
 **⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de empezar, lee `AGENTS.md` §0 y §5, `DESIGN.md` §2.8, §10 y §13,
-la definición de esta épica (D-03 y D-04), las bitácoras de las Iteraciones 02, 04 y 05, el archivo maestro
+la definición de esta épica (D-03, D-04 y §2.4), las bitácoras de las Iteraciones 02, 04 y 05, la fila de DT-42 de
+`_planificacion/README.md` §12 (textos alternativos que dejó la Épica 10), el archivo maestro
 `recursos/sello-valdivia.svg` de esta épica y el panel «Sello de origen · 4 versiones» de la vista previa (versión B).
 La clienta pidió expresamente **no** destacar como mensaje principal que la florería está en Valdivia: todo lo de esta
 iteración es secundario por diseño. No inventes decisiones ni textos fuera de la §1.3.
@@ -59,12 +60,14 @@ Valdivia o su río.
 | Ubicación | Actual | Propuesto |
 |:----------|:-------|:----------|
 | Inicio, hero, `alt` de la foto 4 | «Florista sonriente armando un ramo en su taller, rodeada de flores frescas» | «Florista sonriente armando un ramo en su taller de Valdivia, rodeada de flores frescas» |
-| Inicio, Suscripción, `alt` (fijado en la It. 04) | «Manos sellando con la etiqueta de La Jardinera un sobre de papel kraft junto a un ramo de flores» | «Manos sellando con la etiqueta de La Jardinera un sobre de papel kraft en nuestro taller de Valdivia» |
+| Inicio, Suscripción, `alt` de `suscripcion-taller` (fijado en la Épica 10, DT-42, aprobado por el desarrollador el 02-12-2026) | «Manos cerrando un sobre de papel kraft con el sello de La Jardinera, junto a flores blancas.» | «Manos cerrando un sobre de papel kraft con el sello de La Jardinera, en nuestro taller de Valdivia.» (propuesta del 07-12-2026 sobre el texto vigente; reemplaza a la de la It. 04 original) |
 | Galería, capítulo Novias MaGu, `alt` de una foto de la lancha | (el actual de esa foto) | Descripción de la foto real terminada en «… navegando por el río Calle-Calle» |
 | 404, párrafo | «El enlace que seguiste no existe o ha cambiado de lugar. Te invitamos a volver al jardín principal para seguir explorando.» | «El enlace que seguiste no existe o cambió de lugar, como los senderos después de una lluvia del sur. Te invitamos a volver al jardín principal para seguir explorando.» |
 
 Además, **auditoría de textos alternativos** del sitio: todos en español y describiendo la foto real (sin textos
-heredados de la maqueta). Los que se corrigen sin mencionar Valdivia no cuentan para el límite de 3.
+heredados de la maqueta). La Épica 10 ya corrigió los 5 del Inicio (DT-42) y los 4 del hero de Suscripción Floral
+(DT-36): esos se conservan salvo los de esta tabla. Los que se corrigen sin mencionar Valdivia no cuentan para el
+límite de 3.
 
 ---
 
@@ -73,10 +76,14 @@ heredados de la maqueta). Los que se corrigen sin mencionar Valdivia no cuentan 
 ### Tarea 0: Estado inicial y comprobación técnica
 
 1. Build y SHA-256 del script del tema [medido].
-2. Confirmar en Astro 7.4.0 que importar un `.svg` desde `src/` lo renderiza en línea como componente, conserva
+2. «Después» de la It. 05 (DT-27): PageSpeed con el método de D-07 en la vista previa de la rama (URL que entrega el
+   desarrollador), Suscripción Floral móvil y escritorio, 3 corridas cada uno; JSON en
+   `bitacora-epica-11/pagespeed/it06-vista-previa-suscripcion-<movil|escritorio>-cN.json`. Mediana de Performance, LCP
+   y CLS frente al cierre de la Épica 10 (82 en móvil). Si baja de 82, detente y avisa [medido].
+3. Confirmar en Astro 7.4.0 que importar un `.svg` desde `src/` lo renderiza en línea como componente, conserva
    `viewBox`, `role` y `<title>` y acepta `class` y `aria-hidden` [código + `_site/`]. **Si no lo hace**, `SelloOrigen.astro`
    contiene el SVG en línea, copiado sin cambios del archivo maestro, y se registra la desviación.
-3. Comparar con `sha256sum` el archivo copiado en `src/assets/marca/` con el maestro: deben ser idénticos.
+4. Comparar con `sha256sum` el archivo copiado en `src/assets/marca/` con el maestro: deben ser idénticos.
 
 ### Tarea 1: Componente `SelloOrigen.astro` [código]
 

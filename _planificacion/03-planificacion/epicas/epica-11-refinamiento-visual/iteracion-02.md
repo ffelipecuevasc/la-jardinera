@@ -1,192 +1,170 @@
-# Iteración 02: Imágenes (Logotipos, Dimensiones, Recompresión y Carga del Carrusel)
+# Iteración 02: Lenguaje Botánico Propio
 
-**⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de editar, lee `AGENTS.md` §5 (reglas 2, 4, 8 y 9), `DESIGN.md` §5
-(punto 10), §11.7, §12 y §13, la bitácora de la Iteración 01 de esta épica
-(`bitacora-epica-10/bitacora-iteracion-01.md`, en especial §2.2, §2.4, §2.9, §3.1, §3.2 y §5), `SiteHeader.astro`,
-`BaseLayout.astro`, `index.astro`, `galeria.astro`, `servicios.astro`, `suscripcion-floral.astro`,
-`src/js/modules/hero-carousel.js`, `src/js/modules/gallery.js`, `src/js/modules/modal.js` y `src/js/data/services.js`.
-Verifica con `git status` y `git log -3 --oneline` que estás en `feat/rendimiento-calidad`, con la Iteración 01
-integrada (`bddc413`) y sin cambios pendientes. No inventes decisiones ni cifras.
+**⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de empezar, lee `AGENTS.md` §5, `DESIGN.md` §2.8, §11.1 y §13, la
+definición de esta épica (en especial §2.3, §2.4 y D-09), la bitácora de la Iteración 01, la bitácora de la Épica 10 ·
+It. 02 (logotipos WebP y favicon, DT-22 y DT-43) y la vista previa aprobada (ramita sobre los H2, ilustración del
+banner, íconos e isotipo del header). Observa el logotipo original (`public/logos/la-jardinera-original.png`): su trazo
+de tinta redondeado y las manchas de acuarela rosa y salvia son la fuente de este lenguaje. No inventes decisiones.
 
-**Autorización explícita de esta iteración:** puedes editar `SiteHeader.astro`, `BaseLayout.astro` (solo los `<link>` del
-favicon; el script del tema no se toca), `index.astro`, `galeria.astro`, `servicios.astro`, `suscripcion-floral.astro`
-(**solo** los 3 planes y sus atributos; el hero queda para la It. 05), `hero-carousel.js`, `public/logos/`,
-`public/images/` (recompresión y variantes nuevas), `public/favicon.ico`, el script nuevo
-`scripts/optimizar-imagenes.mjs`, la bitácora de la iteración y `estado-actual.md`. Las imágenes se procesan con ese
-script (usa `sharp` `0.35.5`, `devDependency` exacta que ya agregó el desarrollador; no modifiques `package.json`);
-`pnpm dlx` está bloqueado. Antes de reemplazar cualquier imagen o logotipo, copia el original a `referencia/it02-originales/`
-(carpeta ignorada por Git), conservando la ruta relativa, y no lo borres. Git es de solo lectura. La medición de
-rendimiento es solo PageSpeed Insights vía API, con `node scripts/psi.mjs` (D-03 de la épica, §6.1 de la definición);
-el navegador del agente (Playwright MCP, ADR-005) solo sobre la vista previa local `pnpm preview --port 4331`, para
-render y red, sin puntajes.
+**Autorización explícita de esta iteración:** crear `src/components/marca/` y `src/components/secciones/EncabezadoSeccion.astro`;
+editar los íconos en línea de `src/pages/*.astro`, `src/components/**/*.astro` y las plantillas de `src/js/modules/*.js`
+que generan íconos (`carousel.js`, `gallery.js`, `modal.js`, `subscription.js`); crear en `public/logos/` el isotipo
+recortado y editar su `<img>` en `SiteHeader.astro`; con D-01-I02 aprobada, reemplazar `public/favicon.ico`,
+`public/logos/icono-192.png` y `public/logos/apple-touch-icon.png` conservando nombres y rutas (sin tocar
+`BaseLayout.astro`). El cambio de los encabezados de sección por el componente nuevo se hace en las Iteraciones 04 y
+05, no aquí. Las imágenes se generan con `node scripts/optimizar-imagenes.mjs` (`sharp` 0.35.5, ADR-005); si el script
+no tiene un modo de recorte, se propone el cambio y se espera la aprobación del desarrollador. Git es de solo lectura.
 
 ---
 
 ## 1. Objetivo de la Iteración
 
-1. **DT-22:** logotipos del header y favicon con un tamaño acorde a como se muestran (hoy 3446×3504 px para 44×44 px).
-   Los dos logotipos juntos pesan 537.306 B por página en las 5 páginas (It. 01, §2.9, H1).
-2. **DT-23:** `width` y `height` reales en las 9 imágenes del Inicio y las 24 de la Galería que no los declaran, y
-   corrección de la proporción declarada en las 8 tarjetas de Servicios y los 3 planes de Suscripción Floral, con
-   contenedores que eviten desplazamientos (regla 9).
-3. **Recompresión y variantes:** reducir el peso de las imágenes que la It. 01 priorizó (§3.1, filas 2, 4, 5, 6 y 7 de
-   su diagnóstico), empezando por `galeria-2.webp` (1.342.888 B), `servicio-novias.webp` (1.051.730 B) y
-   `servicio-magu.webp` (1.025.868 B).
-4. **LCP de Servicios (hallazgo de la It. 01):** la imagen LCP (`servicios/suscripcion.webp`) lleva `loading="lazy"` y no
-   tiene prioridad: retraso de carga de 1.319 a 1.367 ms en móvil (6 de 6 corridas, `lcp-discovery-insight` fallido).
-5. **Carrusel del Inicio (DT-35, peso):** que las fotos 2 a 4 no se descarguen antes de hacer falta, sin cambiar el
-   comportamiento aprobado en el ADR-004. Medido: en escritorio salen a los 549 a 569 ms, antes del LCP, 730.688 B.
+Crear las piezas gráficas que le dan al sitio una firma propia y que usarán las iteraciones siguientes:
 
-### 1.1 Decisiones del desarrollador
+1. **Ramita** (`Ramita.astro`): marca de sección en SVG que reemplaza al rombo `✦`, hoy un carácter de texto (11
+   líneas en 7 archivos al 03-12-2026).
+2. **Ilustración de tallos** (`IlustracionTallos.astro`): adorno de línea para los bloques de marca (banner del Inicio y
+   `FranjaBeneficios`).
+3. **Familia de íconos única** de trazo (estilo Lucide, licencia ISC, ya admitida en `DESIGN.md` §13), en lugar de la
+   mezcla actual de íconos rellenos de Material.
+4. **Isotipo** para el header: solo el ramo de flores recortado del logotipo, porque a 44 px el texto del logotipo
+   completo es ilegible.
+5. **Íconos del navegador con el isotipo (DT-43, D-09):** `favicon.ico`, `icono-192.png` y `apple-touch-icon.png`
+   rehechos desde el isotipo, con su peso medido antes y después.
 
-| ID | Decisión | Resultado | Estado |
-|:---|:---------|:----------|:-------|
-| Alcance | Sumar a la iteración las 8 tarjetas de Servicios, los 3 planes de Suscripción Floral y la imagen LCP de Servicios (hallazgos de la It. 01). | **Sí, las tres.** | Decidido (27-10-2026) |
-| D-01 | Logotipo del header | **a)** WebP a 88 y 132 px de ancho (2× y 3× de los 44 px mostrados) con `srcset`, en las dos variantes (original y blanca). | Decidido (27-10-2026) |
-| D-02 | Favicon | **a)** Juego estándar: `favicon.ico` de 32 px, PNG de 192 px y `apple-touch-icon` de 180 px. | Decidido (27-10-2026) |
-| D-03 | Imágenes adaptables (`srcset`/`sizes`) | **a)** Variantes pregeneradas en `public/images/` con `srcset` (cumple la regla 9). | Decidido (27-10-2026) |
-| D-04 | Calidad de recompresión | **WebP calidad 80**, con aprobación visual del desarrollador (capturas antes/después a 100 % de zoom en 1280×800). Si una foto se ve peor, se sube a 85 solo esa. **Las fotos del hero del Inicio (`hero-01` a `hero-04`, móvil y escritorio) quedan fuera.** | Decidido (27-10-2026) |
-| D-05 | Carga de las fotos 2 a 4 del carrusel | **a)** Foto 2 tras el evento `load`; fotos 3 y 4 justo antes de su turno. | Decidido (27-10-2026) |
-| D-06 | Archivos de `public/` sin uso (It. 01, §2.2) | **b)** Dejarlos. No se listan para retiro. | Decidido (27-10-2026) |
+### 1.1 Decisiones aplicables
+
+| ID | Decisión | Estado |
+|:---|:---------|:-------|
+| D-05 | Ornamentos, íconos de trazo e isotipo aprobados por el desarrollador en la vista previa. | Decidido (22-11-2026) |
+| D-09 | DT-43: los íconos del navegador se rehacen con el isotipo, con los mismos nombres y rutas. Depende de D-01-I02. | Decidido (03-12-2026) |
+| D-01-I02 | Confirmación de la clienta del isotipo recortado (no es un rediseño: es un recorte del mismo archivo), para el header y para los íconos del navegador. | Pendiente; sin ella el header conserva el logotipo completo y los íconos del navegador no cambian |
+| D-02-I02 | Qué pasa con DT-43 si la clienta rechaza el isotipo. | Pendiente de definir; solo se pregunta si D-01-I02 sale rechazada |
+
+> Con D-01-I02 resuelta, avisar que la decisión D-09 de la Épica 12 (header de temporada con isotipo o con logotipo
+> completo) queda determinada por ella.
 
 ---
 
 ## 2. Tareas Técnicas (Ejecución Estricta)
 
-### Tarea 0: Línea base de la iteración (solo lectura)
+### Tarea 0: Estado inicial
 
-1. `git status`, `git log -3 --oneline`, `pnpm run build:cf` (6 páginas, 114 archivos esperados) y SHA-256 del script
-   del tema (`5b490c26…`, 717 caracteres).
-2. PageSpeed Insights (D-03 de la épica, §6.1 de la definición, con `node scripts/psi.mjs`) en la vista previa de la rama
-   (`feat/rendimiento-calidad`, URL que entrega el desarrollador), en las **5 páginas** (el logotipo del header cambia
-   en todas): 3 corridas por página y dispositivo, 30 en total, JSON en
-   `bitacora-epica-10/pagespeed/it02-vista-previa-<pagina>-<movil|escritorio>-cN.json` (prefijo
-   `…/it02-vista-previa-<pagina>-<movil|escritorio>`; el script agrega `-cN.json`). Es el «antes» de esta iteración
-   y permite comparar la vista previa con la producción de la It. 01 [medido]. En vista previa, SEO y Best Practices no
-   son comparables (DT-28).
-3. Bytes de imagen de la carga inicial de cada página, en móvil y escritorio, a partir del `network-requests` de esos
-   JSON; si hace falta el detalle por viewport (360×740 y 1280×800), con el navegador del agente sobre
-   `pnpm preview --port 4331` (mismo build, sin CDN de Cloudflare); los bytes de la vista previa de Cloudflare salen de
-   los JSON [medido]. Toma también aquí el «antes» local de cada página (bytes de imagen en la carga inicial, en los
-   dos viewports), para compararlo en la Tarea 5.3 en el mismo entorno.
-4. Para cada imagen que se tocará: ruta, bytes, dimensiones reales, tamaño con que se muestra (ancho CSS medido en
-   360, 768 y 1280 px) y dónde más se usa (la modal de Servicios usa `mainImage` de `src/js/data/services.js`; la
-   ampliación de la Galería usa `data-src`). Los archivos que se usan en ampliación o modal **conservan sus
-   dimensiones**: solo se recomprimen; las variantes pequeñas son archivos nuevos.
-5. Capturas de referencia de cada imagen afectada en los 7 viewports (320×640, 360×740, 412×915, 768×1024, 740×360,
-   1024×768 y 1280×800) y ambos temas, guardadas en `.playwright-mcp/` (carpeta ignorada por Git: no entran al commit; el hook del navegador no
-   permite guardarlas fuera de ella).
+1. `git status`, `pnpm run build:cf` con código 0 y SHA-256 del script del tema [medido].
+2. Bytes, dimensiones y SHA-256 de `public/favicon.ico`, `public/logos/icono-192.png` (38.723 B al 03-12-2026) y
+   `public/logos/apple-touch-icon.png` [medido].
+3. Capturas del header en 320 y 1280 px en ambos temas, y de la pestaña con su ícono en la vista previa local
+   (`http://localhost:4331`) [render].
+4. «Después» de la It. 01 (DT-35 y peso de Noto Serif Display): PageSpeed con el método de D-07 en la vista previa de
+   la rama (URL que entrega el desarrollador), al menos en el Inicio móvil, con el CLS y el elemento que se desplaza en
+   cada corrida. JSON en `bitacora-epica-11/pagespeed/it02-vista-previa-<pagina>-<movil|escritorio>-cN.json`. Número
+   de corridas y páginas: pendiente de definir por el desarrollador antes de empezar (DT-35 apareció en 1 de cada 3 a
+   6 corridas) [medido].
 
-### Tarea 1: Logotipos y favicon (DT-22, D-01 y D-02)
+### Tarea 1: Componentes de ornamento [código]
 
-1. **Logotipo:** por cada variante (`la-jardinera-original` y `la-jardinera-blanco`), dos WebP de 88 y 132 px de ancho
-   (`public/logos/`), referenciados con `srcset` y `sizes="44px"`; `src` apunta a la de 88 px. Se conservan `width="44"`,
-   `height="44"`, `alt` y las clases. Los dos logotipos se siguen mostrando según la clase `dark` (ADR-003): no uses
-   `<picture media="(prefers-color-scheme)">`, porque el tema lo decide la clase y no el sistema operativo. Las
-   invariantes del header (regla 7) quedan intactas.
-2. **Favicon:** `public/favicon.ico` (32 px), `public/logos/icono-192.png` y `public/logos/apple-touch-icon.png`
-   (180 px, con fondo opaco tomado de un token de `DESIGN.md`; el desarrollador aprueba el aspecto). Reemplaza el
-   `<link rel="icon">` actual de `BaseLayout.astro` (PNG de 306 KB) por los tres enlaces (`sizes` incluido). `sharp` no
-   escribe ICO: `favicon.ico` se arma desde `scripts/optimizar-imagenes.mjs`, envolviendo un PNG de 32 px en un
-   contenedor ICO (cabecera de 22 bytes más el PNG) con módulos estándar de Node.
-3. Verifica que ninguna página vuelva a pedir `la-jardinera-original.png` ni `la-jardinera-blanco.png` (los PNG
-   originales se quedan en el disco, sin referencia). Registra los bytes de ambos logotipos por página antes y después.
+1. `src/components/marca/Ramita.astro`: SVG en línea, `viewBox="0 0 96 28"`, tallo y dos trazos laterales con
+   `stroke="currentColor"` (1,25, extremos redondeados), 3 hojas con relleno `primary-container` al 45 % y una flor de 5
+   pétalos con relleno `secondary-container` al 60 %. Siempre `aria-hidden="true"`. Propiedad `class` para tamaño y
+   color (por defecto `w-[116px] h-auto text-primary`). La geometría de referencia está en la vista previa.
+2. `src/components/marca/IlustracionTallos.astro`: SVG de 5 tallos con hojas y 3 flores, trazo `currentColor` de 1,6 y
+   rellenos translúcidos; `aria-hidden="true"`; pensado para ir en posición absoluta detrás del contenido, con color
+   `neutral-50` al 20–26 %.
+3. Los rellenos se expresan con tokens del proyecto (clases `fill-*` de Tailwind o `theme()` en una clase de
+   `input.css`), nunca con hexadecimales en el marcado.
+4. Validación de la geometría: ningún pétalo ni hoja se corta en el `viewBox` [render a 4×].
 
-### Tarea 2: Dimensiones declaradas (DT-23)
+### Tarea 2: Encabezado de sección [código]
 
-1. `width` y `height` reales (de la variante principal, `src`) en las 9 imágenes del Inicio, las 24 de la Galería y las
-   imágenes que ya declaran una proporción distinta de la real: las 8 tarjetas de Servicios (2048×2048 y 1024×1024
-   declaradas 400×500) y los 3 planes de Suscripción Floral (2400×1792 declarados 720×1280 y 1440×1621).
-2. Verifica que cada contenedor fija la proporción (`aspect-*` u otra altura fija): las tarjetas de Servicios usan
-   `aspect-[4/5]` con `object-cover` y la Galería usa alturas fijas (`h-[320px] md:h-[420px]`). Si alguno no la fija,
-   entrégalo como propuesta: no cambies el diseño.
-3. **LCP de Servicios:** quita `loading="lazy"` de las tarjetas visibles sin desplazarse en 360×740 y 1280×800 y agrega
-   `fetchpriority="high"` solo a la imagen que la It. 01 identificó como LCP (`servicios/suscripcion.webp`; en
-   `servicios-escritorio-c3` fue `novias.webp`: decide con la medición de la Tarea 0.2 y registra la razón).
-4. Revisa `loading` y `fetchpriority` en las demás páginas: `lazy` solo bajo el pliegue y `high` solo en el LCP.
+`src/components/secciones/EncabezadoSeccion.astro` con propiedades `alineacion` (`centro` | `izquierda`), `nivel` (`h1`
+| `h2`) e `id` opcional, y ranuras para el título y el párrafo de entrada. Estructura: `Ramita` + título + párrafo, sin
+sobretítulo. Clases literales (regla 5 de `AGENTS.md`). Esta iteración solo crea el componente. Los niveles de
+encabezado que fijó la Épica 10 (DT-25) no cambian al adoptarlo en las Iteraciones 04 y 05.
 
-### Tarea 3: Recompresión y variantes (D-03 y D-04)
+### Tarea 3: Familia de íconos [código]
 
-En las imágenes que la It. 01 priorizó (§3.1 y §3.2 de su bitácora): `galeria-2`, `servicio-novias` y `servicio-magu`
-(Inicio); `ddm4`, `ddm1`, `ddm3` y `ddm5` y el resto de las 24 de la Galería; las 8 tarjetas de Servicios
-(`matrimonios`, `novios-rio` y `condolencias` primero); y `plan-esencial`, `plan-premiere` y `plan-luxe`.
+1. Inventario de todos los íconos en línea y generados por JS, con su fuente actual [código].
+2. Reemplazo por su equivalente de trazo (24 × 24, `stroke-width` 1,6, `stroke-linecap` y `stroke-linejoin` redondos,
+   `fill="none"`, `stroke="currentColor"`), con su comentario de licencia. Conservan `aria-hidden`, tamaño y posición.
+3. Excepción: los logotipos de marcas (Instagram, WhatsApp, Facebook, Google) conservan su forma de marca.
+4. Retirar las clases `text-[Npx]` heredadas de los SVG que se reemplazan (deuda `DESIGN.md` §5.4).
+5. Los `aria-label` y los `role="img"` que agregó la Épica 10 (DT-24, DT-48) se conservan tal cual.
 
-1. **Recompresión:** con `scripts/optimizar-imagenes.mjs` (`sharp`; sin `pnpm dlx`), WebP calidad 80 (sin ampliar nunca el tamaño real). El archivo original conserva sus dimensiones.
-   Si queda más pesado que el actual, se deja el actual.
-2. **Variantes con `srcset` y `sizes`:** archivos nuevos más pequeños (por ejemplo, con sufijo `-480`, `-800`) en
-   `public/images/`, con anchos deducidos del tamaño con que se muestra cada imagen (Tarea 0.4) a 1× y 2× de densidad y
-   sin superar el ancho real del original. `sizes` según el ancho medido en cada viewport. La Galería usa variantes
-   para la tarjeta y mantiene `data-src` apuntando al archivo completo para la ampliación; la modal de Servicios sigue
-   usando el archivo completo.
-3. Por imagen: bytes antes y después, dimensiones, calidad usada y variantes generadas, en una tabla de la bitácora.
-4. **Aprobación visual:** capturas comparativas antes/después a 100 % de zoom en 1280×800 y en 360×740 de cada imagen
-   recomprimida. Deja explícita la lista para que el desarrollador apruebe o pida subir a 85. Las fotos del hero del
-   Inicio no se tocan (D-04).
-5. Los originales se copian a `referencia/it02-originales/` antes de reemplazarlos.
+### Tarea 4: Isotipo [medido] [render]
 
-### Tarea 4: Fotos 2 a 4 del carrusel (D-05)
+Solo si D-01-I02 está aprobada.
 
-Según D-05, en `hero-carousel.js` y el marcado del hero. Foto 2 se pide tras el evento `load` de la página; fotos 3 y 4
-se piden justo antes de su turno (con margen suficiente para que estén listas al fundirse). Se conservan el intervalo de
-7 s, el botón de pausa, las pausas automáticas y el movimiento reducido (ADR-004). Ninguna transición puede mostrar una
-foto a medio cargar, ni con la pausa del usuario ni con la pestaña oculta. Con JavaScript desactivado, la primera foto
-sigue visible. No cambies el LCP: `hero-01` conserva `fetchpriority="high"`.
+1. Recortar el ramo de flores (sin el texto ni la línea inferior) de los PNG originales
+   `public/logos/la-jardinera-original.png` y `public/logos/la-jardinera-blanco.png` (3446 × 3504 px): los WebP de 88 y
+   132 px que dejó la Épica 10 son más chicos que el isotipo pedido. Salida en WebP con transparencia:
+   `public/logos/la-jardinera-isotipo.webp` y `public/logos/la-jardinera-isotipo-blanco.webp`, de 160 px de ancho y
+   ≤ 15 KiB cada uno. Registrar en la bitácora la caja de recorte exacta (x, y, ancho, alto sobre el PNG original):
+   la Épica 12 (It. 03, Tarea 2) repite el mismo recorte.
+2. En `SiteHeader.astro`: el `<img>` de cada tema apunta al isotipo, con `width` y `height` reales (proporción ≈
+   160×113) y alto de 38 px; el `alt` sigue siendo «Logotipo La Jardinera» y conserva el patrón `block dark:hidden` /
+   `hidden dark:block` (`DESIGN.md` §2.8). El texto «La Jardinera» del header no cambia. El `srcset` de 88/132 px de la
+   Épica 10 se reemplaza; si el desarrollador prefiere conservar el patrón de 2× y 3×, se registra como desviación.
+3. Los WebP del logotipo completo (`la-jardinera-*-88/132.webp`) y los PNG originales no se borran: se informa si
+   quedan sin uso para que el desarrollador decida.
 
-### Tarea 5: Verificación
+### Tarea 5: Íconos del navegador con el isotipo (DT-43, D-09) [medido] [render]
 
-1. `pnpm run build:cf` sin errores ni advertencias nuevas; 6 páginas; script del tema `5b490c26…`.
-2. `_site/**/*.html`: 0 `<img>` sin `width` y `height`; 0 referencias a los PNG de logotipo; 0 peticiones a imágenes
-   ocultas por `lazy` encima del pliegue.
-3. Bytes de imagen en la carga inicial, antes y después, por página y viewport (tabla), ambos medidos en el mismo
-   entorno: la vista previa local con el navegador del agente (el «antes» se tomó en la Tarea 0.3 con el build sin
-   cambios).
-4. Render en los 7 viewports × 2 temas: sin diferencias visibles fuera de lo decidido (logotipo, favicon y
-   encuadres), incluidas la modal de Servicios y la ampliación de la Galería con imágenes y videos.
-5. Carrusel del Inicio: fotos 2 a 4 no se piden antes del LCP (lista de peticiones del navegador del agente sobre la
-   vista previa local),
-   ninguna transición muestra una foto a medio cargar, y el comportamiento del ADR-004 es igual al de la It. 01.
-6. Sin puntajes locales (D-03 de la épica): el «después» de PageSpeed se mide en la vista previa al inicio de la
-   Iteración 03 (Tarea 0).
-7. Invariantes de `AGENTS.md` §5 y SHA-256 del script del tema.
+Solo si D-01-I02 está aprobada. Si sale rechazada, se detiene esta tarea y se pregunta D-02-I02.
 
-### Tarea 6: Registro
+1. Desde el mismo recorte de la Tarea 4 (variante original, sobre fondo transparente o el fondo `#F8F7F3` que la Épica
+   10 fijó para `apple-touch-icon.png`), generar con los mismos nombres y rutas: `public/favicon.ico` (32 px),
+   `public/logos/icono-192.png` (192 px) y `public/logos/apple-touch-icon.png` (180 px). El modo `logos` de
+   `scripts/optimizar-imagenes.mjs` ya arma `favicon.ico` envolviendo un PNG de 32 px (Épica 10 · It. 02): se reutiliza
+   o se adapta a la fuente nueva.
+2. Bytes antes y después de los 3 archivos; el ahorro de `icono-192.png` (38.723 B antes) queda registrado como cifra
+   [medido], que es lo que DT-43 pedía.
+3. Legibilidad a 16 y 32 px en pestaña clara y oscura del navegador [render]. Si a 16 px el ramo se empasta, se propone
+   un recorte más cerrado solo para `favicon.ico` y se espera la aprobación del desarrollador.
+4. `BaseLayout.astro` no cambia: mismas etiquetas `<link>` y mismos `sizes`.
 
-Bitácora `bitacora-epica-10/bitacora-iteracion-02.md` (plantilla §8.2), línea en `estado-actual.md`, propuestas -/+ para
-protegidos (`DESIGN.md` §13 y, si cambia, `AGENTS.md` regla 9) y mensaje de commit:
-`Épica 10 - Iteración 02: logotipos, dimensiones y recompresión de imágenes.` Indica explícitamente qué archivos entran
-en el commit (incluidas las imágenes nuevas y recomprimidas, `scripts/optimizar-imagenes.mjs` y los JSON de la Tarea
-0.2) y que `referencia/` y `.playwright-mcp/` no entran.
+### Tarea 6: Verificación
+
+1. Build sin errores; 0 `✦` en los componentes nuevos [medido].
+2. Render real de ornamentos e isotipo en ambos temas y en 320 y 1280 px [render].
+3. Íconos reemplazados: misma posición y tamaño (diferencias de geometría ≤ 1 px) [render].
+4. Íconos del navegador: los 3 archivos responden 200 en la vista previa local y el ícono de la pestaña es el isotipo
+   [render].
+5. Invariantes de `AGENTS.md` §5 y del header (regla 7).
+
+### Tarea 7: Registro
+
+Bitácora (con la caja de recorte del isotipo y los bytes de DT-43), línea en `estado-actual.md`, propuestas -/+ para
+`DESIGN.md` (§11.1 «Encabezado de sección» reescrito con `EncabezadoSeccion` y `Ramita`; §13 con la familia de íconos de
+trazo y los componentes de marca; §2.8 con el isotipo y los íconos del navegador) y para `_planificacion/README.md`
+§12 (fila de DT-43), y mensaje de commit:
+`Épica 11 - Iteración 02: ornamentos botánicos, íconos de trazo, isotipo del header e íconos del navegador.`
 
 ---
 
 ## 3. Auditoría de No-Regresión e Invariantes
 
-* Header (regla 7) y script del tema (ADR-003) intactos.
-* Carrusel del Inicio con el mismo comportamiento (ADR-004).
-* Ninguna imagen cambia de encuadre ni de proporción visible; la ampliación de la Galería y la modal de Servicios muestran
-  las imágenes completas, no las variantes pequeñas.
-* Hero del Inicio y hero de Suscripción Floral sin cambios (este último es de la It. 05).
-* Sin JS ni CSS en línea; la única dependencia nueva es `sharp` `0.35.5` (`devDependency` exacta, ADR-005, agregada por
-  el desarrollador).
+* Header de 80 px, capa tenue hermana y ningún `fixed` dentro del header (regla 7).
+* Logotipo dual por tema sin `<picture>` ni `prefers-color-scheme` (`DESIGN.md` §2.8).
+* Íconos decorativos con `aria-hidden="true"`; botones de solo ícono con `aria-label` intacto.
+* `BaseLayout.astro` sin cambios; script del tema con el mismo SHA-256 (ADR-003).
+* Sin JS ni CSS en línea; sin dependencias nuevas.
 
 ---
 
 ## 4. Criterios de Aceptación (Definition of Done)
 
-* **Escenario 1: Logotipos y favicon**
-    * **Dado** el header en cualquier página,
-    * **Entonces** las dos variantes del logotipo descargadas pesan juntas menos de 30 KiB (hoy 537.306 B) y se ven igual
-      en ambos temas, y el favicon son tres archivos pequeños con sus `<link>`.
-* **Escenario 2: Dimensiones**
-    * **Entonces** 0 `<img>` sin `width` y `height` en `_site/**/*.html`, y la proporción declarada coincide con la del
-      archivo en Servicios y en los 3 planes de Suscripción Floral.
-* **Escenario 3: Peso**
-    * **Entonces** los bytes de imagen de la carga inicial bajan en cada página tocada, con la tabla antes/después.
-* **Escenario 4: LCP de Servicios**
-    * **Entonces** la imagen LCP de Servicios deja de llevar `loading="lazy"` y lleva `fetchpriority="high"`.
-* **Escenario 5: Carrusel**
-    * **Dado** el Inicio,
-    * **Entonces** las fotos 2 a 4 no se piden antes del LCP y el carrusel no muestra fotos a medio cargar.
-* **Escenario 6: Sin cambios visibles**
-    * **Entonces** 7 viewports × 2 temas sin diferencias fuera de lo decidido, con las recompresiones aprobadas por el
-      desarrollador.
+* **Escenario 1: Ornamentos**
+    * **Dado** `Ramita` e `IlustracionTallos` renderizados en claro y oscuro,
+    * **Entonces** se ven completos y son invisibles para los lectores de pantalla.
+* **Escenario 2: Íconos coherentes**
+    * **Dado** cualquier página,
+    * **Entonces** todos los íconos no de marca son de trazo, con el mismo grosor.
+* **Escenario 3: Isotipo**
+    * **Dado** el header en 320 y 1280 px y en ambos temas, con D-01-I02 aprobada,
+    * **Entonces** se ve el ramo de flores nítido a 38 px de alto y el archivo pesa ≤ 15 KiB.
+* **Escenario 4: Íconos del navegador (DT-43)**
+    * **Dado** D-01-I02 aprobada,
+    * **Entonces** `favicon.ico`, `icono-192.png` y `apple-touch-icon.png` muestran el isotipo, conservan nombre y ruta, y
+      la bitácora registra sus bytes antes y después.
+* **Escenario 5: Sin regresiones**
+    * **Entonces** las 6 páginas conservan su estructura y sus interacciones (menú, modales, carruseles, tema).

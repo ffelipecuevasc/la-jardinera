@@ -1,169 +1,215 @@
-# Épica 10: Rendimiento y Calidad Lighthouse
+# Épica 11: Refinamiento Visual (Perfeccionar el Diseño sin Cambiar su Estructura)
 
-> **Estado:** ⏳ Planificada y aprobada. Decisiones D-01 a D-05 tomadas por el desarrollador el 25-10-2026 (§6);
-> D-06 se decide en la Iteración 06. Lista para ejecutar la Iteración 01.
-> **Origen:** deuda técnica de `_planificacion/README.md` §12 con destino «Épica 10» (DT-21 a DT-29, DT-35 y DT-36),
-> hoja de ruta de `README.md` §15 y mediciones de PageSpeed Insights del cierre de la Épica 09 (24 y 25-10-2026).
-> **Prerrequisitos:** Épica 09 fusionada a `main` (cumplido, 25-10-2026, `0a59e02`); planificación de esta épica
-> commiteada en `main@def7edb`.
-> **Rama de trabajo:** `feat/rendimiento-calidad`, creada desde `main@def7edb` (D-02).
+> **Estado:** ⏳ Planificada y replanificada tras el cierre de la Épica 10. Propuesta conceptual y vista previa del
+> Inicio aprobadas por el desarrollador el 22-11-2026; D-01, D-02, D-07, D-08 y D-09 decididas el 03-12-2026 (§6);
+> D-06 se decide antes de la It. 05. Lista para ejecutar la Iteración 01.
+> **Origen:** análisis de diseño del sitio en producción y del repositorio (22-11-2026, skill de diseño `impeccable`),
+> con capturas del Inicio actual y refinado en 1280 y 390 px, en claro y oscuro. Revisión del código tras la Épica 10
+> (03-12-2026, `main@5a5badf`, [código]), §2.4.
+> **Vista previa aprobada:** lienzo «La Jardinera — Inicio refinado (vista previa)»,
+> https://claude.ai/artifact/WP9qmWePQ9hoWQTYF31uwm (privado del desarrollador). Contiene el Inicio actual frente al
+> refinado (escritorio interactivo y móvil) y las 4 versiones del sello de origen.
+> **Prerrequisitos:** Épica 10 (Rendimiento y calidad Lighthouse) cerrada y fusionada a `main` (cumplido: 🔒 cerrada el
+> 03-12-2026, «Completada con reservas», `main@5a5badf`).
+> **Rama de trabajo:** `feat/refinamiento-visual`, creada desde `main` después del commit de esta replanificación (D-02).
 >
-> Las decisiones de esta épica las toma el desarrollador y se registran con su fecha en cada iteración. Lo marcado
-> «Pendiente de definir» es un vacío, no una decisión: ninguna iteración lo resuelve por su cuenta. Las iteraciones 02
-> a 06 se ajustan con los resultados de la Iteración 01 antes de ejecutarse.
+> Lo marcado «Pendiente de definir» es un vacío, no una decisión: ninguna iteración lo resuelve por su cuenta.
 
 ---
 
 ## 1. Objetivo de la Épica
 
-1. Acercar el sitio a las metas de `01-vision/objetivos-y-metricas.md` §2 (Performance, Accesibilidad, Best Practices,
-   FCP y CLS) atacando las causas medidas: entrega de imágenes, fuentes y CSS que bloquean el renderizado, videos de la
-   Galería y desplazamientos de diseño.
-2. Saldar la deuda de accesibilidad y calidad pendiente (encabezados, ARIA, movimiento automático sin pausa y código
-   muerto).
+Un sitio más elegante, fino y profesional, de nivel de lujo, **sin cambiar su estilo, su diseño ni su estructura
+actuales**: se perfecciona lo que ya existe. Se mantienen las mismas páginas, las mismas secciones en el mismo orden,
+los mismos textos y fotografías, y la misma identidad: verde de marca, rosa, Noto Serif con Montserrat, tarjeta de
+vidrio del hero y efecto Starlight. Lo que cambia es la calidad de ejecución:
 
-Todo **sin cambiar el diseño visible** fuera de lo que cada iteración especifique: misma paleta, misma tipografía, mismo
-contenido y mismos módulos Vanilla.
+1. Pasar de un sistema armado con piezas genéricas (sobretítulos sobre cada H2, números 01–04, íconos rellenos de
+   Material, botones de 4 px, el rombo ✦ como carácter de texto) a uno con criterio editorial y una firma propia.
+2. Darle al sitio un lenguaje gráfico tomado del propio logotipo: flores de trazo fino con manchas de acuarela rosa y
+   salvia.
+3. Corregir defectos medibles que hoy restan profesionalismo (§2.2) y la deuda técnica que la Épica 10 dejó a esta
+   épica (§2.3).
+4. Incorporar una presencia sutil de Valdivia: un sello de origen discreto y una voz con clima del sur en los
+   microtextos, sin destacar la ciudad como mensaje principal (pedido expreso de la clienta).
+
+Todo sin empeorar las metas de rendimiento y calidad que dejó la Épica 10 (§2.5).
 
 ---
 
 ## 2. Alcance
 
-### 2.1 Deuda técnica incluida (`_planificacion/README.md` §12)
+### 2.1 Cambios de diseño aprobados (vista previa del 22-11-2026)
 
-| ID | Tema | Dónde vive hoy | Iteración |
-|:---|:-----|:---------------|:---------:|
-| DT-21 | Performance móvil bajo la meta (línea base de la Épica 08: 68 a 83, mediana 74) | Transversal | 01 (diagnóstico) y 06 (cierre) |
-| DT-22 | Logotipos PNG de 3446×3504 px (306.435 B y 229.345 B) mostrados a 44×44 px; el original también es el favicon | `SiteHeader.astro`, `BaseLayout.astro`, `public/logos/` | 02 |
-| DT-23 | Imágenes sin `width`/`height` (9 en el Inicio, 24 en la Galería) | `index.astro`, `galeria.astro` | 02 |
-| DT-24 | Accesibilidad del Inicio (ARIA prohibido en reseñas, enlaces solo de ícono) | `carousel.js`, `index.astro` | 06 |
-| DT-25 | Orden de encabezados (Inicio, Servicios, 404, reseñas) | `index.astro`, `servicios.astro`, `404.astro`, `carousel.js`, `SiteFooter.astro` | 06 |
-| DT-26 | Galería con 10 `<video>` en reproducción automática, sin `preload` ni `poster` (48,8 MB) | `galeria.astro`, `public/images/galeria/` | 04 |
-| DT-27 | Suscripción Floral bajo la referencia anterior a Astro (escritorio 89, LCP móvil 8,45 s) | `suscripcion-floral.astro` | 05 |
-| DT-28 | *Beacon* de Web Analytics con error en las vistas previas `pages.dev` | Cloudflare | 06 (decisión) |
-| DT-29 | Código muerto en `subscription.js` (`#show-plans-btn`, `#hide-plans-btn`) | `subscription.js` | 05 |
-| DT-35 | CLS móvil de 0,074 sin causa determinada; peso de las fotos 2 a 4 del carrusel del Inicio | `index.astro`, `hero-carousel.js` | 01 (causa), 02 o 03 (corrección) |
-| DT-36 | Hero de Suscripción Floral sin pausa ni movimiento reducido; intervalo de 4 s | `subscription.js`, `suscripcion-floral.astro` | 05 |
+| Ámbito | Cambio | Iteración |
+|:-------|:-------|:---------:|
+| Tipografía | Titulares grandes en **Noto Serif Display** (misma familia, corte para tamaños grandes); escala de títulos reordenada; cuerpo de Montserrat 300 a 400; `text-wrap: balance` en títulos y `pretty` en párrafos. | 01 |
+| Color y superficies | Superficie de tarjetas cálida (hoy verdosa, `#F8FAF4`); superficies del navegador tematizadas (selección, foco, cursor, barras). | 01 |
+| Forma | Botones en píldora y círculos reales: decisión de la deuda `DESIGN.md` §5.1 (`rounded-full` = 0,75 rem). | 01 |
+| Lenguaje botánico | Ramita SVG como marca de sección (reemplaza al ✦), ilustración de tallos para banners, íconos de una sola familia de trazo, isotipo recortado del logotipo para el header y, con él, los íconos del navegador (D-09). | 02 |
+| Inicio: hero | Tarjeta de vidrio refinada, titular en una línea, jerarquía primario/contorno, control del carrusel con contador y segmentos, franja de beneficios con íconos de línea. | 03 |
+| Inicio: secciones | Tarjetas editoriales de servicios (carrusel en móvil), cita en Suscripción, mosaico de Galería sin huecos, reseñas refinadas, banner sólido, footer con barra inferior. | 04 |
+| Páginas interiores | El mismo sistema en Servicios, Suscripción Floral, Galería, Contacto y 404; `FranjaBeneficios` corregida en su componente. | 05 |
+| Valdivia | Sello de origen (versión B) y voz con clima del sur en textos alternativos y microtextos. | 06 |
+| Cierre | Modo oscuro, accesibilidad, rendimiento y documentación. | 07 |
 
-### 2.2 Hallazgos del asesor al planificar (25-10-2026, [código])
+### 2.2 Defectos detectados en el análisis (22-11-2026), con su estado al 03-12-2026
 
-* **Fuentes de Google bloqueantes:** `BaseLayout.astro` carga desde `fonts.googleapis.com` 8 estilos de Montserrat y 4
-  de Noto Serif. Es una hoja de estilos externa que bloquea el renderizado; PageSpeed estimó 2.090 a 2.670 ms de ahorro
-  por bloqueo en móvil (24-10-2026). → Iteración 03.
-* **CSS propio bloqueante:** un archivo de 46.947 B. `astro.config.mjs` fija `inlineStylesheets: 'never'` por
-  `AGENTS.md` §5, regla 2 (cero CSS en línea), así que no se puede incrustar sin cambiar esa regla. → Iteración 03.
-* **Imágenes mal comprimidas:** `galeria-2.webp` (1.342.888 B), `servicio-novias.webp` (1.051.730 B) y
-  `servicio-magu.webp` (1.025.868 B) miden solo 928×1152 px; el problema es la compresión, no el tamaño. → Iteración 02.
-* **Hero de Suscripción Floral:** las 4 fotos miden 2752×1536 px (horizontales) pero el marcado declara proporciones
-  verticales que no coinciden: `width="720" height="1280"` en `hero-1` a `hero-3` y `width="1440" height="1621"` en
-  `hero-4`. No hay variante móvil (`<picture>`): un celular descarga la foto de escritorio completa. → Iteración 05.
-* **Doble descarga del logotipo (revisión del 25-10-2026, [código], hipótesis):** `SiteHeader.astro` incluye las dos
-  variantes del logotipo (original y blanca) y oculta una con `hidden` / `dark:hidden`. Una imagen oculta con CSS se
-  descarga igual, así que cada página pediría ambos PNG (535.780 B en total) para mostrar uno de 44 px. La Iteración 01
-  lo confirma con la lista de peticiones de PageSpeed; se corrige dentro de DT-22. → Iteración 02.
-* **Videos de la Galería y WCAG 2.2.2:** los 10 videos se reproducen solos y en bucle, sin control de pausa. Es el mismo
-  criterio que obligó al botón de pausa del carrusel del Inicio (ADR-004) y que motivó DT-36. → Iteración 04.
+| Defecto | Evidencia | Estado al 03-12-2026 [código] | Iteración |
+|:--------|:----------|:------------------------------|:---------:|
+| Banner del Inicio y `FranjaBeneficios`: texto `neutral-50` sobre el extremo claro del degradado (`#8CC79A`). | 1,82:1 sobre el degradado y 1,58:1 en el botón «Contactar WhatsApp» (`/20` blanco sobre `#8CC79A`) [cálculo] | Vigente: el banner sigue con `bg-gradient-to-br from-primary to-primary-container dark:to-primary-fixed`. | 04 y 05 |
+| En modo oscuro el banner pasa a verde menta claro y destaca como un foco de luz sobre la página oscura. | Captura 1280 px, tema oscuro [render] | Vigente (mismo degradado). | 04 y 05 |
+| Mosaico de la Galería del Inicio con huecos: filas de proporción 16/11 y 4/5 que no coinciden en altura. | Captura 1280 px [render] | Vigente (`aspect-[16/11]` y `aspect-[4/5]`). | 04 |
+| Leyendas de la Galería en `dark-neutral-100` (`#8A918B`) sobre fotografía clara (Floristería). | Captura 1280 px [render]; `DESIGN.md` §3 ya restringe ese token sobre foto | Vigente. | 04 |
+| 5 textos alternativos en inglés en el Inicio que describen otras fotos (heredados de la maqueta). | `index.astro`, secciones Suscripción y Galería [código] | **Resuelto por la Épica 10** (DT-42, It. 06): los 5 en español de Chile; el de `suscripcion-taller` lo aprobó el desarrollador el 02-12-2026. Sale del alcance de la It. 04; la It. 06 parte de estos textos. | — |
+| Flechas de la Galería del Inicio sin `aria-label` y de 40 px. | `index.astro` [código]; coincide con DT-24 (Épica 10) | **`aria-label` resuelto por la Épica 10** (DT-24). Queda el tamaño: DT-50 (§2.3). | 04 |
+| Logotipo PNG completo a 44 px: el texto del logo es ilegible a ese tamaño. | Captura del header [render] | Vigente en forma: la Épica 10 lo pasó a WebP de 88 y 132 px (DT-22), pero sigue siendo el logotipo completo. | 02 |
+| 15 usos de `font-light` en cuerpo gris: contraste y legibilidad débiles. | `src/pages`, `src/components` [código] | Vigente: 15 líneas (`index.astro` 6, `galeria.astro` 7, `FranjaBeneficios.astro` 2). | 01 |
+| Sobretítulos sobre los H2 en Inicio, Contacto y Galería, y píldoras de sobretítulo en banners. | `index.astro`, `contacto.astro`, `galeria.astro`, `FranjaBeneficios.astro` [código] | Vigente. | 04 y 05 |
+| Inicio móvil de 10.057 px de alto, con 4 tarjetas de servicio verticales a 4/5. | Captura 390 px [render]; la vista previa mide 8.250 px | Sin remedir tras la Épica 10: la It. 04 lo mide en su Tarea 0. | 04 |
 
-### 2.3 Restricciones registradas
+### 2.3 Deuda técnica incluida (`_planificacion/README.md` §12, reparto decidido el 03-12-2026)
 
-* **Reglas de `AGENTS.md` §5:** cero JS y CSS en línea (regla 2), imágenes `.webp` en `public/images/` con `width`,
-  `height`, `alt` y `loading="lazy"` bajo el pliegue (regla 9), accesibilidad (regla 10). Si una mejora exige cambiar
-  una regla, se entrega como propuesta y espera la decisión del desarrollador.
-* **Sin dependencias nuevas en `package.json`** salvo decisión explícita del desarrollador. Decisión del 30-11-2026
-  (ADR-005): `sharp` `0.35.5` exacta como `devDependency` (la misma versión que ya resuelve Astro) y un script
-  `scripts/optimizar-imagenes.mjs`; `pnpm dlx` está bloqueado por los hooks.
-* **Diseño:** colores, tamaños y espaciados solo de `DESIGN.md` / `tailwind.config.js`. Una imagen recomprimida no debe
-  verse distinta a simple vista en los 7 viewports.
-* **Contraste del hero del Inicio:** calibrado en la Épica 09 · It. 02 (tinte `/60`, 416 mediciones). Si cambia una foto
-  del carrusel (recompresión o recorte), se repite la medición para esa foto.
-* **Método de medición:** el de D-03 (§6.1), igual en la línea base, en cada iteración y en el cierre. No se comparan
-  cifras de herramientas distintas: Lighthouse local no se usa para puntajes en esta épica.
+| ID | Tema | Corrección | Verificación |
+|:---|:-----|:----------:|:------------:|
+| DT-35 | CLS móvil intermitente del Inicio (0,06253, 1 de cada 3 a 6 corridas) por el cambio de fuente de `noto-serif-italic-v33-latin.woff2` con `font-display: swap`, en `section#titular > div.relative`. Candidata: `size-adjust` (con medición propia). | It. 01 (tipografía) | It. 02, Tarea 0 (PageSpeed del Inicio móvil en la vista previa) y It. 07 |
+| DT-43 | `public/logos/icono-192.png` de 38.723 B, descargado en cada página; ahorro no medido. Se rehace con el isotipo junto con `favicon.ico` y `apple-touch-icon.png` (D-09). | It. 02 (logotipos) | It. 02 y 07 |
+| DT-27 | Suscripción Floral móvil en 82 (meta 85): `hero-1` de 2752 px sin versión móvil y `hero-2` de 306.831 B pedido en el `load` [inferido]. Candidata: variantes móviles de las 4 fotos del hero. | It. 05 (Suscripción Floral) | It. 07 (PageSpeed) |
+| DT-49 | Anillo de foco `ring-primary-fixed` de los botones de pausa del Inicio y de Suscripción Floral: 1,00 a 3,09:1 contra la tarjeta clara o fotos claras. | It. 03 (control del hero del Inicio) e It. 05 (hero de Suscripción Floral), D-08 | It. 07 |
+| DT-50 | Enlaces solo de ícono de «Imágenes de nuestros ramos» (Inicio): 30 a 40 px en render, bajo los 44 px de `AGENTS.md` §5, regla 10. | It. 04 (flechas en círculo de 48 px), D-08 | It. 07 |
+| DT-32 | Al cruzar a ≥ 1024 px con el foco en un enlace del panel móvil, el foco queda en `body`. | It. 07 | It. 07 |
+
+**Fuera de esta épica:** DT-30 (Node.js 22) sigue en la Épica 13. DT-51 (`email-decode.min.js` de Cloudflare) la decide
+el desarrollador en el panel de Cloudflare. DT-46 (marca de agua de `nmg4.mp4`) fue aceptada por la clienta el
+03-12-2026. DT-28, DT-31 y DT-34 son limitaciones aceptadas y no se tocan.
+
+### 2.4 Hallazgos de la revisión del 03-12-2026 ([código], `main@5a5badf`)
+
+* **Fuentes autoalojadas y variables.** La Épica 10 (It. 03) reemplazó Google Fonts por 6 archivos `.woff2` en
+  `public/fonts/` con `@font-face` en `src/css/input.css`, todos variables con un eje `wght` de 100 a 900. Consecuencias
+  para la It. 01:
+  * Noto Serif Display no está en el repositorio. Sus archivos y su licencia OFL los descarga el desarrollador (los
+    hooks bloquean las descargas del agente), igual que en la Épica 10 · It. 03.
+  * Retirar «Montserrat 300» ya no ahorra bytes: es el mismo archivo variable; solo cambia el rango de pesos declarado.
+  * Agregar Noto Serif Display sí suma bytes de fuente en las páginas que la usen. Inicio móvil (87) y Suscripción
+    Floral móvil (82, DT-27) son las más expuestas a ese aumento.
+* **DT-35 depende del titular.** El acento «La Jardinera» del hero usa hoy la cursiva de Noto Serif, que no se precarga
+  (solo se precarga la cursiva de Montserrat en el Inicio). La It. 03 lo pasa a Noto Serif Display Italic. La
+  corrección de DT-35 en la It. 01 debe aplicarse a la cara que quedará en el hero, no a una que va a desaparecer.
+* **Logotipos.** El header usa `la-jardinera-original-88/132.webp` y `la-jardinera-blanco-88/132.webp` (DT-22). Esos
+  archivos son demasiado chicos para recortar un isotipo de 160 px: el recorte sale de los PNG originales, que siguen en
+  `public/logos/` (3446 × 3504 px, RGBA).
+* **Íconos del navegador.** `BaseLayout.astro` enlaza `/favicon.ico` (32 px), `/logos/icono-192.png` y
+  `/logos/apple-touch-icon.png` (180 px). Si se conservan nombres y rutas, rehacerlos (D-09) no exige tocar el layout.
+* **Inventario al 03-12-2026:** 11 líneas con `✦` en 7 archivos (el análisis del 22-11 contó 9 instancias); 52
+  `rounded-full` (antes 50); 30 `rounded-lg`; la calificación de reseñas sigue como «4.9»; el banner conserva la píldora
+  «Reserva con antelación» y el botón «Contactar WhatsApp»; `servicios.astro` conserva referencias a Material.
+* **Textos alternativos.** El `alt` de `suscripcion-taller` aprobado en la Épica 10 («Manos cerrando un sobre de papel
+  kraft con el sello de La Jardinera, junto a flores blancas.») reemplaza al que proponía la It. 04 original. La It. 06
+  parte de ese texto.
+
+### 2.5 Restricciones registradas
+
+* **Sin cambio estructural:** ninguna sección se agrega, quita ni reordena, salvo lo listado en §2.1. El orden del DOM de
+  cada página se conserva.
+* **Textos:** solo cambian los listados en el §1.2 o §1.3 de cada iteración, con aprobación del desarrollador y de la
+  clienta. Ninguna afirmación nueva (precios, plazos, cifras).
+* **Reglas de `AGENTS.md` §5:** sin JS ni CSS en línea; módulos ES6; solo tokens de `DESIGN.md` y
+  `tailwind.config.js`. Todo token nuevo se propone primero (Iteración 01) y se usa después.
+* **Archivos protegidos:** `DESIGN.md`, `tailwind.config.js`, `package.json` y `AGENTS.md` solo cambian con propuestas
+  -/+ aplicadas por el desarrollador.
+* **Hero:** sin scrims (`DESIGN.md` §11.7) y con el tinte `/60` calibrado en la Épica 09 · It. 02. Todo cambio en la
+  tarjeta repite la medición de §2.10.
+* **Valdivia:** ningún titular ni sección nueva destaca la ciudad (§6, D-04).
+* **Rendimiento y calidad (D-07):** la épica no puede empeorar las metas de D-01 de la Épica 10: Performance móvil ≥ 85,
+  escritorio ≥ 95, CLS ≤ 0,1, y Accesibilidad, Best Practices y SEO en 100. Referencia de partida: el cierre de la
+  Épica 10 en producción (§3). Suscripción Floral móvil parte bajo la meta (DT-27): no puede bajar de su cifra de
+  cierre.
+* **Navegador del agente:** solo `http://localhost:4331` (`AGENTS.md` §3, punto 5). La medición de PageSpeed la hace
+  Google con `node scripts/psi.mjs`.
 
 ---
 
-## 3. Heredado de la Épica 09
+## 3. Herencia de la Épica 10 (cerrada el 03-12-2026)
 
-| Tema | Estado |
-|:-----|:-------|
-| Safari y dispositivo Apple | Sin probar. Se retoma si el desarrollador consigue un dispositivo Apple. |
-| Ruido de píxeles de Servicios | Reserva abierta de la Épica 08; se cierra al probar en Apple sin diferencia visible. |
-| DT-31, DT-32 y DT-33 | Destino «Por decidir» (decisión del desarrollador, 25-10-2026); se deciden en esta épica (D-06). |
-| DT-34 | Limitación aceptada (24-10-2026). No se toca. |
-| PageSpeed del Inicio al cierre de la Épica 09 | Producción, móvil: 73 (1 corrida, 25-10-2026). Escritorio: 92 / 97 / 97 (mediana 97). Accesibilidad 91, Recomendaciones 100, SEO 100. |
+| Tema | Lo que dejó la Épica 10 | Efecto en la Épica 11 |
+|:-----|:------------------------|:----------------------|
+| Fuentes | Autoalojadas (It. 03): 6 `.woff2` variables, `font-display: swap`, 2 o 3 `preload` según la página. | It. 01 agrega Noto Serif Display sobre ese mecanismo y corrige DT-35. |
+| Logotipo y favicon | WebP de 88 y 132 px con `srcset` (DT-22); `favicon.ico`, `icono-192.png` y `apple-touch-icon.png`. | It. 02 recorta el isotipo desde los PNG originales y rehace los íconos del navegador (DT-43, D-09). |
+| Accesibilidad del Inicio | DT-24, DT-25 y DT-48 resueltas; Accesibilidad 100. | It. 03 a 05 no las reabren; la It. 07 lo certifica. |
+| Hero de Suscripción Floral | Fundido de 5 s con botón de pausa (DT-36), dimensiones reales (DT-23). | It. 05 conserva ese comportamiento y suma DT-27 y DT-49. |
+| Videos de la Galería | DT-26 resuelta. | Fuera de alcance. |
+| Cifras de cierre en producción [medido] | Performance móvil: Inicio 87, Servicios 93, Suscripción Floral 82, Galería 100, Contacto 100. Escritorio 99 a 100. Accesibilidad, Best Practices y SEO 100. CLS máximo 0,0018 (30 corridas `it06-produccion-*`, Lighthouse 13.6.0). | Piso de comparación de D-07. |
+| Reservas | DT-27, DT-35 y Safari / dispositivo Apple sin probar (aceptada). | DT-27 y DT-35 entran (§2.3); Safari sigue sin probar. |
 
 ---
 
 ## 4. Fuera de alcance
 
-* **DT-30 (Node.js 22):** destino Mantenimiento, antes de abril de 2027, salvo que el desarrollador decida incluirlo
-  (D-05).
-* Cambios de contenido, rediseño, nuevas páginas o funciones; migración a Tailwind 4, frameworks de interfaz o
-  renderizado en servidor.
-* Reemplazar fotografías o videos por otros distintos: se optimizan los existentes. Un recorte o un póster nuevo sale
-  del mismo archivo.
-* La categoría experimental «Navegación con agentes» de Lighthouse.
+* Rediseño del logotipo, nuevas fotografías, nuevas páginas o secciones, cambios de precios o de condiciones.
+* Datos estructurados `LocalBusiness` (decisión vigente de la Épica 08: sin datos estructurados).
+* Migración a Tailwind 4, frameworks de interfaz o nuevas dependencias de `package.json`.
+* El contenido de los modales de Servicios (`services.js`), salvo su tipografía (`.modal-prose`).
+* DT-30, DT-46 y DT-51 (§2.3).
 
 ---
 
-## 5. Plan de Iteraciones (propuesta del asesor, pendiente de aprobación)
+## 5. Plan de Iteraciones
 
-| It. | Entregable | Resultado verificable | Obligatoria |
-|:----|:-----------|:----------------------|:-----------:|
-| 01 | Línea base y diagnóstico (solo lectura) | Cifras de las 5 páginas indexables en móvil y escritorio con el método de D-03; elemento LCP y origen del CLS por página; lista priorizada de imágenes, fuentes y recursos bloqueantes. Sin cambios de código. | Sí |
-| 02 | Imágenes: logotipos y favicon, dimensiones declaradas, recompresión y carga de las fotos 2 a 4 del carrusel | DT-22 y DT-23 resueltas; bytes de imagen antes y después por página; sin cambios visibles. | Sí |
-| 03 | Fuentes y CSS que bloquean el renderizado | Menos tiempo de bloqueo medido; CLS por fuentes corregido si la It. 01 lo confirma (DT-35); tipografía idéntica a la vista. | Sí |
-| 04 | Galería: videos con carga diferida y control del movimiento | DT-26 resuelta; bytes de la carga inicial de la Galería antes y después; videos que cumplen WCAG 2.2.2. | Sí |
-| 05 | Suscripción Floral: hero, LCP y código muerto | DT-36, DT-27 y DT-29 resueltas o con desviación registrada. | Sí |
-| 06 | Accesibilidad y calidad transversal + cierre de la épica | DT-24 y DT-25 resueltas; DT-28 y DT-31 a DT-33 decididas; medición final con el mismo método; bitácora de cierre y propuestas -/+. | Sí |
+| It. | Entregable | Resultado verificable | DT | Obligatoria |
+|:----|:-----------|:----------------------|:---|:-----------:|
+| 01 | Base del sistema: tipografía, color y superficies | Propuestas -/+ para `DESIGN.md` y `tailwind.config.js` aplicadas; Noto Serif Display en titulares; 0 `font-light` en cuerpo; botones en píldora; superficies del navegador tematizadas; CLS por fuentes corregido. | DT-35 | Sí |
+| 02 | Lenguaje botánico propio | Componentes de ornamento; 0 `✦` en los componentes nuevos; íconos de una sola familia; isotipo en el header y en los íconos del navegador aprobados por la clienta. | DT-43 | Sí |
+| 03 | Inicio: hero y franja de beneficios | Hero refinado con contraste remedido (416 mediciones, 0 fallas); control del carrusel con contador y anillo de foco ≥ 3:1. | DT-49 (Inicio) | Sí |
+| 04 | Inicio: secciones de contenido y footer | Servicios, Suscripción, Galería, Reseñas, banner y footer refinados; defectos vigentes de §2.2 del Inicio corregidos; flechas de 48 px. | DT-50 | Sí |
+| 05 | Propagación a las páginas interiores | Servicios, Suscripción Floral, Galería, Contacto y 404 con el mismo sistema; `FranjaBeneficios` con contraste AA; hero de Suscripción con variantes móviles y anillo de foco ≥ 3:1. | DT-27, DT-49 (Suscripción) | Sí (divisible en 05 y 05b, D-06) |
+| 06 | Presencia sutil de Valdivia | Sello de origen en sus ubicaciones; textos alternativos en español y voz del sur aprobados por la clienta. | — | Sí |
+| 07 | Modo oscuro, accesibilidad y cierre | 6 páginas × 7 viewports × 2 temas; contraste medido; rendimiento sin regresión (D-07); DT de la épica certificadas; bitácora de cierre. | DT-32; verificación de DT-27, DT-35, DT-43, DT-49 y DT-50 | Sí |
 
-La It. 01 va primero porque las demás dependen de saber qué pesa más en cada página. Imágenes (02) va antes que fuentes
-(03) porque es el mayor ahorro estimado. La 05 junta los tres cambios de Suscripción Floral para medir esa página una
-sola vez.
+La 01 va primero porque todas las demás usan sus tokens. La 02 va antes de las páginas porque sus componentes
+(ornamentos, íconos, encabezado de sección) se usan en todas. El Inicio (03 y 04) va antes que las interiores (05)
+porque fija los patrones que luego se propagan. La 06 va al final del diseño porque el sello vive en el footer ya
+refinado. Cada DT se corrige en la iteración que ya rehace el elemento afectado, para no tocarlo dos veces (D-08).
 
 ---
 
-## 6. Decisiones pendientes de la épica
+## 6. Decisiones
 
 | ID | Decisión | Opciones | Estado |
 |:---|:---------|:---------|:-------|
-| D-01 | Metas de la épica | **b) Metas por dispositivo**, por página y en producción (mediana de 3 corridas): Performance de escritorio ≥ 95, Performance móvil ≥ 85, Accesibilidad 100, Best Practices 100, SEO 100 y CLS ≤ 0,1 en ambos dispositivos. El FCP se registra sin umbral. `01-vision/objetivos-y-metricas.md` §2 se actualiza al cierre con una propuesta -/+ (Iteración 06, Tarea 5). | Decidido (25-10-2026) |
-| D-02 | Nombre de la rama | `feat/rendimiento-calidad`, creada desde `main@def7edb` (el commit de planificación de esta épica, posterior a la fusión `0a59e02`). | Decidido (25-10-2026) |
-| D-03 | Método de medición | **Solo PageSpeed Insights**, ejecutado por Claude Code con `node scripts/psi.mjs` sobre su API oficial (mismo motor que `pagespeed.web.dev`). Los JSON crudos se guardan en el repositorio. Sin Lighthouse local para puntajes. El navegador del agente (Playwright MCP, ADR-005) queda permitido solo sobre la vista previa local `http://127.0.0.1:4331` (render, orden y prioridad de descarga, capturas), sin puntajes ni métricas de rendimiento y sin abrir producción ni las vistas previas de Cloudflare; los bytes en producción o en la vista previa salen del `network-requests` de los JSON de PageSpeed. Detalle en §6.1. | Decidido (25-10-2026) |
-| D-04 | Páginas medidas | Las 5 indexables (Inicio, Servicios, Suscripción Floral, Galería, Contacto). La 404 queda fuera. | Decidido (25-10-2026) |
-| D-05 | DT-30 (Node.js 22) | **a) Fuera** de esta épica: destino Mantenimiento, antes de abril de 2027. | Decidido (25-10-2026) |
-| D-06 | Destino de DT-31, DT-32 y DT-33 | Se decide en la It. 06 con los resultados de Accesibilidad. | Pendiente de definir |
+| D-01 | Orden respecto de la Épica 10 | **a) Después** de cerrar y fusionar la Épica 10. Cumplida: Épica 10 cerrada y fusionada el 03-12-2026 (`main@5a5badf`). | Decidido (03-12-2026) |
+| D-02 | Nombre y origen de la rama | **`feat/refinamiento-visual`**, desde `main` después del commit de esta replanificación. | Decidido (03-12-2026) |
+| D-03 | Sello de origen | **Versión B, «Óvalo editorial»**: «Hecho a mano en» / *Valdivia* / «Los Ríos · Chile». Archivo maestro en `recursos/sello-valdivia.svg`. | Decidido (22-11-2026) |
+| D-04 | Presencia de Valdivia | **Ideas 3 y 4**: sello de origen discreto y clima del sur en la voz y en los textos alternativos. Descartadas: flora del sur como ornamento (1) y línea de río (2). | Decidido (22-11-2026) |
+| D-05 | Propuesta visual de la vista previa | Aprobada por el desarrollador: tipografía Display, píldoras, retiro de sobretítulos y números, banner sólido, isotipo. Los cambios de texto y el isotipo requieren además la confirmación de la clienta (se registra en cada iteración). | Decidido (22-11-2026) |
+| D-06 | División de la Iteración 05 | Una sola iteración o dos (05: Servicios y Suscripción Floral; 05b: Galería, Contacto y 404). | Pendiente; se decide antes de la It. 05 |
+| D-07 | Método de medición de rendimiento | **El de la Épica 10** (D-03 de esa épica y su enmienda del ADR-005): API de PageSpeed Insights v5 solo con `node scripts/psi.mjs`, 4 categorías, 3 corridas secuenciales con pausa ≥ 15 s, mediana. Piso: las metas de D-01 de la Épica 10 (§2.5). Sin Lighthouse local para puntajes. JSON en `_planificacion/04-bitacora/bitacora-epica-11/pagespeed/`. | Decidido (03-12-2026) |
+| D-08 | Dónde se corrigen DT-49 y DT-50 | **En la iteración que rehace cada control** (DT-49 en las It. 03 y 05; DT-50 en la It. 04) y **verificación en la It. 07**. | Decidido (03-12-2026) |
+| D-09 | Alcance de DT-43 | **Rehacer los íconos del navegador con el isotipo**: `favicon.ico` (32 px), `icono-192.png` y `apple-touch-icon.png` (180 px) salen del isotipo recortado, con los mismos nombres y rutas. Depende de la aprobación de la clienta del isotipo (D-01-I02 de la It. 02). | Decidido (03-12-2026) |
 
-### 6.1 Protocolo de medición (D-03)
-
-| Aspecto | Regla |
-|:--------|:------|
-| Herramienta | API oficial de PageSpeed Insights v5 (`https://www.googleapis.com/pagespeedonline/v5/runPagespeed`), con las 4 categorías (`performance`, `accessibility`, `best-practices`, `seo`) y `strategy` `mobile` o `desktop`. La ejecuta Claude Code con `node scripts/psi.mjs <url> <movil\|escritorio> <prefijo> [corridas] [pausa]` (script protegido, sin dependencias; solo mide `lajardinerafloreria.cl` y `*.la-jardinera.pages.dev`, y escribe `<prefijo>-cN.json`). |
-| Clave de API | Opcional. Si la cuota sin clave se agota (HTTP 429), el desarrollador define la variable de entorno `PSI_API_KEY` en su sesión. La clave **nunca** se escribe en archivos, bitácoras ni mensajes, ni queda dentro de los JSON guardados. El script la lee por dentro y aborta si la ve en una salida; el agente no la nombra en ningún comando (lo impide un hook). |
-| Corridas | 3 por página y dispositivo, **secuenciales** (nunca en paralelo), con al menos 15 s entre corridas. Se informa la mediana de cada métrica y el detalle de cada corrida. Una corrida con error se repite y se registra el error. |
-| Páginas | Las 5 de D-04: `/`, `/servicios`, `/suscripcion-floral`, `/galeria` y `/contacto`. |
-| Dónde | Línea base (It. 01): producción, `https://lajardinerafloreria.cl` (la rama aún tiene el mismo código que `main`). Iteraciones 02 a 05: la vista previa de la rama en Cloudflare Pages tras el push del desarrollador, **solo en las páginas tocadas**. Cierre: vista previa de la rama y producción tras la fusión, en las 5 páginas. |
-| Antes y después | La medición posterior a la iteración N se ejecuta en la Tarea 0 de la iteración N+1 (su «después» es el «antes» de la siguiente) y se registra en esa bitácora. La de la It. 06 se hace en el cierre. |
-| Vistas previas | En `*.pages.dev`, SEO (indexación bloqueada) y Best Practices (DT-28) no son comparables con producción: solo cuentan Performance, Accesibilidad y las métricas (FCP, LCP, TBT, CLS, Speed Index). |
-| Datos reales (CrUX) | Si la respuesta trae datos de campo (`loadingExperience`), se registran aparte; no reemplazan a las cifras de laboratorio. |
-| Archivos | `_planificacion/04-bitacora/bitacora-epica-10/pagespeed/itNN-<entorno>-<pagina>-<dispositivo>-cN.json` (por ejemplo `it01-produccion-inicio-movil-c1.json`), tal como los entrega la API. Entorno: `produccion` o `vista-previa`. |
-| Evidencia | Cada cifra en la bitácora lleva la etiqueta [medido] y el nombre del JSON de origen. |
+> **Nota sobre el D-09 de la Épica 12:** «si la clienta no aprueba el isotipo recortado (Épica 11, It. 02), el header
+> de temporada usa el logotipo B completo». Se resuelve con D-01-I02 de la It. 02 de esta épica.
 
 ---
 
 ## 7. Definition of Done
 
-* [ ] Línea base registrada con el método de D-03 (It. 01) y medición final con el mismo método (It. 06).
-* [ ] Metas de D-01 cumplidas, o la brecha registrada con números, causa y decisión del desarrollador.
-* [ ] DT-22, DT-23, DT-24, DT-25, DT-26, DT-29 y DT-36 resueltas con evidencia.
-* [ ] DT-21, DT-27 y DT-35 resueltas o con desviación registrada y destino.
-* [ ] DT-28 y DT-31 a DT-33 con decisión del desarrollador registrada.
-* [ ] Todo movimiento automático de más de 5 s tiene control de pausa y respeta `prefers-reduced-motion` (WCAG 2.2.2,
-  `DESIGN.md` §12.4).
-* [ ] Sin regresiones visuales en 320×640, 360×740, 412×915, 768×1024, 740×360, 1024×768 y 1280×800, en modo claro y
-  oscuro, fuera de lo que cada iteración cambia.
-* [ ] Invariantes de `AGENTS.md` §5 intactos, incluido el script del tema (ADR-003, SHA-256 `5b490c26…`).
-* [ ] Documentos protegidos actualizados por el desarrollador mediante propuestas -/+.
-* [ ] Producción verificada tras la fusión (SEO 100, Best Practices 100 y las cifras de la medición final).
+* [ ] Propuestas -/+ de `DESIGN.md`, `tailwind.config.js` y, si corresponde, `AGENTS.md` aplicadas por el desarrollador,
+  y `DESIGN.md` §15 con el registro de la épica.
+* [ ] Defectos vigentes de §2.2 corregidos con evidencia [render] o [medido].
+* [ ] DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 resueltas con evidencia, o con desviación registrada, causa y decisión
+  del desarrollador.
+* [ ] 0 sobretítulos sobre encabezados, 0 `✦` como carácter y 0 `font-light` en cuerpo en `src/`.
+* [ ] Contraste WCAG 2.1 AA medido en render real en ambos temas, incluido el hero (protocolo de `DESIGN.md` §2.10), y
+  anillos de foco ≥ 3:1 contra su entorno.
+* [ ] Sello de origen en las ubicaciones decididas en la It. 06, legible en ambos temas.
+* [ ] Textos modificados con aprobación de la clienta registrada (tabla consolidada en la bitácora de cierre).
+* [ ] Sin regresiones de estructura: mismo orden de secciones y mismo DOM salvo lo especificado.
+* [ ] 6 páginas × 7 viewports (320×640, 360×740, 412×915, 768×1024, 740×360, 1024×768 y 1280×800) × 2 temas revisados.
+* [ ] Invariantes de `AGENTS.md` §5 intactos, incluido el script del tema (ADR-003).
+* [ ] Metas de D-07 en producción tras la fusión (mediana de 3, 5 páginas indexables, móvil y escritorio): Performance
+  móvil ≥ 85, escritorio ≥ 95, CLS ≤ 0,1, Accesibilidad, Best Practices y SEO 100; ninguna página por debajo de su
+  cifra de cierre de la Épica 10; o brecha registrada con causa y decisión.
 
 ---
 
@@ -171,26 +217,20 @@ sola vez.
 
 | Riesgo | Mitigación |
 |:-------|:-----------|
-| Las cifras de PageSpeed varían entre corridas (se vio 92 y 97 en escritorio con el mismo sitio) | 3 corridas y mediana; ninguna conclusión con 1 sola corrida. |
-| La API de PageSpeed limita la cuota sin clave (HTTP 429) | Corridas secuenciales con pausa; si se agota, el desarrollador define `PSI_API_KEY` en su sesión, sin escribirla en archivos. |
-| Sin Lighthouse local no hay cifras antes del push | Dentro de cada iteración se verifica con bytes y render (navegador del agente sobre la vista previa local); los puntajes se miden en la vista previa al inicio de la iteración siguiente. |
-| Una imagen recomprimida pierde calidad visible | Comparación visual antes/después por imagen y aprobación del desarrollador para las fotos del hero. |
-| Las fuentes propias cambian el aspecto del texto | Mismas familias, pesos y estilos; comparación de render en los 7 viewports. |
-| La meta de Performance móvil ≥ 95 no es alcanzable con un sitio de fotografía en una red 4G lenta emulada | D-01 decide la meta antes de empezar; la brecha se registra con su causa. |
-| Cambiar la carga de los videos rompe la reproducción o la ampliación de la Galería | Pruebas de reproducción al entrar en pantalla y de la ampliación en los 7 viewports. |
-| Una optimización exige cambiar una regla de `AGENTS.md` | Se entrega como propuesta y espera la decisión del desarrollador. |
+| La nueva familia Display suma peso de fuentes y empeora el rendimiento, sobre todo en Inicio móvil (87) y Suscripción Floral móvil (82). | Solo los estilos usados (400, 500 y 400 itálica), en `.woff2` con subconjunto latino; `preload` solo donde esté sobre el pliegue; bytes de fuente antes y después en la It. 01 y medición de D-07 tras el push. Retirar Montserrat 300 ya no compensa bytes (§2.4). |
+| La corrección de DT-35 se aplica a una cara que la It. 03 retira del hero, y el CLS reaparece con la cara nueva. | La It. 01 fija la cara final del acento antes de corregir y mide el CLS del Inicio móvil con la cara nueva. |
+| La tarjeta del hero refinada pierde contraste con alguna foto. | Repetir las 416 mediciones; si falla, subir el tinte a `/65` (regla de `DESIGN.md` §11.7), nunca agregar scrims. |
+| El cambio de `rounded-full` a círculo real altera elementos no previstos. | Inventario de los 52 usos en la It. 01 antes de aplicar; revisión visual de cada uno. |
+| La clienta rechaza textos o el isotipo. | Cada cambio de texto es independiente y reversible; el isotipo tiene como alternativa el logotipo completo actual. Si lo rechaza, DT-43 queda sin el alcance de D-09 y vuelve al desarrollador (It. 02, D-02-I02). |
+| Divergencia entre la vista previa y la implementación. | La vista previa es referencia visual, no código: cada iteración cita la sección del lienzo que implementa. |
+| Variantes móviles del hero de Suscripción (DT-27) que cambian el encuadre o el contraste del botón de pausa. | Comparación visual por foto y medición de contraste del control en la It. 05, con aprobación del desarrollador. |
 
 ---
 
-## 9. Enmienda — 30-11-2026 (ADR-005)
+## 9. Enmienda — 03-12-2026 (restauración y replanificación)
 
-El ADR-005 incorporó un navegador automatizado para el agente con hooks y permisos. Efecto en esta épica:
-
-* **Medición de PageSpeed:** `node scripts/psi.mjs` reemplaza a `curl` (bloqueado). Mismo método de D-03 y §6.1: API v5,
-  4 categorías, 3 corridas secuenciales y pausa de 15 s o más. No cambia la comparabilidad con la Iteración 01.
-* **Navegador del agente:** solo sobre `pnpm preview --port 4331`. Ya no sirve para inventariar la red de producción ni
-  de las vistas previas de Cloudflare; ese dato sale de los JSON de PageSpeed. Las capturas se guardan en
-  `.playwright-mcp/` (ignorada por Git).
-* **Imágenes:** `sharp` `0.35.5` exacta como `devDependency` y `scripts/optimizar-imagenes.mjs` reemplazan a
-  `pnpm dlx`. Las iteraciones 02 y 04 se ajustaron en consecuencia.
-* **Historial:** `iteracion-01.md` ya está ejecutada y conserva su texto original («con `curl`»).
+* **Restauración:** el commit `45b6a4e` (30-11-2026, «Épica 10 - Planificación: sharp exacta…») sobrescribió por error
+  `definicion-epica.md`, `iteracion-02.md` e `iteracion-04.md` de esta carpeta con versiones de la Épica 10. Los textos
+  originales, aprobados el 22-11-2026, se recuperaron del commit `cd568b8` (29-11-2026) y son la base de esta versión.
+* **Replanificación:** se actualizaron con el estado del código tras la Épica 10 (§2.2, §2.4 y §3), la deuda repartida
+  el 03-12-2026 (§2.3) y las decisiones D-01, D-02, D-07, D-08 y D-09.

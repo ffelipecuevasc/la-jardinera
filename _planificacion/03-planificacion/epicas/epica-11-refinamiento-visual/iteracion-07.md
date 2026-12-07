@@ -1,12 +1,14 @@
 # Iteración 07: Modo Oscuro, Accesibilidad y Cierre de la Épica
 
 **⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de empezar, lee `AGENTS.md` (completo), `_planificacion/README.md` §7
-y §8, `DESIGN.md` §2, §12.4 y §14, la definición de esta épica (§7, Definition of Done) y las bitácoras de las
-Iteraciones 01 a 06 con sus reservas. Esta iteración no agrega diseño: verifica, corrige lo que encuentre dentro del
+y §8, `DESIGN.md` §2, §12.4 y §14, la definición de esta épica (§7, Definition of Done) las bitácoras de las
+Iteraciones 01 a 06 con sus reservas y las filas de DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 de
+`_planificacion/README.md` §12. Esta iteración no agrega diseño: verifica, corrige lo que encuentre dentro del
 alcance de la épica y la cierra. No inventes métricas.
 
 **Autorización explícita de esta iteración:** correcciones puntuales en los archivos que tocaron las Iteraciones 01 a
-06, solo para defectos de esta épica encontrados aquí; crear la bitácora de cierre; preparar las propuestas -/+ finales.
+06, solo para defectos de esta épica encontrados aquí; `src/js/modules/navigation.js` solo para DT-32; crear la
+bitácora de cierre; preparar las propuestas -/+ finales.
 Un defecto ajeno a la épica se registra, no se corrige. Git es de solo lectura.
 
 ---
@@ -16,7 +18,9 @@ Un defecto ajeno a la épica se registra, no se corrige. Git es de solo lectura.
 1. Revisar el modo oscuro como un tema diseñado y no como una inversión: superficies, rosa como acento, rellenos de los
    ornamentos y del sello, y bloques de contraste fijo.
 2. Certificar la accesibilidad y el rendimiento de todo lo cambiado en la épica.
-3. Consolidar la documentación y cerrar la épica.
+3. Corregir DT-32 y certificar la deuda que la épica corrigió en iteraciones anteriores: DT-27 (It. 05), DT-35
+   (It. 01), DT-43 (It. 02), DT-49 (It. 03 y 05) y DT-50 (It. 04) (D-08).
+4. Consolidar la documentación y cerrar la épica.
 
 ---
 
@@ -45,12 +49,32 @@ Build, número de archivos en `_site/` y SHA-256 del script del tema [medido].
    (`DESIGN.md` §12.4).
 5. Encabezados sin saltos y nombres accesibles de los controles (sin reabrir DT-24 ni DT-25).
 6. Contraste forzado (`forced-colors: active`): ornamentos y sello no tapan contenido.
+7. **DT-32 [código] [render]:** al cruzar a ≥ 1024 px con el panel móvil abierto y el foco en uno de sus enlaces, el foco
+   pasa a un destino visible (por ejemplo, el botón de menú o el enlace equivalente del menú de escritorio; la opción
+   se propone en el plan de impacto y la aprueba el desarrollador) y no queda en `body`. Sin romper SM-02 de la Épica 09
+   (Escape devuelve el foco a la hamburguesa) ni DT-34 (limitación aceptada).
+8. **DT-49 y DT-50:** anillo de foco de los dos botones de pausa ≥ 3:1 contra el botón y su entorno, sobre las 4 fotos
+   de cada hero, en ambos temas; caja en render ≥ 44 × 44 px de las flechas de la Galería del Inicio en los 7 viewports
+   [medido].
 
 ### Tarea 3: Rendimiento [medido]
 
-Método de D-07 en la vista previa de la rama y, tras la fusión, en producción: 5 páginas indexables, móvil y escritorio,
-3 corridas. Comparar con el cierre de la Épica 10. Peso de fuentes antes y después (Noto Serif Display agregada,
-Montserrat 300 retirada). Una brecha se registra con causa y decisión del desarrollador.
+Método de D-07 (`node scripts/psi.mjs`, 3 corridas secuenciales, mediana) en la vista previa de la rama y, tras la
+fusión, en producción: 5 páginas indexables, móvil y escritorio. JSON en
+`bitacora-epica-11/pagespeed/it07-<vista-previa|produccion>-<pagina>-<movil|escritorio>-cN.json`.
+
+1. **Metas (piso de D-01 de la Épica 10):** Performance móvil ≥ 85, escritorio ≥ 95, CLS ≤ 0,1, y Accesibilidad, Best
+   Practices y SEO en 100 (en la vista previa, SEO y Best Practices no son comparables: DT-28). Ninguna página bajo su
+   cifra de cierre de la Épica 10 en producción: móvil Inicio 87, Servicios 93, Suscripción Floral 82, Galería 100,
+   Contacto 100; escritorio 99 a 100.
+2. **DT-27:** Suscripción Floral móvil ≥ 85, o brecha registrada con causa y decisión del desarrollador.
+3. **DT-35:** CLS del Inicio móvil en cada corrida, con el elemento que se desplaza; la corrida con «Web font loaded» se
+   registra aunque la mediana cumpla. Más corridas solo con decisión del desarrollador.
+4. **DT-43:** bytes de `favicon.ico`, `icono-192.png` y `apple-touch-icon.png` en el `network-requests` de los JSON,
+   frente a la It. 02.
+5. **Fuentes:** bytes de fuente por página frente a la Tarea 0 de la It. 01 (Noto Serif Display agregada).
+
+Una brecha se registra con causa y decisión del desarrollador.
 
 ### Tarea 4: Regresión global [render]
 
@@ -61,9 +85,10 @@ destinos de enlace; diferencias solo de lo especificado en la épica. Consola si
 ### Tarea 5: Documentación de cierre
 
 1. `bitacora-epica-11/bitacora-cierre-epica-11.md`: DoD de la definición con evidencia por casilla, tabla consolidada de
-   textos cambiados con la aprobación de la clienta, decisiones tomadas y deuda nueva.
-2. Propuestas -/+ finales para `DESIGN.md` §15 (registro de la Épica 11) y para cualquier sección que haya quedado
-   desalineada con el código.
+   textos cambiados con la aprobación de la clienta, estado final de DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50,
+   decisiones tomadas y deuda nueva.
+2. Propuestas -/+ finales para `DESIGN.md` §15 (registro de la Épica 11), para `_planificacion/README.md` §12 (estado
+   final de cada DT de la épica) y para cualquier sección que haya quedado desalineada con el código.
 3. Línea en `estado-actual.md` y mensaje de commit: `Épica 11 - Iteración 07: modo oscuro, accesibilidad y cierre del
    refinamiento visual.`
 
@@ -84,7 +109,11 @@ destinos de enlace; diferencias solo de lo especificado en la épica. Consola si
 * **Escenario 2: Accesibilidad**
     * **Entonces** 0 fallas AA de contraste medidas, foco visible en todo control y 44 px en móvil.
 * **Escenario 3: Rendimiento**
-    * **Entonces** las medianas de Performance de las 5 páginas son iguales o mejores que el cierre de la Épica 10, o la
+    * **Dado** producción tras la fusión, con el método de D-07,
+    * **Entonces** se cumplen las metas de la Tarea 3 y ninguna página baja de su cifra de cierre de la Épica 10, o la
       brecha está registrada con decisión.
-* **Escenario 4: Cierre**
+* **Escenario 4: Deuda de la épica**
+    * **Entonces** DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 están resueltas con evidencia, o con desviación, causa y
+      decisión del desarrollador.
+* **Escenario 5: Cierre**
     * **Entonces** la bitácora de cierre tiene cada casilla del DoD con evidencia y las propuestas -/+ están entregadas.

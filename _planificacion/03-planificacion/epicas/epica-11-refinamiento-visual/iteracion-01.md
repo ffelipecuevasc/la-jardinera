@@ -1,12 +1,14 @@
 # Iteración 01: Base del Sistema — Tipografía, Color y Superficies
 
 **⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de empezar, lee `AGENTS.md` (completo), `DESIGN.md` §0 a §5, §11.3
-y §12, la definición de esta épica (en especial §2, §3 y §6) y la vista previa aprobada (lienzo, panel «Refinado ·
+y §12, la definición de esta épica (en especial §2.3, §2.4, §3 y §6, con D-07), la bitácora de la Épica 10 · It. 03
+(fuentes autoalojadas) y la fila de DT-35 de `_planificacion/README.md` §12, y la vista previa aprobada (lienzo, panel «Refinado ·
 escritorio»). Verifica con `git status` y `git log -1` que estás en la rama de D-02, sin cambios pendientes, y que la
 Épica 10 está cerrada (D-01). No inventes decisiones.
 
-**Autorización explícita de esta iteración:** `src/css/input.css`, `src/layouts/BaseLayout.astro` (solo el `<link>` o la
-declaración de fuentes), las clases de `src/pages/*.astro` y `src/components/**/*.astro` necesarias para retirar
+**Autorización explícita de esta iteración:** `src/css/input.css`, `src/layouts/BaseLayout.astro` (solo los `preload`
+de fuentes), los archivos de Noto Serif Display y su licencia en `public/fonts/` (los descarga el desarrollador: los hooks
+bloquean las descargas del agente), las clases de `src/pages/*.astro` y `src/components/**/*.astro` necesarias para retirar
 `font-light` del cuerpo y aplicar las nuevas formas de botón, y `src/js/modules/carousel.js` solo si genera clases
 afectadas. `DESIGN.md` y `tailwind.config.js` **solo mediante propuestas -/+**: la Tarea 2 no empieza hasta que el
 desarrollador las aplique. Git es de solo lectura.
@@ -17,7 +19,8 @@ desarrollador las aplique. Git es de solo lectura.
 
 Ajustar los cimientos que heredan todas las páginas: familias y escala tipográfica, superficie de tarjetas, forma de
 botones y superficies del navegador. Al terminar, el sitio debe verse más fino en todas partes sin que ninguna sección
-haya cambiado de lugar.
+haya cambiado de lugar. Además, corregir el CLS intermitente del Inicio móvil causado por el cambio de fuente de la
+cursiva del titular (DT-35).
 
 ### 1.1 Decisiones aplicables
 
@@ -25,6 +28,9 @@ haya cambiado de lugar.
 |:---|:---------|:-------|
 | D-05 | Tipografía Display, píldoras y círculos reales aprobados en la vista previa. | Decidido (22-11-2026) |
 | D-01-I01 | Destino de los `rounded-full` que hoy no son botones (chips, insignias): círculo o píldora real en todos, o excepciones puntuales. | Pendiente; se decide con el inventario de la Tarea 1 |
+| D-07 | Medición con `node scripts/psi.mjs` (mediana de 3) y metas de D-01 de la Épica 10 como piso. | Decidido (03-12-2026) |
+| D-02-I01 | Técnica de corrección de DT-35 (por ejemplo `size-adjust` y ajustes de métricas en una cara de respaldo, `preload` de la cursiva del titular solo en el Inicio, o ambas). | Pendiente; se decide con el diagnóstico de la Tarea 1 y el plan de impacto |
+| D-03-I01 | Qué cortes de Noto Serif Display se precargan y en qué páginas. | Pendiente; se decide con los bytes de la Tarea 1 |
 
 ---
 
@@ -33,16 +39,22 @@ haya cambiado de lugar.
 ### Tarea 0: Estado inicial
 
 1. `git status`, `git log -3 --oneline`; confirmar la fusión de la Épica 10.
-2. `pnpm run build:cf`: código 0 y número de archivos en `_site/` [medido].
+2. `pnpm run build:cf`: código 0, número de archivos en `_site/` y bytes del CSS compilado [medido].
 3. SHA-256 del script del tema (ADR-003) [medido].
 4. Capturas de referencia de las 6 páginas en 1280×800 y 360×740, ambos temas, para la comparación de la Tarea 5.
+5. Fuentes por página: archivos `.woff2` pedidos y sus bytes, y cuáles llevan `preload`, en la vista previa local [medido].
 
 ### Tarea 1: Inventario [código]
 
-1. Usos de `font-light` (15 al 22-11-2026), `rounded-full` (50), `rounded-lg` en botones y enlaces-botón, y clases
+1. Usos de `font-light` (15 líneas al 03-12-2026), `rounded-full` (52 al 03-12-2026), `rounded-lg` en botones y enlaces-botón, y clases
    `font-display-hero`, `font-headline-xl`, `font-headline-lg`, `font-headline-md` y `font-headline-sm` por archivo.
 2. Para cada `rounded-full`: qué elemento es (ícono, botón, chip, insignia, barra) y cómo cambia con un radio real.
-3. Estado de la carga de fuentes que dejó la Épica 10 (Google Fonts o alojamiento propio).
+3. Carga de fuentes que dejó la Épica 10 (It. 03): 6 `.woff2` autoalojados y variables (eje `wght` de 100 a 900), sus
+   `@font-face` en `input.css` con `font-display: swap` y los `preload` de `BaseLayout.astro`. Con esto, retirar
+   Montserrat 300 no quita ningún archivo: solo cambia el rango de pesos declarado.
+4. Diagnóstico de DT-35 [código]: qué cara usa hoy el acento «La Jardinera» del titular (cursiva de Noto Serif, sin
+   `preload`), cuál usará tras la It. 03 (Noto Serif Display Italic 400, D-05) y qué diferencia de métricas tiene cada
+   una frente a su respaldo. La corrección se diseña para la cara final, no para la que se retira.
 
 ### Tarea 2: Propuestas -/+ para archivos protegidos
 
@@ -72,8 +84,10 @@ Entregar en la respuesta, con el formato de `AGENTS.md` §2, y esperar su aplica
 
 ### Tarea 3: Tipografía y superficies [código]
 
-1. Carga de fuentes: agregar Noto Serif Display (400, 500, 400 itálica) y retirar Montserrat 300 y 300 itálica si la
-   Tarea 1 confirma que quedan sin uso, sobre el mecanismo que dejó la Épica 10.
+1. Carga de fuentes: agregar Noto Serif Display (400, 500 y 400 itálica) con `@font-face` autoalojados, el mismo
+   patrón de la Épica 10 (rutas `/fonts/...`, `unicode-range` latino, `font-display: swap`), con los archivos y la
+   licencia OFL que entrega el desarrollador; registrar sus bytes y SHA-256. Ajustar el rango de pesos de Montserrat si
+   la Tarea 1 confirma que 300 queda sin uso. `preload` según D-03-I01.
 2. Reemplazar `font-light` / `md:font-light` del cuerpo por el peso normal (400). En el párrafo del hero, mantener la
    itálica en 400.
 3. En `input.css` (`@layer base`): `text-wrap: balance` en `h1, h2, h3`; `text-wrap: pretty` en `p`; nuevos valores de
@@ -81,6 +95,9 @@ Entregar en la respuesta, con el formato de `AGENTS.md` §2, y esperar su aplica
 4. Superficies del navegador en `@layer base`, con tokens: `::selection` (fondo `secondary-container` al 70 % con texto
    `on-surface`; en `.dark`, `secondary` al 85 % con texto `neutral-50`), `caret-color` y `accent-color` en `primary`,
    y `scrollbar-color` del documento con `primary` al 35 %.
+5. **DT-35:** aplicar la técnica de D-02-I01 a la cara del acento del titular, aunque el cambio visible del titular lo
+   haga la It. 03. Cero desplazamiento al cargar la fuente en la vista previa local, con la red limitada y la caché
+   vacía, en 360×740 y 1280×800 [render]. La cifra de CLS se mide en la Tarea 0 de la It. 02 con PageSpeed (D-07).
 
 ### Tarea 4: Botones y radios [código]
 
@@ -95,14 +112,16 @@ Entregar en la respuesta, con el formato de `AGENTS.md` §2, y esperar su aplica
 1. `pnpm run build:cf` sin errores; clases nuevas presentes en `_site/_astro/*.css` [medido].
 2. Render real en los 7 viewports × 2 temas de las 6 páginas: sin cambio de orden de secciones; diferencias solo de
    tipografía, radio, peso y superficie [render].
-3. Contraste del cuerpo con peso 400 y de los textos sobre la nueva `surface` en ambos temas [medido].
+3. Contraste del cuerpo con peso 400 y de los textos sobre la nueva `surface` en ambos temas [medido]. Bytes de fuente por página antes (Tarea 0) y después, y CSS compilado antes y después [medido].
 4. Ningún titular corta palabras ni desborda en 320 px con la nueva escala [render].
 5. Invariantes de `AGENTS.md` §5 y SHA-256 del script del tema.
 
 ### Tarea 6: Registro
 
-Bitácora `bitacora-epica-11/bitacora-iteracion-01.md`, línea en `estado-actual.md` y mensaje de commit:
-`Épica 11 - Iteración 01: base tipográfica, superficies y botones en píldora.`
+Bitácora `bitacora-epica-11/bitacora-iteracion-01.md` (con bytes de fuente, SHA-256 de los archivos nuevos y la técnica
+de DT-35), línea en `estado-actual.md`, propuesta -/+ para `_planificacion/README.md` §12 (DT-35 «corregida en código,
+verificación en la It. 02 y la It. 07») y mensaje de commit:
+`Épica 11 - Iteración 01: base tipográfica, superficies, botones en píldora y CLS de la cursiva del titular (DT-35).`
 
 ---
 
@@ -130,5 +149,9 @@ Bitácora `bitacora-epica-11/bitacora-iteracion-01.md`, línea en `estado-actual
 * **Escenario 4: Superficies del navegador**
     * **Cuando** se selecciona texto o se enfoca un campo,
     * **Entonces** la selección, el cursor y el foco usan los colores de la marca en ambos temas.
-* **Escenario 5: Documentos**
+* **Escenario 5: Fuentes sin desplazamiento (DT-35)**
+    * **Dado** el Inicio en 360×740 con la red limitada y la caché vacía,
+    * **Cuando** llega la cursiva del titular,
+    * **Entonces** el titular no se desplaza, y la bitácora registra los bytes de fuente antes y después por página.
+* **Escenario 6: Documentos**
     * **Entonces** las propuestas -/+ de la Tarea 2 están aplicadas por el desarrollador y verificadas en el repositorio.

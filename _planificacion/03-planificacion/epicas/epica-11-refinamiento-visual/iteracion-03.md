@@ -3,7 +3,7 @@
 **⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de empezar, lee `AGENTS.md` §5, `DESIGN.md` §2.10, §3, §7, §11.7,
 §12 y §13, el ADR-004 de `decisiones-tecnicas.md` (carrusel del hero), la bitácora de la Épica 09 · It. 02 (protocolo
 de las 416 mediciones), las bitácoras de las Iteraciones 01 y 02 de esta épica y el panel «Refinado · escritorio» de la
-vista previa. No inventes decisiones ni cifras.
+vista previa, y las filas de DT-35 y DT-49 de `_planificacion/README.md` §12. No inventes decisiones ni cifras.
 
 **Autorización explícita de esta iteración:** `src/pages/index.astro` (secciones `#titular` y franja de beneficios),
 `src/js/modules/hero-carousel.js` (solo contador y segmentos) y `src/css/input.css` (bloque del hero). Ninguna otra
@@ -14,7 +14,8 @@ sección del Inicio. Git es de solo lectura.
 ## 1. Objetivo de la Iteración
 
 Refinar el primer pliegue del Inicio sin cambiar su concepto: la fotografía a pleno color, sin scrims, con la tarjeta de
-vidrio centrada, el titular Starlight y los mismos textos.
+vidrio centrada, el titular Starlight y los mismos textos. Al rehacer el control del carrusel se corrige el anillo de
+foco del botón de pausa (DT-49, D-08).
 
 ### 1.1 Decisiones aplicables
 
@@ -22,6 +23,8 @@ vidrio centrada, el titular Starlight y los mismos textos.
 |:---|:---------|:-------|
 | D-05 | Hero refinado aprobado en la vista previa. | Decidido (22-11-2026) |
 | ADR-004 | Comportamiento del carrusel (7 s, 1000 ms, pausa, movimiento reducido). | Vigente: no cambia |
+| D-08 | DT-49 del Inicio se corrige aquí; la It. 07 la verifica. | Decidido (03-12-2026) |
+| D-01-I03 | Forma del anillo de foco del botón de pausa (por ejemplo, anillo doble con separación, o color de anillo distinto de `primary-fixed`). | Pendiente; se decide con las mediciones de la Tarea 3 |
 
 ---
 
@@ -57,6 +60,9 @@ Build, SHA-256 del script del tema y capturas del hero en los 7 viewports × 2 t
 2. `hero-carousel.js` actualiza el contador y el segmento activo en cada cambio. El contador tiene
    `aria-live="off"` (el carrusel ya se pausa y anunciarlo cada 7 s sería ruido) y los segmentos `aria-hidden`.
 3. Con movimiento reducido o sin JS el control no se muestra, igual que hoy (D-05 de la Épica 09).
+4. **Anillo de foco (DT-49):** hoy `ring-primary-fixed` mide ≥ 4,25:1 contra el botón pero 1,00 a 3,09:1 contra la
+   tarjeta clara o fotos claras. El anillo del nuevo botón de pausa, según D-01-I03, debe medir ≥ 3:1 contra el botón y
+   contra lo que lo rodea (control en píldora, tarjeta y las 4 fotos), en ambos temas. Solo tokens del proyecto.
 
 ### Tarea 4: Franja de beneficios [código]
 
@@ -67,14 +73,18 @@ facturación») en Montserrat 600 de 15 px, como `<p>` y no como `<h4>` (evita e
 ### Tarea 5: Contraste del hero [medido]
 
 Repetir el protocolo de `DESIGN.md` §2.10: 4 fotos × 7 viewports × 2 temas, línea por línea, con el percentil 95 del
-fondo. Incluir los botones de contorno y el control del carrusel. Si algo falla, aplicar la regla de §11.7 (subir a
+fondo. Incluir los botones de contorno, el control del carrusel y el anillo de foco del botón de pausa (DT-49). Si algo falla, aplicar la regla de §11.7 (subir a
 `/65`); nunca scrims.
 
 ### Tarea 6: Verificación y registro
 
 1. Build; ADR-004 intacto (7 s, 1000 ms, pausa, pestaña oculta, fuera de pantalla, movimiento reducido) [render].
-2. Bitácora con la tabla de contraste, propuestas -/+ (`DESIGN.md` §2.10, §4.3, §4.4, §11.7) y mensaje de commit:
-   `Épica 11 - Iteración 03: hero refinado, control del carrusel y franja de beneficios.`
+2. Titular con Noto Serif Display Italic: sin desplazamiento al cargar la fuente con la corrección de DT-35 de la
+   It. 01, en 360×740 y 1280×800 con la red limitada [render]. Si la It. 01 corrigió otra cara, se detiene y se avisa.
+3. Teclado: foco visible en el botón de pausa sobre las 4 fotos en ambos temas [render].
+4. Bitácora con la tabla de contraste (incluido DT-49), propuestas -/+ (`DESIGN.md` §2.10, §4.3, §4.4, §11.7, §12;
+   `_planificacion/README.md` §12, DT-49 «Inicio corregido en código; Suscripción en la It. 05») y mensaje de commit:
+   `Épica 11 - Iteración 03: hero refinado, control del carrusel con foco AA (DT-49) y franja de beneficios.`
 
 ---
 
@@ -83,6 +93,7 @@ fondo. Incluir los botones de contorno y el control del carrusel. Si algo falla,
 * Sin scrims en el hero; fotografía a pleno color; `fetchpriority="high"` solo en la foto 1.
 * Efecto Starlight con su respaldo, movimiento reducido y `forced-colors`.
 * Altura del hero: `min-h-[92vh]` sin cambios.
+* Botón de pausa con objetivo ≥ 44 × 44 px y el patrón del ADR-004 (texto e ícono cambian, sin `aria-pressed`).
 
 ---
 
@@ -99,3 +110,6 @@ fondo. Incluir los botones de contorno y el control del carrusel. Si algo falla,
     * **Entonces** el contador y el segmento activo coinciden con ella, y la pausa funciona con teclado.
 * **Escenario 4: Jerarquía**
     * **Entonces** hay un solo botón sólido en la tarjeta y el otro es de contorno.
+* **Escenario 5: Foco del botón de pausa (DT-49)**
+    * **Dado** el botón de pausa enfocado con teclado sobre las 4 fotos, en ambos temas,
+    * **Entonces** su anillo mide ≥ 3:1 contra el botón y contra su entorno.
