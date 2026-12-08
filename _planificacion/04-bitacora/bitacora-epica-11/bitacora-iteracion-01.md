@@ -252,7 +252,7 @@ conservan la fecha de modificación 18:31 y 0 menciones de `D-05-I01`, `No se pu
    173,3 px en 164 y 168 px de ancho útil; «Decoraciones» 168,6 en 164) y Servicios de 1024 a 1100 px («Celebraciones» 175,8
    en 165 px a 1100 px; «Condolencias», «Matrimonio» y «Suscripción» a 1024 px). A 1280 px «Suscripción floral» pasa de 1 a
    2 líneas en Servicios (221 px de texto en 210 de ancho útil). Con Noto Serif de 24 px (línea base) esas palabras cabían,
-   salvo «Celebraciones» y «Condolencias» de Servicios, que ya desbordaban en 1024 a ~1090 px (preexistente, fuera de
+   salvo «Celebraciones» y «Condolencias» de Servicios, que ya desbordaban en 1024 a 1072 px («Celebraciones») y en 1024 a 1044 px («Condolencias») (preexistente, fuera de
    alcance). Anchos medidos con la cara correcta: Display de 25 px cumplía, en las medidas puntuales de entonces, los casos nuevos (por ejemplo «Suscripciones»
    160,4 px en 164 y «Suscripción floral» 204,6 px en 210); 26 px no cumple ninguno de los dos; 27 px ninguno. Propuesta -/+
    de `headline-md` a 25 / 29 px en §6.

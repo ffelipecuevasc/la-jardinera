@@ -1,0 +1,35 @@
+---
+/**
+ * EncabezadoSeccion: Ramita + título + párrafo de entrada, sin sobretítulo (Épica 11 · Iteración 02).
+ * Se adopta en las Iteraciones 04 y 05; los niveles de encabezado fijados en la Épica 10 (DT-25) no cambian.
+ * Ranuras: la por defecto es el título; `entrada` es el párrafo (opcional).
+ * Clases literales (AGENTS.md §5, regla 5): cada variante está escrita completa.
+ */
+import Ramita from "../marca/Ramita.astro";
+
+interface Props {
+    alineacion?: "centro" | "izquierda";
+    nivel?: "h1" | "h2";
+    id?: string;
+    class?: string;
+}
+
+const { alineacion = "centro", nivel = "h2", id, class: clase = "mb-space-8" } = Astro.props;
+const Titulo = nivel;
+
+const contenedor = alineacion === "centro"
+    ? "flex flex-col items-center text-center max-w-2xl mx-auto"
+    : "flex flex-col items-start text-left max-w-2xl";
+const parrafo = alineacion === "centro"
+    ? "font-body-md text-body-md text-on-surface-variant mt-space-2 max-w-xl mx-auto"
+    : "font-body-md text-body-md text-on-surface-variant mt-space-2 max-w-xl";
+---
+<div class:list={[contenedor, clase]}>
+    <Ramita class="w-[116px] h-auto text-primary mb-2"/>
+    <Titulo id={id} class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface">
+        <slot/>
+    </Titulo>
+    {Astro.slots.has("entrada") && (
+        <p class={parrafo}><slot name="entrada"/></p>
+    )}
+</div>

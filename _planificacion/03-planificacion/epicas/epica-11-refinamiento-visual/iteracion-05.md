@@ -32,6 +32,7 @@ del hero (DT-49).
 | D-08 | DT-49 de Suscripción Floral se corrige aquí; la It. 07 la verifica. | Decidido (03-12-2026) |
 | D-02-I05 | DT-27: anchos de las variantes móviles de las 4 fotos del hero y su entrega (`srcset`/`sizes` o `<picture>`). | Pendiente; se decide con el inventario de la Tarea 1 |
 | D-03-I05 | Forma del anillo de foco del botón de pausa de Suscripción: la misma que fijó D-01-I03 en el Inicio, salvo que las mediciones sobre estas fotos lo impidan. | Pendiente; se confirma con la Tarea 4 |
+| D-04-I05 | Cómo se elimina el desborde de títulos de las tarjetas del catálogo de Servicios entre 1024 y 1100 px (Tarea 0), sin cambiar la estructura de 4 columnas ni el tamaño del token `headline-md` salvo decisión del desarrollador. Opciones, sin elegir: a) ajustar el espacio horizontal de la tarjeta o de la rejilla en ese intervalo; b) permitir el corte de palabra solo en esos títulos (`overflow-wrap` o `hyphens`); c) usar en ese intervalo un token de tamaño ya existente para el título de tarjeta (cambia el tamaño visible en esos anchos); d) cambiar el tamaño del token `headline-md` (propuesta -/+ para `tailwind.config.js` y `DESIGN.md`); e) cambiar el número de columnas en ese intervalo; f) aceptar el desborde, sin recorte, como limitación (D-06-I01 de la It. 01). | Pendiente; lo decide el desarrollador con el barrido de la Tarea 0 |
 
 ### 1.2 Sobretítulos y píldoras que se retiran (requieren D-01-I05)
 
@@ -49,6 +50,19 @@ insignia «Más popular» del plan destacado se conserva: es estado, no sobretí
 ### Tarea 0: Estado inicial
 
 Build, SHA-256 del script del tema y capturas de las 5 páginas en los 7 viewports × 2 temas [medido] [render].
+
+**Defecto preexistente: títulos de tarjeta de Servicios (D-06-I01 de la It. 01; bitácora de la It. 01, §5.3 y §7).**
+Con `headline-md` de 25 / 29 px, «Celebraciones» (162,8 px) desborda de 1024 a 1084 px y «Condolencias» (155,6 px) de
+1024 a 1056 px; con la línea base de 24 px ya desbordaban (1024 a 1072 px y 1024 a 1044 px). No se recortan: terminan
+dentro del relleno de la tarjeta. El análisis completo está en esa bitácora y no se repite aquí.
+
+**Barrido obligatorio:** medir cada 4 px entre 1024 y 1100 px, en claro y oscuro, el desborde de los títulos de las
+tarjetas del catálogo, con el ancho de cada palabra y el ancho útil de su título [medido]. Medir solo en 3 anchos dejó
+pasar estas bandas en la It. 01. Con el resultado se presentan las opciones de D-04-I05 (§1.1) al desarrollador, que
+decide.
+
+**Criterio de salida:** 0 desbordes de título en todo el barrido, sin cambiar la estructura de 4 columnas ni el tamaño
+del token `headline-md` sin una decisión del desarrollador.
 
 ### Tarea 1: Inventario [código]
 
@@ -106,7 +120,10 @@ Contacto: encabezado sin «Conversemos», tarjetas de WhatsApp y correo con íco
    cifra de PageSpeed (D-07) se mide tras el push, en la Tarea 0 de la It. 06, y la definitiva en la It. 07.
 3. Interacciones: modales de Servicios (apertura, trampa de foco, desplazamiento, `Escape`), acordeón de planes,
    acordeón y Lightbox de la Galería, formulario (validación sin enviar), 404 anidada.
-4. Bitácora (con bytes del hero de Suscripción antes y después y la tabla del anillo de foco), propuestas -/+
+4. Servicios: repetir el barrido de la Tarea 0 (cada 4 px entre 1024 y 1100 px, claro y oscuro) con el catálogo final
+   y compararlo con el de la Tarea 0 [medido]. 0 desbordes de título en todo el barrido, con la estructura de 4
+   columnas y el token `headline-md` según D-04-I05.
+5. Bitácora (con bytes del hero de Suscripción antes y después y la tabla del anillo de foco), propuestas -/+
    (`DESIGN.md` §2.7, §8, §11.2, §11.4 a §11.6; `_planificacion/README.md` §12, DT-27 «corregida en código, medición en la
    It. 07» y DT-49 «corregida en código, verificación en la It. 07») y mensaje de commit:
    `Épica 11 - Iteración 05: páginas interiores con el sistema refinado, franja de beneficios AA y hero móvil de Suscripción (DT-27, DT-49).`

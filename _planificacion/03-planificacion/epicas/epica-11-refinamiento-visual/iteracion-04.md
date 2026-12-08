@@ -23,6 +23,7 @@ Inicio listados en la definición, §2.2, y resolver DT-50 al rehacer las flecha
 | D-05 | Secciones del Inicio aprobadas en la vista previa. | Decidido (22-11-2026) |
 | D-08 | DT-50 se corrige aquí, al rehacer las flechas de la Galería; la It. 07 la verifica. | Decidido (03-12-2026) |
 | D-01-I04 | Confirmación de la clienta de los textos de la §1.2. | Pendiente; los textos no aprobados se conservan |
+| D-02-I04 | Objetivo de los botones del banner: ¿«Agendar reunión» y «Contactar WhatsApp» deben quedar en una sola línea en todos los anchos (320 a 1280 px)? La It. 01 midió que hoy se parten en 2 líneas a 1280 px. Se decide con el resultado del barrido de la Tarea 0. | Pendiente; lo decide el desarrollador |
 
 ### 1.2 Cambios de texto (requieren D-01-I04)
 
@@ -54,12 +55,19 @@ la It. 06 parte de ellos.
 3. Caja en render de los 4 enlaces de ícono de la Galería (DT-50: 40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px al
    cierre de la Épica 10) y de los botones anterior/siguiente de las reseñas (`w-10 h-10` en el código), en 360 y
    1280 px [medido].
+4. **Banner: botones en 2 líneas (hallazgo de la It. 01; bitácora de la It. 01, §5.3, hallazgo 2).** A 1280 px
+   «Agendar Reunión» (205 × 68 px) y «Contactar WhatsApp» (227 × 68 px) se parten en 2 líneas. Con `text-wrap` anulado
+   y el titular con su fuente anterior siguen igual, así que no lo causó la It. 01. Medir el banner con un barrido
+   cada 4 px entre 320 y 1280 px, en claro y oscuro, y registrar en qué anchos cada botón se parte en 2 líneas, con su
+   ancho, su alto y su número de líneas por ancho [medido]. Con ese resultado el desarrollador decide D-02-I04 (§1.1).
+   **Criterio de salida:** el resultado medido del barrido registrado en la bitácora y 0 desbordes horizontales del
+   banner y de la página en todo el barrido.
 
 ### Tarea 1: Servicios [código]
 
 1. Encabezado con `EncabezadoSeccion` (centrado), sin sobretítulo.
 2. Tarjetas editoriales sin caja, sin borde ni sombra: imagen 4/5 con `rounded-2xl`, la categoría como etiqueta en
-   píldora sobre la foto (abajo a la izquierda, fondo `surface/90`, ícono de trazo), título Display de 27 px,
+   píldora sobre la foto (abajo a la izquierda, fondo `surface/90`, ícono de trazo), título con `headline-md` (25 / 29 px, D-06-I01),
    descripción de 15 px y pie con línea fina, etiqueta en `primary` y flecha que se desplaza al pasar el cursor. El
    título de cada tarjeta sigue siendo `<h2>` (DT-25, Épica 10).
 3. Bajo 768 px: carrusel horizontal con `snap-x snap-mandatory`, tarjetas de 78 % de ancho y sin barra visible
@@ -125,7 +133,10 @@ La It. 05 aplica este mismo tratamiento a `FranjaBeneficios` (Tarea 2 de la It. 
 3. DT-50: caja en render de las 4 flechas y de los botones de reseñas en los 7 viewports, todas ≥ 44 × 44 px [medido].
 4. Interacciones: carrusel de reseñas (botones, contador, progreso), carrusel de servicios con teclado y táctil.
 5. Árbol de encabezados del Inicio y del footer sin saltos, igual al de la Épica 10 [render].
-6. Bitácora, línea en `estado-actual.md`, propuestas -/+ (`DESIGN.md` §2.7 Patrón C → banner del Inicio en Patrón B,
+6. Banner: repetir el barrido de la Tarea 0 (punto 4) con el texto y los estilos finales (incluido «Contactar por
+   WhatsApp» si D-01-I04 lo aprueba), en claro y oscuro, y compararlo con el de la Tarea 0 [medido]. Resultado
+   conforme a D-02-I04 y 0 desbordes horizontales.
+7. Bitácora, línea en `estado-actual.md`, propuestas -/+ (`DESIGN.md` §2.7 Patrón C → banner del Inicio en Patrón B,
    §6, §10, §11.2; `_planificacion/README.md` §12, fila de DT-50 «resuelta en código, verificación en la It. 07») y
    mensaje de commit:
    `Épica 11 - Iteración 04: secciones del Inicio, banner sólido, footer refinado y flechas de 48 px (DT-50).`
