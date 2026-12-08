@@ -11,6 +11,7 @@
  *   node scripts/optimizar-imagenes.mjs variantes-it05             → variantes del mapa y del carrusel móvil del Inicio (It. 05)
  *   node scripts/optimizar-imagenes.mjs isotipo                    → isotipo (solo el ramo) recortado de los PNG originales (Épica 11 · It. 02)
  *   node scripts/optimizar-imagenes.mjs iconos-navegador           → favicon.ico, icono-192.png y apple-touch-icon.png desde el mismo recorte (DT-43)
+ *   node scripts/optimizar-imagenes.mjs favicon                    → solo favicon.ico, con el recorte cerrado CAJA_FAVICON (D-07-I02)
  *   (isotipo e iconos-navegador también escriben en `referencia/e11-it02-originales/`, el «antes» de DT-43)
  *   node scripts/optimizar-imagenes.mjs todo                       → logos + recomprimir + variantes
  *
@@ -39,6 +40,9 @@ const ORIGINALES_E11 = join(RAIZ, 'referencia', 'e11-it02-originales'); // «ant
 // el ramo ocupa de y = 0 a 2378 y de x = 106 a 3381 (canal alfa > 16, medido); debajo quedan la línea, el texto y la leyenda.
 // La Épica 12 (It. 03, Tarea 2) repite este mismo recorte.
 const CAJA_ISOTIPO = { left: 106, top: 0, width: 3275, height: 2379 };
+// D-07-I02: recorte cuadrado más cerrado SOLO para favicon.ico (a 16 px el ramo completo se empasta). icono-192.png,
+// apple-touch-icon.png y el isotipo del header siguen con CAJA_ISOTIPO.
+const CAJA_FAVICON = { left: 681, top: 0, width: 2379, height: 2379 };
 const ISOTIPO_ANCHO = 160;
 const ISOTIPO_TOPE = 15 * 1024; // 15 KiB (especificación de la It. 02)
 
@@ -232,16 +236,23 @@ async function isotipo() {
     }
 }
 
-/** Íconos del navegador (DT-43, D-09) desde el mismo recorte; respalda los 3 archivos actuales antes de reemplazarlos. */
+/** favicon.ico (32 px) con el recorte cerrado CAJA_FAVICON (D-07-I02); respalda el «antes» solo si aún no existe. */
+async function favicon() {
+    await respaldarE11('favicon.ico');
+    const ramo = await sharp(rutaSegura(PUBLIC, 'logos/la-jardinera-original.png')).extract(CAJA_FAVICON).png().toBuffer();
+    const png32 = await sharp(ramo).resize(32, 32, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+    const ico = pngAIco(png32, 32);
+    await writeFile(rutaSegura(PUBLIC, 'favicon.ico'), ico);
+    console.log(`favicon.ico\t32x32\t${ico.length}`);
+}
+
+/** Íconos del navegador (DT-43, D-09); respalda los 3 archivos actuales antes de reemplazarlos. favicon.ico usa CAJA_FAVICON. */
 async function iconosNavegador() {
     for (const rel of ['favicon.ico', 'logos/icono-192.png', 'logos/apple-touch-icon.png']) await respaldarE11(rel);
     const ramo = await sharp(rutaSegura(PUBLIC, 'logos/la-jardinera-original.png')).extract(CAJA_ISOTIPO).png().toBuffer();
     const transparente = { r: 0, g: 0, b: 0, alpha: 0 };
 
-    const png32 = await sharp(ramo).resize(32, 32, { fit: 'contain', background: transparente }).png().toBuffer();
-    const ico = pngAIco(png32, 32);
-    await writeFile(rutaSegura(PUBLIC, 'favicon.ico'), ico);
-    console.log(`favicon.ico\t32x32\t${ico.length}`);
+    await favicon();
 
     const i192 = await sharp(ramo).resize(192, 192, { fit: 'contain', background: transparente }).png()
         .toFile(rutaSegura(PUBLIC, 'logos/icono-192.png'));
@@ -282,12 +293,15 @@ switch (accion) {
     case 'iconos-navegador':
         await iconosNavegador();
         break;
+    case 'favicon':
+        await favicon();
+        break;
     case 'todo':
         await logos();
         for (const rel of PLAN.recomprimir) await recomprimir(rel);
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
     default:
-        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|todo>');
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|favicon|todo>');
         process.exitCode = 1;
 }

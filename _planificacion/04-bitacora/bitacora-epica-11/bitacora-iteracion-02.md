@@ -1,18 +1,23 @@
 # Bitácora de Ejecución - Épica 11 - Iteración 02
 
-**Fecha de ejecución:** 07-12-2026 (Parte A y Tarea 0; el resto sigue en curso)
+**Fecha de ejecución:** 07-12-2026 (Parte A y Tarea 0) y 08-12-2026 (Tareas 1 a 7 y cierre)
 **Agente:** Claude Code
 **Objetivo:** Lenguaje botánico propio: `Ramita`, `IlustracionTallos`, `EncabezadoSeccion`, familia de íconos de trazo, isotipo y
 íconos del navegador (DT-43).
-**Estado:** 🔧 En ejecución. Tareas 0 a 6 hechas (08-12-2026). Aprobación visual de las Tareas 1, 2, 3 y 6 recibida;
-**a la espera de la aprobación del header con isotipo, de la legibilidad de los íconos del navegador y de la propuesta de
-recorte cerrado para `favicon.ico`** (§2.9.4). D-01-I02 (isotipo, clienta) **pendiente**: se omiten las Tareas 4 y 5. Borrador; se completa al cerrar.
+**Estado:** 🔒 **Cerrada (08-12-2026), Completada con reservas.** Aprobación visual del desarrollador de los ornamentos, los íconos
+de trazo, el isotipo del header y los íconos del navegador (08-12-2026) [informado]. Reservas: §7.2.
 
 Rótulos: **[medido]** = cifra de una medición local (build, archivos, script, JSON de PageSpeed); **[código]** = leído del
 código fuente; **[render]** = observado en el navegador del agente sobre `http://localhost:4331`; **[inferido]** = deducción
 sin medición directa; **[informado]** = dicho por el desarrollador.
 
-## 1. Resumen ejecutivo (parcial)
+## 1. Resumen ejecutivo
+
+* **Cierre (08-12-2026):** Tareas 0 a 7 hechas. `Ramita`, `IlustracionTallos` (geometría del desarrollador) y `EncabezadoSeccion`
+  creados; 121 íconos reemplazados por Lucide de trazo 1,6 y 3 de Lucide Lab ajustados a 1,6; isotipo de 160 × 116 en el header;
+  íconos del navegador rehechos con el isotipo (DT-43 resuelta) y favicon con recorte cerrado (D-07-I02). Aprobación visual del
+  desarrollador de todo lo anterior [informado]; los 5 viewports restantes los revisó él en la vista previa [informado].
+* Lo de abajo es el resumen de la Tarea 0 (07-12-2026):
 
 * Parte A aplicada y verificada (6 de 6 bloques de `propuestas-it04-it05.md` en `iteracion-04.md` e `iteracion-05.md`, el
   cambio de «27 px» en la Tarea 1 de la It. 04 y los rangos medidos en la bitácora de la It. 01, §5.3).
@@ -320,6 +325,38 @@ exigencia de contraste.
   sigue con el recorte aprobado.
 * La pestaña real del navegador no se puede capturar con el navegador del agente (sin interfaz): 🕒 revisión del desarrollador.
 
+#### 2.9.5 D-07-I02: recorte cerrado solo para `favicon.ico` [código + medido + render]
+
+* **Aprobada por el desarrollador (08-12-2026)** [informado]: `CAJA_FAVICON = { left: 681, top: 0, width: 2379, height: 2379 }`
+  solo para `favicon.ico`. `icono-192.png`, `apple-touch-icon.png` y el isotipo del header conservan `CAJA_ISOTIPO`.
+* Propuesta: `propuestas-it02-script-favicon.md` (5 bloques). El desarrollador autorizó al agente a aplicarla con Edit.
+  Antes de editar se verificaron de nuevo contra el repositorio las líneas `-` y de contexto de los 5 bloques (5 de 5 coinciden;
+  0 LF sueltos; final `}` + CRLF). SHA-256 del script antes de editar: `0c996c4599b522f6e34f9b98d91f7694d0c083ca61375bc8b5e919d69df537fa`.
+* Aplicación de abajo hacia arriba con Edit. Comprobación por script: el resultado es idéntico byte a byte a la propuesta aplicada
+  sobre una copia; 20 de 20 líneas `+` presentes; 6 de 6 líneas `-` retiradas (la única que sigue, `const ico = pngAIco(png32,
+  32);`, está también en el `+` de `favicon()`); 0 LF sueltos; final igual que antes. `logos()` y `respaldarE11()` sin cambios
+  (comparadas por texto). Por lectura, `respaldarE11` solo copia si `!existsSync(copia)`: no pisa el «antes».
+* `node scripts/optimizar-imagenes.mjs favicon`, código 0. Resultado:
+
+| Archivo | Recorte | Bytes | Dimensiones | SHA-256 |
+|:--|:--|--:|:--|:--|
+| `favicon.ico` de la Épica 10 (respaldo) | logotipo completo | 2.678 | 32 × 32 | `34efb966…` (intacto) |
+| `favicon.ico` con `CAJA_ISOTIPO` (§2.9.4, reemplazado) | ramo completo | 2.017 | 32 × 32 | `72817ce4…` |
+| **`favicon.ico` con `CAJA_FAVICON` (actual)** | cuadrado cerrado | **2.823** | ICO de 32 × 32 (PNG interior de 2.801 B) | `09c0b71c5c6f3b5c50bfe36af70e2288e939a2b5d0d38a757d5fb2054d41e665` |
+
+  El recorte cerrado pesa 806 B más que el completo y 145 B más que el de la Épica 10 (+5,4 %): el ramo ocupa todo el cuadro y
+  hay más detalle que comprimir. En DT-43 el ahorro que importa es el de `icono-192.png` (−9.830 B), que no cambia.
+* Sin cambios (SHA-256 iguales a §2.9.4): `icono-192.png` `b773c9d3…`, `apple-touch-icon.png` `4d945699…`,
+  `la-jardinera-isotipo.webp` `dac84fcf…` y `la-jardinera-isotipo-blanco.webp` `6bd8a945…` [medido].
+* `pnpm run build:cf`: código 0; script del tema `65a74ed8…` en las 6 páginas; `BaseLayout.astro` sin cambios; `_site/favicon.ico`
+  con el SHA-256 nuevo [medido].
+* Legibilidad [render], con el mismo formato de comprobación: recorte completo en
+  `.playwright-mcp/it02-despues/favicon-16-32-claro-oscuro.png` y recorte cerrado en
+  `.playwright-mcp/it02-despues/favicon-cerrado-16-32-claro-oscuro.png`. **Se lee mejor el recorte cerrado:** a 16 px el ramo
+  llena el cuadro completo (antes, 16 × 11,6) y las 3 flores rosadas se distinguen como manchas separadas, también en la pestaña
+  oscura; a 32 px se reconocen las flores, las hojas y los tallos. En la pestaña oscura los tallos de tinta oscura siguen poco
+  visibles, porque son del color del logotipo original. 🕒 Aprobación visual del desarrollador pendiente.
+
 ## 3. Decisiones de la iteración
 
 | ID | Decisión | Estado |
@@ -330,11 +367,20 @@ exigencia de contraste.
 | D-04-I02 | Estrellas de calificación. | **Decidido (08-12-2026): estrellas llenas, `star` con `fill="currentColor"` y `text-warning`.** |
 | D-05-I02 | Íconos de categoría de Servicios. | **Decidido (08-12-2026): se conservan los 3 de Lucide Lab; Suscripción `calendar-heart`, Regalos `gift`, Lancha `sailboat`, Eventos `sparkles` y Condolencias `feather`.** |
 | D-06-I02 | `IlustracionTallos`: corte de 0,8 unidades en la base del `viewBox`. | **Decidido (08-12-2026): se deja; es intencional y el contenedor lleva `overflow-hidden`** (comentario en el componente). |
-| D-07-I02 | Recorte cuadrado más cerrado solo para `favicon.ico` (§2.9.4). | Propuesta; pendiente del desarrollador. |
+| D-07-I02 | Recorte cuadrado más cerrado solo para `favicon.ico`. | **Decidido (08-12-2026): `CAJA_FAVICON = { left: 681, top: 0, width: 2379, height: 2379 }` solo para el favicon**; aplicado (§2.9.5). Aprobación visual pendiente. |
 
 ## 4. Verificación de criterios de aceptación
 
-Pendiente.
+| Escenario | Resultado | Evidencia |
+|:--|:--|:--|
+| 1. Ornamentos completos e invisibles para lectores de pantalla | ✅ | `aria-hidden="true"` en ambos [código]; caja de tinta y render a 4× en claro y oscuro (§2.8.2) [render + medido]; corte de 0,8 en la base de `IlustracionTallos` aceptado como intencional (D-06-I02) |
+| 2. Íconos no de marca de trazo y del mismo grosor | ✅ | 135 de 135 revisados, 0 `stroke-width="2"` en `_site` (§2.8.4 y §2.8.5) [código + medido]; geometría ≤ 1 px en 274 de 275 cajas, la restante por `animate-bounce` (§2.8.5) [render] |
+| 3. Isotipo nítido a 38 px y ≤ 15 KiB | ✅ | 13.146 B y 10.724 B; 52,41 × 38 en 320, 1024, 1100 y 1279 px en ambos temas, header de 80 px, 0 solapes (§2.9.3) [medido + render]; aprobación visual [informado] |
+| 4. Íconos del navegador con el isotipo, mismo nombre y ruta, bytes antes y después | ✅ con reservas | §2.9.4, §2.9.5 y §6.1 [medido]; `BaseLayout.astro` sin cambios; `/favicon.ico` a 200 lo confirma el desarrollador en un navegador normal (el navegador del agente aborta esa petición) [informado]; tallos poco visibles en pestaña oscura (§7.2) |
+| 5. Sin regresiones | ✅ | Build con código 0, script del tema `65a74ed8…` en las 6 páginas, 0 `style="`, `onclick`, `<style` y `href="#"`, IDs únicos, consola sin errores (§2.8.5) [medido + render]; 5 viewports revisados por el desarrollador [informado] |
+
+Distinción: lo marcado [código] o [medido] está confirmado por código o por medición; lo marcado [render] está confirmado en render
+real con el navegador del agente; lo [informado] lo revisó el desarrollador.
 
 ## 5. Desviaciones, hallazgos y deuda detectada fuera de alcance
 
@@ -355,20 +401,89 @@ Pendiente.
   los comentarios.
 * **SVG decorativos sin `aria-hidden` (preexistente):** por ejemplo, los 34 «Ampliar» de la Galería (su contenedor sí lo lleva)
   y varios de `index.astro`. No se agregaron atributos (Tarea 3.5: se conservan tal cual).
+* **Navegador del agente y `/favicon.ico`:** toda petición a ese archivo se aborta (`Failed to fetch`, `ERR_ABORTED`) sin
+  aparecer en el registro de red; la comprobación de legibilidad se hizo con el PNG interior del ICO (mismos bytes).
 * **Hook, de nuevo:** el texto `text-[Npx]` dentro de un comando volvió a activar la regla de `npx`; el registro se escribió con
   un script en un archivo.
 * Herramientas fuera del repositorio: Python 3.12.3 con Pillow (medición del PNG en solo lectura) y `python -I`; nada instalado.
 
 ## 6. Archivos modificados y propuestas para archivos protegidos
 
-Modificados en esta sesión: `iteracion-04.md` e `iteracion-05.md` (Parte A) y la bitácora de la It. 01 (§5.3). Nuevos: esta
-bitácora, `propuestas-it02-script.md` y 9 JSON de PageSpeed. Capturas en `.playwright-mcp/it02-antes/` (no se publican). Ningún
-archivo de `src/`, `public/` ni `scripts/` se modificó todavía.
+### 6.1 Archivos de la iteración
+
+Lista exacta, contra `git status` y los commits `9349722` y `57c8563` del desarrollador:
+
+| Archivo | Cambio |
+|:--|:--|
+| `_planificacion/03-planificacion/epicas/epica-11-refinamiento-visual/iteracion-04.md` | Modificado (Parte A) |
+| `_planificacion/03-planificacion/epicas/epica-11-refinamiento-visual/iteracion-05.md` | Modificado (Parte A) |
+| `_planificacion/04-bitacora/bitacora-epica-11/bitacora-iteracion-01.md` | Modificado (§5.3, rangos medidos) |
+| `_planificacion/04-bitacora/bitacora-epica-11/bitacora-iteracion-02.md` | Nuevo (esta bitácora) |
+| `_planificacion/04-bitacora/bitacora-epica-11/pagespeed/it02-vista-previa-*.json` | Nuevos (9 JSON) |
+| `_planificacion/04-bitacora/bitacora-epica-11/propuestas-it02-script.md` | Nuevo (5 bloques, aplicados) |
+| `_planificacion/04-bitacora/bitacora-epica-11/propuestas-it02-script-favicon.md` | Nuevo (5 bloques, aplicados) |
+| `_planificacion/04-bitacora/bitacora-epica-11/propuestas-cierre-it02.md` | Nuevo (9 bloques, sin aplicar) |
+| `_planificacion/04-bitacora/estado-actual.md` | Modificado (línea de la It. 02) |
+| `scripts/optimizar-imagenes.mjs` | Modificado (modos `isotipo`, `iconos-navegador` y `favicon`; `CAJA_ISOTIPO` y `CAJA_FAVICON`) |
+| `src/components/marca/Ramita.astro` | Nuevo (geometría del desarrollador; CRLF y `dark:fill-secondary-container/80`) |
+| `src/components/marca/IlustracionTallos.astro` | Nuevo (geometría del desarrollador; CRLF y comentario de D-06-I02) |
+| `src/components/secciones/EncabezadoSeccion.astro` | Nuevo |
+| `src/components/SiteHeader.astro` | Modificado (4 íconos e isotipo) |
+| `src/components/SiteFooter.astro` | Modificado (íconos) |
+| `src/components/secciones/FranjaBeneficios.astro` | Modificado (íconos) |
+| `src/js/modules/carousel.js` | Modificado (estrella de las reseñas) |
+| `src/pages/404.astro`, `contacto.astro`, `galeria.astro`, `index.astro`, `servicios.astro`, `suscripcion-floral.astro` | Modificados (íconos) |
+| `public/logos/la-jardinera-isotipo.webp` y `la-jardinera-isotipo-blanco.webp` | Nuevos |
+| `public/favicon.ico`, `public/logos/icono-192.png` y `public/logos/apple-touch-icon.png` | Reemplazados (mismos nombres y rutas) |
+
+Fuera del repositorio publicado: `referencia/e11-it02-originales/` (respaldo del «antes» de los 3 íconos del navegador),
+`referencia/lucide-static-1.88.0/` (insumo del desarrollador) y las capturas de `.playwright-mcp/it02-antes/` y `it02-despues/`.
+`BaseLayout.astro` sin cambios.
+
+### 6.2 DT-43: bytes de cada archivo, por separado [medido]
+
+| Archivo | Antes (B) | Después (B) | Diferencia |
+|:--|--:|--:|:--|
+| `logos/icono-192.png` | 38.723 | 28.893 | **−9.830 B (−25,4 %)**: es el ahorro que pedía DT-43 |
+| `logos/apple-touch-icon.png` | 26.759 | 20.290 | −6.469 B (−24,2 %) |
+| `favicon.ico` | 2.678 | 2.823 | **+145 B (+5,4 %), no es ahorro**: el recorte cerrado (D-07-I02) cambia peso por legibilidad a 16 px |
+
+### 6.3 Propuestas para archivos protegidos
+
+`propuestas-cierre-it02.md`: 6 bloques para `DESIGN.md` (§2.8, §5.8, §11.1, §13 ×2 y §15) y 3 para `_planificacion/README.md`
+(§12: DT-35 sigue abierta y DT-43 resuelta; fila del historial). Cada línea `-` y de contexto se verificó con un script contra el
+repositorio (9 de 9 bloques) y se aplicaron sobre una copia. Las líneas `-` no cambiaron en la Épica 11; el §15 de `DESIGN.md` no
+tiene todavía entrada de la It. 01.
 
 ## 7. Entrega a la Iteración 03
 
-Pendiente.
+### 7.1 Para las iteraciones siguientes
+
+* **`EncabezadoSeccion.astro` no lo usa ninguna página todavía.** Se adopta en las It. 04 y 05; hasta entonces el rombo `✦` sigue
+  en las páginas (9 de marcado en 6 archivos y 2 comentarios de `input.css`).
+* **Logotipo completo sin uso:** `la-jardinera-original-88.webp` (8.002 B), `-132.webp` (14.722 B), `la-jardinera-blanco-88.webp`
+  (6.722 B) y `-132.webp` (12.090 B), **41.536 B en total, sin borrar**; 0 referencias en `src/`. Lo decide el desarrollador. Los
+  PNG originales siguen siendo la fuente de `scripts/optimizar-imagenes.mjs`.
+* **Cajas de recorte para la Épica 12 (It. 03, Tarea 2):** isotipo, `icono-192.png` y `apple-touch-icon.png` con
+  `{ left: 106, top: 0, width: 3275, height: 2379 }`; `favicon.ico` con `{ left: 681, top: 0, width: 2379, height: 2379 }`
+  (`CAJA_ISOTIPO` y `CAJA_FAVICON` del script). Con D-01-I02 aprobada, la D-09 de la Épica 12 queda determinada: isotipo.
+* **D-06-I02:** la base de `IlustracionTallos` se corta 0,8 unidades a propósito; el contenedor donde se use (banner del Inicio y
+  `FranjaBeneficios`) debe llevar `overflow-hidden`.
+* Fuera de alcance, sin corregir (§5): comentarios cruzados del sol y la luna en `SiteHeader.astro` y SVG decorativos sin
+  `aria-hidden` (los 34 «Ampliar» de la Galería, cuyo contenedor sí lo lleva, y varios de `index.astro`).
+
+### 7.2 Reservas y pendientes que siguen abiertos
+
+1. **DT-35 sigue abierta:** CLS 0 en las corridas de PageSpeed de esta iteración, pero falta la prueba con red limitada (lección 8
+   de la Épica 10) y la certificación de la It. 07. No se cierra.
+2. **Safari y dispositivo Apple sin probar** (el desarrollador no dispone de ellos), incluido `apple-touch-icon.png`.
+3. **Las 416 mediciones de contraste del hero** (reserva 1 de la It. 01) son de la It. 03 y **no se pueden omitir**.
+4. **Favicon en pestaña oscura (limitación conocida, candidato de deuda, sin resolver):** a 16 px las flores se distinguen, pero los
+   tallos, de la tinta oscura del logotipo original, se ven poco. Posible salida: un segundo `<link rel="icon"
+   media="(prefers-color-scheme: dark)">` con la variante blanca. Propuesto para `DESIGN.md` §5.8.
+5. **`/favicon.ico` a 200:** el navegador del agente aborta esa petición (causa no identificada; la configuración no la bloquea);
+   lo confirma el desarrollador en un navegador normal [informado].
 
 ## 8. Mensaje de commit sugerido
 
-Pendiente.
+`Épica 11 - Iteración 02: cierre documental, favicon con recorte cerrado (D-07-I02), estado actual y propuestas para DESIGN.md y _planificacion/README.md.`
