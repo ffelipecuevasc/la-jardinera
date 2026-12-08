@@ -186,11 +186,12 @@ Copiar el degradado sin las variantes de primer plano reproduce el fallo de cont
 
 | Activo                                    | Tema claro | Tema oscuro |
 |:------------------------------------------|:-----------|:------------|
-| `public/logos/la-jardinera-original.png`  | Visible (`block dark:hidden`) | Oculto |
-| `public/logos/la-jardinera-blanco.png`    | Oculto     | Visible (`hidden dark:block`) |
+| `public/logos/la-jardinera-isotipo.webp` (160 × 116, solo el ramo) | Visible (`block dark:hidden`) | Oculto |
+| `public/logos/la-jardinera-isotipo-blanco.webp` (160 × 116)        | Oculto     | Visible (`hidden dark:block`) |
 
-Ambas etiquetas `<img>` llevan el mismo `alt` y los mismos `width`/`height`. Prohibido resolverlo con `<picture>` y
-`prefers-color-scheme`: el tema del sitio depende de la clase `.dark`, no del sistema operativo.
+Ambas etiquetas `<img>` llevan el mismo `alt` («Logotipo La Jardinera»), `width="160" height="116"` y `h-[38px] w-auto`, sin
+`srcset` (Épica 11 · It. 02). Prohibido resolverlo con `<picture>` y `prefers-color-scheme`: el tema del sitio depende de la
+clase `.dark`, no del sistema operativo. Los íconos del navegador no dependen del tema (§13).
 
 ### 2.9 Contrastes medidos en render real (panel móvil, Iteración 10)
 
@@ -330,8 +331,10 @@ Hallazgos abiertos. No bloquean el trabajo, pero ningún componente nuevo debe r
 7. **FOUC del tema (resuelto en la Épica 08 · Iteración 07, 19-10-2026):** un único `<script is:inline>` en el `<head>` de
    `BaseLayout.astro` deja `dark` o `light` en `<html>` antes del primer pintado (excepción documentada en el ADR-003 de
    `decisiones-tecnicas.md`). `theme.js` conserva el botón de alternancia y la View Transitions API.
-8. **Favicon** de trazo negro poco legible en pestañas oscuras: se puede añadir un segundo `<link rel="icon"
-   media="(prefers-color-scheme: dark)">` (aquí la media query sí es correcta).
+8. **Favicon poco legible en pestañas oscuras (limitación conocida, Épica 11 · It. 02):** `favicon.ico` usa el recorte cerrado
+   del isotipo (D-07-I02); a 16 px las flores se distinguen, pero los tallos, de la tinta oscura del logotipo original, se ven
+   poco en una pestaña oscura. Candidato de deuda, sin resolver: se puede añadir un segundo `<link rel="icon"
+   media="(prefers-color-scheme: dark)">` con la variante blanca (aquí la media query sí es correcta).
 9. **Estilos en línea heredados (resuelto):** la textura de ruido del banner (4 páginas) vive en la clase `.bg-noise`
    de `input.css` (`@layer components`); el HTML solo agrega `bg-noise` al `<div>` del banner. El del Hero del Inicio
    se resolvió en la Épica 01 · Iteración 08: ahora es un `<picture>`.
@@ -499,15 +502,24 @@ gap-space-6`:
 
 ## 11. Otros componentes
 
-### 11.1 Encabezado de sección con rombo
+### 11.1 Encabezado de sección (`EncabezadoSeccion` y `Ramita`)
 
-```html
-<div class="flex items-center justify-center gap-2 mb-2" aria-hidden="true">
-    <span class="w-8 h-[1px] bg-primary/40"></span>
-    <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-    <span class="w-8 h-[1px] bg-primary/40"></span>
-</div>
+Componente `src/components/secciones/EncabezadoSeccion.astro` (Épica 11 · It. 02): `Ramita` + título + párrafo de entrada,
+sin sobretítulo (§1.3). Propiedades: `alineacion` (`centro` | `izquierda`), `nivel` (`h1` | `h2`), `id` opcional y `class`
+para el margen exterior (por defecto `mb-space-8`). Ranuras: la por defecto es el título y `entrada` es el párrafo
+(opcional). Clases literales por variante. Los niveles de encabezado de la Épica 10 (DT-25) no cambian al adoptarlo.
+
+```astro
+<EncabezadoSeccion nivel="h2" alineacion="centro">
+    Nuestros Servicios
+    <Fragment slot="entrada">Cada diseño responde a una búsqueda formal…</Fragment>
+</EncabezadoSeccion>
 ```
+
+`Ramita` (`src/components/marca/Ramita.astro`) es la marca de sección que reemplaza al rombo `✦`: SVG en línea de
+`viewBox="0 0 96 28"`, siempre `aria-hidden="true"`, por defecto `w-[116px] h-auto text-primary`. Trazo `currentColor`;
+hojas `fill-primary-container/45` y pétalos `fill-secondary-container/60 dark:fill-secondary-container/80`. Hasta que las
+It. 04 y 05 adopten el componente, el rombo `✦` sigue en las páginas.
 
 ### 11.2 Tarjeta estándar
 
@@ -628,9 +640,15 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 
 ## 13. Iconografía e imágenes
 
-- **Íconos:** SVG en línea con `fill="currentColor"` (o `stroke="currentColor"`), dimensionados con `w-*`/`h-*`.
-  Decorativos con `aria-hidden="true"`; los botones solo-ícono llevan `aria-label`. Fuentes: Material Design Icons,
-  MDI (Pictogrammers), Lucide Lab y SVG Logos, con su comentario de licencia cuando corresponde.
+- **Íconos (Épica 11 · It. 02):** familia única de trazo **Lucide** (ISC), copiada exacta de `lucide-static` 1.88.0, con
+  `viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"`
+  y el comentario `<!-- Lucide (ISC) -->`; 3 íconos de Lucide Lab con el mismo grosor de 1,6. Estrellas de calificación
+  llenas (`star` con `fill="currentColor"`, dentro de `text-warning`). Solo los logotipos de marca (Instagram, WhatsApp,
+  Facebook) conservan su forma. Tamaño con `width`/`height` o `w-*`/`h-*`, nunca con `text-[Npx]`. Decorativos con
+  `aria-hidden="true"`; los botones solo-ícono llevan `aria-label`.
+- **Componentes de marca:** `src/components/marca/Ramita.astro` (§11.1) e `IlustracionTallos.astro` (adorno de línea de
+  `viewBox="0 0 200 300"` para bloques de marca, por defecto `text-neutral-50/25`, en posición absoluta; la base de los tallos
+  se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`.
 - **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/` (540 px de ancho, H.264
   y póster WebP en `public/images/galeria/posters/`, del mismo tamaño que el video). Siempre con `width`,
   `height` (los del archivo de `src`) y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue;
@@ -638,8 +656,12 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   con `scripts/optimizar-imagenes.mjs` (calidad 80, sin ampliar) y servidas con `srcset`/`sizes`; la ampliación de la
   Galería y la modal de Servicios usan siempre el archivo completo. Contenedor con `aspect-*` y `object-cover` para
   CLS = 0.
-- **Logotipo y favicon:** header con `la-jardinera-{original,blanco}-88.webp` y `-132.webp` (`srcset`, `sizes="44px"`);
-  favicon `favicon.ico` (32 px), `logos/icono-192.png` y `logos/apple-touch-icon.png` (180 px, fondo `#F8F7F3`).
+- **Isotipo y favicon (Épica 11 · It. 02):** header con `la-jardinera-isotipo.webp` y `la-jardinera-isotipo-blanco.webp`
+  (160 × 116, ≤ 15 KiB, recorte `{ left: 106, top: 0, width: 3275, height: 2379 }` de los PNG originales; §2.8). Íconos del
+  navegador con los mismos nombres y rutas: `logos/icono-192.png` y `logos/apple-touch-icon.png` (180 px, fondo `#F8F7F3`) con
+  esa misma caja, y `favicon.ico` (32 px) con el recorte cerrado `{ left: 681, top: 0, width: 2379, height: 2379 }` (D-07-I02).
+  Se generan con `node scripts/optimizar-imagenes.mjs isotipo`, `iconos-navegador` y `favicon`. Los WebP del logotipo
+  completo (`-88`/`-132`) quedan sin uso.
 - **`<picture>`:** se usa **solo** para dirección de arte por orientación (`media="(orientation: portrait)"`), nunca para
   el tema claro/oscuro (§2.8). El `width` y `height` declarados son siempre los reales del archivo.
   **Hero del Inicio (carrusel, ADR-004):** 8 archivos en `public/images/inicio/`, `hero-01` a `hero-04` con sufijo
@@ -692,3 +714,5 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 - **Épica 10:** fuentes autoalojadas (§1.1), variantes de imágenes, logotipo y favicon (§13), videos de la Galería con
   carga diferida y botón global de pausa (§12.4, §13) y hero de Suscripción Floral con pausa y movimiento reducido (§12.2, §12.4).
   Se retira la regla `.accordion-grid`, sin uso (§12.2).
+- **Épica 11 · Iteración 02:** isotipo en el header (§2.8), favicon poco legible en pestaña oscura (§5.8), `EncabezadoSeccion`
+  y `Ramita` (§11.1), íconos de trazo Lucide, componentes de marca e íconos del navegador con el isotipo (§13).
