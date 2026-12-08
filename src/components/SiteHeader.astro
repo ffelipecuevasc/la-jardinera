@@ -14,22 +14,18 @@ const { paginaActiva = null } = Astro.props;
         <!-- Logotipo - PNG & TEXTO -->
         <div class="flex items-center">
             <a class="flex items-center gap-3 sm:gap-4 group" data-path="inicio" href="/">
-                <!-- Logotipo WebP — variante original (modo claro); 88 y 132 px = 2× y 3× de los 44 px (Épica 10 · It. 02) -->
-                <img src="/logos/la-jardinera-original-88.webp"
-                     srcset="/logos/la-jardinera-original-88.webp 88w, /logos/la-jardinera-original-132.webp 132w"
-                     sizes="44px"
+                <!-- Isotipo WebP (solo el ramo, 160 × 116) — variante original (modo claro); Épica 11 · It. 02 -->
+                <img src="/logos/la-jardinera-isotipo.webp"
                      alt="Logotipo La Jardinera"
-                     class="h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 block dark:hidden"
-                     width="44"
-                     height="44"/>
-                <!-- Logotipo WebP — variante blanca (modo oscuro) -->
-                <img src="/logos/la-jardinera-blanco-88.webp"
-                     srcset="/logos/la-jardinera-blanco-88.webp 88w, /logos/la-jardinera-blanco-132.webp 132w"
-                     sizes="44px"
+                     class="h-[38px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 block dark:hidden"
+                     width="160"
+                     height="116"/>
+                <!-- Isotipo WebP (solo el ramo, 160 × 116) — variante blanca (modo oscuro); Épica 11 · It. 02 -->
+                <img src="/logos/la-jardinera-isotipo-blanco.webp"
                      alt="Logotipo La Jardinera"
-                     class="h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 hidden dark:block"
-                     width="44"
-                     height="44"/>
+                     class="h-[38px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 hidden dark:block"
+                     width="160"
+                     height="116"/>
                 <!-- Separador Vertical Elegante (solo desde sm) -->
                 <div class="hidden sm:block w-px h-8 bg-outline-variant/60 group-hover:bg-primary/40 transition-colors duration-300" aria-hidden="true"></div>
                 <!-- Texto del Logotipo (una sola línea: 18px en móvil, 24px desde sm) -->

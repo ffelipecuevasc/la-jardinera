@@ -4,6 +4,8 @@
  * Épica 11 · Iteración 02. Decorativo: siempre aria-hidden. Va en posición absoluta detrás del contenido;
  * el color y su opacidad vienen de `class` (por defecto neutral-50 al 25 %). Sin hexadecimales:
  * trazo y rellenos usan currentColor. Proporción 200 × 300.
+ * La base de los tallos se corta 0,8 unidades en el borde inferior del viewBox: es intencional (va apoyada
+ * en el borde del bloque, D-06-I02). El contenedor debe llevar `overflow-hidden`.
  */
 interface Props {
     class?: string;

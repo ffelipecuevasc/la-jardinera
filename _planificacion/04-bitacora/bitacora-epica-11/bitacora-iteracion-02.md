@@ -4,8 +4,9 @@
 **Agente:** Claude Code
 **Objetivo:** Lenguaje botánico propio: `Ramita`, `IlustracionTallos`, `EncabezadoSeccion`, familia de íconos de trazo, isotipo y
 íconos del navegador (DT-43).
-**Estado:** 🔧 En ejecución. Tareas 0, 1, 2, 3 y 6 hechas (08-12-2026); **a la espera de la aprobación visual del
-desarrollador**. D-01-I02 (isotipo, clienta) **pendiente**: se omiten las Tareas 4 y 5. Borrador; se completa al cerrar.
+**Estado:** 🔧 En ejecución. Tareas 0 a 6 hechas (08-12-2026). Aprobación visual de las Tareas 1, 2, 3 y 6 recibida;
+**a la espera de la aprobación del header con isotipo, de la legibilidad de los íconos del navegador y de la propuesta de
+recorte cerrado para `favicon.ico`** (§2.9.4). D-01-I02 (isotipo, clienta) **pendiente**: se omiten las Tareas 4 y 5. Borrador; se completa al cerrar.
 
 Rótulos: **[medido]** = cifra de una medición local (build, archivos, script, JSON de PageSpeed); **[código]** = leído del
 código fuente; **[render]** = observado en el navegador del agente sobre `http://localhost:4331`; **[inferido]** = deducción
@@ -242,16 +243,94 @@ Carpetas `.playwright-mcp/it02-antes/` y `.playwright-mcp/it02-despues/` (no se 
 | Header 1280 y 320, claro y oscuro | `header-{1280,320}-{claro,oscuro}.png` (Tarea 0) | ídem |
 | `Ramita` e `IlustracionTallos`, real y 4× | — | `marca-claro-oscuro-real-y-4x.png` |
 
+### 2.9 Sesión del 08-12-2026 (2): aprobaciones, ajustes y Tareas 4 y 5
+
+#### 2.9.1 Aprobaciones y decisiones [informado]
+
+* Aprobación visual del desarrollador de las Tareas 1, 2, 3 y 6, incluidos los 5 viewports que faltaban (320×640, 412×915,
+  768×1024, 740×360 y 1024×768), revisados por él en la vista previa y no capturados por el agente.
+* **D-01-I02 aprobada por la clienta**: isotipo para el header y para los íconos del navegador (DT-43). D-02-I02 deja de aplicar.
+  Con esto, la decisión D-09 de la Épica 12 (header de temporada con isotipo o con logotipo completo) queda determinada:
+  **isotipo**.
+* D-06-I02: la base de `IlustracionTallos` queda como está. El comentario del componente dice ahora que el corte de 0,8 unidades
+  es intencional y que el contenedor debe llevar `overflow-hidden`.
+* Trazo de 1,6 en los íconos blancos de la Galería: aceptado.
+
+#### 2.9.2 Pétalos de la `Ramita` en oscuro [render + cálculo]
+
+Se agregó `dark:fill-secondary-container/80` a los pétalos. Comparación en `.playwright-mcp/it02-despues/ramita-oscuro-60-vs-80.png`
+(claro, oscuro al 60 % y oscuro al 80 %). Mezcla de `#FFC2C6` sobre `#1F2421`: ≈ `#A58384` al 60 % y ≈ `#D2A2A5` al 80 %. Al 80 %
+el rosa se acerca al del tema claro y deja de verse apagado: **mejora, se conserva**. Es decorativo (`aria-hidden`), sin
+exigencia de contraste.
+
+#### 2.9.3 Tarea 4: isotipo [medido + render]
+
+* `node scripts/optimizar-imagenes.mjs isotipo`, código 0. **Caja de recorte sobre los PNG originales de 3446 × 3504 px:
+  `{ left: 106, top: 0, width: 3275, height: 2379 }`** (la Épica 12, It. 03, Tarea 2, repite este recorte).
+
+| Archivo | Dimensiones | Bytes | Tope 15 KiB | SHA-256 |
+|:--|:--|--:|:--|:--|
+| `public/logos/la-jardinera-isotipo.webp` | 160 × 116, RGBA | 13.146 | ✅ | `dac84fcfc0c5a8535b540ecf4f627458c4d5209ae01c1adce86af003918a198c` |
+| `public/logos/la-jardinera-isotipo-blanco.webp` | 160 × 116, RGBA | 10.724 | ✅ | `6bd8a945e596aaba1d96fbb87acb6eaa97bff3c5ec5616dff832392362c7b62f` |
+
+* `SiteHeader.astro`: cada `<img>` apunta a su isotipo con `width="160" height="116"`, `h-[38px] w-auto`, el mismo `alt`
+  («Logotipo La Jardinera») y el patrón `block dark:hidden` / `hidden dark:block`. Se retiraron `srcset` y `sizes`: un solo
+  archivo de 160 px para una caja de 52,4 px equivale a unas 3×. El texto «La Jardinera» no cambia. `h-[38px]` está en el CSS del
+  build [medido].
+* Medición del header en el Inicio (caja del isotipo, alto del header, hijos de la barra, desborde de la página) [render]:
+
+| Ancho | Tema | Isotipo (px) | Alto header | Solapes | Desborde | Texto en 1 línea |
+|--:|:--|:--|--:|--:|:--|:--|
+| 320 | claro / oscuro | 52,41 × 38 | 80 | 0 | no | sí |
+| 1024 | claro / oscuro | 52,41 × 38 | 80 | 0 | no | sí |
+| 1100 | claro / oscuro | 52,41 × 38 | 80 | 0 | no | sí |
+| 1279 | claro / oscuro | 52,41 × 38 | 80 | 0 | no | sí |
+
+  En oscuro de escritorio la primera medición dio 55,03 × 39,9: era `group-hover:scale-105` (× 1,05 exacto), porque el puntero
+  quedó sobre el logotipo; con el puntero fuera, 52,41 × 38. Las capturas oscuras de 1024, 1100 y 1279 se tomaron sin hover.
+  DT-02 sin regresión: el bloque de marca va de 40 a 268,5 px y la navegación empieza en 296 (1024), 334 (1100) y 423,5 (1279).
+  Capturas: `.playwright-mcp/it02-despues/header-isotipo-{320,1024,1100,1279}-{claro,oscuro}.png`.
+* **WebP del logotipo completo sin uso:** `la-jardinera-original-88.webp` (8.002 B), `-132.webp` (14.722 B),
+  `la-jardinera-blanco-88.webp` (6.722 B) y `-132.webp` (12.090 B), 41.536 B en total. 0 referencias en `src/`. No se borraron;
+  lo decide el desarrollador. Los PNG originales siguen siendo la fuente del script.
+
+#### 2.9.4 Tarea 5: íconos del navegador (DT-43) [medido + render]
+
+* `node scripts/optimizar-imagenes.mjs iconos-navegador`, código 0. Respaldo del «antes» en `referencia/e11-it02-originales/`
+  (SHA-256 idénticos a los de §2.2).
+
+| Archivo | Antes (B) | Después (B) | Diferencia | Dimensiones | SHA-256 después |
+|:--|--:|--:|--:|:--|:--|
+| `public/favicon.ico` | 2.678 | 2.017 | −661 (−24,7 %) | ICO de 32 × 32 (PNG interior de 1.995 B) | `72817ce4b1f779d9749b8ed044dda16673bc302dd8cf4f6d4047a7930eea76b6` |
+| `public/logos/icono-192.png` | 38.723 | 28.893 | **−9.830 (−25,4 %)** | 192 × 192, RGBA | `b773c9d39e86c46071804722f2751bb086fb0ebfb1088803e6e4f942f6129272` |
+| `public/logos/apple-touch-icon.png` | 26.759 | 20.290 | −6.469 (−24,2 %) | 180 × 180, RGBA (fondo `#F8F7F3` opaco) | `4d945699bfbe751a39dd04448cd2ba7bf346bd5a157a26711cf186189175af6f` |
+
+* Respuestas en la vista previa local (`fetch` desde el navegador del agente): `icono-192.png` 200 (28.893 B),
+  `apple-touch-icon.png` 200 (20.290 B) y los dos isotipos 200. **`/favicon.ico` no se pudo comprobar**: el navegador del agente
+  aborta toda petición a ese archivo (`Failed to fetch` y `ERR_ABORTED`) sin que aparezca en el registro de red; la
+  configuración `.claude/mcp/playwright.config.json` no lo bloquea y la causa no se identificó. `_site/favicon.ico` existe y su
+  SHA-256 es igual al de `public/`. 🕒 Comprobación manual: abrir `http://localhost:4331/favicon.ico` en un navegador normal.
+* `BaseLayout.astro` sin cambios (`git diff` vacío): mismas etiquetas `<link>` y mismos `sizes`.
+* **Legibilidad a 16 y 32 px** (pestaña clara `#F1F3F4` y oscura `#202124`, con el PNG interior del ICO):
+  `.playwright-mcp/it02-despues/favicon-16-32-claro-oscuro.png`. A 32 px se reconoce el ramo. **A 16 px se empasta**: con
+  proporción 1,377 el ramo ocupa 16 × 11,6 px y los tallos de tinta oscura casi desaparecen en la pestaña oscura.
+* **Propuesta (pendiente de aprobación): recorte cuadrado más cerrado solo para `favicon.ico`**, `{ left: 681, top: 0,
+  width: 2379, height: 2379 }`: el cuadrado de 2379 px con más tinta (conserva el 85,8 % de la tinta del ramo; pierde las hojas
+  de los extremos). Comparación en `.playwright-mcp/it02-despues/favicon-propuesta-recorte-cerrado.png`. No se aplicó: `public/`
+  sigue con el recorte aprobado.
+* La pestaña real del navegador no se puede capturar con el navegador del agente (sin interfaz): 🕒 revisión del desarrollador.
+
 ## 3. Decisiones de la iteración
 
 | ID | Decisión | Estado |
 |:--|:--|:--|
-| D-01-I02 | Isotipo (clienta). | **Pendiente**: se omiten las Tareas 4 y 5; el header conserva el logotipo completo y los íconos del navegador no cambian. |
-| D-02-I02 | Qué pasa con DT-43 si la clienta rechaza el isotipo. | Pendiente; solo se pregunta si D-01-I02 sale rechazada. |
+| D-01-I02 | Isotipo (clienta). | **Aprobada por la clienta (08-12-2026)** [informado]. Determina la D-09 de la Épica 12: isotipo. |
+| D-02-I02 | Qué pasa con DT-43 si la clienta rechaza el isotipo. | **No aplica** (D-01-I02 aprobada). |
 | D-03-I02 | Gmail en línea de `contacto.astro`. | **Decidido (08-12-2026): `mail` de Lucide.** |
 | D-04-I02 | Estrellas de calificación. | **Decidido (08-12-2026): estrellas llenas, `star` con `fill="currentColor"` y `text-warning`.** |
 | D-05-I02 | Íconos de categoría de Servicios. | **Decidido (08-12-2026): se conservan los 3 de Lucide Lab; Suscripción `calendar-heart`, Regalos `gift`, Lancha `sailboat`, Eventos `sparkles` y Condolencias `feather`.** |
-| D-06-I02 | `IlustracionTallos`: los remates de los tallos se cortan 0,8 unidades en la base del `viewBox` (§2.8.2). ¿Se acepta, porque va apoyada en el borde, o se ajusta el `viewBox`? | Propuesta; pendiente del desarrollador. |
+| D-06-I02 | `IlustracionTallos`: corte de 0,8 unidades en la base del `viewBox`. | **Decidido (08-12-2026): se deja; es intencional y el contenedor lleva `overflow-hidden`** (comentario en el componente). |
+| D-07-I02 | Recorte cuadrado más cerrado solo para `favicon.ico` (§2.9.4). | Propuesta; pendiente del desarrollador. |
 
 ## 4. Verificación de criterios de aceptación
 
