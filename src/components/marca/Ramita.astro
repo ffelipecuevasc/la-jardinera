@@ -1,21 +1,22 @@
 ---
 /**
- * Ramita: marca de sección que reemplaza al rombo ✦ (Épica 11 · Iteración 02).
- * Decorativa: siempre aria-hidden. El color del trazo viene de `class` (currentColor);
- * los rellenos usan tokens estáticos: primary-container al 45 % y secondary-container al 60 %.
- * Proporción 96 × 28. Ver DESIGN.md §11.1 y §13.
- */
+    * Ramita: marca de sección con forma de fleurón (Épica 11 · It. 04; reemplaza la versión de la It. 02).
+    * Dos filetes que se afinan hacia los extremos, un par de hojas y un capullo al centro.
+    * Decorativa: siempre aria-hidden. Hojas y filetes en currentColor (las de atrás y los filetes con
+    * opacidad); el capullo en secondary (claro) y secondary-container (oscuro).
+    * Proporción 164 × 24. Ver DESIGN.md §11.1 y §13.
+    */
 interface Props {
     class?: string;
 }
 
-const { class: clase = "w-[116px] h-auto text-primary" } = Astro.props;
+const { class: clase = "w-[176px] h-auto text-primary" } = Astro.props;
 ---
-<svg class={clase} viewBox="0 0 96 28" width="96" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-    <path d="M6 20.6C15 20.6 24 20.3 33.2 19.6M90 20.6C81 20.6 72 20.3 62.8 19.6" stroke-width="1.25" stroke-opacity=".45"/>
-    <path d="M48.7 26.2C47.5 22.8 47.4 18.8 48 14.6" stroke-width="1.25"/>
-    <path class="fill-primary-container/45" d="M47.7 21.8Q44.04 16.07 36.4 17.6Q42.33 20.67 47.7 21.8ZM47.9 18.4Q53.02 17.27 58.2 13.6Q51.06 13.08 47.9 18.4ZM48.4 24.6Q51.52 25.43 55.4 24.9Q51.63 22.84 48.4 24.6Z" stroke-width=".8"/>
-    <path d="M47.7 21.8Q42.87 19.23 39.56 18.78M47.9 18.4Q52.25 15.62 55.32 14.94M48.4 24.6Q51.56 24.38 53.44 24.82" stroke-width=".5" stroke-opacity=".6"/>
-    <path class="fill-secondary-container/60 dark:fill-secondary-container/80" d="M48 9.4C44.72 5.44 47.51 4.64 48 4.5C48.49 4.64 51.28 5.44 48 9.4ZM48 9.4C50.76 5.06 52.37 7.46 52.66 7.89C52.68 8.4 52.78 11.29 48 9.4ZM48 9.4C52.98 10.68 51.2 12.96 50.88 13.36C50.4 13.54 47.68 14.53 48 9.4ZM48 9.4C48.32 14.53 45.6 13.54 45.12 13.36C44.8 12.96 43.02 10.68 48 9.4ZM48 9.4C43.22 11.29 43.32 8.4 43.34 7.89C43.63 7.46 45.24 5.06 48 9.4Z" stroke-width=".75"/>
-    <circle cx="48" cy="9.4" r=".95" fill="currentColor" stroke="none"/>
+<svg class={clase} viewBox="0 0 164 24" width="164" height="24" fill="none" stroke="none" aria-hidden="true" focusable="false">
+    <path d="M8.7 15L50.2 14.43Q50.89 15 50.2 15.57ZM155.3 15L113.8 14.43Q113.11 15 113.8 15.57Z" fill="currentColor" fill-opacity=".6"/>
+    <circle cx="5.1" cy="15" r="0.8" fill="currentColor" fill-opacity=".6"/>
+    <circle cx="158.9" cy="15" r="0.8" fill="currentColor" fill-opacity=".6"/>
+    <path d="M81.5 14.6C81.07 10.69 75.81 7.27 72.39 5.96C74.2 9.32 78.61 13.83 81.5 14.6ZM82.5 14.6C85.39 13.83 89.8 9.32 91.61 5.96C88.19 7.27 82.93 10.69 82.5 14.6Z" fill="currentColor" fill-opacity=".42"/>
+    <path d="M81.2 15.2C76.65 11.19 65.07 11.16 57.32 12.35C64.88 14.75 76.36 16.69 81.2 15.2ZM82.8 15.2C87.64 16.69 99.12 14.75 106.68 12.35C98.93 11.16 87.35 11.19 82.8 15.2Z" fill="currentColor"/>
+    <path d="M82 14.8C85.25 13.48 84.47 6.88 82 3.8C79.53 6.88 78.75 13.48 82 14.8Z" class="fill-secondary dark:fill-secondary-container"/>
 </svg>
