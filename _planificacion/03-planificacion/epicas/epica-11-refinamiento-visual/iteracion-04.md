@@ -69,7 +69,8 @@ la It. 06 parte de ellos.
 2. Tarjetas editoriales sin caja, sin borde ni sombra: imagen 4/5 con `rounded-2xl`, la categoría como etiqueta en
    píldora sobre la foto (abajo a la izquierda, fondo `surface/90`, ícono de trazo), título con `headline-md` (25 / 29 px, D-06-I01),
    descripción de 15 px y pie con línea fina, etiqueta en `primary` y flecha que se desplaza al pasar el cursor. El
-   título de cada tarjeta sigue siendo `<h2>` (DT-25, Épica 10).
+   título de cada tarjeta sigue siendo `<h3>`, bajo el `<h2>` de la sección (DT-25, Épica 10; corregido en el cierre: la
+   especificación decía `<h2>`).
 3. Bajo 768 px: carrusel horizontal con `snap-x snap-mandatory`, tarjetas de 78 % de ancho y sin barra visible
    (`hide-scrollbar`), mismo patrón que el carrusel de reseñas. Las 4 tarjetas siguen siendo enlaces del DOM, en el mismo
    orden, con el `aria-label` de «Descubrir más servicios» intacto (DT-48).
