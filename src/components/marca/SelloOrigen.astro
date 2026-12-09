@@ -1,0 +1,19 @@
+---
+/**
+    * SelloOrigen: sello «Hecho a mano en Valdivia · Los Ríos · Chile» (versión B, «Óvalo editorial»; Épica 11 · It. 06).
+    * El SVG vive en src/assets/marca/sello-valdivia.svg (copia exacta del archivo maestro de la épica) y Astro lo
+    * importa como componente: se pinta en línea, sin petición de red, y hereda currentColor del tema.
+    * Trazos y letras en currentColor (por defecto text-primary); los pétalos quedan fijos en #FFC2C6 en ambos temas.
+    * Propiedades: class (tamaño y color) y decorativo (agrega aria-hidden="true"; si no, se anuncia con su <title>).
+    * Tamaño mínimo: 96 px de ancho. Ver DESIGN.md §10 y §13.
+    */
+import SelloValdivia from '../../assets/marca/sello-valdivia.svg';
+
+interface Props {
+    class?: string;
+    decorativo?: boolean;
+}
+
+const { class: clase = "w-28 h-auto text-primary", decorativo = false } = Astro.props;
+---
+<SelloValdivia class={clase} aria-hidden={decorativo ? "true" : undefined} focusable="false"/>
