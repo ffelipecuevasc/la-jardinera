@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
+import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
+import Ramita from '../components/marca/Ramita.astro';
 ---
 
 <BaseLayout
@@ -14,24 +16,38 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
         <!-- Capas de Imagen para Cross-fade Carousel -->
         <!-- Fundido cada 5 s (DT-36, patrón del ADR-004). Las fotos 2 a 4 parten con «hidden» y loading="lazy":
              no se descargan hasta que subscription.js las habilita después del evento load (DT-27).
-             Nunca con movimiento reducido. -->
+             Nunca con movimiento reducido.
+             DT-27 (Épica 11 · It. 05, D-02-I05): bajo 768 px y en vertical, variante de 828 × 1366 con el recorte central
+             que object-cover ya muestra (mismo encuadre); en horizontal y desde 768 px, la foto de escritorio. -->
         <div id="banner-carousel" class="absolute inset-0 z-0 bg-dark-background">
-            <img src="/images/suscripcion/hero-1.webp"
-                 alt="Mano sosteniendo un ramo de flores de temporada envuelto en papel kraft"
-                 width="2752" height="1536" fetchpriority="high"
-                 class="absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000"/>
-            <img src="/images/suscripcion/hero-2.webp"
-                 alt="Florista de La Jardinera cortando tallos de flores en el taller"
-                 width="2752" height="1536" loading="lazy" hidden
-                 class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
-            <img src="/images/suscripcion/hero-3.webp"
-                 alt="Ramo de rosas, alstroemerias y follaje envuelto en papel kraft"
-                 width="2752" height="1536" loading="lazy" hidden
-                 class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
-            <img src="/images/suscripcion/hero-4.webp"
-                 alt="Mesa con tulipanes, vela roja, tetera de plata y tazas de té"
-                 width="2752" height="1536" loading="lazy" hidden
-                 class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
+            <picture>
+                <source media="(max-width: 767px) and (orientation: portrait)" srcset="/images/suscripcion/hero-1-movil-828.webp" width="828" height="1366"/>
+                <img src="/images/suscripcion/hero-1.webp"
+                     alt="Mano sosteniendo un ramo de flores de temporada envuelto en papel kraft"
+                     width="2752" height="1536" fetchpriority="high"
+                     class="absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000"/>
+            </picture>
+            <picture>
+                <source media="(max-width: 767px) and (orientation: portrait)" srcset="/images/suscripcion/hero-2-movil-828.webp" width="828" height="1366"/>
+                <img src="/images/suscripcion/hero-2.webp"
+                     alt="Florista de La Jardinera cortando tallos de flores en el taller"
+                     width="2752" height="1536" loading="lazy" hidden
+                     class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
+            </picture>
+            <picture>
+                <source media="(max-width: 767px) and (orientation: portrait)" srcset="/images/suscripcion/hero-3-movil-828.webp" width="828" height="1366"/>
+                <img src="/images/suscripcion/hero-3.webp"
+                     alt="Ramo de rosas, alstroemerias y follaje envuelto en papel kraft"
+                     width="2752" height="1536" loading="lazy" hidden
+                     class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
+            </picture>
+            <picture>
+                <source media="(max-width: 767px) and (orientation: portrait)" srcset="/images/suscripcion/hero-4-movil-828.webp" width="828" height="1366"/>
+                <img src="/images/suscripcion/hero-4.webp"
+                     alt="Mesa con tulipanes, vela roja, tetera de plata y tazas de té"
+                     width="2752" height="1536" loading="lazy" hidden
+                     class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"/>
+            </picture>
         </div>
 
         <!-- Overlay de Oscurecimiento Sutil para Contraste -->
@@ -39,11 +55,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
         <!-- Caja de Texto Central (Glassmorphism) -->
         <div class="relative z-10 bg-surface/85 dark:bg-dark-surface-container-low/85 backdrop-blur-md rounded-2xl p-space-6 lg:p-space-8 shadow-xl max-w-3xl text-center mx-4 border border-outline-variant/30 dark:border-dark-surface-variant flex flex-col items-center gap-4">
-            <div class="flex items-center justify-center gap-2">
-                <span class="w-8 h-[1px] bg-primary/40"></span>
-                <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-                <span class="w-8 h-[1px] bg-primary/40"></span>
-            </div>
+            <Ramita class="w-[176px] h-auto text-primary"/>
             <h1 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface dark:text-dark-on-background">
                 Suscripciones Florales</h1>
             <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl leading-relaxed">
@@ -58,19 +70,24 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
         </div>
 
         <!-- Pausa/reanudación del fundido (WCAG 2.2.2, patrón del ADR-004). Oculto hasta que subscription.js
-             confirma que hay rotación: sin JS o con movimiento reducido no se muestra. -->
+             confirma que hay rotación: sin JS o con movimiento reducido no se muestra.
+             DT-49 (D-03-I05): anillo claro entre dos capas oscuras dentro del objetivo de 44 px. Círculo interior de 28 px
+             con ring-offset oscuro (14-16 px de radio), anillo neutral-50 (16-18 px) y halo exterior oscuro (18-22 px), que es
+             el propio botón al recibir el foco (bg-dark-background opaco). -->
         <button id="subscription-hero-toggle" type="button"
                 aria-label="Pausar presentación de imágenes"
-                class="hidden absolute bottom-space-2 right-space-2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/20 bg-dark-background/45 text-dark-on-background hover:bg-dark-background/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed transition-colors">
-            <svg class="subscription-hero-icon-pause w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                class="group hidden absolute bottom-space-2 right-space-2 z-10 inline-flex items-center justify-center shrink-0 w-11 h-11 rounded-full border border-white/15 bg-dark-background/65 focus-visible:bg-dark-background text-neutral-50 focus-visible:outline-none">
+            <span class="flex items-center justify-center w-7 h-7 rounded-full bg-neutral-50/10 group-hover:bg-neutral-50/20 group-focus-visible:ring-2 group-focus-visible:ring-neutral-50 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-dark-background transition-colors">
+            <svg class="subscription-hero-icon-pause w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <!-- Lucide (ISC) -->
                 <rect x="14" y="3" width="5" height="18" rx="1"/>
                 <rect x="5" y="3" width="5" height="18" rx="1"/>
             </svg>
-            <svg class="subscription-hero-icon-play w-6 h-6 hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="subscription-hero-icon-play w-5 h-5 hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <!-- Lucide (ISC) -->
                 <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
             </svg>
+            </span>
         </button>
     </section>
 
@@ -80,11 +97,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-8 items-start">
             <!-- Columna Izquierda: Condiciones del Servicio -->
             <div class="flex flex-col h-full">
-                <div class="mb-space-6 group cursor-default">
-                    <h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-on-surface dark:text-dark-on-background mb-2">
-                        Condiciones del Servicio</h2>
-                    <div class="w-24 h-[1.5px] bg-primary/40 transition-all duration-500 group-hover:w-32"></div>
-                </div>
+                <EncabezadoSeccion nivel="h2" alineacion="izquierda" class="mb-space-6">Condiciones del Servicio</EncabezadoSeccion>
                 <div class="space-y-space-6">
                     <!-- Condición 1: Flores de temporada -->
                     <div class="flex items-start gap-space-4">
@@ -150,11 +163,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
             <!-- Columna Derecha: Zonas de Envío (Mapa) -->
             <div class="flex flex-col">
-                <div class="mb-space-6 group cursor-default">
-                    <h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-on-surface dark:text-dark-on-background mb-2">
-                        Zonas de Envío</h2>
-                    <div class="w-24 h-[1.5px] bg-primary/40 transition-all duration-500 group-hover:w-32"></div>
-                </div>
+                <EncabezadoSeccion nivel="h2" alineacion="izquierda" class="mb-space-6">Zonas de Envío</EncabezadoSeccion>
                 <a href="https://maps.app.goo.gl/QNm6ycWU6qznkFZR7" target="_blank" rel="noopener noreferrer"
                    class="relative block w-full rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-outline-variant/30 dark:border-dark-surface-variant group aspect-video bg-surface-container-low">
                     <img src="/images/suscripcion/mapa.webp"
@@ -179,18 +188,11 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
     <!-- 3. SECCIÓN DE PLANES DE SUSCRIPCIÓN (siempre visible) -->
     <section id="planes" class="scroll-mt-24 w-full" aria-labelledby="planes-title">
         <div class="max-w-[80rem] mx-auto py-space-8 px-margin-mobile lg:px-margin-desktop">
-            <div class="text-center mb-space-8">
-                <div class="flex items-center justify-center gap-2 mb-2">
-                    <span class="w-8 h-[1px] bg-primary/40"></span>
-                    <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-                    <span class="w-8 h-[1px] bg-primary/40"></span>
-                </div>
-                <h2 id="planes-title"
-                    class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface dark:text-dark-on-background mb-2">
-                    Elige tu Plan de Suscripción</h2>
-                <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-xl mx-auto">
-                    Selecciona la experiencia floral que mejor se adapte a ti o para regalar un detalle inolvidable.</p>
-            </div>
+            <EncabezadoSeccion nivel="h2" alineacion="centro" id="planes-title">
+                Elige tu Plan de Suscripción
+                <Fragment slot="entrada">Selecciona la experiencia floral que mejor se adapte a ti o para regalar un detalle
+                    inolvidable.</Fragment>
+            </EncabezadoSeccion>
 
             <!-- Grilla de Tarjetas de Precios (la tarjeta destacada se eleva desde md) -->
             <div id="plans-grid"
@@ -213,7 +215,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Esencial</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-outline-variant/30 dark:border-dark-surface-variant">
-                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium">$15.000</span>
+                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium tabular-nums">$15.000</span>
                             <span class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">/mes</span>
                         </p>
                         <ul class="space-y-space-2 text-on-surface-variant dark:text-dark-on-surface-variant font-body-sm text-body-sm my-space-3 flex-grow">
@@ -249,7 +251,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                             </li>
                         </ul>
                         <a href="/contacto?service=Plan%20Esencial"
-                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors px-space-4 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors min-h-12 px-space-4 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             Seleccionar Plan
                         </a>
                     </div>
@@ -280,7 +282,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Premiere</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-primary/20">
-                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium">$30.000</span>
+                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium tabular-nums">$30.000</span>
                             <span class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">/mes</span>
                         </p>
                         <ul class="space-y-space-2 text-on-surface dark:text-dark-on-background font-body-sm text-body-sm my-space-3 flex-grow">
@@ -326,7 +328,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                             </li>
                         </ul>
                         <a href="/contacto?service=Plan%20Premiere"
-                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-white dark:text-neutral-950 bg-primary hover:bg-primary/90 transition-colors px-space-4 py-3 rounded-full shadow-md group/cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-neutral-50 dark:text-on-primary bg-primary hover:bg-primary/90 transition-colors min-h-12 px-space-4 py-3 rounded-full shadow-md group/cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
                             Seleccionar Plan
                             <svg class="w-4 h-4 transition-transform group-hover/cta:translate-x-1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <!-- Lucide (ISC) -->
@@ -353,7 +355,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Luxe</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-outline-variant/30 dark:border-dark-surface-variant">
-                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium">$45.000</span>
+                            <span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed font-medium tabular-nums">$45.000</span>
                             <span class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">/mes</span>
                         </p>
                         <ul class="space-y-space-2 text-on-surface-variant dark:text-dark-on-surface-variant font-body-sm text-body-sm my-space-3 flex-grow">
@@ -399,7 +401,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                             </li>
                         </ul>
                         <a href="/contacto?service=Plan%20Luxe"
-                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors px-space-4 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                           class="mt-auto w-full inline-flex items-center justify-center gap-space-1 font-label-md text-label-md uppercase tracking-wider font-semibold text-primary border border-primary/40 hover:bg-primary/10 transition-colors min-h-12 px-space-4 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             Seleccionar Plan
                         </a>
                     </div>

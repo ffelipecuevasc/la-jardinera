@@ -623,7 +623,8 @@ html.dark::view-transition-new(root) {
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    font-family: "Noto Serif", serif;
+    /* Épica 11 · It. 05: subtítulos en Display, como los títulos del sitio. */
+    font-family: theme('fontFamily.headline-md');
     font-size: 22px;
     line-height: 30px;
     font-weight: 400;
@@ -634,8 +635,9 @@ html.dark::view-transition-new(root) {
     border-bottom: 1px solid rgb(var(--color-on-surface-variant) / 0.18);
 }
 
-/* Acento romboidal antes del subtítulo: mismo motivo geométrico
-   que el rombo "✦" de los encabezados de sección del sitio. */
+/* Acento romboidal antes del subtítulo. Los encabezados de sección ya
+   usan la Ramita (Épica 11 · It. 05); aquí se conserva el rombo porque
+   un fleurón de 176 px en cada subtítulo de la columna no aporta. */
 .modal-prose h3::before,
 .modal-prose h4::before {
     content: "";

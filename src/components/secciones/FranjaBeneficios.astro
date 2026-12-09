@@ -2,44 +2,46 @@
 // Franja de beneficios operativos (Épica 08 · Iteración 06). Estaba repetida idéntica en Servicios, Suscripción Floral y
 // Galería, por eso no recibe propiedades. El comentario «2. FRANJA DE BENEFICIOS…» se queda en cada página: Astro lo
 // conserva dentro de <main> (Servicios) y lo omite en la ranura antes-del-footer (Suscripción y Galería).
+// Épica 11 · Iteración 05: Patrón B del banner del Inicio (`primary-brand` sólido + `.bg-brillo` + `.bg-noise`), igual en
+// ambos temas y sin variantes `dark:`; íconos de trazo sin medallón. Las píldoras se conservan hasta D-01-I05.
 ---
 
 <section class="w-full py-space-8 lg:py-space-10">
     <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop">
 
-        <!-- CONTENEDOR PRINCIPAL: isolate + Gradient + Relative + Overflow Hidden + Shadow XL -->
-        <div class="relative isolate overflow-hidden bg-gradient-to-br from-primary to-primary-container dark:to-primary-fixed text-on-primary rounded-2xl p-space-6 lg:p-space-8 shadow-xl">
+        <!-- CONTENEDOR PRINCIPAL: bloque de contraste fijo (Patrón B) -->
+        <div class="relative isolate overflow-hidden bg-primary-brand text-neutral-50 rounded-2xl p-space-6 lg:p-space-8 shadow-xl">
 
-            <!-- CAPA DE TEXTURA SVG (Ruido Fractal Codificado en Base64 idéntico al index.html) -->
+            <!-- Brillo radial suave arriba a la derecha -->
+            <div class="absolute inset-0 pointer-events-none bg-brillo" aria-hidden="true"></div>
+
+            <!-- CAPA DE TEXTURA SVG (ruido fractal) -->
             <div class="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none bg-noise"
                  aria-hidden="true">
             </div>
 
             <!-- CONTENIDO EN REJILLA DE 2 COLUMNAS (z-10 sobre la textura) -->
-            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-space-6 md:gap-space-8 md:divide-x md:divide-white/15 md:dark:divide-on-primary-fixed/15 items-center">
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-space-6 md:gap-space-8 md:divide-x md:divide-neutral-50/20 items-center">
 
                 <!-- Beneficio 1: Delivery -->
                 <div class="flex items-start gap-space-4">
-                    <!-- Medallón Glassmorphism idéntico a los botones del index -->
-                    <div class="w-14 h-14 rounded-xl bg-surface-container-lowest/20 dark:bg-on-primary-fixed/15 backdrop-blur-md flex items-center justify-center text-neutral-50 dark:text-on-primary-fixed shrink-0 shadow-md border border-white/20 dark:border-on-primary-fixed/20">
-                        <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Lucide (ISC) -->
-                            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
-                            <path d="M15 18H9"/>
-                            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
-                            <circle cx="17" cy="18" r="2"/>
-                            <circle cx="7" cy="18" r="2"/>
-                        </svg>
-                    </div>
+                    <svg class="w-8 h-8 shrink-0 mt-1 text-neutral-50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Lucide (ISC) -->
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                        <path d="M15 18H9"/>
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                        <circle cx="17" cy="18" r="2"/>
+                        <circle cx="7" cy="18" r="2"/>
+                    </svg>
                     <div class="flex flex-col">
-                        <!-- Píldora de microetiqueta idéntica al index -->
-                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-surface-container-lowest/15 dark:bg-on-primary-fixed/10 backdrop-blur-sm text-neutral-50 dark:text-on-primary-fixed font-label-sm text-[11px] uppercase tracking-widest mb-1.5 w-fit">
+                        <!-- Píldora de microetiqueta (se conserva hasta D-01-I05) -->
+                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-neutral-50/40 bg-primary-brand text-neutral-50 font-label-sm text-[11px] uppercase tracking-widest mb-1.5 w-fit">
                             <span>Valdivia Urbano</span>
                         </div>
-                        <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-neutral-50 dark:text-on-primary-fixed leading-snug mb-1">
+                        <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-neutral-50 leading-snug mb-1">
                             Despacho sin costo
                         </h3>
-                        <p class="font-body-sm text-body-sm text-neutral-100 dark:text-on-primary-fixed-variant leading-relaxed">
+                        <p class="font-body-sm text-body-sm text-neutral-50 leading-relaxed">
                             Entregas sin costo adicional en el día, horario hábil y dentro de todo el radio urbano.
                         </p>
                     </div>
@@ -47,24 +49,21 @@
 
                 <!-- Beneficio 2: Boleta o Factura -->
                 <div class="flex items-start gap-space-4 md:pl-space-8">
-                    <!-- Medallón Glassmorphism -->
-                    <div class="w-14 h-14 rounded-xl bg-surface-container-lowest/20 dark:bg-on-primary-fixed/15 backdrop-blur-md flex items-center justify-center text-neutral-50 dark:text-on-primary-fixed shrink-0 shadow-md border border-white/20 dark:border-on-primary-fixed/20">
-                        <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Lucide (ISC) -->
-                            <path d="M12 17V7"/>
-                            <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>
-                            <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>
-                        </svg>
-                    </div>
+                    <svg class="w-8 h-8 shrink-0 mt-1 text-neutral-50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Lucide (ISC) -->
+                        <path d="M12 17V7"/>
+                        <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>
+                        <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>
+                    </svg>
                     <div class="flex flex-col">
-                        <!-- Píldora de microetiqueta -->
-                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-surface-container-lowest/15 dark:bg-on-primary-fixed/10 backdrop-blur-sm text-neutral-50 dark:text-on-primary-fixed font-label-sm text-[11px] uppercase tracking-widest mb-1.5 w-fit">
+                        <!-- Píldora de microetiqueta (se conserva hasta D-01-I05) -->
+                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-neutral-50/40 bg-primary-brand text-neutral-50 font-label-sm text-[11px] uppercase tracking-widest mb-1.5 w-fit">
                             <span>Compra Segura</span>
                         </div>
-                        <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-neutral-50 dark:text-on-primary-fixed leading-snug mb-1">
+                        <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-neutral-50 leading-snug mb-1">
                             Respaldo Tributario
                         </h3>
-                        <p class="font-body-sm text-body-sm text-neutral-100 dark:text-on-primary-fixed-variant leading-relaxed">
+                        <p class="font-body-sm text-body-sm text-neutral-50 leading-relaxed">
                             Todos nuestros arreglos florales y servicios se comercializan con boleta o factura formal.
                         </p>
                     </div>

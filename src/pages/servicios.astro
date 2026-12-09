@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
+import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
 ---
 
 <BaseLayout
@@ -11,26 +12,21 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 <main class="w-full pt-20 bg-background min-h-screen flex flex-col items-center">
     <!-- 1. SECCIÓN PRINCIPAL: CATÁLOGO DE SERVICIOS -->
     <section class="w-full max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop py-space-8 flex-grow">
-        <!-- Encabezado de la Sección con Rombo ✦ -->
-        <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-8">
-            <div class="flex items-center justify-center gap-2 mb-2">
-                <span class="w-8 h-[1px] bg-primary/40"></span>
-                <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-                <span class="w-8 h-[1px] bg-primary/40"></span>
-            </div>
-            <h1 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface mb-2">Catálogo de
-                servicios</h1>
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Creamos experiencias florales
-                únicas para cada ocasión, fusionando arte y naturaleza con un enfoque editorial y personalizado.</p>
-        </div>
+        <!-- Encabezado de la Sección con la Ramita (Épica 11 · It. 05) -->
+        <EncabezadoSeccion nivel="h1" alineacion="centro">
+            Catálogo de servicios
+            <Fragment slot="entrada">Creamos experiencias florales únicas para cada ocasión, fusionando arte y naturaleza
+                con un enfoque editorial y personalizado.</Fragment>
+        </EncabezadoSeccion>
 
-        <!-- Grilla de 8 Tarjetas -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-4">
+        <!-- Grilla de 8 Tarjetas. Entre 1024 y 1107 px, espacio entre columnas y relleno horizontal menores para que
+             «Celebraciones» y «Condolencias» quepan sin desbordar (D-04-I05, opción a). -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-4 lg:gap-space-3 min-[1108px]:gap-space-4">
             <!-- Tarjeta 1: Suscripción floral -->
             <article
                     class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/suscripcion.webp"
                          srcset="/images/servicios/suscripcion-400.webp 400w, /images/servicios/suscripcion-720.webp 720w, /images/servicios/suscripcion.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -41,7 +37,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
@@ -56,7 +52,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Suscripción floral</h2>
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">
                         Quien empieza a vivir con flores, difícilmente quiere volver a vivir sin ellas.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-primary/10 hover:bg-primary/20 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="suscripcion">
                         <span>Ver más</span>
@@ -70,9 +66,9 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
             <!-- Tarjeta 2: Gift Cards -->
             <article
-                    class="group flex flex-col bg-primary/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
+                    class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/gift-cards.webp"
                          srcset="/images/servicios/gift-cards-400.webp 400w, /images/servicios/gift-cards-720.webp 720w, /images/servicios/gift-cards.webp 1024w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -82,7 +78,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
@@ -97,7 +93,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">
                         Hay regalos que se disfrutan en un instante. Otros que se disfrutan mucho después de
                         recibirlos.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-surface hover:bg-surface-container-high font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="gift-cards">
                         <span>Ver más</span>
@@ -111,9 +107,9 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
             <!-- Tarjeta 3: Novias y Novios -->
             <article
-                    class="group flex flex-col bg-secondary/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
+                    class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/novias.webp"
                          srcset="/images/servicios/novias-400.webp 400w, /images/servicios/novias-720.webp 720w, /images/servicios/novias.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -123,7 +119,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                             <!-- Icon from Lucide Lab by Lucide Contributors - https://github.com/lucide-icons/lucide-lab/blob/main/LICENSE -->
@@ -141,7 +137,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">No
                         diseñamos un ramo o un boutonnière para un matrimonio; sino piezas florales para personas
                         especiales.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-surface hover:bg-surface-container-high font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="novias">
                         <span>Ver más</span>
@@ -157,7 +153,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <article
                     class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/ramos-de-autor.webp"
                          srcset="/images/servicios/ramos-de-autor-400.webp 400w, /images/servicios/ramos-de-autor-720.webp 720w, /images/servicios/ramos-de-autor.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -167,7 +163,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                             <!-- Icon from Lucide Lab by Lucide Contributors - https://github.com/lucide-icons/lucide-lab/blob/main/LICENSE -->
@@ -185,7 +181,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">Un
                         Ramo de autor será perfecto para celebrar, agradecer o simplemente alegrar el día de
                         alguien.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-primary/10 hover:bg-primary/20 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="ramos-de-autor">
                         <span>Ver más</span>
@@ -199,9 +195,9 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
             <!-- Tarjeta 5: Flores para un Matrimonio -->
             <article
-                    class="group flex flex-col bg-primary/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
+                    class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/matrimonios.webp"
                          srcset="/images/servicios/matrimonios-400.webp 400w, /images/servicios/matrimonios-720.webp 720w, /images/servicios/matrimonios.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -212,7 +208,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                             <!-- Icon from Lucide Lab by Lucide Contributors - https://github.com/lucide-icons/lucide-lab/blob/main/LICENSE -->
@@ -228,7 +224,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">La
                         decoración floral de un matrimonio no debe seguir tendencias, sino reflejar la esencia de
                         quienes están a punto de comenzar una nueva vida juntos.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-surface hover:bg-surface-container-high font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="matrimonios">
                         <span>Ver más</span>
@@ -242,9 +238,9 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
             <!-- Tarjeta 6: Novios por el Río -->
             <article
-                    class="group flex flex-col bg-secondary/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
+                    class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/novios-rio.webp"
                          srcset="/images/servicios/novios-rio-400.webp 400w, /images/servicios/novios-rio-720.webp 720w, /images/servicios/novios-rio.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -255,7 +251,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
@@ -268,7 +264,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Novios por el Río</h2>
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">
                         Novios por el Río en nuestra lancha MaGu es un momento fabuloso.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-surface hover:bg-surface-container-high font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="novios-rio">
                         <span>Ver más</span>
@@ -284,7 +280,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <article
                     class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/eventos.webp"
                          srcset="/images/servicios/eventos-400.webp 400w, /images/servicios/eventos-720.webp 720w, /images/servicios/eventos.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -295,7 +291,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
@@ -309,7 +305,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Eventos y Celebraciones</h2>
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">
                         Las flores tienen la capacidad de hacer los momentos inolvidables.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-primary/10 hover:bg-primary/20 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="eventos">
                         <span>Ver más</span>
@@ -323,9 +319,9 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 
             <!-- Tarjeta 8: Condolencias -->
             <article
-                    class="group flex flex-col bg-primary/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
+                    class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-outline-variant/30">
                 <!-- Contenedor Anti-CLS de Imagen -->
-                <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                     <img src="/images/servicios/condolencias.webp"
                          srcset="/images/servicios/condolencias-400.webp 400w, /images/servicios/condolencias-720.webp 720w, /images/servicios/condolencias.webp 2048w"
                          sizes="(min-width: 1024px) 274px, (min-width: 768px) 346px, calc(100vw - 42px)"
@@ -336,7 +332,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                 </div>
                 <!-- Contenido de la Tarjeta -->
-                <div class="flex flex-col flex-grow p-space-4">
+                <div class="flex flex-col flex-grow p-space-4 lg:px-space-3 min-[1108px]:px-space-4">
                     <div class="flex items-center gap-2 text-primary mb-1">
                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
@@ -350,7 +346,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
                     <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-4 flex-grow leading-relaxed">
                         Las flores tienen el delicado lenguaje de decir aquello que las palabras no alcanzan a
                         expresar.</p>
-                    <button class="open-modal-btn mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-3 py-2 bg-primary/10 hover:bg-primary/20 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    <button class="open-modal-btn mt-auto inline-flex items-center justify-center gap-1.5 self-start shrink-0 min-h-12 rounded-full px-space-3 border border-primary/40 hover:bg-primary/10 font-label-md text-label-md text-primary uppercase tracking-wider font-semibold transition-colors cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             type="button"
                             data-service-id="condolencias">
                         <span>Ver más</span>

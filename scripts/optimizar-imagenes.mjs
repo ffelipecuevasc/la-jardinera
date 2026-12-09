@@ -13,7 +13,8 @@
  *   node scripts/optimizar-imagenes.mjs iconos-navegador           → favicon.ico, icono-192.png y apple-touch-icon.png desde el mismo recorte (DT-43)
  *   node scripts/optimizar-imagenes.mjs favicon                    → solo favicon.ico, con el recorte cerrado CAJA_FAVICON (D-07-I02)
  *   (isotipo e iconos-navegador también escriben en `referencia/e11-it02-originales/`, el «antes» de DT-43)
- *   node scripts/optimizar-imagenes.mjs todo                       → logos + recomprimir + variantes
+ *   node scripts/optimizar-imagenes.mjs hero-suscripcion [ancho]   → hero de Suscripción en vertical para móvil (Épica 11 · It. 05, DT-27)
+ *   node scripts/optimizar-imagenes.mjs todo                      → logos + recomprimir + variantes
  *
  * Reglas:
  * - Lee solo del disco; sin red. Solo escribe dentro de `public/` y `referencia/it02-originales/`.
@@ -266,6 +267,29 @@ async function iconosNavegador() {
     console.log(`logos/apple-touch-icon.png\t180x180\t${apple.size}`);
 }
 
+/**
+ * Épica 11 · Iteración 05 (DT-27, D-02-I05 opción b): variantes móviles verticales de las 4 fotos del hero de Suscripción.
+ * Recorte CENTRADO con la proporción de 828 × 1366 a todo el alto del original: es la misma zona central que `object-cover`
+ * ya muestra en un hero vertical de móvil, así que no cambia el encuadre visible. Los originales no se tocan.
+ * Salida: `images/suscripcion/hero-N-movil-<ancho>.webp` (ancho por argumento; por defecto 828).
+ */
+const HERO_SUSCRIPCION_PROPORCION = 828 / 1366;
+
+async function heroSuscripcion(ancho = 828) {
+    const alto = Math.round(ancho / HERO_SUSCRIPCION_PROPORCION);
+    for (const n of [1, 2, 3, 4]) {
+        const rel = `images/suscripcion/hero-${n}.webp`;
+        const src = fuente(rel);
+        const { width, height } = await sharp(src).metadata();
+        const recorteAncho = Math.round(height * HERO_SUSCRIPCION_PROPORCION);
+        const caja = { left: Math.round((width - recorteAncho) / 2), top: 0, width: recorteAncho, height };
+        const nombre = `images/suscripcion/hero-${n}-movil-${ancho}.webp`;
+        const info = await sharp(src).extract(caja).resize(ancho, alto)
+            .webp({ quality: CALIDAD, effort: 6 }).toFile(rutaSegura(PUBLIC, nombre));
+        console.log(`${nombre}\t${info.width}x${info.height}\t${info.size}\t(recorte ${caja.width}x${caja.height} en x=${caja.left} de ${width}x${height})`);
+    }
+}
+
 const [accion, ruta, calidad] = process.argv.slice(2);
 switch (accion) {
     case 'logos':
@@ -296,12 +320,15 @@ switch (accion) {
     case 'favicon':
         await favicon();
         break;
+    case 'hero-suscripcion':
+        await heroSuscripcion(Number(ruta) || 828);
+        break;
     case 'todo':
         await logos();
         for (const rel of PLAN.recomprimir) await recomprimir(rel);
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
     default:
-        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|favicon|todo>');
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|favicon|hero-suscripcion [ancho]|todo>');
         process.exitCode = 1;
 }
