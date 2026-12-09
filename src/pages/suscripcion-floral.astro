@@ -71,13 +71,13 @@ import Ramita from '../components/marca/Ramita.astro';
 
         <!-- Pausa/reanudación del fundido (WCAG 2.2.2, patrón del ADR-004). Oculto hasta que subscription.js
              confirma que hay rotación: sin JS o con movimiento reducido no se muestra.
-             DT-49 (D-03-I05): anillo claro entre dos capas oscuras dentro del objetivo de 44 px. Círculo interior de 28 px
-             con ring-offset oscuro (14-16 px de radio), anillo neutral-50 (16-18 px) y halo exterior oscuro (18-22 px), que es
-             el propio botón al recibir el foco (bg-dark-background opaco). -->
+             DT-49 (D-03-I05): mismo anillo que el control del Inicio (D-01-I03), sobre el círculo interior de 36 px. El botón
+             mide 56 px para que la corona de 22 a 27 px (criterio de DESIGN.md §2.10) quede sobre su fondo oscuro, como la
+             píldora del Inicio; con 44 px y halo, esa corona caía sobre la foto (1,03 a 2,98:1). -->
         <button id="subscription-hero-toggle" type="button"
                 aria-label="Pausar presentación de imágenes"
-                class="group hidden absolute bottom-space-2 right-space-2 z-10 inline-flex items-center justify-center shrink-0 w-11 h-11 rounded-full border border-white/15 bg-dark-background/65 focus-visible:bg-dark-background text-neutral-50 focus-visible:outline-none">
-            <span class="flex items-center justify-center w-7 h-7 rounded-full bg-neutral-50/10 group-hover:bg-neutral-50/20 group-focus-visible:ring-2 group-focus-visible:ring-neutral-50 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-dark-background transition-colors">
+                class="group hidden absolute bottom-space-2 right-space-2 z-10 inline-flex items-center justify-center shrink-0 w-14 h-14 rounded-full border border-white/15 bg-dark-background/65 text-neutral-50 focus-visible:outline-none">
+            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-neutral-50/10 group-hover:bg-neutral-50/20 group-focus-visible:ring-2 group-focus-visible:ring-neutral-50 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-dark-background transition-colors">
             <svg class="subscription-hero-icon-pause w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <!-- Lucide (ISC) -->
                 <rect x="14" y="3" width="5" height="18" rx="1"/>
@@ -277,7 +277,6 @@ import Ramita from '../components/marca/Ramita.astro';
                         </span>
                     </div>
                     <div class="p-space-4 lg:p-space-6 flex flex-col flex-grow bg-primary/5">
-                        <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Recomendado</span>
                         <h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-background">
                             Premiere</h3>
                         <p class="flex items-baseline gap-1 mt-space-2 pb-space-3 border-b border-primary/20">
