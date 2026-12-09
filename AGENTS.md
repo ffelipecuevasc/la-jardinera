@@ -147,8 +147,10 @@ Notas:
    (`/images/...`). Prohibido `./public/`. La 404 no usa `<base href="/">`: con rutas absolutas se resuelve
    igual en rutas anidadas (`/servicios/xyz`).
 9. **Imágenes** en `.webp` bajo `public/images/` (servidas como `/images/...`), con `width`, `height` reales, `alt`
-   descriptivo y `loading="lazy"` bajo el pliegue; variantes de ancho con `srcset`/`sizes` generadas con
-   `scripts/optimizar-imagenes.mjs`. Contenedores con `aspect-*` para CLS = 0.
+   que describe solo lo que se ve (`DESIGN.md` §14.9) y `loading="lazy"` bajo el pliegue; variantes de ancho con
+   `srcset`/`sizes` generadas con `scripts/optimizar-imagenes.mjs`. Contenedores con `aspect-*` para CLS = 0. Los SVG de
+   marca que heredan el color del tema van en `src/assets/marca/` y se importan como componente de Astro, nunca en
+   `public/`.
 10. **Accesibilidad:** objetivos táctiles de 44 × 44 px, foco visible, `aria-*` sincronizados, trampas de foco en
     modales, contraste WCAG 2.1 AA verificado en modo claro **y** oscuro.
 

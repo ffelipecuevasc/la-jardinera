@@ -221,6 +221,8 @@ El proyecto se desarrolla con apoyo de agentes de IA bajo reglas estrictas:
 4. El agente de Claude Code dispone de un navegador automatizado (Playwright MCP) para el render real, restringido a la
    vista previa local `http://localhost:4331`, con hooks y permisos en `.claude/` (ADR-005). No abre el sitio publicado,
    WhatsApp ni cuentas de Cloudflare o Google, y no lee secretos.
+5. Los hooks bloquean intérpretes con código en línea (`node -e`, `bash -c`, etc.). Si una tarea necesita convertir finales de línea o BOM y
+   la herramienta de edición no basta, el agente lo informa y el desarrollador lo hace en el editor.
 
 ---
 

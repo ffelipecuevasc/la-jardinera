@@ -538,10 +538,11 @@ gap-space-6`:
    temas (en oscuro, 6,64:1 frente al círculo).
 4. Medios de pago: Crédito/Débito, Transferencia, Efectivo.
 
-Barra inferior (Épica 11 · It. 04) bajo la rejilla: `mt-space-6 pt-space-3 border-t border-outline-variant/30 flex flex-col md:flex-row
-md:items-center md:justify-between gap-space-1 font-body-xs text-body-xs text-on-surface-variant`. A la izquierda, "© 2026 La Jardinera
-Florería · Valdivia, Región de Los Ríos"; a la derecha, el crédito "© 2026 Desarrollado por Felipe Cuevas." con el enlace en `text-primary
-font-semibold`. La Iteración 06 le agrega el sello de origen.
+Barra inferior (Épica 11 · It. 04; sello en la It. 06) bajo la rejilla: `mt-space-6 pt-space-3 border-t border-outline-variant/30 flex
+flex-col items-center text-center gap-space-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-space-3 md:text-left font-body-xs text-body-xs
+text-on-surface-variant`. A la izquierda, "© 2026 La Jardinera Florería · Valdivia, Región de Los Ríos"; al centro, `SelloOrigen` decorativo
+(`w-24 md:w-28 h-auto text-primary`: 96 px bajo `md` y 112 px desde `md`, §11.8); a la derecha (`md:text-right`), el crédito "© 2026
+Desarrollado por Felipe Cuevas." con el enlace en `text-primary font-semibold`. Bajo `md`, apilado y centrado.
 
 ---
 
@@ -689,6 +690,12 @@ primer plano, idéntico en ambos temas.
     menos 4,62:1 contra el botón y 3,11:1 contra su entorno (§2.10). El anillo anterior, `ring-primary-fixed`, medía 1,00 a
     3,09:1 contra fondos claros.
 
+### 11.8 Sello de origen (`SelloOrigen`)
+
+Componente `src/components/marca/SelloOrigen.astro` (Épica 11 · It. 06): sello «Hecho a mano en *Valdivia* · Los Ríos · Chile» (versión B,
+«Óvalo editorial»), `viewBox="0 0 200 152"`, en línea. Propiedades `class` (por defecto `w-28 h-auto text-primary`) y `decorativo` (`aria-hidden`).
+Usos: footer (96 / 112 px, decorativo, §10), «Zonas de envío» de Suscripción (128 px, `self-end`, `role="img"`) y 404 (140 px, decorativo). Mínimo 96 px. Trazo ≥ 5,61:1.
+
 ---
 
 ## 12. Movimiento y efectos globales
@@ -743,6 +750,9 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`. En el banner del
   Inicio los tallos se muestran solo desde `lg` (`hidden lg:block`, `w-[72px]`, holgura de 8 a 21 px respecto del texto); con 64 px había
   solape entre 964 y 1020 px y con 80 px rozaban 10 px a 768 px.
+- **SVG de marca en línea (Épica 11 · It. 06):** los SVG de marca que deben heredar el color del tema viven en `src/assets/marca/` y se
+  importan como componente de Astro (en línea, sin petición). `sello-valdivia.svg` es copia exacta del maestro de la épica (SHA-256 `E93FC362…A857`).
+  Excepción de color: sus pétalos quedan fijos en `#FFC2C6` (`secondary-container`) al 65 % en ambos temas; trazos y letras en `currentColor`.
 - **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/` (540 px de ancho, H.264
   y póster WebP en `public/images/galeria/posters/`, del mismo tamaño que el video). Siempre con `width`,
   `height` (los del archivo de `src`) y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue;
@@ -786,6 +796,10 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 8. **Controles solo de ícono dentro de un `flex`:** llevan `shrink-0` además de su tamaño (`w-12 h-12` o `w-11 h-11`); sin él el
    contenedor los encoge por debajo de 44 px (DT-50: 30 a 40 px a 1280 px en las flechas de la Galería; 48 × 48 px desde la
    Épica 11 · It. 04).
+9. **Textos alternativos (Épica 11 · It. 06):** describen solo lo que se ve; nombran especies solo si se reconocen sin duda (si no, color y
+   forma); ~120 caracteres como máximo; sin adjetivos de calidad. En la Galería, `aria-label` = «Ampliar » + `alt`; en los videos, solo lo
+   que muestra el póster. Como máximo 3 `alt` nombran Valdivia o su río (hero-04, `suscripcion-taller` y `nmg6`). Se aceptan nombres de
+   producto y marca: «Gift Card Floral», «Plan Premiere», «Plan Luxe», «Novias MaGu» y «papel kraft».
 
 ---
 
@@ -828,3 +842,4 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   tallos del banner desde `lg` (§13) y regla de `shrink-0` en controles solo de ícono (§14.8, DT-50).
 - **Épica 11 · Iteración 05:** franja de beneficios en Patrón B sin píldoras ni tallos y Patrón C sin uso (§2.7); modal de servicio sin la píldora «Servicio» y subtítulos de `.modal-prose` en Display (§8.1, §8.2); tarjetas de Servicios en `bg-surface` con relleno reducido de 1024 a 1107 px (§11.2); fin de las excepciones de altura de los botones (§11.3); la Galería conserva sus sobretítulos (§11.5); planes de Suscripción sin sobretítulos y hero con botón de pausa de 56 px y variantes móviles bajo 768 px en vertical (§11.6, DT-27, DT-49).
 - **Épica 11 · Iteración 05b:** filas de marca y neutrales según su uso real (§2.4, §2.5); campos de Contacto en `rounded-xl` (§4.3) con anillo `ring-primary` AA y botón de envío con tokens del proyecto (§11.4); ranura `antetitulo` de `EncabezadoSeccion`, solo en la Galería, y `Ramita` en Contacto y la 404, sin `✦` en el sitio (§11.1); capítulos de la Galería con su marcado y números «02» / «04» AA en oscuro (§11.5).
+- **Épica 11 · Iteración 06:** barra inferior del footer en rejilla con el sello de origen (§10), componente `SelloOrigen` (§11.8), SVG de marca en línea desde `src/assets/marca/` con pétalos de color fijo (§13) y reglas de textos alternativos (§14.9).
