@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
+import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
 ---
 
 <BaseLayout
@@ -13,18 +14,10 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
     <!-- 0. HERO EDITORIAL: GRAN APERTURA COFFEE TABLE BOOK -->
     <section class="w-full border-b border-outline-variant/30 py-space-8 lg:py-space-10 bg-surface">
         <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop flex flex-col items-center text-center">
-            <!-- Rombo Floral Artesanal -->
-            <div class="flex items-center justify-center gap-2 mb-space-2" aria-hidden="true">
-                <span class="w-8 h-[1px] bg-primary/40"></span>
-                <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-                <span class="w-8 h-[1px] bg-primary/40"></span>
-            </div>
-            <span class="font-label-md text-label-md uppercase tracking-[0.2em] text-primary mb-2 block">
-                Registro fotográfico de nuestro trabajo
-            </span>
-            <h1 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface tracking-tight max-w-3xl mb-space-3">
+            <EncabezadoSeccion nivel="h1" alineacion="centro" class="mb-space-3">
                 Galería de <span class="italic text-primary">Imágenes</span>
-            </h1>
+                <Fragment slot="antetitulo">Registro fotográfico de nuestro trabajo</Fragment>
+            </EncabezadoSeccion>
             <p class="font-body-md text-body-md lg:font-body-lg lg:text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
                 Una exposición visual de nuestros trabajos más representativos. Cada entrega responde a la arquitectura natural de la flor, su temporalidad en el sur de Chile y el diálogo armónico con el espacio que habita.
             </p>
@@ -52,7 +45,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6 gap-space-3">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-headline-sm text-headline-sm italic text-primary font-semibold">01</span>
+                        <span class="font-headline-md text-headline-sm italic text-primary font-semibold">01</span>
                         <span class="w-6 h-[1px] bg-primary/40"></span>
                         <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Colección Residencial</span>
                     </div>
@@ -161,7 +154,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6 gap-space-3">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-headline-sm text-headline-sm italic text-secondary font-semibold">02</span>
+                        <span class="font-headline-md text-headline-sm italic text-secondary dark:text-secondary-container font-semibold">02</span>
                         <span class="w-6 h-[1px] bg-secondary/40"></span>
                         <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Gestos &amp; Recuerdos</span>
                     </div>
@@ -210,7 +203,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6 gap-space-3">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-headline-sm text-headline-sm italic text-primary font-semibold">03</span>
+                        <span class="font-headline-md text-headline-sm italic text-primary font-semibold">03</span>
                         <span class="w-6 h-[1px] bg-primary/40"></span>
                         <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Escenografía Botánica</span>
                     </div>
@@ -295,7 +288,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6 gap-space-3">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-headline-sm text-headline-sm italic text-secondary font-semibold">04</span>
+                        <span class="font-headline-md text-headline-sm italic text-secondary dark:text-secondary-container font-semibold">04</span>
                         <span class="w-6 h-[1px] bg-secondary/40"></span>
                         <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Línea Nupcial</span>
                     </div>
@@ -404,7 +397,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6 gap-space-3">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-headline-sm text-headline-sm italic text-primary font-semibold">05</span>
+                        <span class="font-headline-md text-headline-sm italic text-primary font-semibold">05</span>
                         <span class="w-6 h-[1px] bg-primary/40"></span>
                         <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">El Oficio Diario</span>
                     </div>
@@ -504,7 +497,7 @@ import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6 gap-space-3">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-headline-sm text-headline-sm italic text-secondary-container font-semibold">06</span>
+                        <span class="font-headline-md text-headline-sm italic text-secondary-container font-semibold">06</span>
                         <span class="w-6 h-[1px] bg-secondary-container/40"></span>
                         <span class="font-label-sm text-label-sm uppercase tracking-widest text-dark-neutral-50">Experiencia Fluvial</span>
                     </div>

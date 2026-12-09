@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Ramita from '../components/marca/Ramita.astro';
 ---
 
 <BaseLayout
@@ -13,12 +14,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <main class="w-full pt-20 flex-grow bg-background flex flex-col items-center justify-center min-h-[80vh] py-space-10">
     <div class="max-w-2xl mx-auto px-margin-mobile text-center">
 
-        <!-- Separador Editorial con Rombo (✦) -->
-        <div class="flex items-center justify-center gap-2 mb-space-2" aria-hidden="true">
-            <span class="w-8 h-[1px] bg-primary/40"></span>
-            <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-            <span class="w-8 h-[1px] bg-primary/40"></span>
-        </div>
+        <!-- Marca de sección: Ramita (Épica 11 · It. 05b) -->
+        <Ramita class="w-[176px] h-auto text-primary mb-space-2 mx-auto block"/>
 
         <!-- Código de Error 404 -->
         <p class="font-display-hero text-headline-xl lg:text-display-hero text-primary font-normal leading-none mb-space-2">

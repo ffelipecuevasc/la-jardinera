@@ -605,7 +605,7 @@ html.dark::view-transition-new(root) {
 
 /* --- Tipografía del contenido inyectado ---
    Modernización manteniendo el lenguaje visual del sitio: el mismo
-   acento romboidal usado en el rombo "✦" de encabezados de sección
+   acento romboidal usado en el rombo "rombo" de encabezados de sección
    y en el <h4> estático "Galería del Servicio" de este mismo modal
    (borde inferior + ritmo vertical), para que el texto inyectado se
    sienta parte del mismo sistema y no una plantilla genérica. */

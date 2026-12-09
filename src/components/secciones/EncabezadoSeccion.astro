@@ -2,7 +2,8 @@
 /**
  * EncabezadoSeccion: Ramita + título + párrafo de entrada, sin sobretítulo (Épica 11 · Iteración 02).
  * Se adopta en las Iteraciones 04 y 05; los niveles de encabezado fijados en la Épica 10 (DT-25) no cambian.
- * Ranuras: la por defecto es el título; `entrada` es el párrafo (opcional).
+ * Ranuras: la por defecto es el título; `entrada` es el párrafo (opcional); `antetitulo` (opcional, Épica 11 · It. 05b)
+ * se pinta como <p> fuera del <h*>, entre la Ramita y el título. Solo la usa el encabezado de página de la Galería (D-01-I05).
  * Clases literales (AGENTS.md §5, regla 5): cada variante está escrita completa.
  */
 import Ramita from "../marca/Ramita.astro";
@@ -26,6 +27,9 @@ const parrafo = alineacion === "centro"
 ---
 <div class:list={[contenedor, clase]}>
     <Ramita class="w-[176px] h-auto text-primary mb-2"/>
+    {Astro.slots.has("antetitulo") && (
+        <p class="font-label-md text-label-md uppercase tracking-[0.2em] text-primary mb-2"><slot name="antetitulo"/></p>
+    )}
     <Titulo id={id} class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface">
         <slot/>
     </Titulo>
