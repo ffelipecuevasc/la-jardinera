@@ -1,4 +1,3 @@
-
 ## Automatización de SVGs (Build Tool)
 Se creó un script de Node.js en la carpeta scripts/replace-icons.js para inyectar SVGs puros extrayendo las clases relativas a Tailwind de los spans originales (heredando propiedades interactivas y dimensiones). Esta decisión garantiza el 100% de fidelidad de diseño estático y se ha preservado de manera estándar como una herramienta automatizada (Build Tool) vital para procesar y optimizar velozmente todo futuro archivo HTML generado para las siguientes vistas de este proyecto Multi-Page (MPA).
 
@@ -350,9 +349,12 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   `--expo-out` (`DESIGN.md` §12.3), la entrante desde la derecha y la saliente por la izquierda. Clases `.hero-slide`,
   `.is-active`, `.is-leaving` e `.is-instant` en `@layer components` de `input.css`. Nunca dos transiciones a la vez.
 * **Sin opacidad:** solo `transform`; la foto se ve siempre a pleno color (§11.7, sin scrims).
-* **Botón de pausa/reanudación** (`#hero-carousel-toggle`, 44 × 44 px, esquina inferior derecha del hero, fuera de la
-  tarjeta) con `aria-label` alternante («Pausar…» / «Reanudar presentación de imágenes») e ícono alternante. No usa
-  `aria-pressed`: con un nombre que cambia, el estado ya está en el nombre y se anunciaría dos veces.
+* **Control del carrusel** (`#hero-carousel-control`; actualizado en la Épica 11 · It. 03): píldora `bg-dark-background/65`
+  fuera de la tarjeta, centrada en móvil y abajo a la derecha desde `md` (antes, solo el botón de 44 × 44 px en la esquina
+  inferior derecha). Contiene el contador `01 / 04` (`aria-live="off"`), 4 segmentos decorativos (`aria-hidden`) y el botón de
+  pausa/reanudación (`#hero-carousel-toggle`, objetivo de 44 × 44 px con un círculo interior de 36 px) con `aria-label`
+  alternante («Pausar…» / «Reanudar presentación de imágenes») e ícono alternante. No usa `aria-pressed`: con un nombre que
+  cambia, el estado ya está en el nombre y se anunciaría dos veces.
 
 ### Alternativas descartadas
 
@@ -369,7 +371,7 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
 ### Accesibilidad
 
 * **WCAG 2.2.2 (Pausar, detener, ocultar):** el movimiento dura más de 5 s y empieza solo, por eso hay botón de pausa
-  operable con clic, Enter y Espacio, con foco visible (`focus-visible:ring-2 focus-visible:ring-primary-fixed`). La
+  operable con clic, Enter y Espacio, con foco visible (anillo `ring-neutral-50` con `ring-offset-dark-background` sobre el círculo de 36 px, D-01-I03 y DT-49). La
   pausa del usuario prevalece: volver a la pestaña o al hero no la reanuda.
 * **Desviación consciente del patrón de carrusel del W3C (D-04):** el patrón APG pausa la rotación cuando el foco de
   teclado o el puntero entran al carrusel y pone el control de rotación primero en el orden de foco. Aquí las pausas
@@ -377,14 +379,14 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   de la tarjeta (orden de Tab: «Explorar Servicios», «Suscripción Floral», «Descubrir más», pausa). Se acepta porque las
   fotos son decorativas respecto del contenido (el texto no rota) y el botón cumple 2.2.2.
 * **Lectores de pantalla:** las fotos 2 a 4 parten con `hidden` y, ya habilitadas, las no visibles llevan
-  `aria-hidden="true"`; no hay `aria-live` ni `aria-roledescription`, para no anunciar cada cambio. Cada foto tiene su
+  `aria-hidden="true"`; no hay regiones `aria-live` activas (el contador lleva `aria-live="off"`, `DESIGN.md` §14.6) ni `aria-roledescription`, para no anunciar cada cambio. Cada foto tiene su
   `alt` (D-08).
-* **Movimiento reducido (D-05):** con `prefers-reduced-motion: reduce` se ve solo la foto 1, sin rotación, sin botón y
+* **Movimiento reducido (D-05):** con `prefers-reduced-motion: reduce` se ve solo la foto 1, sin rotación, sin control (contador, segmentos y botón) y
   sin descargar las fotos 2 a 4. El módulo escucha el cambio de la preferencia en caliente.
 * **Contraste:** se midió por foto (bitácora de la Épica 09 · It. 02, §4.2 y §8). Con `/45` solo la foto 1 cumplía (11
   incumplimientos, 9 de la foto 4). **Decisión de cierre:** la tarjeta `hero-glass` sube a `bg-dark-background/60`, el
   mínimo de la escala `/55`, `/60`, `/65` con 0 fallas en las 4 fotos × 7 viewports × 2 temas (`/55` deja 4,46:1 en
-  «Descubrir más» con la foto 2 a 768×1024). El botón de pausa conserva `/45` (ícono ≥ 3,28:1). La foto 4 se mantiene
+  «Descubrir más» con la foto 2 a 768×1024). El botón de pausa tenía `/45` (ícono ≥ 3,28:1); desde la Épica 11 · It. 03 el control va en una píldora `/65` (ícono ≥ 4,43:1). La foto 4 se mantiene
   aunque la tarjeta le tape el rostro a la florista.
 * **Objetivo táctil:** «Descubrir más» lleva `min-h-11` (44 px de alto).
 
@@ -394,6 +396,19 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   parte con `hidden` (sin caja, el navegador no las pide). El módulo quita `hidden` después del evento `load`.
 * **Medido [render]:** las fotos 2 a 4 se piden después de `load` en móvil y escritorio; la foto 1 sigue siendo la
   única con prioridad alta. Con movimiento reducido no se descargan [medido]; sin JS tampoco, por código (quedan con `hidden`).
+
+### Verificación en render (Épica 11 · It. 03)
+
+* **Intervalo y transición:** 7.002 y 7.003 ms entre inicios de transición; `transform` de `1s` con `cubic-bezier(0.16, 1, 0.3, 1)`
+  (`transitionend` a los 1.046–1.069 ms) [render].
+* **Teclado:** Enter pausa (10,8 s sin cambio, ícono ▶, etiqueta «Reanudar presentación de imágenes», sin `aria-pressed`) y Espacio
+  reanuda [render].
+* **Pausas automáticas:** con el hero fuera de pantalla, 32 s sin cambio y reanuda al volver; con la pestaña oculta, 18 s sin cambio
+  y reanuda, **simulando** `visibilityState` y el evento `visibilitychange` (el navegador del agente no oculta pestañas) [render].
+* **Movimiento reducido:** el control queda oculto, se ve 1 foto y no se descargan las fotos 2 a 4, en caliente y en carga nueva;
+  al restaurar la preferencia, el control vuelve [render].
+* **Anillo de foco real (DT-49, D-01-I03):** con Tab, 24 de 24 escenas (4 fotos × 2 temas en 360×740, 768×1024 y 1280×800), con
+  mínimos de 4,62:1 contra el botón y 3,11:1 contra su entorno (`DESIGN.md` §2.10) [render + medido].
 
 ### Consecuencias
 

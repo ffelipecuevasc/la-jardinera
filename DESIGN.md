@@ -204,24 +204,43 @@ clase `.dark`, no del sistema operativo. Los íconos del navegador no dependen d
 | Oscuro | Enlaces neutros          | 7,64:1  | AAA   |
 | Oscuro | Botón Instagram          | 6,64:1  | AA    |
 
-### 2.10 Contrastes medidos en render real (Hero, Épica 09 · Iteración 02)
+### 2.10 Contrastes medidos en render real (Hero, Épica 09 · Iteración 02 y Épica 11 · Iteración 03)
 
 Medidos con píxeles reales en las 4 fotos del carrusel, 7 viewports y ambos temas, con la tarjeta en `/60`. Resultados
 idénticos en ambos temas (el Hero es un bloque de contraste fijo, §3). El fondo se toma en el percentil 95 más claro del
 rectángulo de cada línea de texto, separando las líneas del titular por color.
+La Épica 11 · It. 03 repitió el protocolo con el Hero rehecho (titular, párrafo, botones, control del carrusel y anillo de
+foco): 56 escenas, **808 mediciones y 0 fallas**, salvo la excepción documentada de más abajo (`scripts/medir-contraste-hero.mjs`).
 
 | Elemento                                   | Peor caso medido | Mínimo | Nivel |
 |:-------------------------------------------|:-----------------|:-------|:------|
-| Párrafo (foto 3, 740×360)                  | 5,46:1           | 4,5    | AA    |
-| "La Jardinera" (foto 4, 320×640)           | 3,71:1           | 3      | AA (texto grande) |
-| "Florería" (foto 4, 320×640)               | 5,67:1           | 3      | AA (texto grande) |
+| "La Jardinera" (foto 4, 320×640)           | 3,87:1           | 3      | AA (texto grande) |
+| "Florería" (foto 4, 320×640)               | 5,42:1           | 3      | AA (texto grande) |
+| Párrafo (foto 2, 1280×800)                 | 5,71:1           | 4,5    | AA    |
+| "Explorar Servicios" (constante)           | 6,06:1           | 4,5    | AA    |
+| "Suscripción Floral" (foto 2, 768×1024)    | 4,96:1           | 4,5    | AA    |
+| Borde del botón de contorno, `border-neutral-50/70` (foto 2, 768×1024) | 3,26:1 | 3 | AA (no textual) |
+| Ubicación (foto 3, 768×1024; oculta bajo 768 px) | 5,95:1     | 4,5    | AA    |
 | "Descubrir más" (foto 2, 768×1024)         | 5,05:1           | 4,5    | AA    |
-| Ícono del botón de pausa, tinte `/45` (foto 3, 1024×768) | 3,28:1 | 3   | AA (no textual) |
-| Enlace activo del header sobre la foto, claro / oscuro | 4,82:1 / 5,86:1 | 4,5 | AA |
+| Contador del carrusel (foto 3, 1280×800)   | 5,43:1           | 4,5    | AA    |
+| Ícono del botón de pausa (foto 3, 1024×768) | 4,43:1          | 3      | AA (no textual) |
+| Segmento activo del contador (foto 3, 1024×768) | 3,85:1      | 3      | AA (no textual) |
+| Anillo de foco contra el botón (foto 3, 1024×768) | 4,49:1    | 3      | AA (no textual) |
+| Anillo de foco contra su entorno, corona de 22 a 27 px (foto 3, 1024×768) | 3,83:1 | 3 | AA (no textual) |
+| Anillo de foco real, enfocado con Tab, contra su entorno (foto 3, 1280×800) | 3,11:1 | 3 | AA (no textual) |
+| Enlace activo del header sobre la foto, claro / oscuro (Épica 09, sin repetir) | 4,82:1 / 5,86:1 | 4,5 | AA |
 
 Con `/45` solo cumplía la foto 1 (11 incumplimientos, 9 de ellos con la foto 4) y con `/55` quedaba "Descubrir más" en
 4,46:1 (foto 2, 768×1024); `/60` es el mínimo con 0 fallas. **Si cambia o se agrega una fotografía, se vuelve a medir**
 (ver §11.7, regla 1).
+
+**Excepción documentada: segmentos inactivos del contador** (`bg-neutral-50/40`). 24 de las 56 escenas dan entre 2,23:1 y
+2,98:1 (peor caso: foto 3, 1024×768). Son decorativos (`aria-hidden`) y el estado lo comunica el contador de texto (mínimo
+5,43:1); la WCAG 1.4.11 exige 3:1 solo a los componentes y gráficos necesarios para entender el contenido.
+
+**Criterio del anillo de foco:** el entorno es la corona de 22 a 27 px alrededor del centro del círculo de 36 px (el anillo
+mide 22 px de radio exterior). La banda de 2 px justo fuera del anillo (22 a 24 px) es solo un dato adicional: con el anillo
+real enfocado, su borde suavizado la baja a 2,55–2,88:1 en 12 de 24 escenas, por eso la medida oficial es la corona.
 
 ---
 
@@ -261,7 +280,7 @@ tarjetas en modo oscuro. Es un uso heredado y aceptado; no se extiende a compone
 | `space-4`        | 2 rem   | `section-gap`   | 7,5 rem |
 | `space-5`        | 2,5 rem | `gutter`        | 1,5 rem |
 | `margin-mobile`  | 1,25 rem| `margin-desktop`| 2,5 rem |
-| `container-max`  | 80 rem  |                 |         |
+| `container-max`  | 80 rem  | `segment`       | 1,375 rem |
 
 La escala numérica por defecto de Tailwind sigue disponible (`gap-2`, `px-3`, `py-3.5`) y se usa para ajustes finos
 de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `space-*`.
@@ -273,6 +292,8 @@ de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `s
 - **Header fijo de 80 px:** `<main>` compensa con `pt-20`; el Hero del Inicio sube bajo la barra con `-mt-20`.
 - **Breakpoints** (Tailwind por defecto): `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280. Enfoque *mobile-first*: la
   clase base describe el móvil y los prefijos amplían.
+- **Anchos máximos del Hero (Épica 11 · It. 03):** `max-w-hero-glass` (55 rem, 880 px) para la tarjeta de vidrio y
+  `max-w-hero-copy` (34 em, relativo a la letra del párrafo) para su párrafo.
 
 ### 4.3 Radios (tokens `borderRadius`)
 
@@ -282,7 +303,8 @@ de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `s
 | `rounded-lg`    | 0,25 rem | Campos de formulario y botones de ícono del visor de la Galería. Los botones de texto son píldoras (`rounded-full`). |
 | `rounded-xl`    | 0,5 rem  | Paneles internos y elementos pequeños.                               |
 | `rounded-2xl`   | 1 rem    | Valor por defecto de Tailwind (no redefinido): tarjetas, imágenes, formulario de contacto, hoja del modal. |
-| `rounded-3xl`   | 1,5 rem  | Valor por defecto de Tailwind (no redefinido). **Solo** la tarjeta de vidrio del Hero (§11.7). |
+| `rounded-glass` | 1,25 rem | Token propio (`tailwind.config.js`, Épica 11 · It. 03): **solo** la tarjeta de vidrio del Hero (§11.7). |
+| `rounded-3xl`   | 1,5 rem  | Valor por defecto de Tailwind (no redefinido). Sin uso en el proyecto desde la Épica 11 · It. 03. |
 | `rounded-full`  | 9999 px (Tailwind por defecto) | Píldoras y círculos reales: botones, íconos, chips. No está redefinido. |
 
 ### 4.4 Sombras
@@ -294,9 +316,13 @@ de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `s
 | Tarjeta en reposo / hover   | `shadow-sm` → `hover:shadow-md` (o `hover:shadow-lg`) |
 | Banners y bloques destacados| `shadow-xl`                                     |
 | Modales                     | `shadow-2xl`                                    |
-| Tarjeta de vidrio del Hero  | `shadow-2xl` (excepción documentada, §11.7)     |
+| Tarjeta de vidrio del Hero  | `shadow-glass` (token propio, §11.7)             |
 
 El color de las sombras personalizadas deriva de `neutral-900` (`#35363A`).
+
+`shadow-glass` (Épica 11 · It. 03) es un token de `tailwind.config.js`: `inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px
+-30px rgb(53 54 58 / 0.6)`, es decir, un brillo interior de 1 px en el borde superior y una sombra con desplazamiento real.
+Es exclusivo de la tarjeta de vidrio del Hero; `shadow-2xl` queda para los modales.
 
 ### 4.5 Capas (z-index)
 
@@ -536,13 +562,15 @@ duration-700 ease-out`. Variantes de fondo en Servicios: `bg-primary/10` y `bg-s
 | Marca (solo Hero)    | `bg-primary-brand text-neutral-50 hover:opacity-90`                                           |
 | Secundario           | `bg-secondary text-on-secondary hover:opacity-90`                                             |
 | Contorno             | `text-primary border border-primary/40 hover:bg-primary/10`                                   |
+| Contorno (Hero)      | `border border-neutral-50/70 text-neutral-50 hover:bg-surface-container-lowest/10`             |
 | Tonal                | `bg-primary/10 hover:bg-primary/20 text-primary`                                              |
 | Vidrio (sobre foto)  | `bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 backdrop-blur-md text-neutral-50` |
 | Ícono (header)       | `w-11 h-11 lg:w-9 lg:h-9 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high` |
 
-**Forma:** todas las variantes son píldoras (`rounded-full`) de 48 px de alto mínimo (`min-h-12`). Excepciones
-transitorias de la Épica 11: los 2 botones del hero conservan 44 px hasta la It. 03, y los 8 botones «Ver más» de las
-tarjetas de Servicios (32 px) y los 3 CTAs de planes de Suscripción Floral (40 px) hasta la It. 05.
+**Forma:** todas las variantes son píldoras (`rounded-full`) de 48 px de alto mínimo (`min-h-12`). Los 2 botones del Hero
+(Épica 11 · It. 03) llevan `min-h-12 px-space-3 md:px-space-4 py-3 text-center text-balance` para no partirse en móvil: a 360 px
+miden 48 / 48 px y a 320 px solo «Explorar Servicios» pasa a 2 líneas (aceptado). Excepciones transitorias de la Épica 11:
+los 8 botones «Ver más» de las tarjetas de Servicios (32 px) y los 3 CTAs de planes de Suscripción Floral (40 px) hasta la It. 05.
 
 **Botón "Vidrio" dentro de la tarjeta del Hero (§11.7):** no lleva `backdrop-blur-md`. La tarjeta ya difumina el fondo y
 un segundo desenfoque anidado no aporta nada y encarece el pintado.
@@ -576,12 +604,12 @@ legibilidad la da esta tarjeta. Es un bloque de contraste fijo (§3) y Patrón B
 primer plano, idéntico en ambos temas.
 
 ```html
-<div class="hero-glass flex flex-col items-center text-center gap-space-3 p-space-4 md:p-space-8 rounded-3xl border border-white/20 bg-dark-background/60 backdrop-blur-xl backdrop-saturate-150 shadow-2xl">
+<div class="hero-glass flex flex-col items-center text-center gap-space-3 w-full max-w-hero-glass mx-auto px-6 py-9 md:px-16 md:py-14 rounded-glass border border-white/15 bg-dark-background/60 backdrop-blur-xl backdrop-saturate-150 shadow-glass">
     <!-- h1 (§7), párrafo, botones y fila meta -->
 </div>
 ```
 
-1. **Tinte:** `bg-dark-background/60` es el mínimo medido que cumple AA con las 4 fotografías del carrusel (§2.10). Si
+1. **Tinte:** `bg-dark-background/60` es el mínimo medido que cumple AA con las 4 fotografías del carrusel (§2.10; repetido con 808 mediciones en la Épica 11 · It. 03, sin cambios). Si
    cambia o se agrega una fotografía y no alcanza, subir a `/65`; si `/65` tampoco basta, el problema es la fotografía
    (demasiado clara bajo la tarjeta): se cambia la imagen, no se agregan scrims.
 2. **Respaldo sin `backdrop-filter`:** en `input.css`, un bloque `@supports not (...)` **fuera de `@layer`**, después de
@@ -593,9 +621,26 @@ primer plano, idéntico en ambos temas.
 5. **Fila meta:** ubicación y enlace "Descubrir Más" van como última fila de la tarjeta, separada con
    `border-t border-white/20`, sin banda ni fondo propios.
 6. **Movimiento:** el ícono con `animate-bounce` lleva `motion-reduce:animate-none` (§12.4).
-7. **Radio y sombra:** `rounded-3xl` y `shadow-2xl` son excepciones documentadas (§4.3 y §4.4), exclusivas de esta tarjeta.
+7. **Radio y sombra:** `rounded-glass` (20 px) y `shadow-glass` son tokens propios (§4.3 y §4.4), exclusivos de esta tarjeta.
 8. **Verificación:** el contraste del texto sobre la tarjeta se mide en render real, línea por línea, con el percentil 95
    del fondo y en 7 viewports (§14, punto 7).
+9. **Botones:** el primario (`bg-primary-brand`) es el único relleno sólido de la tarjeta; el de contorno lleva
+   `border-neutral-50/70` (con `/50` medía 2,43:1 y fallaba; con `/70` el mínimo es 3,26:1, §2.10). Ambos con `min-h-12
+   px-space-3 md:px-space-4 py-3 text-center text-balance` (§11.3).
+10. **Control del carrusel** (`#hero-carousel-control`, ADR-004): píldora fuera de la tarjeta, `absolute bottom-space-2 inset-x-0
+   mx-auto w-fit md:inset-x-auto md:right-space-2 md:mx-0 z-10 inline-flex items-center gap-3 p-1 pl-space-2 rounded-full border
+   border-white/15 bg-dark-background/65 text-neutral-50`, sin `backdrop-blur`. Nace `hidden` y `hero-carousel.js` la muestra solo
+    si hay rotación (sin JS o con movimiento reducido no aparece). Contiene el contador `01 / 04` (`font-label-md text-label-md
+   tabular-nums whitespace-nowrap`, `aria-live="off"`, §14.6), 4 segmentos decorativos `w-segment h-0.5 rounded-full` con
+    `aria-hidden` (activo `bg-secondary-container`, inactivos `bg-neutral-50/40`) y el botón de pausa de 44 × 44 px (`w-11 h-11`)
+    con un círculo interior de 36 px. El tinte `/65` y el `p-1` son parte del diseño: sostienen el contraste del anillo con su
+    entorno. El contenedor de la tarjeta lleva `pb-space-10 md:pb-space-8`, que deja al menos 10 px entre el control y la tarjeta
+    en los 7 viewports.
+11. **Anillo de foco del botón de pausa (D-01-I03, opción B; DT-49):** el botón lleva `focus-visible:outline-none` y el anillo es
+    el sustituto (§14, punto 3), sobre el círculo interior: `group-focus-visible:ring-2 group-focus-visible:ring-neutral-50
+   group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-dark-background`. Medido con Tab (24 de 24 escenas): al
+    menos 4,62:1 contra el botón y 3,11:1 contra su entorno (§2.10). El anillo anterior, `ring-primary-fixed`, medía 1,00 a
+    3,09:1 contra fondos claros.
 
 ---
 
@@ -612,7 +657,7 @@ Haz radial que barre el texto (`background-clip: text`) durante 3,6 s en vaivén
 |:--------------------------|:-----------------------------------------------------------------------|
 | Cambio de tema            | View Transitions API con recorte diagonal (`reveal-light` / `reveal-dark`, 0,7 s, `--expo-out`) |
 | Cross-fade del Hero de Suscripción | `opacity` con `duration-1000`, ciclo de 5 s con botón de pausa, pausado con la pestaña oculta o fuera de pantalla; con movimiento reducido, foto 1 fija y sin botón (ADR-004) |
-| Carrusel del Hero del Inicio | `.hero-slide` con `transform` horizontal, 1000 ms `--expo-out`, 7 s entre el inicio de dos transiciones, botón de pausa, pausado con la pestaña oculta o fuera de pantalla; con movimiento reducido, foto 1 fija y sin botón (ADR-004) |
+| Carrusel del Hero del Inicio | `.hero-slide` con `transform` horizontal, 1000 ms `--expo-out`, 7 s entre el inicio de dos transiciones, control en píldora (contador `01 / 04`, 4 segmentos y botón de pausa con anillo de foco, §11.7), pausado con la pestaña oculta o fuera de pantalla; con movimiento reducido, foto 1 fija y sin control (ADR-004) |
 | Elevación de tarjetas     | `hover:-translate-y-1` + sombra, 300 ms                                |
 | Zoom de imagen            | `group-hover:scale-105`, 700 ms `ease-out`                             |
 
@@ -683,7 +728,9 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 3. Foco visible en todo elemento interactivo; nunca `outline-none` sin un anillo sustituto.
 4. Modales con `role="dialog"`, `aria-modal`, trampa de foco, `Escape`, fondo `inert` y retorno del foco.
 5. Estados sincronizados: `aria-expanded`, `aria-current="page"`, `aria-hidden`, `aria-label` dinámico del menú.
-6. Contenido generado accesible: contadores con `aria-live="polite"` que no se reescriben sin cambios.
+6. Contenido generado accesible: contadores con `aria-live="polite"` que no se reescriben sin cambios. Excepción
+   documentada (Épica 11 · It. 03): el contador `01 / 04` del carrusel del Hero lleva `aria-live="off"`, porque el carrusel
+   avanza solo cada 7 s y anunciar cada cambio sería ruido; el usuario puede pausarlo (ADR-004, WCAG 2.2.2).
 7. **Texto sobre fotografía:** se mide en render real, línea por línea (no el rectángulo completo del bloque), con el
    percentil 95 más claro del fondo y en los 7 viewports de `_planificacion/README.md` §7. Medir el bloque entero mezcla
    líneas de colores distintos y da resultados engañosos.
@@ -714,5 +761,12 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 - **Épica 10:** fuentes autoalojadas (§1.1), variantes de imágenes, logotipo y favicon (§13), videos de la Galería con
   carga diferida y botón global de pausa (§12.4, §13) y hero de Suscripción Floral con pausa y movimiento reducido (§12.2, §12.4).
   Se retira la regla `.accordion-grid`, sin uso (§12.2).
+- **Épica 11 · Iteración 01:** Noto Serif Display autoalojada con respaldo métrico `Noto Serif Display Fallback` (§1.1), escala
+  y mapa de uso con el H1 del Hero en `font-medium` (§1.2, §1.3, §7), `surface` cálido (§2.2), radios `rounded-2xl` y
+  `rounded-full` (§4.3), botones con `min-h-12` (§11.3) y superficies del navegador tematizadas (§12.5).
 - **Épica 11 · Iteración 02:** isotipo en el header (§2.8), favicon poco legible en pestaña oscura (§5.8), `EncabezadoSeccion`
   y `Ramita` (§11.1), íconos de trazo Lucide, componentes de marca e íconos del navegador con el isotipo (§13).
+- **Épica 11 · Iteración 03:** tarjeta de vidrio con `rounded-glass` y `shadow-glass` (§4.3, §4.4), tokens `max-w-hero-glass`,
+  `max-w-hero-copy` y `w-segment` (§4.1, §4.2), botones del Hero de 48 px con `text-balance` y contorno `/70` (§11.3), control del
+  carrusel con contador, segmentos y anillo de foco AA (§11.7, §12.2, DT-49), 808 mediciones de contraste del Hero con la excepción
+  de los segmentos inactivos (§2.10) y excepción de `aria-live="off"` en el contador (§14.6).
