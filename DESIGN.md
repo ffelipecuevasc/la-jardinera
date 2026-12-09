@@ -80,7 +80,7 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
 | H1 de página interior            | `font-headline-xl text-headline-lg lg:text-headline-xl`                                  |
 | H2 de sección                    | `font-headline-xl text-headline-lg lg:text-headline-xl` o `font-headline-lg text-headline-md lg:text-headline-lg` |
 | H3 de tarjeta                    | `font-headline-md text-headline-md` (o `text-headline-sm lg:text-headline-md`)           |
-| Sobretítulo (kicker)             | **Prohibido sobre un encabezado** (Épica 11). Solo como etiqueta suelta: `font-label-md text-label-md uppercase tracking-widest text-primary` |
+| Sobretítulo (kicker)             | **Prohibido sobre un encabezado** (Épica 11; excepción: la Galería, §11.5). Solo como etiqueta suelta: `font-label-md text-label-md uppercase tracking-widest text-primary` |
 | Enlace de navegación (escritorio)| `font-label-md text-label-md uppercase tracking-[0.1em] xl:tracking-[0.16em]`            |
 | Enlace de navegación (móvil)     | `font-label-md text-label-md uppercase tracking-wider`                                   |
 | Texto de marca en el header      | `font-headline-md text-headline-sm sm:text-headline-md italic tracking-tight whitespace-nowrap fx-spotlight` |
@@ -172,9 +172,12 @@ Los tonos `neutral-200/400/600/700/800/950` que Tailwind trae por defecto **no**
   `text-neutral-50` (con `neutral-100` el párrafo medía 4,36:1 a 740×360); botón primario `bg-neutral-50 text-on-primary-fixed`
   y botón de contorno `border-neutral-50/70 text-neutral-50`. Mínimos medidos: titular 4,66:1, párrafo 4,71:1, nota y botón de
   contorno 5,37:1, botón primario 16,01:1 y borde del contorno 3,51:1 (el párrafo en oscuro a 740×360 solo está calculado).
+  **Franja de beneficios (Épica 11 · It. 05):** `FranjaBeneficios.astro` (Servicios, Suscripción y Galería) con el mismo tratamiento:
+  `bg-primary-brand text-neutral-50` + `.bg-brillo` + `.bg-noise`, sin variantes `dark:`; títulos y párrafos `text-neutral-50`, íconos
+  de trazo `w-8 h-8` sin medallón y sin píldoras (D-01-I05). Sin tallos: solapaban el texto entre 1024 y 1040 px. Mínimo medido 4,58:1.
 - **Patrón C — bloque de marca reactivo.** Fondo `from-primary to-primary-container dark:to-primary-fixed` con primer
-  plano invertido por variante `dark:`. Se usa en la franja de beneficios de Servicios, Suscripción y Galería; el banner
-  del Inicio dejó este patrón en la Épica 11 · It. 04 y la It. 05 hará lo mismo con la franja.
+  plano invertido por variante `dark:`. Sin uso desde la Épica 11 · It. 05 (el banner del Inicio y la franja de beneficios
+  pasaron al Patrón B); la tabla siguiente se conserva como referencia.
 
 | Elemento del Patrón C | Modo claro                                           | Modo oscuro                                                                   |
 |:----------------------|:-----------------------------------------------------|:------------------------------------------------------------------------------|
@@ -449,7 +452,7 @@ El efecto conserva la tipografía del sistema: **no** cambia familia, tracking n
 
 `#service-modal` (`role="dialog"`, `aria-modal="true"`, `aria-labelledby="modal-title"`) con capa
 `bg-dark-background/70 backdrop-blur-sm`, panel `bg-surface rounded-t-2xl md:rounded-xl` que sube desde abajo en
-móvil (`translate-y-full` → 0, 300 ms) y columna de imagen con rótulo sobre degradado de contraste fijo. Cierre por
+móvil (`translate-y-full` → 0, 300 ms) y columna de imagen con el título sobre degradado de contraste fijo (sin la píldora «Servicio», D-01-I05). Cierre por
 botón, capa y `Escape`; trampa de foco; fondo con `inert` y `aria-hidden` hasta terminar la animación de salida.
 Botón de cierre `w-11 h-11` (44 × 44 px). Columna derecha `flex flex-col flex-1 min-w-0 min-h-0`: sin `min-h-0` no se
 encoge dentro del panel bajo 768 px y el contenido queda inalcanzable. `.modal-scroll` vuelve al inicio en cada
@@ -460,7 +463,7 @@ de `md`: en 740×360 deja 168 px de lectura y el botón «Cotizar este servicio�
 ### 8.2 Contrato de datos
 
 El campo `description` de `src/js/data/services.js` contiene **HTML semántico sin clases**: `<p>`, `<h4>`, `<ul>`,
-`<li>`, `<strong>`, `<em>`. Su tipografía la gobierna `.modal-prose` en `input.css` (subtítulos con rombo, viñetas en
+`<li>`, `<strong>`, `<em>`. Su tipografía la gobierna `.modal-prose` en `input.css` (subtítulos en Display con rombo, viñetas en
 guion corto, `<strong>` con trazo de resaltador estático). Las enumeraciones siempre en `<ul>`, nunca con `<br>` ni "•".
 Los párrafos destacados (frase clave de un texto) van en un `<p>` propio con `<strong><em>…</em></strong>`, sin clases.
 
@@ -563,8 +566,8 @@ variante. Los niveles de encabezado de la Épica 10 (DT-25) no cambian al adopta
 `viewBox="0 0 164 24"`, siempre `aria-hidden="true"`, por defecto `w-[176px] h-auto text-primary` (Épica 11 · It. 04; la
 versión de la It. 02 era de 96 × 28 y 116 px). Dos filetes que se afinan hacia los extremos, dos pares de hojas en
 `currentColor` (las de atrás con opacidad `.42`, los filetes con `.6`) y un capullo central en
-`fill-secondary dark:fill-secondary-container`. El Inicio ya usa el componente; en Servicios, Suscripción Floral, Galería,
-Contacto y la 404 el rombo `✦` sigue hasta la It. 05. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
+`fill-secondary dark:fill-secondary-container`. El Inicio, Servicios y Suscripción Floral ya usan el componente; en Galería,
+Contacto y la 404 el rombo `✦` sigue hasta la It. 05b. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
 Medida en el Inicio: 4 por página, 176 px de ancho, 8 px de holgura hasta el título y 0 solapes (7 viewports + 390 px, ambos temas).
 
 ### 11.2 Tarjeta estándar
@@ -572,7 +575,9 @@ Medida en el Inicio: 4 por página, 176 px de ancho, 8 px de holgura hasta el t�
 `group flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300
 hover:-translate-y-1 border border-outline-variant/30`. Imagen en contenedor `relative w-full aspect-[4/5]
 overflow-hidden bg-surface-container` con `w-full h-full object-cover group-hover:scale-105 transition-transform
-duration-700 ease-out`. Variantes de fondo en Servicios: `bg-primary/10` y `bg-secondary/10`.
+duration-700 ease-out`. En Servicios (Épica 11 · It. 05) las 8 tarjetas usan `bg-surface` (sin las variantes `/10`) e imagen `rounded-2xl`;
+relleno `p-space-4 lg:px-space-3 min-[1108px]:px-space-4` y rejilla `gap-space-4 lg:gap-space-3 min-[1108px]:gap-space-4` (D-04-I05:
+0 desbordes de título y holgura ≥ 4,19 px de 1024 a 1112 px).
 
 **Variante editorial (Servicios del Inicio, Épica 11 · It. 04):** sin caja, borde ni sombra. Enlace `group flex flex-col` con anillo
 de foco (`focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background`);
@@ -597,8 +602,8 @@ de 2 columnas y, desde 1024 px, de 4.
 
 **Forma:** todas las variantes son píldoras (`rounded-full`) de 48 px de alto mínimo (`min-h-12`). Los 2 botones del Hero
 (Épica 11 · It. 03) llevan `min-h-12 px-space-3 md:px-space-4 py-3 text-center text-balance` para no partirse en móvil: a 360 px
-miden 48 / 48 px y a 320 px solo «Explorar Servicios» pasa a 2 líneas (aceptado). Excepciones transitorias de la Épica 11:
-los 8 botones «Ver más» de las tarjetas de Servicios (32 px) y los 3 CTAs de planes de Suscripción Floral (40 px) hasta la It. 05.
+miden 48 / 48 px y a 320 px solo «Explorar Servicios» pasa a 2 líneas (aceptado). Desde la Épica 11 · It. 05 no quedan excepciones:
+«Ver más» de Servicios es un botón de contorno de 48 px y los 3 CTAs de planes de Suscripción Floral miden 48 px.
 
 **Botón "Vidrio" dentro de la tarjeta del Hero (§11.7):** no lleva `backdrop-blur-md`. La tarjeta ya difumina el fondo y
 un segundo desenfoque anidado no aporta nada y encarece el pintado.
@@ -618,11 +623,18 @@ focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30`. Cam
 Tarjeta-botón `gallery-carousel-card` con `flex-1 hover:grow-[10] focus-visible:grow-[10] transition-all
 duration-700`, a todo color (prohibido `grayscale`). Lightbox `bg-dark-background/95 backdrop-blur-xl z-[100]`, con
 controles blancos y anillo `focus-visible:ring-white`.
+**Sobretítulos (excepción, D-01-I05 del 09-12-2026):** la Galería conserva sus sobretítulos de capítulo («Colección Residencial»,
+«Gestos & Recuerdos», «Escenografía Botánica», «Línea Nupcial», «El Oficio Diario», «Experiencia Fluvial») y el del encabezado de
+página; la clienta no aprobó retirarlos. Es la única página del sitio con sobretítulos.
 
 ### 11.6 Tarjetas de planes (Suscripción)
 
 Plan destacado con `ring-2 ring-primary`, elevación `md:-mt-space-3` e insignia `bg-primary-brand text-neutral-50`
-sobre la foto. Precios `text-primary dark:text-primary-fixed font-medium`.
+sobre la foto. Precios `text-primary dark:text-primary-fixed font-medium tabular-nums` en Display. Sin sobretítulos «Plan» ni «Recomendado»
+(D-01-I05). Botones de 48 px (`min-h-12`); el destacado, `text-neutral-50 dark:text-on-primary` (6,06:1 y 8,07:1). Hero de la página: `Ramita`
+en la tarjeta; botón de pausa de 56 px (`w-14 h-14 bg-dark-background/65`) con el anillo del Inicio sobre un círculo de 36 px (DT-49): 168
+mediciones con las 4 fotos y sus variantes, mínimos 5,03:1 (capa interior), 4,23:1 (corona) y 4,11:1 (ícono). Variantes `hero-N-movil-828.webp`
+(828 × 1366, recorte central) con `<picture>` solo bajo 768 px y en vertical (DT-27).
 
 ### 11.7 Tarjeta de vidrio del Hero (Inicio)
 
@@ -807,3 +819,4 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   reseña nueva y botones de 44 px (§6), footer con barra inferior y botones sociales de 44 px (§10), `Ramita` en forma de fleurón de
   164 × 24 con `w-[176px]` y `EncabezadoSeccion` sin sobretítulo (§11.1), variante editorial de la tarjeta de Servicios (§11.2),
   tallos del banner desde `lg` (§13) y regla de `shrink-0` en controles solo de ícono (§14.8, DT-50).
+- **Épica 11 · Iteración 05:** franja de beneficios en Patrón B sin píldoras ni tallos y Patrón C sin uso (§2.7); modal de servicio sin la píldora «Servicio» y subtítulos de `.modal-prose` en Display (§8.1, §8.2); tarjetas de Servicios en `bg-surface` con relleno reducido de 1024 a 1107 px (§11.2); fin de las excepciones de altura de los botones (§11.3); la Galería conserva sus sobretítulos (§11.5); planes de Suscripción sin sobretítulos y hero con botón de pausa de 56 px y variantes móviles bajo 768 px en vertical (§11.6, DT-27, DT-49).
