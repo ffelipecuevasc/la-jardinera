@@ -169,7 +169,7 @@
 **Motivo:** Nueva Ramita (fleurón de 164 × 24, `w-[176px]`, capullo en `fill-secondary dark:fill-secondary-container`) y estado de adopción tras la It. 04.
 
 ```diff
-@@ -542,10 +559,12 @@
+@@ -542,10 +559,13 @@
  </EncabezadoSeccion>
  ```
  
@@ -182,7 +182,8 @@
 +versión de la It. 02 era de 96 × 28 y 116 px). Dos filetes que se afinan hacia los extremos, dos pares de hojas en
 +`currentColor` (las de atrás con opacidad `.42`, los filetes con `.6`) y un capullo central en
 +`fill-secondary dark:fill-secondary-container`. El Inicio ya usa el componente; en Servicios, Suscripción Floral, Galería,
-+Contacto y la 404 el rombo `✦` sigue hasta la It. 05.
++Contacto y la 404 el rombo `✦` sigue hasta la It. 05. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
++Medida en el Inicio: 4 por página, 176 px de ancho, 8 px de holgura hasta el título y 0 solapes (7 viewports + 390 px, ambos temas).
  
  ### 11.2 Tarjeta estándar
  
@@ -195,7 +196,7 @@
 **Motivo:** Documenta la variante editorial sin caja de la tarjeta de Servicios del Inicio y su carrusel bajo 768 px.
 
 ```diff
-@@ -552,7 +571,15 @@
+@@ -552,7 +572,15 @@
  `group flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300
  hover:-translate-y-1 border border-outline-variant/30`. Imagen en contenedor `relative w-full aspect-[4/5]
  overflow-hidden bg-surface-container` con `w-full h-full object-cover group-hover:scale-105 transition-transform
@@ -217,10 +218,10 @@
 
 **Sección:** §13: componentes de marca
 
-**Motivo:** Tallos del banner del Inicio solo desde `lg` (antes desde `md`, de 80 px) y nueva forma de la Ramita.
+**Motivo:** Tallos del banner del Inicio solo desde `lg` y de 72 px (antes desde `md`, de 80 px; la holgura medida lo justifica) y nueva forma de la Ramita.
 
 ```diff
-@@ -691,9 +718,10 @@
+@@ -691,9 +719,11 @@
    llenas (`star` con `fill="currentColor"`, dentro de `text-warning`). Solo los logotipos de marca (Instagram, WhatsApp,
    Facebook) conservan su forma. Tamaño con `width`/`height` o `w-*`/`h-*`, nunca con `text-[Npx]`. Decorativos con
    `aria-hidden="true"`; los botones solo-ícono llevan `aria-label`.
@@ -229,7 +230,8 @@
    `viewBox="0 0 200 300"` para bloques de marca, por defecto `text-neutral-50/25`, en posición absoluta; la base de los tallos
 -  se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`.
 +  se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`. En el banner del
-+  Inicio los tallos se muestran solo desde `lg` (`hidden lg:block`, `w-[72px]`) para que no pasen bajo el texto.
++  Inicio los tallos se muestran solo desde `lg` (`hidden lg:block`, `w-[72px]`, holgura de 8 a 21 px respecto del texto); con 64 px había
++  solape entre 964 y 1020 px y con 80 px rozaban 10 px a 768 px.
  - **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/` (540 px de ancho, H.264
    y póster WebP en `public/images/galeria/posters/`, del mismo tamaño que el video). Siempre con `width`,
    `height` (los del archivo de `src`) y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue;
@@ -242,7 +244,7 @@
 **Motivo:** OPCIONAL: deja escrita la causa medida de DT-50 como regla (`shrink-0` en controles solo de ícono dentro de `flex`). Si no se quiere ampliar §14, omitir este bloque y quitar la mención "§14.8" de la entrada de §15 (bloque 11).
 
 ```diff
-@@ -733,7 +761,10 @@
+@@ -733,7 +763,10 @@
     avanza solo cada 7 s y anunciar cada cambio sería ruido; el usuario puede pausarlo (ADR-004, WCAG 2.2.2).
  7. **Texto sobre fotografía:** se mide en render real, línea por línea (no el rectángulo completo del bloque), con el
     percentil 95 más claro del fondo y en los 7 viewports de `_planificacion/README.md` §7. Medir el bloque entero mezcla
@@ -262,7 +264,7 @@
 **Motivo:** Entrada de la Épica 11 · It. 04 al final del registro (última línea del archivo, que no termina en salto de línea).
 
 ```diff
-@@ -769,4 +800,8 @@
+@@ -769,4 +802,8 @@
  - **Épica 11 · Iteración 03:** tarjeta de vidrio con `rounded-glass` y `shadow-glass` (§4.3, §4.4), tokens `max-w-hero-glass`,
    `max-w-hero-copy` y `w-segment` (§4.1, §4.2), botones del Hero de 48 px con `text-balance` y contorno `/70` (§11.3), control del
    carrusel con contador, segmentos y anillo de foco AA (§11.7, §12.2, DT-49), 808 mediciones de contraste del Hero con la excepción
@@ -292,7 +294,7 @@
 -| DT-50 | Enlaces solo de ícono de «Imágenes de nuestros ramos» (Inicio): `w-10 h-10`, y en render miden 40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px (`flex` los encoge); bajo los 44 px de `AGENTS.md` §5, regla 10. PageSpeed no lo marca (`target-size` usa 24 px). Hallazgo de la Épica 10 · It. 06. | Media | Épica 11 · It. 04 (verificación en la It. 07) |
 +| DT-50 | ✅ **Resuelta en código** (09-12-2026, Épica 11 · It. 04); verificación en la It. 07. Las 4 flechas de la Galería del Inicio pasan a `w-12 h-12 shrink-0` y los botones de reseñas a `w-11 h-11 shrink-0`: en render miden 48 × 48 y 44 × 44 px en los 7 viewports y en 390 px, en modo claro [render]. Antecedente: Enlaces solo de ícono de «Imágenes de nuestros ramos» (Inicio): `w-10 h-10`, y en render miden 40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px (`flex` los encoge); bajo los 44 px de `AGENTS.md` §5, regla 10. PageSpeed no lo marca (`target-size` usa 24 px). Hallazgo de la Épica 10 · It. 06. | Media | Resuelta en código; verificación en la Épica 11 · It. 07 |
  | DT-51 | `email-decode.min.js` (`/cdn-cgi/scripts/…/cloudflare-static/`) inyectado solo en el dominio propio, no en las vistas previas: ~1.245 B, prioridad Medium, termina entre 120 y 196 ms, antes del LCP, sin bloqueo del render y sin efecto en las metas (hallazgo del cierre de la Épica 10, 03-12-2026, Anexo B de `bitacora-cierre-epica-10.md`). No es código del repositorio. Causa probable [inferido]: *Email Address Obfuscation* (Scrape Shield) de Cloudflare; con esa función, los correos pueden verse como «[email protected]» sin JavaScript. Desactivarla es una decisión del desarrollador en el panel de Cloudflare. | Baja | Por decidir |
-+| DT-52 | Foco del carrusel de Servicios del Inicio (Épica 11 · It. 04). Bajo 768 px las 4 tarjetas son enlaces dentro de un contenedor con `overflow-x-auto` y `snap-x`; falta verificar en render real, con Tab, que el anillo de foco no quede recortado por el contenedor y que la tarjeta enfocada se desplace a la vista. Sin medición (sin dato). | Baja | Épica 11 · It. 07 |
++| DT-52 | En el carrusel de Servicios bajo 768 px, Chrome no re-centra con Tab una tarjeta que ya asoma parcialmente (la 2.ª y la 4.ª); sí lo hace con las ocultas, y la última es alcanzable por snap (`scrollLeft` 814). El foco no queda oculto, así que no incumple WCAG 2.4.11. Corregirlo exige JS fuera del alcance de la It. 04. | Baja | Épica 11 · It. 07 |
  
  ---
  

@@ -13,11 +13,13 @@ Rótulos: **[medido]** = cifra de una medición local o de PageSpeed (build, arc
 **[calculado]** = recalculado a partir de una captura anterior, sin render nuevo; **[inferido]** = deducción sin medición
 directa; **[informado]** = dicho o hecho por el desarrollador.
 
-**Nota de procedencia de las cifras.** Esta bitácora se redactó en una sesión nueva, sin el registro de las vueltas anteriores.
-Las cifras de contraste de las vueltas 1 a 3 se **recalcularon con `scripts/medir-contraste-it04.mjs` sobre las capturas y los
-JSON que quedaron en `.playwright-mcp/`** (09-12-2026); las de PageSpeed, el alto del Inicio y las cajas de las flechas se midieron
-en el cierre. Lo que no dejó archivo (barrido de la Tarea 0, cajas «antes» de las flechas) va como «sin dato». La numeración
-«vuelta 1, 2 y 3» es la que se infiere de las carpetas y de sus horas, no un registro original (§2.5).
+**Nota de procedencia de las cifras.** Esta bitácora se redactó primero en una sesión nueva, sin el registro de las vueltas anteriores, y
+se corrigió después con los datos que el desarrollador informó a partir de los informes de las vueltas 1 a 3. Las cifras de contraste se
+**recalcularon con `scripts/medir-contraste-it04.mjs` sobre las capturas y los JSON que quedaron en `.playwright-mcp/`** (09-12-2026); las de
+PageSpeed, el alto del Inicio y las cajas de las flechas se midieron en el cierre; el barrido del banner, la holgura de los tallos, la
+Ramita, las alturas del Inicio por vuelta, el hash del script del tema y los errores de método son datos de las vueltas **[informado]**.
+Lo que sigue sin registro (barrido de la Tarea 0, cajas «antes» de las flechas) va como «sin dato». La numeración «vuelta 1, 2 y 3»
+coincide con las carpetas y sus horas (§2.5).
 
 ## 1. Resumen ejecutivo
 
@@ -34,7 +36,8 @@ en el cierre. Lo que no dejó archivo (barrido de la Tarea 0, cajas «antes» de
 * **PageSpeed de la vista previa `90b01284`:** Inicio móvil, mediana de 3 corridas, **97** (línea base 87); Inicio escritorio **100**;
   las otras 5 páginas, 91 a 100 en móvil y 100 en escritorio; CLS 0 y Accesibilidad 100 en las 16 corridas. Best Practices 96
   (DT-28) y SEO 69 (66 en la 404) por ser vista previa con `noindex` (§2.6) [medido].
-* **Textos:** D-01-I04 aprobada por la clienta; D-02-I04 resuelta con la opción (b).
+* **Textos:** D-01-I04 aprobada por la clienta (incluidos el © del footer y el «· Google»); D-02-I04 resuelta con la opción (b): botones del
+  banner en 1 línea los dos desde 444 px, mismo alto y 0 desbordes en los 241 anchos del barrido (§2.4) [informado].
 * **Cierre documental:** esta bitácora, la línea de `estado-actual.md`, la corrección de `iteracion-04.md` y
   `propuestas-cierre-it04.md` (§6.2).
 
@@ -46,8 +49,9 @@ en el cierre. Lo que no dejó archivo (barrido de la Tarea 0, cajas «antes» de
 * CSS de partida: 53.002 B (cierre de la It. 03). Capturas del «antes» en `.playwright-mcp/it04-antes/` (`inicio-390-claro.png` de
   390 × 10.067 px e `inicio-1280-claro.png` de 1280 × 5.971 px) y `.playwright-mcp/it04-tarea0/` (40 capturas de Inicio, Servicios,
   Suscripción Floral y Galería, 5 viewports × 2 temas) [render].
-* **Barrido de los botones del banner (Tarea 0, punto 4):** el resultado numérico (anchos, altos y líneas cada 4 px) **no se conservó
-  en un archivo**; sin dato. Lo que consta es la decisión que tomó el desarrollador con él (D-02-I04, §3).
+* **Barrido de los botones del banner (Tarea 0, punto 4):** el resultado numérico de ese primer barrido (anchos, altos y líneas cada 4 px)
+  **no se conservó en un archivo**; sin dato. Lo que consta es la decisión que tomó el desarrollador con él (D-02-I04, §3). El barrido
+  final, el de la vuelta 3, está en §2.4.
 * **Cajas «antes» de las flechas de la Galería:** solo consta la cifra de DT-50 (40 × 40, 36 × 40, 30 × 40 y 40 × 40 px a 1280 px);
   las de 360 px y las de los botones de reseñas: sin dato.
 
@@ -133,13 +137,31 @@ tamaño de los controles no depende del tema [código]). Consola sin errores (0 
 | 1024×768 | 5.925 | No | 48 × 48 | 44 × 44 | 307,8 × 52 · 1 línea | 307,8 × 52 · 1 línea |
 | 1280×800 | 5.800 | No | 48 × 48 | 44 × 44 | 307,8 × 52 · 1 línea | 307,8 × 52 · 1 línea |
 
-* **Botones del banner:** desde 740 px los dos quedan en **1 línea** (a 1280 px, el hallazgo de la It. 01 eran 205 × 68 y 227 × 68 px en 2
-  líneas). Bajo 740 px el de WhatsApp se parte en 2 líneas (el de «Agendar Reunión» a 320 y 360 px) y los dos botones miden lo mismo por
-  `auto-rows-fr` (70 px de alto cuando uno de los dos tiene 2 líneas). El barrido cada 4 px de la Tarea 7, punto 6, **no se repitió**
-  (sin dato; esta pasada mide 8 anchos). A 390 y 412 px, «Agendar Reunión» marca 1 línea, pero su caja de 70 px viene de la fila igualada,
-  no de su texto.
+* **Botones del banner (D-02-I04), barrido de la vuelta 3** [medido en la vuelta 3, informado por el desarrollador]: cada 4 px entre 320 y
+  1280 px (**241 anchos**), en claro y oscuro, con las transiciones desactivadas solo para medir (§5). Líneas de «Agendar Reunión» y de
+  «Contactar por WhatsApp»:
+
+  | Ancho (px) | Agendar Reunión | Contactar por WhatsApp |
+  |:--|--:|--:|
+  | 320 a 332 | 2 líneas | 2 líneas |
+  | 336 a 372 | 2 líneas | 2 líneas |
+  | 376 a 440 | 1 línea | 2 líneas |
+  | 444 a 1280 | **1 línea** | **1 línea** |
+
+  Los dos botones miden el mismo alto en los 241 anchos y hay 0 desbordes horizontales (del banner y de la página). Los dos quedan en 1
+  línea **desde 444 px** (a 1280 px, el hallazgo de la It. 01 eran 205 × 68 y 227 × 68 px en 2 líneas); bajo 444 px el de WhatsApp se
+  parte siempre, y el de «Agendar Reunión» también bajo 376 px. Cambios que lo logran: opción (b) (apilado en todos los anchos con
+  `auto-rows-fr` y `md:shrink-0`) y relleno `px-space-2 min-[340px]:px-space-3`. La opción (c) falló: con el texto largo los botones
+  quedaban en 2 o 3 líneas. Mi pasada de cierre (tabla de arriba, 8 anchos) coincide con el barrido en esos 8 anchos; a 390 y 412 px la
+  caja de 70 px de «Agendar Reunión» viene de la fila igualada, no de su texto. El barrido en oscuro no se repitió en el cierre.
 * **Altura del Inicio, captura de página completa** (mismo método que `it04-antes`): 390 px → 8.419 (antes 10.067); 1280 px → 5.800 (antes
-  5.971). `.playwright-mcp/it04-cierre/inicio-390-claro.png` y `inicio-1280-claro.png`.
+  5.971). `.playwright-mcp/it04-cierre/inicio-390-claro.png` y `inicio-1280-claro.png`. Alto del Inicio a 390 px por vuelta: **8.536**
+  (vuelta 1), **8.452** (vuelta 2) y **8.419 px** (vuelta 3, coincide con la medición de cierre) [informado].
+* **Nueva Ramita (fleurón)** [medido en la vuelta 3, informado]: 4 por página en el Inicio, de 176 px de ancho, con 8 px de holgura hasta el
+  título y 0 solapes, en 16 combinaciones (7 viewports + 390 px, claro y oscuro). En la cita de Suscripción pasa a `text-primary` para que
+  el capullo (`secondary`) se distinga.
+* **Tallos del banner** [medido en la vuelta 3, informado]: 72 px de ancho y visibles solo desde 1024 px, con 8 a 21 px de holgura respecto
+  del texto. Con 64 px había solape entre 964 y 1020 px y con 80 px rozaban 10 px a 768 px.
 * **Árbol de encabezados:** del código, el Inicio queda `h1`, `h2` (Servicios), 4 × `h3`, `h2` (Suscripción), `h2` (Galería), 4 × `h3`, `h2`
   (Experiencias), 10 × `h3` (reseñas inyectadas), `h2` (banner) y los 4 `h2` del footer, igual que en la Épica 10 (DT-25) [código; no se
   extrajo del DOM en esta pasada].
@@ -179,8 +201,8 @@ medido en render (el bloque es de contraste fijo, así que se espera igual a cla
 | Servicios: categoría (tarjetas 1 a 4) | 4,5 | 9,60 | 360×740 · oscuro (tarjeta 4) |
 
 Comparación con la vuelta 1: la nota y el ícono se agregaron; el borde del contorno subió de 3,32 a 3,51 y «Contactar» de 5,07 a 5,37 (por el cambio de
-texto y de composición). Los números sobre la foto de Servicios ya no existen. **No hay medición** de la Ramita nueva (decorativa, `aria-hidden`), de
-las tarjetas de reseña ni del footer en esta iteración: sin dato.
+texto y de composición). Los números sobre la foto de Servicios ya no existen. **No hay medición de contraste** de la Ramita nueva (decorativa,
+`aria-hidden`; sí su geometría, §2.4), de las tarjetas de reseña ni del footer en esta iteración: sin dato.
 
 ### 2.6 Tarea 1: PageSpeed de la vista previa `90b01284` [medido]
 
@@ -231,8 +253,10 @@ corridas 1 y 2 del Inicio móvil fallaron la primera vez (HTTP 500 de Google) y 
 * `pnpm run build:cf`: 6 páginas, sin errores; CSS 53.002 → **53.756 B** (+754 B) [medido].
 * Clases nuevas presentes en el CSS compilado (`.bg-brillo` por texto) [medido].
 * En `_site/*.html` de las 6 páginas: 0 `style="`, 0 `onclick`, 0 `<style>`, exactamente 1 `<script>` sin `src`, 0 `href="#"` y 0 IDs duplicados [medido].
-* Script del tema idéntico en las 6 páginas (mismo resumen SHA-256 con un método propio: `d0c4ebb1…`; **no es comparable** con el `65a74ed8…` de las
-  bitácoras anteriores, cuyo método de cálculo no está registrado) [medido].
+* **Script del tema (ADR-003):** `65a74ed8…`, verificado en las 6 páginas en las vueltas 1 a 3 con el método del ADR-003, sin cambios respecto de
+  las iteraciones anteriores [informado].
+* En el cierre, además, comprobé con un método propio (`awk` sobre el contenido del `<script>` sin `src`) que el script es idéntico en las 6
+  páginas de `_site/`. Es otro cálculo y no es comparable con el anterior [medido].
 * Pie de las 6 páginas con la barra inferior; «La <em>Jardinera</em>» presente en Inicio, Contacto y 404 (revisadas) [medido].
 * Sin `sobretitulo` en `src/`. Los rombos `✦` que quedan están en Servicios, Suscripción Floral, Galería, Contacto y 404 (It. 05) [medido].
 
@@ -240,17 +264,17 @@ corridas 1 y 2 del Inicio móvil fallaron la primera vez (HTTP 500 de Google) y 
 
 | ID | Decisión | Estado |
 |:--|:--|:--|
-| D-01-I04 | Los textos de la especificación §1.2: se retiran los 4 sobretítulos y la píldora de Suscripción, la píldora del banner pasa a nota con ícono de calendario, «Contactar por WhatsApp», «4,9» y se retiran los números de Servicios. | **Aprobada por la clienta** (código en `9f23c0a`, 09-12-2026) |
-| D-02-I04 | Botones del banner: **opción (b)**, apilados en todos los anchos, en filas iguales (`grid grid-cols-1 auto-rows-fr`), y desde 768 px la columna no se encoge (`md:w-auto md:shrink-0`). La opción (c) **falló**: no logró 1 línea entre 768 y 1280 px (comentario del código y decisión del desarrollador). Resultado medido: 1 línea desde 740 px y 2 líneas del botón de WhatsApp bajo 740 px (§2.4). | **Decidida (09-12-2026)** |
+| D-01-I04 | Los textos de la especificación §1.2: se retiran los 4 sobretítulos y la píldora de Suscripción, la píldora del banner pasa a nota con ícono de calendario, «Contactar por WhatsApp», «4,9» y se retiran los números de Servicios. | **Aprobada por la clienta**, incluidos el © del footer y el «· Google» (código en `9f23c0a`, 09-12-2026) [informado] |
+| D-02-I04 | Botones del banner: **opción (b)**, apilados en todos los anchos, en filas iguales (`grid grid-cols-1 auto-rows-fr`), y desde 768 px la columna no se encoge (`md:w-auto md:shrink-0`). Relleno `px-space-2 min-[340px]:px-space-3`. La opción (c) **falló**: con el texto largo, los botones quedaban en 2 o 3 líneas. Resultado del barrido de la vuelta 3 (241 anchos, claro y oscuro): 1 y 1 líneas desde 444 px, 1 y 2 entre 376 y 440 px y 2 y 2 entre 320 y 372 px; mismo alto en los dos botones y 0 desbordes (§2.4). | **Decidida (09-12-2026)** |
 | — | Equivalencias de tamaño por tokens (§2.3). | **Aplicada** |
 | — | Valores arbitrarios de layout (§2.3), 6 en total. | **Aplicada** |
 | — | Slot `sobretitulo` de `EncabezadoSeccion`: **creado** en el commit `19c1b6f` como temporal hasta D-01-I04 y **retirado** en `9f23c0a` al aprobarse. | **Cerrada** |
-| — | Pie de página: «© 2026 La Jardinera Florería · Valdivia, Región de Los Ríos» a la izquierda y «© 2026 Desarrollado por Felipe Cuevas.» a la derecha; el texto de la izquierda era nuevo. | **Aprobado** (quién lo aprobó: sin dato en el registro) |
-| — | Reseñas: «· Google» tras la fecha, en lugar del logotipo de Google en cada tarjeta. | **Aprobado** (quién lo aprobó: sin dato en el registro) |
-| — | `IlustracionTallos` del banner **solo desde 1024 px** (`hidden lg:block`, antes `md:block`) y de 72 px (antes 80 px), para que no pase bajo el texto. | **Decidida** |
+| — | Pie de página: «© 2026 La Jardinera Florería · Valdivia, Región de Los Ríos» a la izquierda y «© 2026 Desarrollado por Felipe Cuevas.» a la derecha; el texto de la izquierda era nuevo. | **Aprobado por la clienta** (parte de D-01-I04) [informado] |
+| — | Reseñas: «· Google» tras la fecha, en lugar del logotipo de Google en cada tarjeta. | **Aprobado por la clienta** (parte de D-01-I04) [informado] |
+| — | `IlustracionTallos` del banner **solo desde 1024 px** (`hidden lg:block`, antes `md:block`) y de 72 px (antes 80 px), para que no pase bajo el texto: holgura de 8 a 21 px; con 64 px había solape entre 964 y 1020 px y con 80 px rozaban 10 px a 768 px [informado]. | **Decidida** |
 | — | Párrafo del banner en `text-neutral-50` (antes `neutral-100`): `neutral-100` medía 4,36:1 en 740×360 (§2.5). | **Decidida** |
 | — | Tres correcciones de contraste preexistentes en la Galería (abajo). | **Aplicada** |
-| — | Nueva `Ramita` (fleurón de 164 × 24, `w-[176px]`, capullo en `secondary` y `secondary-container` en oscuro). | **Aprobada visualmente por el desarrollador** |
+| — | Nueva `Ramita` (fleurón de 164 × 24, `w-[176px]`, capullo en `secondary` y `secondary-container` en oscuro); en la cita de Suscripción, `text-primary` para que el capullo se distinga. | **Aprobada visualmente por el desarrollador** |
 
 **Correcciones de contraste preexistentes** (de `git diff 19c1b6f~1 19c1b6f` sobre las leyendas de la Galería; los valores «antes» no tienen
 medición registrada, solo el código): (1) píldora de la etiqueta `bg-surface-container-lowest/20` → `bg-dark-background/60`; (2) degradado de la
@@ -263,7 +287,7 @@ Resultado: etiqueta ≥ 9,52, título ≥ 3,81 y descripción ≥ 5,38 (§2.5).
 |:--|:--|:--|
 | 1. Contraste del banner | ✅ con una reserva | 0 fallas en el último cálculo; mínimos 4,66 (titular), 4,71 (párrafo), 5,37 (nota y WhatsApp), 3,51 (borde) (§2.5) [medido / calculado]. Reserva: el párrafo en oscuro a 740×360 está calculado, no medido en render. «Igual en ambos temas»: sin variantes `dark:` en el bloque [código] |
 | 2. Mosaico | ✅ por código | Filas de 380 y 460 px fijas y tramos 7/5 y 5/7 [código]. Sin medición propia de altura de filas en esta pasada (sin dato) |
-| 3. Móvil más corto | ✅ | 10.067 → 8.419 px a 390 px (§2.4) [medido]; los 4 servicios en carrusel imantado [código]. Gestos táctiles reales: 🕒 PENDIENTE |
+| 3. Móvil más corto | ✅ | 10.067 → 8.536 (vuelta 1) → 8.452 (vuelta 2) → 8.419 px (vuelta 3) a 390 px (§2.4) [medido / informado]; los 4 servicios en carrusel imantado [código]. Gestos táctiles reales: 🕒 PENDIENTE |
 | 4. Sin sobretítulos | ✅ | Ningún H2 del Inicio con sobretítulo; slot retirado [código] |
 | 5. Accesibilidad (DT-50) | ✅ | 4 flechas de 48 × 48 px con su `aria-label`; reseñas de 44 × 44 px; en 7 viewports, modo claro (§2.4) [render]. Modo oscuro: sin dato |
 
@@ -276,15 +300,18 @@ distinguen arriba.
 
 * **`<h3>` y no `<h2>` en las tarjetas de Servicios del Inicio:** la especificación (Tarea 1, punto 2) decía `<h2>`; el árbol de la Épica 10 (DT-25) y el
   código dejan `<h3>` bajo el `<h2>` de la sección. Es un error de la especificación, corregido en `iteracion-04.md`.
-* **Botones del banner (D-02-I04):** no quedan en 1 línea en todos los anchos; bajo 740 px el de WhatsApp se parte (§2.4). Es el alcance de la opción (b).
+* **Botones del banner (D-02-I04):** no quedan en 1 línea en todos los anchos: bajo 444 px el de WhatsApp se parte y bajo 376 px también el de «Agendar
+  Reunión» (§2.4). Es el alcance de la opción (b); los dos botones mantienen siempre el mismo alto y no hay desbordes.
 * **Tamaños por equivalencia de token** (§2.3): 15, 26, 46 y 17 px no se aplicaron literalmente.
 * **`.bg-brillo` en `input.css`:** clase nueva con `theme('colors.primary-container / 28%')`, necesaria porque el brillo no es una utilidad de Tailwind.
 * **El banner deja el Patrón C por el B**, como pedía la Tarea 5; `DESIGN.md` §2.7 todavía lo describe en Patrón C (propuesta de cierre).
 
-**Errores de método corregidos durante la iteración** (el detalle numérico de estos tres puntos no se conservó; sin dato):
+**Errores de método corregidos durante la iteración** [informado]:
 
-* **Barrido con transiciones desactivadas:** el barrido de los botones del banner se midió con las transiciones desactivadas.
-* **Medición con `flex-wrap`:** una medición de líneas se hizo con `flex-wrap` y se corrigió.
+* **Barrido con transiciones activas:** el barrido de los botones del banner leía el relleno a mitad de la animación (`transition-all`). Se corrigió
+  desactivando las transiciones solo para medir (el sitio no cambia). Eso explica el «3 líneas» aparente a 320 px en una pasada anterior.
+* **Medición con `flex-wrap`:** las tarjetas 3 y 4 de Servicios bajo 768 px se midieron (contraste de la categoría, §2.5) con las 4 tarjetas una
+  bajo otra con `flex-wrap`, al ancho del carrusel. No cambia el sitio.
 * **Párrafo del banner en oscuro a 740×360:** solo calculado (§2.5).
 
 **Hallazgos y registro:**
@@ -346,10 +373,12 @@ líneas de contexto y `-`, desplazamientos `+L`) y los aplicó sobre copias: 0 e
 
 1. **Safari y dispositivo Apple sin probar** (el desarrollador no dispone de ellos).
 2. **Gestos táctiles reales** del carrusel de Servicios y de reseñas: solo comprobados por código y con el navegador del agente.
-3. **Foco del carrusel de Servicios (DT-52, nueva):** sin verificación del anillo ni del desplazamiento de la tarjeta enfocada con Tab en render real (It. 07).
+3. **Foco del carrusel de Servicios (DT-52, nueva, Baja, It. 07):** en el carrusel de Servicios bajo 768 px, Chrome no re-centra con Tab una
+   tarjeta que ya asoma parcialmente (la 2.ª y la 4.ª); sí lo hace con las ocultas, y la última es alcanzable por snap (`scrollLeft` 814). El foco no
+   queda oculto, así que no incumple WCAG 2.4.11. Corregirlo exige JS fuera del alcance de la It. 04 [informado].
 4. **`alt` de `galeria-1`:** pasa a la It. 06.
 5. **DT-35 sigue abierta** hasta la certificación de la It. 07; **DT-50** queda resuelta en código, con verificación en la It. 07.
-6. **Sin medición** de la Ramita nueva, de las tarjetas de reseña y del footer; sin el barrido final de los botones del banner (§2.4) ni el modo oscuro de la verificación de cierre.
+6. **Sin medición de contraste** de la Ramita nueva, de las tarjetas de reseña y del footer, ni el modo oscuro de mi verificación de cierre (§2.4).
 7. **Párrafo del banner en oscuro a 740×360:** solo calculado (§2.5).
 8. **SEO 100 y BP 100:** verificables solo en producción (la vista previa da 69 y 96); It. 07.
 
