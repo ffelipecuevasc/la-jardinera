@@ -3,6 +3,7 @@
 // paginaActiva: clave de la página en curso ('inicio' | 'servicios' | 'suscripcion-floral' | 'galeria' | 'contacto') o
 // null en la 404, donde ningún enlace queda activo. El footer no impone margen externo: lo decide cada página.
 import { NAVEGACION } from '../data/navegacion.js';
+import SelloOrigen from './marca/SelloOrigen.astro';
 
 const { paginaActiva = null } = Astro.props;
 ---
@@ -138,11 +139,12 @@ const { paginaActiva = null } = Astro.props;
                 </div>
             </div>
         </div>
-        <!-- Barra inferior (Épica 11 · It. 04). La Iteración 06 le agrega el sello de origen.
-             El texto de la izquierda es nuevo y está por confirmar con la clienta; el crédito conserva su redacción. -->
-        <div class="mt-space-6 pt-space-3 border-t border-outline-variant/30 flex flex-col md:flex-row md:items-center md:justify-between gap-space-1 font-body-xs text-body-xs text-on-surface-variant">
+        <!-- Barra inferior (Épica 11 · It. 04). Sello de origen al centro (Épica 11 · It. 06, D-C): rejilla de 3 columnas
+             desde md; bajo md, apilado y centrado. El sello es decorativo: el texto de la izquierda ya nombra la ciudad. -->
+        <div class="mt-space-6 pt-space-3 border-t border-outline-variant/30 flex flex-col items-center text-center gap-space-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-space-3 md:text-left font-body-xs text-body-xs text-on-surface-variant">
             <p>© 2026 La Jardinera Florería · Valdivia, Región de Los Ríos</p>
-            <p>
+            <SelloOrigen class="w-24 md:w-28 h-auto text-primary" decorativo/>
+            <p class="md:text-right">
                 © 2026 Desarrollado por
                 <a href="https://felipecuevas.dev" target="_blank" rel="noopener noreferrer"
                    class="text-primary font-semibold hover:underline underline-offset-2 transition-colors">Felipe Cuevas</a>.

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Ramita from '../components/marca/Ramita.astro';
+import SelloOrigen from '../components/marca/SelloOrigen.astro';
 ---
 
 <BaseLayout
@@ -29,7 +30,7 @@ import Ramita from '../components/marca/Ramita.astro';
 
         <!-- Párrafo Descriptivo -->
         <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-md mx-auto mb-space-6 leading-relaxed">
-            El enlace que seguiste no existe o ha cambiado de lugar. Te invitamos a volver al jardín principal para seguir explorando.
+            El enlace que seguiste no existe o cambió de lugar, como los senderos después de una lluvia del sur. Te invitamos a volver al jardín principal para seguir explorando.
         </p>
 
         <!-- Botón CTA de Recuperación -->
@@ -42,6 +43,9 @@ import Ramita from '../components/marca/Ramita.astro';
             </svg>
             <span>Volver al Inicio</span>
         </a>
+
+        <!-- Sello de origen (Épica 11 · It. 06), decorativo -->
+        <SelloOrigen class="w-[140px] h-auto text-primary mx-auto block mt-space-6" decorativo/>
 
     </div>
 </main>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FranjaBeneficios from '../components/secciones/FranjaBeneficios.astro';
 import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
 import Ramita from '../components/marca/Ramita.astro';
+import SelloOrigen from '../components/marca/SelloOrigen.astro';
 ---
 
 <BaseLayout
@@ -169,7 +170,7 @@ import Ramita from '../components/marca/Ramita.astro';
                     <img src="/images/suscripcion/mapa.webp"
                          srcset="/images/suscripcion/mapa-400.webp 400w, /images/suscripcion/mapa-800.webp 800w, /images/suscripcion/mapa.webp 1069w"
                          sizes="(min-width: 1024px) 560px, calc(100vw - 40px)"
-                         alt="Mapa estilizado de zona de envío de suscripción floral" width="1069" height="1072"
+                         alt="Mapa del radio urbano de despacho, marcado con un círculo sobre la ciudad" width="1069" height="1072"
                          loading="lazy"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"/>
                     <div class="absolute bottom-4 left-4 flex items-center gap-2 bg-surface/90 dark:bg-dark-background/90 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-md border border-outline-variant/20 dark:border-dark-surface-variant">
@@ -181,6 +182,8 @@ import Ramita from '../components/marca/Ramita.astro';
                         <span class="font-label-sm text-label-sm text-on-surface dark:text-dark-on-background font-semibold">La Jardinera</span>
                     </div>
                 </a>
+                <!-- Sello de origen (Épica 11 · It. 06): se anuncia una vez con su título. -->
+                <SelloOrigen class="w-32 h-auto text-primary self-end mt-space-4"/>
             </div>
         </div>
     </section>
