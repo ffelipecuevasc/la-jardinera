@@ -131,12 +131,12 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | Token                      | Valor     | Naturaleza | Uso                                                                            |
 |:---------------------------|:----------|:-----------|:-------------------------------------------------------------------------------|
 | `primary`                  | reactivo  | Reactivo   | Acentos, enlace activo, rellenos de botones primarios con su pareja `dark:`.   |
-| `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero e insignia "Más popular" sobre foto. |
+| `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero, insignia "Más popular" sobre foto y fondo del banner del Inicio (§2.7). |
 | `on-primary`               | `#1F2421` | Estático   | Texto oscuro sobre verde claro (modo oscuro).                                  |
-| `primary-container`        | `#8CC79A` | Estático   | Extremo claro del degradado del banner (modo claro).                           |
+| `primary-container`        | `#8CC79A` | Estático   | Extremo claro del degradado de la franja de beneficios (modo claro) y brillo `.bg-brillo` del banner del Inicio (al 28 %). |
 | `primary-fixed`            | `#B4F1C1` | Estático   | Extremo del degradado en oscuro, precios en oscuro, anillos de foco sobre foto. |
-| `on-primary-fixed`         | `#00210D` | Estático   | Titulares y botones del banner en oscuro (8,9:1 sobre `#8CC79A`).              |
-| `on-primary-fixed-variant` | `#17512E` | Estático   | Párrafos del banner en oscuro (4,8:1 sobre `#8CC79A`).                         |
+| `on-primary-fixed`         | `#00210D` | Estático   | Titulares y botones de la franja de beneficios en oscuro (8,9:1 sobre `#8CC79A`) y texto del botón "Agendar Reunión" del banner del Inicio. |
+| `on-primary-fixed-variant` | `#17512E` | Estático   | Párrafos de la franja de beneficios en oscuro (4,8:1 sobre `#8CC79A`).                         |
 | `secondary`                | `#805256` | Estático   | Botón "Explorar las suscripciones", rombo ✦ decorativo.                        |
 | `on-secondary`             | `#FFFFFF` | Estático   | Texto sobre `secondary`.                                                       |
 | `secondary-container`      | `#FFC2C6` | Estático   | Acentos sobre bloques oscuros fijos (Hero, capítulo Novias MaGu).              |
@@ -149,7 +149,7 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | `outline`          | `#717971` | Borde de campos de formulario (modo claro).                          |
 | `outline-variant`  | `#C0C9BF` | Siempre con opacidad (`/20`, `/30`, `/40`, `/60`) para bordes y separadores. |
 | `neutral-50`       | `#F8F7F3` | Texto crema sobre bloques oscuros o verdes fijos.                    |
-| `neutral-100`      | `#F1EEE8` | Párrafos sobre el banner verde (modo claro).                         |
+| `neutral-100`      | `#F1EEE8` | Párrafos de la franja de beneficios (modo claro).                         |
 | `neutral-300`      | `#D9DDD8` | Reservado.                                                           |
 | `neutral-500`      | `#676A70` | Reservado.                                                           |
 | `neutral-900`      | `#35363A` | Capa tenue del menú móvil (`bg-neutral-900/40`) y color base de las sombras. |
@@ -166,9 +166,15 @@ Los tonos `neutral-200/400/600/700/800/950` que Tailwind trae por defecto **no**
   `text-on-surface-variant` o `text-primary`.
 - **Patrón B — relleno estático autosuficiente + su `on-*`.** Botones y chips que no dependen del tema:
   `bg-secondary text-on-secondary`, `bg-primary-brand text-neutral-50`, y todo bloque de contraste fijo (§3).
+  **Banner del Inicio (Épica 11 · It. 04):** `bg-primary-brand text-neutral-50` con el brillo `.bg-brillo` (degradado radial de
+  `primary-container` al 28 %, arriba a la derecha, definido en `input.css`) y la textura `.bg-noise`; igual en ambos temas, sin
+  variantes `dark:`. Titular `text-neutral-50` con "especial" en itálica `text-secondary-container`; párrafo y nota de reserva
+  `text-neutral-50` (con `neutral-100` el párrafo medía 4,36:1 a 740×360); botón primario `bg-neutral-50 text-on-primary-fixed`
+  y botón de contorno `border-neutral-50/70 text-neutral-50`. Mínimos medidos: titular 4,66:1, párrafo 4,71:1, nota y botón de
+  contorno 5,37:1, botón primario 16,01:1 y borde del contorno 3,51:1 (el párrafo en oscuro a 740×360 solo está calculado).
 - **Patrón C — bloque de marca reactivo.** Fondo `from-primary to-primary-container dark:to-primary-fixed` con primer
-  plano invertido por variante `dark:`. Se usa en el banner "¿Planeando un evento especial?" (Inicio) y en la franja de
-  beneficios de Servicios, Suscripción y Galería.
+  plano invertido por variante `dark:`. Se usa en la franja de beneficios de Servicios, Suscripción y Galería; el banner
+  del Inicio dejó este patrón en la Épica 11 · It. 04 y la It. 05 hará lo mismo con la franja.
 
 | Elemento del Patrón C | Modo claro                                           | Modo oscuro                                                                   |
 |:----------------------|:-----------------------------------------------------|:------------------------------------------------------------------------------|
@@ -373,11 +379,16 @@ Hallazgos abiertos. No bloquean el trabajo, pero ningún componente nuevo debe r
 
 - Pista `#testimonials-track`: `flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-space-4 hide-scrollbar
   carousel-fade`. Tarjetas generadas por `carousel.js` desde `src/js/data/reviews.js`.
-- Tarjeta: `bg-surface p-space-4 rounded-xl shadow-sm border border-outline-variant/20 flex-none min-w-[300px]
-  w-[85vw] md:w-[380px] snap-center`, texto de reseña en `font-headline-sm text-body-md italic line-clamp-6`.
+- Tarjeta: `bg-surface p-space-4 rounded-2xl shadow-sm border border-outline-variant/20 flex-none min-w-[300px]
+  w-[85vw] md:w-[380px] snap-center`. Contenido (Épica 11 · It. 04): comillas "“" decorativas (`aria-hidden`) en
+  `text-secondary dark:text-secondary-container`; estrellas con `role="img"` y su etiqueta; texto en `font-headline-sm
+  text-body-md italic line-clamp-6`; pie con avatar de la inicial (`w-9 h-9`, alterna `bg-primary/10 text-primary` y
+  `bg-secondary/10 text-secondary dark:text-secondary-container`), nombre en `<h3>` y fecha seguida de "· Google". Sin el
+  logotipo de Google en cada tarjeta: queda en la insignia de la sección.
 - `.carousel-fade` enmascara los bordes con `mask-image`; los estados `is-at-start`, `is-at-end` e `is-static` los
   controla el módulo. Funciona igual en ambos temas porque recorta opacidad, no pinta color.
 - Indicador de progreso decorativo (`aria-hidden`) y contador `aria-live="polite"` que solo se reescribe si cambia.
+- Botones anterior y siguiente: círculos `w-11 h-11 shrink-0` (44 px, DT-50).
 
 ---
 
@@ -513,16 +524,21 @@ Componente único `src/components/SiteFooter.astro`, que recibe `paginaActiva` y
 externo**: el espacio sobre el footer lo decide cada página. Rejilla `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4
 gap-space-6`:
 
-1. Marca (`font-headline-md italic`), frase de filosofía y crédito de desarrollo.
+1. Marca ("La *Jardinera*": `font-headline-md` con "Jardinera" en `<em class="italic">`) y frase de filosofía.
 2. Navegación (`<nav data-active-classes="text-primary font-semibold">`) con los 5 enlaces. Enlace inactivo:
    `font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors`. Enlace activo
    (`aria-current="page"`; la 404 no tiene ninguno): `font-body-sm text-body-sm transition-colors text-primary
    font-semibold`.
-3. Contacto (`tel:`, `mailto:`, Google Maps) con íconos `text-primary` y botones sociales `w-11 h-11 lg:w-8 lg:h-8 bg-surface-container`,
+3. Contacto (`tel:`, `mailto:`, Google Maps) con íconos `text-primary` y botones sociales `w-11 h-11 bg-surface-container`,
    siempre visibles (sin `hidden lg:flex`). El segundo `<path>` del ícono de Facebook lleva
    `class="fill-surface-container"` y nunca un color fijo: el relleno debe coincidir con el fondo del botón en ambos
    temas (en oscuro, 6,64:1 frente al círculo).
 4. Medios de pago: Crédito/Débito, Transferencia, Efectivo.
+
+Barra inferior (Épica 11 · It. 04) bajo la rejilla: `mt-space-6 pt-space-3 border-t border-outline-variant/30 flex flex-col md:flex-row
+md:items-center md:justify-between gap-space-1 font-body-xs text-body-xs text-on-surface-variant`. A la izquierda, "© 2026 La Jardinera
+Florería · Valdivia, Región de Los Ríos"; a la derecha, el crédito "© 2026 Desarrollado por Felipe Cuevas." con el enlace en `text-primary
+font-semibold`. La Iteración 06 le agrega el sello de origen.
 
 ---
 
@@ -531,9 +547,10 @@ gap-space-6`:
 ### 11.1 Encabezado de sección (`EncabezadoSeccion` y `Ramita`)
 
 Componente `src/components/secciones/EncabezadoSeccion.astro` (Épica 11 · It. 02): `Ramita` + título + párrafo de entrada,
-sin sobretítulo (§1.3). Propiedades: `alineacion` (`centro` | `izquierda`), `nivel` (`h1` | `h2`), `id` opcional y `class`
-para el margen exterior (por defecto `mb-space-8`). Ranuras: la por defecto es el título y `entrada` es el párrafo
-(opcional). Clases literales por variante. Los niveles de encabezado de la Épica 10 (DT-25) no cambian al adoptarlo.
+sin sobretítulo (§1.3; la It. 04 creó una ranura temporal `sobretitulo` y la retiró al aprobar la clienta D-01-I04).
+Propiedades: `alineacion` (`centro` | `izquierda`), `nivel` (`h1` | `h2`), `id` opcional y `class` para el margen exterior
+(por defecto `mb-space-8`). Ranuras: la por defecto es el título y `entrada` es el párrafo (opcional). Clases literales por
+variante. Los niveles de encabezado de la Épica 10 (DT-25) no cambian al adoptarlo.
 
 ```astro
 <EncabezadoSeccion nivel="h2" alineacion="centro">
@@ -542,10 +559,13 @@ para el margen exterior (por defecto `mb-space-8`). Ranuras: la por defecto es e
 </EncabezadoSeccion>
 ```
 
-`Ramita` (`src/components/marca/Ramita.astro`) es la marca de sección que reemplaza al rombo `✦`: SVG en línea de
-`viewBox="0 0 96 28"`, siempre `aria-hidden="true"`, por defecto `w-[116px] h-auto text-primary`. Trazo `currentColor`;
-hojas `fill-primary-container/45` y pétalos `fill-secondary-container/60 dark:fill-secondary-container/80`. Hasta que las
-It. 04 y 05 adopten el componente, el rombo `✦` sigue en las páginas.
+`Ramita` (`src/components/marca/Ramita.astro`) es la marca de sección que reemplaza al rombo `✦`: un fleurón en SVG de
+`viewBox="0 0 164 24"`, siempre `aria-hidden="true"`, por defecto `w-[176px] h-auto text-primary` (Épica 11 · It. 04; la
+versión de la It. 02 era de 96 × 28 y 116 px). Dos filetes que se afinan hacia los extremos, dos pares de hojas en
+`currentColor` (las de atrás con opacidad `.42`, los filetes con `.6`) y un capullo central en
+`fill-secondary dark:fill-secondary-container`. El Inicio ya usa el componente; en Servicios, Suscripción Floral, Galería,
+Contacto y la 404 el rombo `✦` sigue hasta la It. 05. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
+Medida en el Inicio: 4 por página, 176 px de ancho, 8 px de holgura hasta el título y 0 solapes (7 viewports + 390 px, ambos temas).
 
 ### 11.2 Tarjeta estándar
 
@@ -553,6 +573,14 @@ It. 04 y 05 adopten el componente, el rombo `✦` sigue en las páginas.
 hover:-translate-y-1 border border-outline-variant/30`. Imagen en contenedor `relative w-full aspect-[4/5]
 overflow-hidden bg-surface-container` con `w-full h-full object-cover group-hover:scale-105 transition-transform
 duration-700 ease-out`. Variantes de fondo en Servicios: `bg-primary/10` y `bg-secondary/10`.
+
+**Variante editorial (Servicios del Inicio, Épica 11 · It. 04):** sin caja, borde ni sombra. Enlace `group flex flex-col` con anillo
+de foco (`focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background`);
+imagen `aspect-[4/5] rounded-2xl` con la categoría en una píldora (`absolute left-space-2 bottom-space-2 bg-surface/90
+font-label-sm uppercase`, con ícono de trazo de `w-4 h-4`); título `<h3>` en `headline-md`; descripción en `body-md`; pie con
+`border-t border-outline-variant/30`, etiqueta en `text-primary` y flecha que se desplaza (`group-hover:translate-x-1`). Bajo
+768 px las 4 tarjetas forman un carrusel horizontal (`snap-x snap-mandatory hide-scrollbar`, `w-[78%]`); desde 768 px, rejilla
+de 2 columnas y, desde 1024 px, de 4.
 
 ### 11.3 Botones
 
@@ -691,9 +719,11 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   llenas (`star` con `fill="currentColor"`, dentro de `text-warning`). Solo los logotipos de marca (Instagram, WhatsApp,
   Facebook) conservan su forma. Tamaño con `width`/`height` o `w-*`/`h-*`, nunca con `text-[Npx]`. Decorativos con
   `aria-hidden="true"`; los botones solo-ícono llevan `aria-label`.
-- **Componentes de marca:** `src/components/marca/Ramita.astro` (§11.1) e `IlustracionTallos.astro` (adorno de línea de
+- **Componentes de marca:** `src/components/marca/Ramita.astro` (§11.1, fleurón de 164 × 24) e `IlustracionTallos.astro` (adorno de línea de
   `viewBox="0 0 200 300"` para bloques de marca, por defecto `text-neutral-50/25`, en posición absoluta; la base de los tallos
-  se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`.
+  se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`. En el banner del
+  Inicio los tallos se muestran solo desde `lg` (`hidden lg:block`, `w-[72px]`, holgura de 8 a 21 px respecto del texto); con 64 px había
+  solape entre 964 y 1020 px y con 80 px rozaban 10 px a 768 px.
 - **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/` (540 px de ancho, H.264
   y póster WebP en `public/images/galeria/posters/`, del mismo tamaño que el video). Siempre con `width`,
   `height` (los del archivo de `src`) y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue;
@@ -734,6 +764,9 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 7. **Texto sobre fotografía:** se mide en render real, línea por línea (no el rectángulo completo del bloque), con el
    percentil 95 más claro del fondo y en los 7 viewports de `_planificacion/README.md` §7. Medir el bloque entero mezcla
    líneas de colores distintos y da resultados engañosos.
+8. **Controles solo de ícono dentro de un `flex`:** llevan `shrink-0` además de su tamaño (`w-12 h-12` o `w-11 h-11`); sin él el
+   contenedor los encoge por debajo de 44 px (DT-50: 30 a 40 px a 1280 px en las flechas de la Galería; 48 × 48 px desde la
+   Épica 11 · It. 04).
 
 ---
 
@@ -770,3 +803,7 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   `max-w-hero-copy` y `w-segment` (§4.1, §4.2), botones del Hero de 48 px con `text-balance` y contorno `/70` (§11.3), control del
   carrusel con contador, segmentos y anillo de foco AA (§11.7, §12.2, DT-49), 808 mediciones de contraste del Hero con la excepción
   de los segmentos inactivos (§2.10) y excepción de `aria-live="off"` en el contador (§14.6).
+- **Épica 11 · Iteración 04:** banner del Inicio en Patrón B con `.bg-brillo` y párrafo `neutral-50` (§2.4, §2.5, §2.7), tarjeta de
+  reseña nueva y botones de 44 px (§6), footer con barra inferior y botones sociales de 44 px (§10), `Ramita` en forma de fleurón de
+  164 × 24 con `w-[176px]` y `EncabezadoSeccion` sin sobretítulo (§11.1), variante editorial de la tarjeta de Servicios (§11.2),
+  tallos del banner desde `lg` (§13) y regla de `shrink-0` en controles solo de ícono (§14.8, DT-50).
