@@ -19,28 +19,33 @@ export function initCarousel() {
     const getInitial = (name) => name.trim().charAt(0).toUpperCase();
 
     // Render de cada reseña
-    const generateCardHtml = (review) => {
+    // Avatar de la inicial: alterna verde y rosa. Las dos variantes van escritas completas (clases literales).
+    const avatarClasses = [
+        'bg-primary/10 text-primary',
+        'bg-secondary/10 text-secondary dark:text-secondary-container'
+    ];
+
+    const generateCardHtml = (review, index) => {
         const stars = starSvg.repeat(review.rating);
+        const avatar = avatarClasses[index % 2];
         return `
     <div role="listitem" class="flex flex-col justify-between bg-surface p-space-4 rounded-2xl shadow-sm border border-outline-variant/20 flex-none min-w-[300px] w-[85vw] md:w-[380px] snap-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
         <div>
-            <div class="flex items-center justify-between mb-space-3">
-                <div class="flex items-center text-warning gap-0.5" role="img" aria-label="Calificación de ${review.rating} de 5 estrellas">
-                    ${stars}
-                </div>
-                <img src="/icons/google.svg" alt="Google" class="h-4 w-auto opacity-90" width="97" height="32" loading="lazy"/>
+            <span aria-hidden="true" class="block font-headline-xl text-headline-xl text-secondary dark:text-secondary-container leading-none h-space-4 select-none">&ldquo;</span>
+            <div class="flex items-center text-warning gap-0.5 mb-space-2" role="img" aria-label="Calificación de ${review.rating} de 5 estrellas">
+                ${stars}
             </div>
             <p class="font-headline-sm text-body-md text-on-surface italic leading-relaxed line-clamp-6">
                 ${review.text}
             </p>
         </div>
         <div class="flex items-center gap-space-2 mt-space-4 pt-space-3 border-t border-outline-variant/30">
-            <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-label-md text-label-md font-semibold flex-shrink-0">
+            <div class="w-9 h-9 rounded-full ${avatar} flex items-center justify-center font-label-md text-label-md font-semibold flex-shrink-0">
                 ${getInitial(review.author)}
             </div>
             <div class="flex flex-col min-w-0">
                 <h3 class="font-label-md text-label-md text-on-surface truncate">${review.author}</h3>
-                <span class="font-body-xs text-body-xs text-on-surface-variant">${review.date}</span>
+                <span class="font-body-xs text-body-xs text-on-surface-variant">${review.date} · Google</span>
             </div>
         </div>
     </div>`;

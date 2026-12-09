@@ -389,6 +389,14 @@ html.dark::view-transition-new(root) {
 @layer components {
 
     /* Textura de ruido fractal de los banners de marca (DESIGN.md §2.7) */
+    /* Brillo radial suave del banner del Inicio, arriba a la derecha (Patrón B, Épica 11 · It. 04).
+       Usa un token estático con opacidad; se ve igual en ambos temas. */
+    .bg-brillo {
+        background-image: radial-gradient(ellipse 60% 90% at 100% 0%,
+        theme('colors.primary-container / 28%'),
+        transparent 70%);
+    }
+
     .bg-noise {
         background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC42IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIi8+PC9zdmc+");
     }

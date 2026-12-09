@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
+import Ramita from '../components/marca/Ramita.astro';
+import IlustracionTallos from '../components/marca/IlustracionTallos.astro';
 ---
 
 <BaseLayout
@@ -184,184 +187,173 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </section>        <!-- 2. SERVICIOS DESTACADOS -->
         <section class="w-full py-space-8 lg:py-space-10" id="servicios">
             <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop">
-                <!-- Section Header -->
-                <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-6">
-                    <div class="flex items-center justify-center gap-2 mb-2">
-                        <span class="w-8 h-[1px] bg-primary/40"></span>
-                        <span class="font-headline-sm text-headline-sm italic text-secondary">✦</span>
-                        <span class="w-8 h-[1px] bg-primary/40"></span>
-                    </div>
-                    <p class="font-label-md text-label-md uppercase tracking-widest text-primary mb-1">
-                        ¿En qué te ayudamos hoy?
-                    </p>
-                    <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface">Nuestros
-                        Servicios</h2>
-                    <p class="font-body-md text-body-md text-on-surface-variant mt-space-2">
+                <!-- Encabezado de sección (el sobretítulo es TEMPORAL hasta aprobar D-01-I04) -->
+                <EncabezadoSeccion nivel="h2" alineacion="centro" class="mb-space-6">
+                    <Fragment slot="sobretitulo">¿En qué te ayudamos hoy?</Fragment>
+                    Nuestros Servicios
+                    <Fragment slot="entrada">
                         Cada diseño responde a una búsqueda formal: equilibrio asimétrico, texturas terrosas y flores
                         que conservan su gesto natural en el espacio.
-                    </p>
-                </div>
-                <!-- Services Grid (4 Cards) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-4">
-                    <!-- Card 1: Novias -->
-                    <a href="/servicios" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                        <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                    </Fragment>
+                </EncabezadoSeccion>
+                <!-- Servicios: carrusel con desplazamiento imantado bajo 768 px y rejilla desde 768 px.
+                     Las 4 tarjetas son enlaces del DOM, en el mismo orden. -->
+                <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-space-3 md:gap-space-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none hide-scrollbar scroll-pl-margin-mobile md:scroll-pl-0 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 py-1 md:py-0">
+                    <!-- Tarjeta 1: Novias -->
+                    <a href="/servicios" class="group flex flex-col w-[78%] shrink-0 snap-start md:w-auto md:shrink rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                        <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Ramos de Novia"
                                  src="/images/servicio-novias.webp"
                                  srcset="/images/servicio-novias-480.webp 480w, /images/servicio-novias-720.webp 720w, /images/servicio-novias.webp 928w"
-                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 sizes="(min-width: 1024px) 276px, (min-width: 768px) 348px, calc((100vw - 40px) * 0.78)"
                                  width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">01</span>
-                        </div>
-                        <div class="flex flex-col p-space-3 flex-grow justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 text-primary mb-1">
-                                    <!-- Ícono de Corazón Elegante -->
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                        <!-- Lucide (ISC) -->
-                                        <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
-                                    </svg>
-                                    <span class="font-label-sm text-label-sm uppercase tracking-wider">Novias</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-on-surface mb-2">
-                                    Ramos de Novia</h3>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                                    Diseños nupciales únicos que capturan tu esencia.
-                                </p>
-                            </div>
-                            <div class="mt-space-3 pt-space-2 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Elegancia y Color</span>
-                                <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <span class="absolute left-space-2 bottom-space-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 font-label-sm text-label-sm uppercase tracking-wider text-on-surface">
+                                <svg class="w-4 h-4 text-primary" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
-                                    <path d="M5 12h14"/>
-                                    <path d="m12 5 7 7-7 7"/>
+                                    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
                                 </svg>
+                                <span>Novias</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-col flex-grow pt-space-3">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">
+                                Ramos de Novia</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Diseños nupciales únicos que capturan tu esencia.
+                            </p>
+                            <div class="mt-auto pt-space-3">
+                                <div class="pt-space-2 border-t border-outline-variant/30 flex items-center justify-between">
+                                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Elegancia y Color</span>
+                                    <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <!-- Lucide (ISC) -->
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
                     </a>
-                    <!-- Card 2: Eventos -->
-                    <a href="/servicios" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                        <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                    <!-- Tarjeta 2: Eventos -->
+                    <a href="/servicios" class="group flex flex-col w-[78%] shrink-0 snap-start md:w-auto md:shrink rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                        <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Decoración de Eventos"
                                  src="/images/servicio-eventos.webp"
                                  srcset="/images/servicio-eventos-480.webp 480w, /images/servicio-eventos-720.webp 720w, /images/servicio-eventos.webp 928w"
-                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 sizes="(min-width: 1024px) 276px, (min-width: 768px) 348px, calc((100vw - 40px) * 0.78)"
                                  width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">02</span>
-                        </div>
-                        <div class="flex flex-col p-space-3 flex-grow justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 text-primary mb-1">
-                                    <!-- Ícono de Destellos / Eventos -->
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                        <!-- Lucide (ISC) -->
-                                        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
-                                        <path d="M20 2v4"/>
-                                        <path d="M22 4h-4"/>
-                                        <circle cx="4" cy="20" r="2"/>
-                                    </svg>
-                                    <span class="font-label-sm text-label-sm uppercase tracking-wider">Eventos</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-on-surface mb-2">
-                                    Decoraciones</h3>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                                    Ambientación para matrimonios, cenas y diferentes eventos.
-                                </p>
-                            </div>
-                            <div class="mt-space-3 pt-space-2 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Cotización a medida</span>
-                                <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <span class="absolute left-space-2 bottom-space-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 font-label-sm text-label-sm uppercase tracking-wider text-on-surface">
+                                <svg class="w-4 h-4 text-primary" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
-                                    <path d="M5 12h14"/>
-                                    <path d="m12 5 7 7-7 7"/>
+                                    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+                                    <path d="M20 2v4"/>
+                                    <path d="M22 4h-4"/>
+                                    <circle cx="4" cy="20" r="2"/>
                                 </svg>
+                                <span>Eventos</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-col flex-grow pt-space-3">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">
+                                Decoraciones</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Ambientación para matrimonios, cenas y diferentes eventos.
+                            </p>
+                            <div class="mt-auto pt-space-3">
+                                <div class="pt-space-2 border-t border-outline-variant/30 flex items-center justify-between">
+                                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Cotización a medida</span>
+                                    <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <!-- Lucide (ISC) -->
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
                     </a>
-                    <!-- Card 3: Suscripciones -->
-                    <a href="/suscripcion-floral" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                        <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                    <!-- Tarjeta 3: Suscripciones -->
+                    <a href="/suscripcion-floral" class="group flex flex-col w-[78%] shrink-0 snap-start md:w-auto md:shrink rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                        <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Suscripción Residencial"
                                  src="/images/servicio-suscripcion.webp"
                                  srcset="/images/servicio-suscripcion-480.webp 480w, /images/servicio-suscripcion-720.webp 720w, /images/servicio-suscripcion.webp 928w"
-                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 sizes="(min-width: 1024px) 276px, (min-width: 768px) 348px, calc((100vw - 40px) * 0.78)"
                                  width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">03</span>
-                        </div>
-                        <div class="flex flex-col p-space-3 flex-grow justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 text-primary mb-1">
-                                    <!-- Ícono de Flor/Spa -->
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                        <!-- Lucide (ISC) -->
-                                        <circle cx="12" cy="12" r="3"/>
-                                        <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>
-                                        <path d="M12 7.5V9"/>
-                                        <path d="M7.5 12H9"/>
-                                        <path d="M16.5 12H15"/>
-                                        <path d="M12 16.5V15"/>
-                                        <path d="m8 8 1.88 1.88"/>
-                                        <path d="M14.12 9.88 16 8"/>
-                                        <path d="m8 16 1.88-1.88"/>
-                                        <path d="M14.12 14.12 16 16"/>
-                                    </svg>
-                                    <span class="font-label-sm text-label-sm uppercase tracking-wider">Ramos</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-on-surface mb-2">
-                                    Suscripciones</h3>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                                    Ramos frescos y arreglos bajo suscripción con entrega directo a tu puerta.
-                                </p>
-                            </div>
-                            <div class="mt-space-3 pt-space-2 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Semanal / Mensual</span>
-                                <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <span class="absolute left-space-2 bottom-space-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 font-label-sm text-label-sm uppercase tracking-wider text-on-surface">
+                                <svg class="w-4 h-4 text-primary" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
-                                    <path d="M5 12h14"/>
-                                    <path d="m12 5 7 7-7 7"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>
+                                    <path d="M12 7.5V9"/>
+                                    <path d="M7.5 12H9"/>
+                                    <path d="M16.5 12H15"/>
+                                    <path d="M12 16.5V15"/>
+                                    <path d="m8 8 1.88 1.88"/>
+                                    <path d="M14.12 9.88 16 8"/>
+                                    <path d="m8 16 1.88-1.88"/>
+                                    <path d="M14.12 14.12 16 16"/>
                                 </svg>
+                                <span>Ramos</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-col flex-grow pt-space-3">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">
+                                Suscripciones</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Ramos frescos y arreglos bajo suscripción con entrega directo a tu puerta.
+                            </p>
+                            <div class="mt-auto pt-space-3">
+                                <div class="pt-space-2 border-t border-outline-variant/30 flex items-center justify-between">
+                                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Semanal / Mensual</span>
+                                    <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <!-- Lucide (ISC) -->
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
                     </a>
-                    <!-- Card 4: Lancha -->
-                    <a href="/servicios" class="group flex flex-col bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                        <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+                    <!-- Tarjeta 4: Lancha -->
+                    <a href="/servicios" class="group flex flex-col w-[78%] shrink-0 snap-start md:w-auto md:shrink rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                        <div class="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-surface-container">
                             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                  alt="Novias MaGu"
                                  src="/images/servicio-magu.webp"
                                  srcset="/images/servicio-magu-480.webp 480w, /images/servicio-magu-720.webp 720w, /images/servicio-magu.webp 928w"
-                                 sizes="(min-width: 768px) 348px, calc(100vw - 40px)"
+                                 sizes="(min-width: 1024px) 276px, (min-width: 768px) 348px, calc((100vw - 40px) * 0.78)"
                                  width="928" height="1152" loading="lazy"/>
                             <span class="absolute top-space-2 right-space-2 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface">04</span>
-                        </div>
-                        <div class="flex flex-col p-space-3 flex-grow justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 text-primary mb-1">
-                                    <!-- Ícono de Lancha/Velero -->
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                        <!-- Lucide (ISC) -->
-                                        <path d="M10 2v15"/>
-                                        <path d="M7 22a4 4 0 0 1-4-4 1 1 0 0 1 1-1h16a1 1 0 0 1 1 1 4 4 0 0 1-4 4z"/>
-                                        <path d="M9.159 2.46a1 1 0 0 1 1.521-.193l9.977 8.98A1 1 0 0 1 20 13H4a1 1 0 0 1-.824-1.567z"/>
-                                    </svg>
-                                    <span class="font-label-sm text-label-sm uppercase tracking-wider">Lancha</span>
-                                </div>
-                                <h3 class="font-headline-md text-headline-sm lg:text-headline-md text-on-surface mb-2">
-                                    Novias MaGu</h3>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                                    Una experiencia única para novios en Valdivia.
-                                </p>
-                            </div>
-                            <div class="mt-space-3 pt-space-2 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Paseo en Lancha</span>
-                                <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <span class="absolute left-space-2 bottom-space-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 font-label-sm text-label-sm uppercase tracking-wider text-on-surface">
+                                <svg class="w-4 h-4 text-primary" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
-                                    <path d="M5 12h14"/>
-                                    <path d="m12 5 7 7-7 7"/>
+                                    <path d="M10 2v15"/>
+                                    <path d="M7 22a4 4 0 0 1-4-4 1 1 0 0 1 1-1h16a1 1 0 0 1 1 1 4 4 0 0 1-4 4z"/>
+                                    <path d="M9.159 2.46a1 1 0 0 1 1.521-.193l9.977 8.98A1 1 0 0 1 20 13H4a1 1 0 0 1-.824-1.567z"/>
                                 </svg>
+                                <span>Lancha</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-col flex-grow pt-space-3">
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">
+                                Novias MaGu</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Una experiencia única para novios en Valdivia.
+                            </p>
+                            <div class="mt-auto pt-space-3">
+                                <div class="pt-space-2 border-t border-outline-variant/30 flex items-center justify-between">
+                                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Paseo en Lancha</span>
+                                    <svg class="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <!-- Lucide (ISC) -->
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
                     </a>
@@ -382,10 +374,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                  sizes="(min-width: 1024px) 576px, calc(100vw - 40px)"
                                  width="928" height="1152" loading="lazy"/>
                         </div>
-                        <!-- Overlapping Accent Pill / Badge -->
-                        <div class="absolute -bottom-4 -right-4 md:bottom-6 md:right-0 lg:-right-6 z-20 bg-surface p-space-3 rounded-xl shadow-lg max-w-xs hidden sm:flex items-center gap-space-2">
+                        <!-- Insignia: bajo la foto bajo 768 px; superpuesta desde 768 px (DT-45: md:right-0 lg:-right-6) -->
+                        <div class="relative mt-space-2 md:mt-0 md:absolute md:bottom-6 md:right-0 lg:-right-6 z-20 bg-surface p-space-3 rounded-xl shadow-lg max-w-xs flex items-center gap-space-2">
                             <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
                                     <circle cx="12" cy="12" r="3"/>
                                     <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>
@@ -409,18 +401,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </div>
                     <!-- Right: Storytelling & Plan Selection (6 cols) -->
                     <div class="lg:col-span-6 flex flex-col items-start lg:pl-space-4">
+                        <!-- Píldora TEMPORAL hasta aprobar D-01-I04 -->
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm uppercase tracking-widest mb-space-2">
                             <span>La Jardinera</span>
                         </div>
                         <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface tracking-tight mb-space-3">
                             <span class="italic text-primary">Flores frescas</span> a tu puerta.
                         </h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
+                        <p class="font-body-lg text-body-lg text-on-surface leading-relaxed mb-space-3">
                             Nuestras flores acompañan los pequeños momentos de cada día: el primer café de la mañana,
                             una conversación alrededor de la mesa, la luz de la tarde entrando por una ventana o las
                             horas de trabajo. Las flores transforman la manera en que vivimos.
                         </p>
-                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-3">
                             Después ocurre algo maravilloso, los días pasan y el ramo va cambiando y la composición te
                             mostrará una belleza distinta cada día.
                         </p>
@@ -430,10 +423,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             y una belleza serena que las acompaña. Es un pequeño lujo cotidiano que acaba convirtiéndose
                             en una necesidad.
                         </p>
-                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-4">
-                            <strong>Quien empieza a vivir con flores, difícilmente quiere volver a vivir sin
-                                ellas.</strong>
-                        </p>
+                        <blockquote class="mb-space-4">
+                            <Ramita class="w-[116px] h-auto text-secondary mb-2"/>
+                            <p class="font-headline-md text-headline-md italic text-on-surface">
+                                Quien empieza a vivir con flores, difícilmente quiere volver a vivir sin
+                                ellas.
+                            </p>
+                        </blockquote>
                         <!-- Feature Bullets -->
                         <div class="grid grid-cols-2 gap-space-2 mb-space-4 w-full">
                             <div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
@@ -455,48 +451,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                         <!-- CTA Button -->
                         <a href="/suscripcion-floral"
-                           class="w-full sm:w-auto inline-flex items-center justify-center px-space-6 py-3.5 rounded-full min-h-12 bg-secondary text-on-secondary font-label-lg text-label-lg uppercase tracking-wider hover:opacity-90 transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                           class="w-full sm:w-auto inline-flex items-center justify-center px-space-6 py-3.5 rounded-full min-h-12 bg-secondary text-on-secondary font-label-lg text-label-lg uppercase tracking-wider hover:opacity-90 transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
                             <span>Explorar las suscripciones</span>
+                            <svg class="ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Lucide (ISC) -->
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- 4. GALERÍA EDITORIAL (Kinfolk Style Grid) -->
+        <!-- 4. GALERÍA EDITORIAL: mosaico de filas de altura fija, sin huecos -->
         <section class="w-full py-space-8 lg:py-space-10" id="galeria">
             <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop">
-                <!-- Editorial Title -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-6">
-                    <div>
-                        <span class="font-label-md text-label-md uppercase tracking-widest text-primary mb-1 block">Galería Editorial</span>
-                        <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface tracking-tight">
-                            Imágenes de nuestros ramos
-                        </h2>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2 md:mt-0">
+                <!-- Encabezado a la izquierda y entrada a la derecha (el sobretítulo es TEMPORAL hasta aprobar D-01-I04) -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-3 md:gap-space-6 mb-space-6">
+                    <EncabezadoSeccion nivel="h2" alineacion="izquierda" class="md:max-w-3xl">
+                        <Fragment slot="sobretitulo">Galería Editorial</Fragment>
+                        Imágenes de nuestros ramos
+                    </EncabezadoSeccion>
+                    <p class="font-body-md text-body-md text-on-surface-variant max-w-md">
                         Una selección de nuestras piezas favoritas, diseñadas con intención y amor por el detalle
                         botánico.
                     </p>
                 </div>
-                <!-- Asymmetric Editorial Mosaic (4 items) -->
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-space-4">
-                    <!-- Category A: Ramos de Novia (7 cols) -->
-                    <div class="md:col-span-7 group relative aspect-[16/11] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
+                <!-- Mosaico editorial (4 piezas, tramos 7/5 y 5/7): filas de 380 px bajo 768 px y de 460 px desde 768 px -->
+                <div class="grid grid-cols-1 md:grid-cols-12 auto-rows-[380px] md:auto-rows-[460px] gap-space-4">
+                    <!-- Categoría A: Ramos de Novia (7 cols) -->
+                    <div class="md:col-span-7 group relative rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Primer plano de flores de temporada: ranúnculos, tulipanes loro blancos y ramas de olivo con luz de mañana."
                              src="/images/galeria-1.webp"
                              srcset="/images/galeria-1-480.webp 480w, /images/galeria-1-800.webp 800w, /images/galeria-1.webp 1248w"
                              sizes="(min-width: 1024px) 687px, (min-width: 768px) 411px, calc(100vw - 40px)"
                              width="1248" height="848" loading="lazy"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between gap-space-2">
                             <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Servicios</span>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-dark-background/60 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Servicios</span>
                                 <h3 class="font-headline-md text-headline-md text-neutral-50">Ramos de Novia</h3>
-                                <p class="font-body-sm text-body-sm text-dark-neutral-100 hidden sm:block">Ranúnculos,
+                                <p class="font-body-sm text-body-sm text-neutral-50/85 hidden sm:block">Ranúnculos,
                                     tulipanes holandeses y ramas de olivo silvestre.</p>
                             </div>
-                            <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
+                            <a class="w-12 h-12 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-background"
                                href="/galeria#ramos-de-novia" aria-label="Ver Ramos de Novia en la Galería">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
@@ -506,23 +505,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </a>
                         </div>
                     </div>
-                    <!-- Category B: Decoraciones de Mesa (5 cols) -->
-                    <div class="md:col-span-5 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
+                    <!-- Categoría B: Decoraciones de Mesa (5 cols) -->
+                    <div class="md:col-span-5 group relative rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Centro de mesa escultórico en florero de gres, con ramas asimétricas sobre un mantel de lino beige."
                              src="/images/galeria-2.webp"
                              srcset="/images/galeria-2-480.webp 480w, /images/galeria-2-720.webp 720w, /images/galeria-2.webp 928w"
                              sizes="(min-width: 1024px) 481px, (min-width: 768px) 285px, calc(100vw - 40px)"
                              width="928" height="1152" loading="lazy"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between gap-space-2">
                             <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Eventos</span>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-dark-background/60 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Eventos</span>
                                 <h3 class="font-headline-md text-headline-md text-neutral-50">Decoraciones de Mesa</h3>
-                                <p class="font-body-sm text-body-sm text-dark-neutral-100 hidden sm:block">Ambientación
+                                <p class="font-body-sm text-body-sm text-neutral-50/85 hidden sm:block">Ambientación
                                     para matrimonios, cenas y diferentes eventos.</p>
                             </div>
-                            <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
+                            <a class="w-12 h-12 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-background"
                                href="/galeria#decoracion-mesas" aria-label="Ver Decoraciones de Mesa en la Galería">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
@@ -532,25 +531,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </a>
                         </div>
                     </div>
-                    <!-- Category C: Suscripción Floral (5 cols) -->
-                    <div class="md:col-span-5 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
+                    <!-- Categoría C: Suscripción Floral (5 cols) -->
+                    <div class="md:col-span-5 group relative rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Ramo de novia silvestre con cintas, rosas de jardín, arvejillas y helechos, a la luz del día en el campo."
                              src="/images/galeria-3.webp"
                              srcset="/images/galeria-3-480.webp 480w, /images/galeria-3-720.webp 720w, /images/galeria-3.webp 928w"
                              sizes="(min-width: 1024px) 481px, (min-width: 768px) 285px, calc(100vw - 40px)"
                              width="928" height="1152" loading="lazy"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between gap-space-2">
                             <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Servicios</span>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-dark-background/60 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Servicios</span>
                                 <h3 class="font-headline-md text-headline-md text-neutral-50">Suscripciones
                                     Florales</h3>
-                                <p class="font-body-sm text-body-sm text-dark-neutral-100 hidden sm:block">
+                                <p class="font-body-sm text-body-sm text-neutral-50/85 hidden sm:block">
                                     Ramos frescos y arreglos bajo suscripción con entrega directo a tu puerta.
                                 </p>
                             </div>
-                            <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
+                            <a class="w-12 h-12 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-background"
                                href="/galeria#suscripcion-floral" aria-label="Ver Suscripciones Florales en la Galería">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
@@ -560,24 +559,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </a>
                         </div>
                     </div>
-                    <!-- Category D: Floristería (7 cols) -->
-                    <div class="md:col-span-7 group relative aspect-[16/11] rounded-2xl overflow-hidden bg-surface-container shadow-sm">
+                    <!-- Categoría D: Floristería (7 cols) -->
+                    <div class="md:col-span-7 group relative rounded-2xl overflow-hidden bg-surface-container shadow-sm">
                         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                              alt="Instalación floral suspendida del techo, con follaje seco y fresco, hortensias, paniculata y eucalipto."
                              src="/images/galeria-4.webp"
                              srcset="/images/galeria-4-480.webp 480w, /images/galeria-4-800.webp 800w, /images/galeria-4.webp 1248w"
                              sizes="(min-width: 1024px) 687px, (min-width: 768px) 411px, calc(100vw - 40px)"
                              width="1248" height="848" loading="lazy"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/80 via-dark-background/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-space-4 w-full flex items-end justify-between gap-space-2">
                             <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Ramos</span>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-dark-background/60 backdrop-blur-md text-neutral-50 font-label-sm text-label-sm uppercase tracking-wider mb-1">Ramos</span>
                                 <h3 class="font-headline-md text-headline-md text-neutral-50">Floristería</h3>
-                                <p class="font-body-sm text-body-sm text-dark-neutral-100 hidden sm:block">
+                                <p class="font-body-sm text-body-sm text-neutral-50/85 hidden sm:block">
                                     Diseños preciosos y únicos que capturan tu esencia.
                                 </p>
                             </div>
-                            <a class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all"
+                            <a class="w-12 h-12 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-background"
                                href="/galeria#floristeria" aria-label="Ver Floristería en la Galería">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
@@ -590,11 +589,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
                 <!-- Gallery Action Footnote -->
                 <div class="mt-space-6 flex justify-center">
-                    <a class="inline-flex items-center gap-space-2 px-space-5 py-3 rounded-full min-h-12 bg-surface text-on-surface hover:bg-surface-container shadow-sm font-label-lg text-label-lg uppercase tracking-wider transition-all"
+                    <a class="inline-flex items-center gap-space-2 px-space-5 py-3 rounded-full min-h-12 border border-primary/40 text-primary hover:bg-primary/10 font-label-lg text-label-lg uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                        href="https://www.instagram.com/lajardinera.floreria/" target="_blank" rel="noopener noreferrer">
                         <span>Ver Colección Completa en Instagram</span>
                         <!-- SVG de Instagram Optimizado con currentColor -->
-                        <svg class="text-[18px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24"
+                        <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24"
                              height="24" viewBox="0 0 256 256">
                             <path d="M128 23.064c34.177 0 38.225.13 51.722.745c12.48.57 19.258 2.655 23.769 4.408c5.974 2.322 10.238 5.096 14.717 9.575s7.253 8.743 9.575 14.717c1.753 4.511 3.838 11.289 4.408 23.768c.615 13.498.745 17.546.745 51.723s-.13 38.226-.745 51.723c-.57 12.48-2.655 19.257-4.408 23.768c-2.322 5.974-5.096 10.239-9.575 14.718s-8.743 7.253-14.717 9.574c-4.511 1.753-11.289 3.839-23.769 4.408c-13.495.616-17.543.746-51.722.746s-38.228-.13-51.723-.746c-12.48-.57-19.257-2.655-23.768-4.408c-5.974-2.321-10.239-5.095-14.718-9.574c-4.479-4.48-7.253-8.744-9.574-14.718c-1.753-4.51-3.839-11.288-4.408-23.768c-.616-13.497-.746-17.545-.746-51.723s.13-38.225.746-51.722c.57-12.48 2.655-19.258 4.408-23.769c2.321-5.974 5.095-10.238 9.574-14.717c4.48-4.48 8.744-7.253 14.718-9.575c4.51-1.753 11.288-3.838 23.768-4.408c13.497-.615 17.545-.745 51.723-.745M128 0C93.237 0 88.878.147 75.226.77c-13.625.622-22.93 2.786-31.071 5.95c-8.418 3.271-15.556 7.648-22.672 14.764S9.991 35.738 6.72 44.155C3.555 52.297 1.392 61.602.77 75.226C.147 88.878 0 93.237 0 128s.147 39.122.77 52.774c.622 13.625 2.785 22.93 5.95 31.071c3.27 8.417 7.647 15.556 14.763 22.672s14.254 11.492 22.672 14.763c8.142 3.165 17.446 5.328 31.07 5.95c13.653.623 18.012.77 52.775.77s39.122-.147 52.774-.77c13.624-.622 22.929-2.785 31.07-5.95c8.418-3.27 15.556-7.647 22.672-14.763s11.493-14.254 14.764-22.672c3.164-8.142 5.328-17.446 5.95-31.07c.623-13.653.77-18.012.77-52.775s-.147-39.122-.77-52.774c-.622-13.624-2.786-22.929-5.95-31.07c-3.271-8.418-7.648-15.556-14.764-22.672S220.262 9.99 211.845 6.72c-8.142-3.164-17.447-5.328-31.071-5.95C167.122.147 162.763 0 128 0m0 62.27c-36.302 0-65.73 29.43-65.73 65.73s29.428 65.73 65.73 65.73c36.301 0 65.73-29.428 65.73-65.73c0-36.301-29.429-65.73-65.73-65.73m0 108.397c-23.564 0-42.667-19.103-42.667-42.667S104.436 85.333 128 85.333s42.667 19.103 42.667 42.667s-19.103 42.667-42.667 42.667m83.686-110.994c0 8.484-6.876 15.36-15.36 15.36s-15.36-6.876-15.36-15.36s6.877-15.36 15.36-15.36s15.36 6.877 15.36 15.36"/>
                         </svg>
@@ -605,20 +604,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- 5. RESEÑAS & PRUEBA SOCIAL -->
         <section class="w-full bg-surface-container-low py-space-8 lg:py-space-10 overflow-hidden">
             <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop">
-                <!-- Encabezado de sección -->
+                <!-- Encabezado a la izquierda e insignia de Google a la derecha (el sobretítulo es TEMPORAL hasta aprobar D-01-I04) -->
                 <div class="flex flex-col md:flex-row md:items-end justify-between pb-space-6 gap-space-4">
-                    <div>
-                        <span class="font-label-md text-label-md uppercase tracking-widest text-primary mb-1 block">Testimonios Reales</span>
-                        <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface tracking-tight">
-                            Experiencias</h2>
-                    </div>
+                    <EncabezadoSeccion nivel="h2" alineacion="izquierda" class="">
+                        <Fragment slot="sobretitulo">Testimonios Reales</Fragment>
+                        Experiencias
+                    </EncabezadoSeccion>
                     <!-- Insignia de calificación de Google -->
                     <div class="flex items-center gap-2 sm:gap-space-3 bg-surface px-3 sm:px-space-4 py-space-3 rounded-xl shadow-sm border border-outline-variant/30 w-full sm:w-auto min-w-0 sm:flex-shrink-0">
                         <img src="/icons/google.svg" alt="Logotipo de Google" class="h-5 sm:h-6 w-auto flex-shrink-0"
                              width="97" height="32" loading="lazy"/>
                         <div class="w-px h-9 bg-outline-variant/40 flex-shrink-0" aria-hidden="true"></div>
                         <div class="flex items-center gap-1 sm:gap-space-2 min-w-0">
-                            <span class="font-display-hero-mobile text-headline-lg text-primary font-normal leading-none flex-shrink-0">4.9</span>
+                            <span class="font-headline-xl-mobile text-headline-xl-mobile text-primary font-normal leading-none flex-shrink-0">4.9</span>
                             <div class="flex flex-col gap-0.5 min-w-0">
                                 <div class="flex items-center gap-0.5 text-warning" aria-hidden="true">
                                     <svg class="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -660,12 +658,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <span id="carousel-progress-thumb"
                           class="carousel-progress-thumb absolute top-0 bottom-0 rounded-full bg-primary"></span>
                 </div>
-                <!-- Controles del carrusel -->
+                <!-- Controles del carrusel: círculos de 44 px (DT-50) -->
                 <div class="flex items-center justify-center gap-space-4 mt-space-4">
                     <button id="carousel-prev" aria-label="Reseña anterior"
-                            class="w-10 h-10 rounded-full bg-surface hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all disabled:opacity-40 disabled:pointer-events-none"
+                            class="w-11 h-11 shrink-0 rounded-full bg-surface hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
                             type="button">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
                             <path d="m15 18-6-6 6-6"/>
                         </svg>
@@ -674,9 +672,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                           class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant tabular-nums min-w-[56px] text-center"
                           aria-live="polite">01 / 10</span>
                     <button id="carousel-next" aria-label="Siguiente reseña"
-                            class="w-10 h-10 rounded-full bg-surface hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all disabled:opacity-40 disabled:pointer-events-none"
+                            class="w-11 h-11 shrink-0 rounded-full bg-surface hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
                             type="button">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                             <!-- Lucide (ISC) -->
                             <path d="m9 18 6-6-6-6"/>
                         </svg>
@@ -684,26 +682,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
             </div>
         </section>
-        <!-- 6. NEWSLETTER & ATELIER CONSULTATION (Closing Editorial Note) -->
+        <!-- 6. BANNER «¿PLANEANDO UN EVENTO ESPECIAL?»: bloque de marca sólido, igual en ambos temas (Patrón B) -->
         <section class="w-full py-space-8 lg:py-space-10">
             <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop">
 
-                <!-- CONTENEDOR PRINCIPAL: isolate + Gradient + Relative + Overflow Hidden -->
-                <div class="relative isolate overflow-hidden bg-gradient-to-br from-primary to-primary-container dark:to-primary-fixed text-on-primary rounded-2xl p-space-6 lg:p-space-8 flex flex-col md:flex-row items-center justify-between gap-space-6 shadow-xl">
+                <!-- CONTENEDOR PRINCIPAL: fondo sólido primary-brand + brillo + textura + tallos -->
+                <div class="relative isolate overflow-hidden bg-primary-brand text-neutral-50 rounded-2xl p-space-6 lg:p-space-8 flex flex-col md:flex-row items-center justify-between gap-space-6 shadow-xl">
 
-                    <!-- CAPA DE TEXTURA SVG (Ruido Fractal Codificado en Base64 para 100% de compatibilidad) -->
+                    <!-- Brillo radial suave arriba a la derecha -->
+                    <div class="absolute inset-0 pointer-events-none bg-brillo" aria-hidden="true"></div>
+
+                    <!-- CAPA DE TEXTURA SVG (ruido fractal) -->
                     <div class="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none bg-noise">
                     </div>
 
+                    <!-- Ilustración de tallos, esquina superior derecha, detrás del contenido -->
+                    <IlustracionTallos class="hidden md:block absolute -top-space-1 right-space-2 w-[80px] h-auto text-neutral-50/25 pointer-events-none select-none"/>
+
                     <!-- BLOQUE DE TEXTOS (z-10 para quedar sobre la textura) -->
                     <div class="max-w-xl relative z-10">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/15 dark:bg-on-primary-fixed/10 backdrop-blur-sm text-neutral-50 dark:text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-widest mb-space-2">
+                        <!-- Píldora TEMPORAL hasta aprobar D-01-I04 -->
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-on-primary-fixed/25 text-neutral-50 font-label-sm text-label-sm uppercase tracking-widest mb-space-2">
                             <span>Reserva con antelación</span>
                         </div>
-                        <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-neutral-50 dark:text-on-primary-fixed leading-tight mb-2">
-                            ¿Planeando un evento especial?
+                        <h2 class="font-headline-xl text-headline-lg lg:text-headline-xl text-neutral-50 leading-tight mb-2">
+                            ¿Planeando un evento <span class="italic text-secondary-container">especial</span>?
                         </h2>
-                        <p class="font-body-md text-body-md text-neutral-100 dark:text-on-primary-fixed-variant leading-relaxed">
+                        <p class="font-body-md text-body-md text-neutral-100 leading-relaxed">
                             Visítanos en Valdivia para asesorarte en tu evento, o solicita una reunión por
                             videoconferencia para que conversemos.
                         </p>
@@ -712,9 +717,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <!-- BLOQUE DE BOTONES (z-10 para quedar sobre la textura) -->
                     <div class="flex flex-col sm:flex-row gap-space-2 w-full md:w-auto relative z-10">
                         <a href="/contacto"
-                           class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-full min-h-12 bg-surface dark:bg-surface-container-lowest text-on-surface dark:text-on-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed font-label-lg text-label-lg uppercase tracking-wider transition-all shadow-md">
+                           class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-full min-h-12 bg-neutral-50 text-on-primary-fixed hover:bg-neutral-100 font-label-lg text-label-lg uppercase tracking-wider transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-brand">
                             <span>Agendar Reunión</span>
-                            <svg class="ml-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <!-- Lucide (ISC) -->
                                 <path d="M8 2v3"/>
                                 <path d="M16 2v3"/>
@@ -722,11 +727,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 <path d="M3 9h18"/>
                             </svg>
                         </a>
-                        <a class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-full min-h-12 bg-surface-container-lowest/20 dark:bg-on-primary-fixed/10 backdrop-blur-md text-neutral-50 dark:text-on-primary-fixed hover:bg-surface-container-lowest/30 dark:hover:bg-on-primary-fixed/20 font-label-lg text-label-lg uppercase tracking-wider transition-all"
+                        <a class="inline-flex items-center justify-center px-space-4 py-3.5 rounded-full min-h-12 border border-neutral-50/70 text-neutral-50 hover:bg-surface-container-lowest/10 font-label-lg text-label-lg uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-brand"
                            href="https://wa.me/56997702832" target="_blank" rel="noopener noreferrer">
                             <span>Contactar WhatsApp</span>
                             <!-- Ícono de WhatsApp inyectado y alineado -->
-                            <svg class="w-5 h-5 ml-2" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="w-5 h-5 ml-2" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
                                  viewBox="0 0 256 258">
                                 <path d="M128.534 0c34.098.017 66.102 13.29 90.167 37.383c24.066 24.092 37.312 56.12 37.299 90.174c-.028 69.579-56.076 126.318-125.36 127.446l-2.103.017h-.053c-21.005-.007-41.65-5.194-60.051-15.045l-.86-.466L0 257.233l18.083-66.055C6.93 171.852 1.061 149.922 1.07 127.455C1.098 57.178 58.279 0 128.534 0m.044 21.53c-58.437 0-105.964 47.523-105.987 105.936c-.008 19.712 5.424 38.921 15.719 55.612l.478.769l2.52 4.009l-10.703 39.093l40.097-10.517l3.869 2.294c16.007 9.499 34.32 14.599 53.017 14.764l.905.004h.044c58.392 0 105.918-47.526 105.942-105.943c.01-28.308-10.998-54.927-31.001-74.952s-46.603-31.06-74.9-31.07m-45.17 47.063c2.122 0 4.25.02 6.104.115c1.956.096 4.581-.743 7.165 5.466c.992 2.38 2.5 6.057 4.044 9.813l.331.805c2.485 6.045 4.969 12.072 5.447 13.029c.795 1.593 1.325 3.455.264 5.579c-1.06 2.127-1.593 3.454-3.184 5.316c-1.593 1.858-3.344 4.153-4.777 5.579l-.234.233l-.232.237c-1.42 1.469-2.608 3.153-.93 6.027c1.857 3.19 8.248 13.622 17.716 22.066c12.165 10.85 22.428 14.214 25.613 15.809s5.043 1.328 6.9-.8c1.859-2.124 7.961-9.298 10.085-12.487c2.123-3.188 4.246-2.655 7.166-1.593c1.387.505 5.654 2.511 10.092 4.649l1.38.666c4.443 2.15 8.776 4.288 10.29 5.046c3.185 1.595 5.309 2.392 6.104 3.719c.796 1.33.796 7.705-1.858 15.145s-15.378 14.23-21.497 15.146c-5.487.818-12.43 1.16-20.06-1.262c-4.624-1.47-10.558-3.429-18.157-6.71c-31.948-13.794-52.815-45.966-54.406-48.09l-.108-.144c-1.941-2.594-12.898-17.445-12.898-32.804c0-15.675 8.229-23.38 11.147-26.569c2.92-3.186 6.37-3.986 8.493-3.986"/>
                             </svg>

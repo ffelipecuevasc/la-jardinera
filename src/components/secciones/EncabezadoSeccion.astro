@@ -26,6 +26,11 @@ const parrafo = alineacion === "centro"
 ---
 <div class:list={[contenedor, clase]}>
     <Ramita class="w-[116px] h-auto text-primary mb-2"/>
+    {/* TEMPORAL (Épica 11 · It. 04, D-01-I04): sobretítulo opcional que solo se usa donde la clienta aún no aprueba
+        retirarlo. Por defecto no se renderiza. Se retira al aprobar D-01-I04, junto con el slot. */}
+    {Astro.slots.has("sobretitulo") && (
+        <p class="font-label-md text-label-md uppercase tracking-widest text-primary mb-1"><slot name="sobretitulo"/></p>
+    )}
     <Titulo id={id} class="font-headline-xl text-headline-lg lg:text-headline-xl text-on-surface">
         <slot/>
     </Titulo>

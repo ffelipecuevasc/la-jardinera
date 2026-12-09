@@ -11,19 +11,12 @@ const { paginaActiva = null } = Astro.props;
     <div class="max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop py-space-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-6">
             <div class="flex flex-col gap-space-2"><a
-                    class="font-headline-md text-headline-md italic tracking-tight text-on-surface" data-path="inicio"
-                    href="/">La Jardinera</a>
+                    class="font-headline-md text-headline-md tracking-tight text-on-surface" data-path="inicio"
+                    href="/">La <em class="italic">Jardinera</em></a>
                 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
                     Es increíble el efecto que generan las flores cuando las ves, cuando las arreglas, cuando las
                     recibes, cuando las regalas.
                 </p>
-                <span class="font-body-xs text-body-xs text-on-surface-variant pt-space-2">
-                    © 2026 Desarrollado por
-                    <a href="https://felipecuevas.dev" target="_blank" rel="noopener noreferrer"
-                    class="text-primary font-semibold hover:underline underline-offset-2 transition-colors">
-                        Felipe Cuevas
-                    </a>.
-                </span>
             </div>
             <div class="flex flex-col gap-space-2"><h2
                     class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">
@@ -75,7 +68,7 @@ const { paginaActiva = null } = Astro.props;
                 <div class="flex items-center gap-space-2 pt-space-2">
                     <a aria-label="Instagram" href="https://www.instagram.com/lajardinera.floreria/" target="_blank"
                        rel="noopener noreferrer"
-                       class="w-11 h-11 lg:w-8 lg:h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+                       class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
                         <svg class="text-[16px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18"
                              height="18" viewBox="0 0 256 256">
                             <path fill="currentColor"
@@ -84,7 +77,7 @@ const { paginaActiva = null } = Astro.props;
                     </a>
                     <a aria-label="Facebook" href="https://www.facebook.com/floresadomiciliovaldivia/" target="_blank"
                        rel="noopener noreferrer"
-                       class="w-11 h-11 lg:w-8 lg:h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+                       class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
                         <svg class="text-[16px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18"
                              height="18" viewBox="0 0 256 256">
                             <path fill="currentColor"
@@ -94,7 +87,7 @@ const { paginaActiva = null } = Astro.props;
                         </svg>
                     </a>
                     <a aria-label="WhatsApp" href="https://wa.me/56997702832" target="_blank" rel="noopener noreferrer"
-                       class="w-11 h-11 lg:w-8 lg:h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+                       class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
                         <svg class="text-[16px]" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18"
                              height="18" viewBox="0 0 256 258">
                             <path fill="currentColor"
@@ -144,6 +137,18 @@ const { paginaActiva = null } = Astro.props;
                     </div>
                 </div>
             </div>
+        </div>
+        <!-- Barra inferior (Épica 11 · It. 04). La Iteración 06 le agrega el sello de origen.
+             El texto de la izquierda es nuevo y está por confirmar con la clienta; el crédito conserva su redacción. -->
+        <div class="mt-space-6 pt-space-3 border-t border-outline-variant/30 flex flex-col md:flex-row md:items-center md:justify-between gap-space-1 font-body-xs text-body-xs text-on-surface-variant">
+            <p>© 2026 La Jardinera Florería · Valdivia, Región de Los Ríos</p>
+            <p>
+                © 2026 Desarrollado por
+                <a href="https://felipecuevas.dev" target="_blank" rel="noopener noreferrer"
+                   class="text-primary font-semibold hover:underline underline-offset-2 transition-colors">
+                    Felipe Cuevas
+                </a>.
+            </p>
         </div>
     </div>
 </footer>
