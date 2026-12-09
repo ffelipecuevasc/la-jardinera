@@ -290,6 +290,7 @@ Criterios de severidad:
 | 08-12-2026  | Épica 11 · It. 03: DT-49 corregida en código en el Inicio (Suscripción Floral queda para la It. 05); DT-35 confirmada con red limitada en 3 corridas y sigue abierta hasta la certificación de la It. 07. |
 | 09-12-2026  | Épica 11 · It. 04: DT-50 resuelta en código (verificación en la It. 07); se registra DT-52 (foco del carrusel de Servicios); DT-35 sigue abierta hasta la certificación de la It. 07. |
 | 09-12-2026  | Épica 11 · It. 05: DT-27 y DT-49 corregidas en código (verificación en la It. 07); se registra DT-53 (recorte del hero de Suscripción a 320×640); D-01-I05 resuelta parcialmente (la Galería conserva sus sobretítulos). |
+| 09-12-2026  | Épica 11 · It. 05b: Galería, Contacto y 404 con el sistema refinado; «Conversemos» retirado (D-01-I05); sin deudas nuevas ni resueltas en §12; referencia de SEO 58 para la ruta inexistente con estado 404 en las vistas previas. |
 
 Las bitácoras de las Épicas 01 a 06 conservan las rutas `_antigravity/...` que usaban al momento de escribirse: son
 registro histórico y no se editan.

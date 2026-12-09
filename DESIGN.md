@@ -131,15 +131,15 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | Token                      | Valor     | Naturaleza | Uso                                                                            |
 |:---------------------------|:----------|:-----------|:-------------------------------------------------------------------------------|
 | `primary`                  | reactivo  | Reactivo   | Acentos, enlace activo, rellenos de botones primarios con su pareja `dark:`.   |
-| `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero, insignia "Más popular" sobre foto y fondo del banner del Inicio (§2.7). |
+| `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero, insignia "Más popular" sobre foto, fondo del banner del Inicio y de la franja de beneficios (§2.7) y `ring-offset` de los botones del banner. |
 | `on-primary`               | `#1F2421` | Estático   | Texto oscuro sobre verde claro (modo oscuro).                                  |
-| `primary-container`        | `#8CC79A` | Estático   | Extremo claro del degradado de la franja de beneficios (modo claro) y brillo `.bg-brillo` del banner del Inicio (al 28 %). |
+| `primary-container`        | `#8CC79A` | Estático   | Solo el brillo `.bg-brillo` (al 28 %) del banner del Inicio y de la franja de beneficios. |
 | `primary-fixed`            | `#B4F1C1` | Estático   | Extremo del degradado en oscuro, precios en oscuro, anillos de foco sobre foto. |
-| `on-primary-fixed`         | `#00210D` | Estático   | Titulares y botones de la franja de beneficios en oscuro (8,9:1 sobre `#8CC79A`) y texto del botón "Agendar Reunión" del banner del Inicio. |
-| `on-primary-fixed-variant` | `#17512E` | Estático   | Párrafos de la franja de beneficios en oscuro (4,8:1 sobre `#8CC79A`).                         |
-| `secondary`                | `#805256` | Estático   | Botón "Explorar las suscripciones", rombo ✦ decorativo.                        |
+| `on-primary-fixed`         | `#00210D` | Estático   | Solo el texto del botón "Agendar Reunión" del banner del Inicio (sobre `bg-neutral-50`). |
+| `on-primary-fixed-variant` | `#17512E` | Estático   | Sin uso en el DOM desde la Épica 11 · It. 05 (la franja de beneficios pasó al Patrón B). |
+| `secondary`                | `#805256` | Estático   | Botón "Explorar las suscripciones", capullo de la `Ramita` y números «02» y «04» de los capítulos de la Galería (modo claro). |
 | `on-secondary`             | `#FFFFFF` | Estático   | Texto sobre `secondary`.                                                       |
-| `secondary-container`      | `#FFC2C6` | Estático   | Acentos sobre bloques oscuros fijos (Hero, capítulo Novias MaGu).              |
+| `secondary-container`      | `#FFC2C6` | Estático   | Acentos sobre bloques oscuros fijos (Hero, capítulo Novias MaGu), capullo de la `Ramita` y números «02» y «04» de la Galería en oscuro (8,82:1). |
 | `tertiary` y derivados     | —         | Estático   | Sin uso en el DOM.                                                             |
 
 ### 2.5 Texto, contornos y neutrales
@@ -149,7 +149,7 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | `outline`          | `#717971` | Borde de campos de formulario (modo claro).                          |
 | `outline-variant`  | `#C0C9BF` | Siempre con opacidad (`/20`, `/30`, `/40`, `/60`) para bordes y separadores. |
 | `neutral-50`       | `#F8F7F3` | Texto crema sobre bloques oscuros o verdes fijos.                    |
-| `neutral-100`      | `#F1EEE8` | Párrafos de la franja de beneficios (modo claro).                         |
+| `neutral-100`      | `#F1EEE8` | Solo `hover:bg-neutral-100` del botón "Agendar Reunión" del banner del Inicio. |
 | `neutral-300`      | `#D9DDD8` | Reservado.                                                           |
 | `neutral-500`      | `#676A70` | Reservado.                                                           |
 | `neutral-900`      | `#35363A` | Capa tenue del menú móvil (`bg-neutral-900/40`) y color base de las sombras. |
@@ -309,8 +309,8 @@ de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `s
 | Clase           | Valor    | Nota                                                                 |
 |:----------------|:---------|:---------------------------------------------------------------------|
 | `rounded`       | 0,125 rem|                                                                      |
-| `rounded-lg`    | 0,25 rem | Campos de formulario y botones de ícono del visor de la Galería. Los botones de texto son píldoras (`rounded-full`). |
-| `rounded-xl`    | 0,5 rem  | Paneles internos y elementos pequeños.                               |
+| `rounded-lg`    | 0,25 rem | Botones de ícono del visor de la Galería y aviso de servicio de Contacto. Los botones de texto son píldoras (`rounded-full`). |
+| `rounded-xl`    | 0,5 rem  | Paneles internos, elementos pequeños y campos del formulario de Contacto (Épica 11 · It. 05b). |
 | `rounded-2xl`   | 1 rem    | Valor por defecto de Tailwind (no redefinido): tarjetas, imágenes, formulario de contacto, hoja del modal. |
 | `rounded-glass` | 1,25 rem | Token propio (`tailwind.config.js`, Épica 11 · It. 03): **solo** la tarjeta de vidrio del Hero (§11.7). |
 | `rounded-3xl`   | 1,5 rem  | Valor por defecto de Tailwind (no redefinido). Sin uso en el proyecto desde la Épica 11 · It. 03. |
@@ -551,8 +551,11 @@ font-semibold`. La Iteración 06 le agrega el sello de origen.
 
 Componente `src/components/secciones/EncabezadoSeccion.astro` (Épica 11 · It. 02): `Ramita` + título + párrafo de entrada,
 sin sobretítulo (§1.3; la It. 04 creó una ranura temporal `sobretitulo` y la retiró al aprobar la clienta D-01-I04).
+Excepción (Épica 11 · It. 05b): la ranura opcional `antetitulo` pinta un `<p>` entre la `Ramita` y el título, fuera del `<h*>` para
+no alterar su nombre accesible, con `font-label-md text-label-md uppercase tracking-[0.2em] text-primary mb-2`. Solo la usa el
+encabezado de página de la Galería (D-01-I05, §11.5); mide 6,27:1 como mínimo en ambos temas.
 Propiedades: `alineacion` (`centro` | `izquierda`), `nivel` (`h1` | `h2`), `id` opcional y `class` para el margen exterior
-(por defecto `mb-space-8`). Ranuras: la por defecto es el título y `entrada` es el párrafo (opcional). Clases literales por
+(por defecto `mb-space-8`). Ranuras: la por defecto es el título, `entrada` es el párrafo y `antetitulo` el sobretítulo (ambas opcionales). Clases literales por
 variante. Los niveles de encabezado de la Épica 10 (DT-25) no cambian al adoptarlo.
 
 ```astro
@@ -566,8 +569,8 @@ variante. Los niveles de encabezado de la Épica 10 (DT-25) no cambian al adopta
 `viewBox="0 0 164 24"`, siempre `aria-hidden="true"`, por defecto `w-[176px] h-auto text-primary` (Épica 11 · It. 04; la
 versión de la It. 02 era de 96 × 28 y 116 px). Dos filetes que se afinan hacia los extremos, dos pares de hojas en
 `currentColor` (las de atrás con opacidad `.42`, los filetes con `.6`) y un capullo central en
-`fill-secondary dark:fill-secondary-container`. El Inicio, Servicios y Suscripción Floral ya usan el componente; en Galería,
-Contacto y la 404 el rombo `✦` sigue hasta la It. 05b. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
+`fill-secondary dark:fill-secondary-container`. El Inicio, Servicios, Suscripción Floral, Contacto y el encabezado de página de la Galería usan el componente; la 404 usa la `Ramita` sola y los capítulos de la
+Galería conservan su marcado (desviación aprobada, It. 05b). Sin rombo `✦` en el sitio desde la It. 05b. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
 Medida en el Inicio: 4 por página, 176 px de ancho, 8 px de holgura hasta el título y 0 solapes (7 viewports + 390 px, ambos temas).
 
 ### 11.2 Tarjeta estándar
@@ -613,10 +616,11 @@ focus-visible:ring-primary` (con `focus-visible:ring-offset-2` en rellenos sóli
 
 ### 11.4 Formularios (Contacto)
 
-Etiqueta `font-label-md text-label-md uppercase tracking-wider`; campo `w-full rounded-lg bg-background
+Etiqueta `font-label-md text-label-md uppercase tracking-wider`; campo `w-full rounded-xl bg-background
 dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md
-focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30`. Campos obligatorios marcados con `*` en
-`text-primary` y `aria-hidden`. Estado del envío en `role="status" aria-live="polite"`.
+focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary`. Campos obligatorios marcados con `*` en
+`text-primary` y `aria-hidden`. Estado del envío en `role="status" aria-live="polite"`. Anillo (Épica 11 · It. 05b): mínimos 6,06:1 contra el
+campo y 6,27:1 contra la tarjeta en claro; 8,07:1 y 6,88:1 en oscuro. Envío: botón primario (§11.3), 6,06:1 / 8,07:1; bajo 1024 px, 2 líneas (68 px).
 
 ### 11.5 Galería (acordeón y Lightbox)
 
@@ -626,6 +630,9 @@ controles blancos y anillo `focus-visible:ring-white`.
 **Sobretítulos (excepción, D-01-I05 del 09-12-2026):** la Galería conserva sus sobretítulos de capítulo («Colección Residencial»,
 «Gestos & Recuerdos», «Escenografía Botánica», «Línea Nupcial», «El Oficio Diario», «Experiencia Fluvial») y el del encabezado de
 página; la clienta no aprobó retirarlos. Es la única página del sitio con sobretítulos.
+**Épica 11 · It. 05b:** el encabezado de página usa `EncabezadoSeccion` (`h1`) con su sobretítulo en la ranura `antetitulo` (§11.1). Los 6
+capítulos conservan su marcado («0N —», filete, sobretítulo, `h2` en `headline-md/lg` y entrada a la derecha), con el número en
+`font-headline-md` (Display) y «02» / «04» en `text-secondary dark:text-secondary-container` (5,56:1 y 8,82:1).
 
 ### 11.6 Tarjetas de planes (Suscripción)
 
@@ -820,3 +827,4 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   164 × 24 con `w-[176px]` y `EncabezadoSeccion` sin sobretítulo (§11.1), variante editorial de la tarjeta de Servicios (§11.2),
   tallos del banner desde `lg` (§13) y regla de `shrink-0` en controles solo de ícono (§14.8, DT-50).
 - **Épica 11 · Iteración 05:** franja de beneficios en Patrón B sin píldoras ni tallos y Patrón C sin uso (§2.7); modal de servicio sin la píldora «Servicio» y subtítulos de `.modal-prose` en Display (§8.1, §8.2); tarjetas de Servicios en `bg-surface` con relleno reducido de 1024 a 1107 px (§11.2); fin de las excepciones de altura de los botones (§11.3); la Galería conserva sus sobretítulos (§11.5); planes de Suscripción sin sobretítulos y hero con botón de pausa de 56 px y variantes móviles bajo 768 px en vertical (§11.6, DT-27, DT-49).
+- **Épica 11 · Iteración 05b:** filas de marca y neutrales según su uso real (§2.4, §2.5); campos de Contacto en `rounded-xl` (§4.3) con anillo `ring-primary` AA y botón de envío con tokens del proyecto (§11.4); ranura `antetitulo` de `EncabezadoSeccion`, solo en la Galería, y `Ramita` en Contacto y la 404, sin `✦` en el sitio (§11.1); capítulos de la Galería con su marcado y números «02» / «04» AA en oscuro (§11.5).
