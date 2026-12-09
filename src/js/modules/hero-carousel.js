@@ -4,7 +4,8 @@
  * - Avanza cada 7 s; la foto entrante llega desde la derecha y la saliente sale por la izquierda (1 s, input.css).
  * - Pausa automática solo con la pestaña en segundo plano o con el hero fuera de pantalla (D-04).
  * - Botón de pausa/reanudación (WCAG 2.2.2, D-03): la pausa del usuario prevalece sobre las reanudaciones automáticas.
- * - Movimiento reducido (D-05): foto 1 fija, sin rotación y sin botón; escucha el cambio de la preferencia.
+ * - Movimiento reducido (D-05): foto 1 fija, sin rotación y sin control; escucha el cambio de la preferencia.
+ * - Control en píldora (Épica 11 · It. 03): contador «01 / 04» y 4 segmentos que siguen a la foto activa, más el botón de pausa.
  * - Carga diferida (D-05, Épica 10 · It. 02): la foto 2 se habilita (y se descarga) después del evento load; cada
  *   foto siguiente se habilita cuando entra la anterior, con un turno completo (7 s) de margen.
  * - Ninguna transición arranca hacia una foto que no terminó de cargar y decodificarse: el avance espera.
@@ -21,10 +22,13 @@ export function initHeroCarousel() {
 
     const slides = Array.from(hero.querySelectorAll('.hero-slide'));
     const toggle = document.getElementById('hero-carousel-toggle');
-    if (slides.length < 2 || !toggle) return;
+    const control = document.getElementById('hero-carousel-control');
+    if (slides.length < 2 || !toggle || !control) return;
 
     const iconPause = toggle.querySelector('.hero-carousel-icon-pause');
     const iconPlay = toggle.querySelector('.hero-carousel-icon-play');
+    const counter = document.getElementById('hero-carousel-counter');
+    const segments = Array.from(control.querySelectorAll('.hero-carousel-segment'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let current = 0;
@@ -101,6 +105,7 @@ export function initHeroCarousel() {
         const leaving = slides[current];
         current = next;
         const entering = slides[current];
+        renderProgress();
 
         // La entrante parte a la derecha sin animación (por si quedó a la izquierda en otro ciclo).
         entering.classList.add('is-instant');
@@ -129,6 +134,16 @@ export function initHeroCarousel() {
         }, TRANSICION_MS);
     }
 
+    // Contador y segmento activo siguen a la foto visible. Las clases van literales para que Tailwind las compile.
+    function renderProgress() {
+        const texto = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        if (counter && counter.textContent !== texto) counter.textContent = texto;
+        segments.forEach((segment, i) => {
+            segment.classList.toggle('bg-secondary-container', i === current);
+            segment.classList.toggle('bg-neutral-50/40', i !== current);
+        });
+    }
+
     function renderToggle() {
         toggle.setAttribute('aria-label', pausedByUser ? ETIQUETA_REANUDAR : ETIQUETA_PAUSAR);
         iconPause.classList.toggle('hidden', pausedByUser);
@@ -148,7 +163,8 @@ export function initHeroCarousel() {
             slides[0].removeAttribute('aria-hidden');
             current = 0;
             busy = false;
-            toggle.classList.add('hidden');
+            renderProgress();
+            control.classList.add('hidden');
             return;
         }
         if (!ready) return;
@@ -160,7 +176,7 @@ export function initHeroCarousel() {
             if (i !== current) slide.setAttribute('aria-hidden', 'true');
         });
         reveal((current + 1) % slides.length);
-        toggle.classList.remove('hidden');
+        control.classList.remove('hidden');
         startTimer();
     }
 

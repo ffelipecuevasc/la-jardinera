@@ -151,7 +151,14 @@ module.exports = {
                 "dark-on-surface-variant": "#BFC5BE",
             },
             borderRadius: {
-                "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem"
+                "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "glass": "1.25rem"
+            },
+            boxShadow: {
+                "glass": "inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px -30px rgb(53 54 58 / 0.6)"
+            },
+            maxWidth: {
+                "hero-glass": "55rem",
+                "hero-copy": "34em"
             },
             spacing: {
                 "space-1": "0.5rem",
@@ -167,7 +174,8 @@ module.exports = {
                 "space-2": "1rem",
                 "margin-desktop": "2.5rem",
                 "space-3": "1.5rem",
-                "space-4": "2rem"
+                "space-4": "2rem",
+                "segment": "1.375rem"
             },
             fontFamily: {
                 "label-md": ["Montserrat", "sans-serif"],
