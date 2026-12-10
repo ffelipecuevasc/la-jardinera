@@ -300,6 +300,9 @@ async function heroSuscripcion(ancho = 828) {
  * Calidad 80, sin agrandar, sin filtros. Determinista: misma fuente y mismos parámetros, mismos bytes.
  */
 const HERO_IT08_ORIGEN = join(RAIZ, '_planificacion', '03-planificacion', 'epicas', 'epica-11-refinamiento-visual', 'recursos', 'hero-it08');
+// Calidad del archivo de escritorio por foto (decisión del desarrollador en la Fase 2, meta ≤ 300 KiB = 307.200 B):
+// la más alta de la escala 80, 78, 75, 72, 70 que cumple la meta. Las versiones verticales siguen en CALIDAD (80).
+const HERO_IT08_CALIDAD_DESKTOP = { 2: 70, 3: 80, 4: 75 };
 const HERO_IT08_SALIDAS = [
     ['desktop', 2752, 1536, false],
     ['mobile', 1080, 1920, true],
@@ -320,9 +323,10 @@ async function heroInicioIt08() {
             const caja = vertical ? cajaVertical(width, height) : { left: 0, top: 0, width, height };
             if (ancho > caja.width || alto > caja.height) throw new Error(`foto ${n} ${sufijo}: se ampliaría (${caja.width}x${caja.height})`);
             const nombre = `images/inicio/hero-0${n}-${sufijo}.webp`;
+            const calidad = vertical ? CALIDAD : HERO_IT08_CALIDAD_DESKTOP[n];
             const info = await sharp(src).extract(caja).resize(ancho, alto, { fit: 'cover', position: 'centre' })
-                .webp({ quality: CALIDAD, effort: 6 }).toFile(rutaSegura(PUBLIC, nombre));
-            console.log(`${nombre}\t${info.width}x${info.height}\t${info.size}\t(recorte ${caja.width}x${caja.height} en x=${caja.left} de ${width}x${height})`);
+                .webp({ quality: calidad, effort: 6 }).toFile(rutaSegura(PUBLIC, nombre));
+            console.log(`${nombre}\t${info.width}x${info.height}\t${info.size}\tq${calidad}\t(recorte ${caja.width}x${caja.height} en x=${caja.left} de ${width}x${height})`);
         }
     }
 }
