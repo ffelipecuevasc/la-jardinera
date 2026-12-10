@@ -20,6 +20,11 @@ export function initNavigation() {
     const iconOpen = document.getElementById('mobile-menu-icon-open');
     const iconClose = document.getElementById('mobile-menu-icon-close');
     const desktopMedia = window.matchMedia(DESKTOP_QUERY);
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const header = menuBtn.closest('header');
+    // Enlaces del header fuera del panel (barra de escritorio, Instagram, WhatsApp y logotipo): destinos del foco de DT-32
+    const headerLinks = Array.from(header?.querySelectorAll('a[href]') ?? []).filter((link) => !menu.contains(link));
+    let lostFocus = null; // Elemento del panel o hamburguesa que perdió el foco al cruzar a escritorio (DT-32)
 
     // Ciclo de foco del panel abierto (SM-02): la hamburguesa y los enlaces y botones del panel.
     // En el DOM la hamburguesa va antes del panel, así que es el primer elemento del ciclo y el
@@ -80,8 +85,27 @@ export function initNavigation() {
         }
     });
 
-    // 6. Al alcanzar el breakpoint de escritorio, el menú móvil se cierra solo
+    // 6. Al alcanzar el breakpoint de escritorio, el menú móvil se cierra solo. Desde `lg` el panel y la hamburguesa se
+    //    ocultan; si el foco estaba en ellos, pasa a un destino visible (DT-32): el enlace del header con el mismo `href`
+    //    o, desde la hamburguesa o sin equivalente, el botón de tema. Según el contexto, Chrome lleva el foco a `body`
+    //    antes o después del evento `change`; por eso se registra también el elemento que lo perdió al ocultarse.
+    header?.addEventListener('focusout', (event) => {
+        const target = event.target;
+        const hidden = desktopMedia.matches && !event.relatedTarget;
+        lostFocus = hidden && (menu.contains(target) || target === menuBtn) ? target : null;
+    });
+
     desktopMedia.addEventListener('change', (event) => {
-        if (event.matches && isOpen()) setOpen(false);
+        if (!event.matches) return;
+        const active = document.activeElement === document.body && lostFocus ? lostFocus : document.activeElement;
+        lostFocus = null;
+        const focusInPanel = menu.contains(active);
+        if (isOpen()) setOpen(false);
+        if (!focusInPanel && active !== menuBtn) return;
+
+        // El último coincidente: con «/», el logotipo también coincide y va antes que el enlace «Inicio» de la barra
+        const href = focusInPanel ? active.getAttribute('href') : null;
+        const equivalent = href ? headerLinks.filter((link) => link.getAttribute('href') === href).pop() : null;
+        (equivalent ?? themeBtn)?.focus();
     });
 }
