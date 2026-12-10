@@ -213,43 +213,52 @@ clase `.dark`, no del sistema operativo. Los íconos del navegador no dependen d
 | Oscuro | Enlaces neutros          | 7,64:1  | AAA   |
 | Oscuro | Botón Instagram          | 6,64:1  | AA    |
 
-### 2.10 Contrastes medidos en render real (Hero, Épica 09 · Iteración 02 y Épica 11 · Iteración 03)
+### 2.10 Contrastes medidos en render real (Hero, Épica 09 · Iteración 02 y Épica 11 · Iteraciones 03 y 08)
 
 Medidos con píxeles reales en las 4 fotos del carrusel, 7 viewports y ambos temas, con la tarjeta en `/60`. Resultados
 idénticos en ambos temas (el Hero es un bloque de contraste fijo, §3). El fondo se toma en el percentil 95 más claro del
 rectángulo de cada línea de texto, separando las líneas del titular por color.
 La Épica 11 · It. 03 repitió el protocolo con el Hero rehecho (titular, párrafo, botones, control del carrusel y anillo de
 foco): 56 escenas, **808 mediciones y 0 fallas**, salvo la excepción documentada de más abajo (`scripts/medir-contraste-hero.mjs`).
+La Épica 11 · It. 08 (fotos 2 a 4 nuevas, 10-12-2026) lo repitió completo: 56 escenas, **808 mediciones y 0 fallas** con `/60`,
+más 24 escenas del anillo real con Tab. Las cifras de la tabla son las de la It. 08 (vigentes).
 
 | Elemento                                   | Peor caso medido | Mínimo | Nivel |
 |:-------------------------------------------|:-----------------|:-------|:------|
-| "La Jardinera" (foto 4, 320×640)           | 3,87:1           | 3      | AA (texto grande) |
-| "Florería" (foto 4, 320×640)               | 5,42:1           | 3      | AA (texto grande) |
-| Párrafo (foto 2, 1280×800)                 | 5,71:1           | 4,5    | AA    |
+| "La Jardinera" (foto 3, 412×915)           | 3,84:1           | 3      | AA (texto grande) |
+| "Florería" (foto 3, 768×1024)              | 4,73:1           | 3      | AA (texto grande) |
+| Párrafo (foto 3, 768×1024)                 | 4,62:1           | 4,5    | AA    |
 | "Explorar Servicios" (constante)           | 6,06:1           | 4,5    | AA    |
-| "Suscripción Floral" (foto 2, 768×1024)    | 4,96:1           | 4,5    | AA    |
-| Borde del botón de contorno, `border-neutral-50/70` (foto 2, 768×1024) | 3,26:1 | 3 | AA (no textual) |
-| Ubicación (foto 3, 768×1024; oculta bajo 768 px) | 5,95:1     | 4,5    | AA    |
-| "Descubrir más" (foto 2, 768×1024)         | 5,05:1           | 4,5    | AA    |
-| Contador del carrusel (foto 3, 1280×800)   | 5,43:1           | 4,5    | AA    |
-| Ícono del botón de pausa (foto 3, 1024×768) | 4,43:1          | 3      | AA (no textual) |
-| Segmento activo del contador (foto 3, 1024×768) | 3,85:1      | 3      | AA (no textual) |
-| Anillo de foco contra el botón (foto 3, 1024×768) | 4,49:1    | 3      | AA (no textual) |
-| Anillo de foco contra su entorno, corona de 22 a 27 px (foto 3, 1024×768) | 3,83:1 | 3 | AA (no textual) |
-| Anillo de foco real, enfocado con Tab, contra su entorno (foto 3, 1280×800) | 3,11:1 | 3 | AA (no textual) |
-| Enlace activo del header sobre la foto, claro / oscuro (Épica 09, sin repetir) | 4,82:1 / 5,86:1 | 4,5 | AA |
+| "Suscripción Floral" (foto 2, 740×360)     | 6,09:1           | 4,5    | AA    |
+| Borde del botón de contorno, `border-neutral-50/70` (foto 2, 1024×768) | 3,91:1 | 3 | AA (no textual) |
+| Ubicación (foto 3, 768×1024; oculta bajo 768 px) | 5,10:1     | 4,5    | AA    |
+| "Descubrir más" (foto 3, 768×1024)         | 6,00:1           | 4,5    | AA    |
+| Contador del carrusel (foto 4, 740×360)    | 6,24:1           | 4,5    | AA    |
+| Ícono del botón de pausa (foto 4, 412×915) | 4,22:1           | 3      | AA (no textual) |
+| Segmento activo del contador (foto 4, 1024×768) | 3,83:1      | 3      | AA (no textual) |
+| Anillo de foco contra el botón (foto 4, 412×915) | 4,31:1     | 3      | AA (no textual) |
+| Anillo de foco contra su entorno, corona de 22 a 27 px (foto 3, 768×1024) | 4,57:1 | 3 | AA (no textual) |
+| Anillo de foco real, enfocado con Tab, contra el botón / su entorno (foto 4, 360×740 / foto 3, 768×1024) | 4,26:1 / 3,82:1 | 3 | AA (no textual) |
+| Texto de marca del header sobre las fotos (foto 3, 1280×800, oscuro) | 7,38:1 | 4,5 | AA |
+| Enlaces neutros del header sobre las fotos (foto 2, 1024×768, oscuro) | 5,10:1 | 4,5 | AA |
+| Enlace activo del header sobre las fotos 1 a 3 y sobre la foto 4 en oscuro (foto 3, 1280×800, oscuro) | 4,54:1 | 4,5 | AA |
+| Enlace activo del header sobre la foto 4 en tema claro (1024×768 / 1280×800) | 4,17:1 / 4,39:1 | 4,5 | **Excepción D-09-I08 (DT-62)** |
 
 Con `/45` solo cumplía la foto 1 (11 incumplimientos, 9 de ellos con la foto 4) y con `/55` quedaba "Descubrir más" en
 4,46:1 (foto 2, 768×1024); `/60` es el mínimo con 0 fallas. **Si cambia o se agrega una fotografía, se vuelve a medir**
 (ver §11.7, regla 1).
 
-**Excepción documentada: segmentos inactivos del contador** (`bg-neutral-50/40`). 24 de las 56 escenas dan entre 2,23:1 y
-2,98:1 (peor caso: foto 3, 1024×768). Son decorativos (`aria-hidden`) y el estado lo comunica el contador de texto (mínimo
-5,43:1); la WCAG 1.4.11 exige 3:1 solo a los componentes y gráficos necesarios para entender el contenido.
+**Excepción documentada: segmentos inactivos del contador** (`bg-neutral-50/40`). En la It. 08, 30 de las 56 escenas quedan bajo
+3:1 (mínimo 2,34:1, foto 4, 1280×800). Son decorativos (`aria-hidden`) y el estado lo comunica el contador de texto (mínimo
+6,24:1); la WCAG 1.4.11 exige 3:1 solo a los componentes y gráficos necesarios para entender el contenido.
+
+**Excepción D-09-I08 (DT-62):** el enlace activo «Inicio» del header (`text-primary` sobre `bg-surface/80` con desenfoque) baja
+de 4,5:1 solo sobre la foto 4, en tema claro y de 1024 a 1280 px; es transitorio (mientras se muestra esa foto). Aceptada por
+el desarrollador el 10-12-2026; se propone resolverla en la Épica 12 (paleta del header).
 
 **Criterio del anillo de foco:** el entorno es la corona de 22 a 27 px alrededor del centro del círculo de 36 px (el anillo
 mide 22 px de radio exterior). La banda de 2 px justo fuera del anillo (22 a 24 px) es solo un dato adicional: con el anillo
-real enfocado, su borde suavizado la baja a 2,55–2,88:1 en 12 de 24 escenas, por eso la medida oficial es la corona.
+real enfocado, su borde suavizado la baja a 2,51–2,82:1 en 8 de 24 escenas (todas a 360×740; It. 08), por eso la medida oficial es la corona.
 
 ---
 
@@ -657,7 +666,7 @@ primer plano, idéntico en ambos temas.
 </div>
 ```
 
-1. **Tinte:** `bg-dark-background/60` es el mínimo medido que cumple AA con las 4 fotografías del carrusel (§2.10; repetido con 808 mediciones en la Épica 11 · It. 03, sin cambios). Si
+1. **Tinte:** `bg-dark-background/60` es el mínimo medido que cumple AA con las 4 fotografías del carrusel (§2.10; repetido con 808 mediciones en la Épica 11 · It. 03 y de nuevo en la It. 08 con las fotos 2 a 4 nuevas, sin cambios ni `/65`). Si
    cambia o se agrega una fotografía y no alcanza, subir a `/65`; si `/65` tampoco basta, el problema es la fotografía
    (demasiado clara bajo la tarjeta): se cambia la imagen, no se agregan scrims.
 2. **Respaldo sin `backdrop-filter`:** en `input.css`, un bloque `@supports not (...)` **fuera de `@layer`**, después de
@@ -687,7 +696,7 @@ primer plano, idéntico en ambos temas.
 11. **Anillo de foco del botón de pausa (D-01-I03, opción B; DT-49):** el botón lleva `focus-visible:outline-none` y el anillo es
     el sustituto (§14, punto 3), sobre el círculo interior: `group-focus-visible:ring-2 group-focus-visible:ring-neutral-50
    group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-dark-background`. Medido con Tab (24 de 24 escenas): al
-    menos 4,62:1 contra el botón y 3,11:1 contra su entorno (§2.10). El anillo anterior, `ring-primary-fixed`, medía 1,00 a
+    menos 4,26:1 contra el botón y 3,82:1 contra su entorno (§2.10; Épica 11 · It. 08, fotos nuevas). El anillo anterior, `ring-primary-fixed`, medía 1,00 a
     3,09:1 contra fondos claros.
 
 ### 11.8 Sello de origen (`SelloOrigen`)
@@ -769,14 +778,16 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 - **`<picture>`:** se usa **solo** para dirección de arte por orientación (`media="(orientation: portrait)"`), nunca para
   el tema claro/oscuro (§2.8). El `width` y `height` declarados son siempre los reales del archivo.
   **Hero del Inicio (carrusel, ADR-004):** 8 archivos en `public/images/inicio/`, `hero-01` a `hero-04` con sufijo
-  `-desktop` (2752×1536, ≈ 16:9, ≤ 300 KB) y `-mobile` (1536×2752, ≈ 9:16, ≤ 200 KB). Excepción (D-09): `hero-02-mobile`
-  y `hero-04-mobile` miden 864×1536, porque sus originales solo existen en 2752×1536 y su versión vertical es el recorte
-  central nativo, sin agrandar. Solo el `<img>` de `hero-01` lleva `fetchpriority="high"`; las fotos 2 a 4 llevan
+  `-desktop` (2752×1536, ≈ 16:9, ≤ 300 KiB) y `-mobile` (≈ 9:16, ≤ 200 KB): `hero-01-mobile` mide 1536×2752 y `hero-02` a
+  `hero-04-mobile` miden 1080×1920 (Épica 11 · It. 08: recorte 9:16 centrado de altura completa de originales de 4096×2286,
+  sin agrandar, `node scripts/optimizar-imagenes.mjs hero-inicio-it08`). Calidad WebP de escritorio: 80 en las fotos 1 y 3,
+  70 en la 2 y 75 en la 4 (para quedar bajo 300 KiB); las verticales, 80. Termina la excepción de 864×1536 (D-09).
+  Solo el `<img>` de `hero-01` lleva `fetchpriority="high"`; las fotos 2 a 4 llevan
   `loading="lazy"` y parten con `hidden`: la foto 2 se habilita después del evento `load` y las fotos 3 y 4 cuando entra
   la anterior (D-05, Épica 10 · Iteración 02); el avance espera a que la foto entrante esté decodificada. La composición deja el centro (que cubre la
   tarjeta, §11.7) con luminosidad media o baja y el interés visual en los bordes. Variantes móviles adaptables (Épica 10 · It. 05):
-  `hero-01-mobile` y `hero-03-mobile` en 828 px y las cuatro en 540 px (`-mobile-828`, `-mobile-540`), con `srcset`/`sizes`
-  solo en el `<source>` vertical.
+  `-mobile-540` en las cuatro y `-mobile-828` solo en la foto 1 (`srcset` `540w, 828w, 1536w`); las fotos 2 a 4 usan
+  `540w, 1080w`. `srcset`/`sizes` solo en el `<source>` vertical.
 
 ---
 
@@ -798,7 +809,7 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
    Épica 11 · It. 04).
 9. **Textos alternativos (Épica 11 · It. 06):** describen solo lo que se ve; nombran especies solo si se reconocen sin duda (si no, color y
    forma); ~120 caracteres como máximo; sin adjetivos de calidad. En la Galería, `aria-label` = «Ampliar » + `alt`; en los videos, solo lo
-   que muestra el póster. Como máximo 3 `alt` nombran Valdivia o su río (hero-04, `suscripcion-taller` y `nmg6`). Se aceptan nombres de
+   que muestra el póster. Como máximo 3 `alt` nombran Valdivia o su río; desde la Épica 11 · It. 08 son 2 (`suscripcion-taller` y `nmg6`). Se aceptan nombres de
    producto y marca: «Gift Card Floral», «Plan Premiere», «Plan Luxe», «Novias MaGu» y «papel kraft».
 
 ---
@@ -843,3 +854,5 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 - **Épica 11 · Iteración 05:** franja de beneficios en Patrón B sin píldoras ni tallos y Patrón C sin uso (§2.7); modal de servicio sin la píldora «Servicio» y subtítulos de `.modal-prose` en Display (§8.1, §8.2); tarjetas de Servicios en `bg-surface` con relleno reducido de 1024 a 1107 px (§11.2); fin de las excepciones de altura de los botones (§11.3); la Galería conserva sus sobretítulos (§11.5); planes de Suscripción sin sobretítulos y hero con botón de pausa de 56 px y variantes móviles bajo 768 px en vertical (§11.6, DT-27, DT-49).
 - **Épica 11 · Iteración 05b:** filas de marca y neutrales según su uso real (§2.4, §2.5); campos de Contacto en `rounded-xl` (§4.3) con anillo `ring-primary` AA y botón de envío con tokens del proyecto (§11.4); ranura `antetitulo` de `EncabezadoSeccion`, solo en la Galería, y `Ramita` en Contacto y la 404, sin `✦` en el sitio (§11.1); capítulos de la Galería con su marcado y números «02» / «04» AA en oscuro (§11.5).
 - **Épica 11 · Iteración 06:** barra inferior del footer en rejilla con el sello de origen (§10), componente `SelloOrigen` (§11.8), SVG de marca en línea desde `src/assets/marca/` con pétalos de color fijo (§13) y reglas de textos alternativos (§14.9).
+- **Épica 11 · Iteración 08 (excepcional):** fotos 2 a 4 del Hero del Inicio reemplazadas (escritorio 2752×1536 y verticales de
+  1080×1920 y 540 px, §13), contraste del Hero remedido con `/60` y excepción D-09-I08 del enlace activo del header (§2.10, §11.7) y 2 `alt` con Valdivia (§14.9).
