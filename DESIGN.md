@@ -134,7 +134,7 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero, insignia "Más popular" sobre foto, fondo del banner del Inicio y de la franja de beneficios (§2.7) y `ring-offset` de los botones del banner. |
 | `on-primary`               | `#1F2421` | Estático   | Texto oscuro sobre verde claro (modo oscuro).                                  |
 | `primary-container`        | `#8CC79A` | Estático   | Solo el brillo `.bg-brillo` (al 28 %) del banner del Inicio y de la franja de beneficios. |
-| `primary-fixed`            | `#B4F1C1` | Estático   | Extremo del degradado en oscuro, precios en oscuro, anillos de foco sobre foto. |
+| `primary-fixed`            | `#B4F1C1` | Estático   | Extremo del degradado en oscuro, precios en oscuro y anillos de foco de los botones y enlaces del Hero del Inicio y de las tarjetas del carrusel de la Galería. No en los botones de pausa (`ring-neutral-50`, DT-49). |
 | `on-primary-fixed`         | `#00210D` | Estático   | Solo el texto del botón "Agendar Reunión" del banner del Inicio (sobre `bg-neutral-50`). |
 | `on-primary-fixed-variant` | `#17512E` | Estático   | Sin uso en el DOM desde la Épica 11 · It. 05 (la franja de beneficios pasó al Patrón B). |
 | `secondary`                | `#805256` | Estático   | Botón "Explorar las suscripciones", capullo de la `Ramita` y números «02» y «04» de los capítulos de la Galería (modo claro). |
@@ -175,6 +175,9 @@ Los tonos `neutral-200/400/600/700/800/950` que Tailwind trae por defecto **no**
   **Franja de beneficios (Épica 11 · It. 05):** `FranjaBeneficios.astro` (Servicios, Suscripción y Galería) con el mismo tratamiento:
   `bg-primary-brand text-neutral-50` + `.bg-brillo` + `.bg-noise`, sin variantes `dark:`; títulos y párrafos `text-neutral-50`, íconos
   de trazo `w-8 h-8` sin medallón y sin píldoras (D-01-I05). Sin tallos: solapaban el texto entre 1024 y 1040 px. Mínimo medido 4,58:1.
+  **Excepción D-A (Épica 11 · It. 07):** en tema oscuro, el banner y la franja (`primary-brand` sólido) quedan ≈ 1,52× más claros que
+  `surface-container-high`, contra la regla del modo oscuro diseñado. Se aceptan por identidad de marca; su texto pasa AA en oscuro
+  (banner: 49 mediciones, 0 fallas, mínimo 4,71:1 en el párrafo).
 - **Patrón C — bloque de marca reactivo.** Fondo `from-primary to-primary-container dark:to-primary-fixed` con primer
   plano invertido por variante `dark:`. Sin uso desde la Épica 11 · It. 05 (el banner del Inicio y la franja de beneficios
   pasaron al Patrón B); la tabla siguiente se conserva como referencia.
@@ -260,6 +263,8 @@ el desarrollador el 10-12-2026; se propone resolverla en la Épica 12 (paleta de
 mide 22 px de radio exterior). La banda de 2 px justo fuera del anillo (22 a 24 px) es solo un dato adicional: con el anillo
 real enfocado, su borde suavizado la baja a 2,51–2,82:1 en 8 de 24 escenas (todas a 360×740; It. 08), por eso la medida oficial es la corona.
 
+**Hero de Suscripción Floral (DT-49, Épica 11 · It. 07):** mismo criterio, con Tab real y `:focus-visible` confirmado en 24 escenas
+(360×740, 768×1024 y 1280×800 × 4 fotos × 2 temas): mínimos **3,57:1 contra la corona** y **4,11:1 contra el botón**; 0 escenas bajo 3:1.
 ---
 
 ## 3. Tokens de contraste fijo (Hero y bloques fotográficos)
@@ -367,8 +372,8 @@ Hallazgos abiertos. No bloquean el trabajo, pero ningún componente nuevo debe r
    enlace activo lleva `font-body-sm text-body-sm` y se ve a 14 px, igual que los inactivos.
 4. **Clases `text-[Npx]` en SVG** heredadas de la migración de íconos: no tienen efecto porque el SVG declara
    `width`/`height`. El tamaño se controla con `w-*`/`h-*`.
-5. **Rombo ✦ en `text-secondary`** sobre fondo oscuro: bajo contraste (decorativo). Algunas instancias no llevan
-   `aria-hidden="true"`.
+5. **Rombo ✦ en `text-secondary` (resuelto en la Épica 11 · It. 05b, 09-12-2026):** reemplazado por la `Ramita` (§11.1); 0 `✦`
+   en `src/` y `_site/`.
 6. **Tokens duplicados o sin uso:** `dark-neutral-50` = `dark-on-surface-variant`; `dark-neutral-300` =
    `dark-surface-variant`; `primary-fixed-dim` = `inverse-primary`; familia `tertiary`, `secondary-light` y
    `secondary-hover` sin uso.
@@ -650,7 +655,8 @@ Plan destacado con `ring-2 ring-primary`, elevación `md:-mt-space-3` e insignia
 sobre la foto. Precios `text-primary dark:text-primary-fixed font-medium tabular-nums` en Display. Sin sobretítulos «Plan» ni «Recomendado»
 (D-01-I05). Botones de 48 px (`min-h-12`); el destacado, `text-neutral-50 dark:text-on-primary` (6,06:1 y 8,07:1). Hero de la página: `Ramita`
 en la tarjeta; botón de pausa de 56 px (`w-14 h-14 bg-dark-background/65`) con el anillo del Inicio sobre un círculo de 36 px (DT-49): 168
-mediciones con las 4 fotos y sus variantes, mínimos 5,03:1 (capa interior), 4,23:1 (corona) y 4,11:1 (ícono). Variantes `hero-N-movil-828.webp`
+mediciones con las 4 fotos y sus variantes, mínimos 5,03:1 (capa interior) y 4,11:1 (ícono); anillo real enfocado con Tab (It. 07, 24 escenas):
+3,57:1 contra la corona y 4,11:1 contra el botón (§2.10). Variantes `hero-N-movil-828.webp`
 (828 × 1366, recorte central) con `<picture>` solo bajo 768 px y en vertical (DT-27).
 
 ### 11.7 Tarjeta de vidrio del Hero (Inicio)
@@ -774,7 +780,7 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
   navegador con los mismos nombres y rutas: `logos/icono-192.png` y `logos/apple-touch-icon.png` (180 px, fondo `#F8F7F3`) con
   esa misma caja, y `favicon.ico` (32 px) con el recorte cerrado `{ left: 681, top: 0, width: 2379, height: 2379 }` (D-07-I02).
   Se generan con `node scripts/optimizar-imagenes.mjs isotipo`, `iconos-navegador` y `favicon`. Los WebP del logotipo
-  completo (`-88`/`-132`) quedan sin uso.
+  completo (`-88`/`-132`) se retiraron en la Épica 11 · It. 07; en `public/logos/` quedan los PNG originales (fuente del script).
 - **`<picture>`:** se usa **solo** para dirección de arte por orientación (`media="(orientation: portrait)"`), nunca para
   el tema claro/oscuro (§2.8). El `width` y `height` declarados son siempre los reales del archivo.
   **Hero del Inicio (carrusel, ADR-004):** 8 archivos en `public/images/inicio/`, `hero-01` a `hero-04` con sufijo
@@ -856,3 +862,4 @@ documento con `primary` al 35 %. Son colores estáticos del navegador: no animan
 - **Épica 11 · Iteración 06:** barra inferior del footer en rejilla con el sello de origen (§10), componente `SelloOrigen` (§11.8), SVG de marca en línea desde `src/assets/marca/` con pétalos de color fijo (§13) y reglas de textos alternativos (§14.9).
 - **Épica 11 · Iteración 08 (excepcional):** fotos 2 a 4 del Hero del Inicio reemplazadas (escritorio 2752×1536 y verticales de
   1080×1920 y 540 px, §13), contraste del Hero remedido con `/60` y excepción D-09-I08 del enlace activo del header (§2.10, §11.7) y 2 `alt` con Valdivia (§14.9).
+- **Épica 11 · Iteración 07 (cierre):** foco al cruzar a escritorio (DT-32, §9.2), enlace del logotipo con `min-h-11` y botón de la 404 con `dark:text-on-primary` (AA en oscuro); excepción D-A del banner y la franja en oscuro (§2.7); DT-49 de Suscripción con Tab real, 3,57 / 4,11:1 (§2.10, §11.6); `primary-fixed` según su uso real (§2.4); nota del `✦` resuelta (§5); WebP del logotipo completo retirados (§13). Producción: móvil 97 a 100 y escritorio 100, CLS 0.
