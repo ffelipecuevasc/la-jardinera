@@ -1,8 +1,12 @@
 # Épica 11: Refinamiento Visual (Perfeccionar el Diseño sin Cambiar su Estructura)
 
-> **Estado:** ✅ Certificada, lista para cierre (10-12-2026; el «🔒 Cerrada» lo declara el desarrollador). Iteraciones 01 a 04
+> **Estado:** 🔒 Cerrada (10-12-2026, Completada con reservas; ver `bitacora-cierre-epica-11.md`). Iteraciones 01 a 04
 > 🔒 cerradas; 05, 05b y 06 completadas con reservas; 08 (excepcional, D-10) completada con una excepción aceptada; 07
-> completada con reservas, con la Fase 4 en producción tras la fusión a `main`. Cierre: `bitacora-cierre-epica-11.md`.
+> completada con reservas, con la Fase 4 en producción tras la fusión a `main`. Producción verificada (móvil 97 a 100,
+> escritorio 100, Accesibilidad, Best Practices y SEO 100 y CLS 0 en 30 corridas, 13 independientes). Reservas: Safari,
+> Firefox y dispositivo Apple sin probar; forced-colors solo en Inicio y Suscripción; primera visita en oscuro sin repetir;
+> favicon poco legible en pestaña oscura; capturas de regresión del Hero desactualizadas. Excepciones D-A y D-09-I08
+> (DT-62, destino Épica 12); deuda abierta DT-52 a DT-62.
 > **Origen:** análisis de diseño del sitio en producción y del repositorio (22-11-2026, skill de diseño `impeccable`),
 > con capturas del Inicio actual y refinado en 1280 y 390 px, en claro y oscuro. Revisión del código tras la Épica 10
 > (03-12-2026, `main@5a5badf`, [código]), §2.4.
@@ -188,7 +192,7 @@ final, con las fotografías nuevas.
 | D-03 | Sello de origen | **Versión B, «Óvalo editorial»**: «Hecho a mano en» / *Valdivia* / «Los Ríos · Chile». Archivo maestro en `recursos/sello-valdivia.svg`. | Decidido (22-11-2026) |
 | D-04 | Presencia de Valdivia | **Ideas 3 y 4**: sello de origen discreto y clima del sur en la voz y en los textos alternativos. Descartadas: flora del sur como ornamento (1) y línea de río (2). | Decidido (22-11-2026) |
 | D-05 | Propuesta visual de la vista previa | Aprobada por el desarrollador: tipografía Display, píldoras, retiro de sobretítulos y números, banner sólido, isotipo. Los cambios de texto y el isotipo requieren además la confirmación de la clienta (se registra en cada iteración). | Decidido (22-11-2026) |
-| D-06 | División de la Iteración 05 | Una sola iteración o dos (05: Servicios y Suscripción Floral; 05b: Galería, Contacto y 404). | Pendiente; se decide antes de la It. 05 |
+| D-06 | División de la Iteración 05 | Una sola iteración o dos (05: Servicios y Suscripción Floral; 05b: Galería, Contacto y 404). | Decidido: dos iteraciones, 05 y 05b; ambas ejecutadas el 09-12-2026 |
 | D-07 | Método de medición de rendimiento | **El de la Épica 10** (D-03 de esa épica y su enmienda del ADR-005): API de PageSpeed Insights v5 solo con `node scripts/psi.mjs`, 4 categorías, 3 corridas secuenciales con pausa ≥ 15 s, mediana. Piso: las metas de D-01 de la Épica 10 (§2.5). Sin Lighthouse local para puntajes. JSON en `_planificacion/04-bitacora/bitacora-epica-11/pagespeed/`. | Decidido (03-12-2026) |
 | D-08 | Dónde se corrigen DT-49 y DT-50 | **En la iteración que rehace cada control** (DT-49 en las It. 03 y 05; DT-50 en la It. 04) y **verificación en la It. 07**. | Decidido (03-12-2026) |
 | D-09 | Alcance de DT-43 | **Rehacer los íconos del navegador con el isotipo**: `favicon.ico` (32 px), `icono-192.png` y `apple-touch-icon.png` (180 px) salen del isotipo recortado, con los mismos nombres y rutas. Depende de la aprobación de la clienta del isotipo (D-01-I02 de la It. 02). | Decidido (03-12-2026) |
@@ -265,4 +269,5 @@ Estado al 10-12-2026; evidencia por casilla en `bitacora-cierre-epica-11.md` §4
   `decisiones-tecnicas.md`. Deuda nueva DT-57 a DT-61.
 * La Tarea 5 de la It. 07 pedía la bitácora de cierre en `bitacora-cierre-epica-11.md`; el detalle quedó en
   `bitacora-iteracion-07.md` y el resumen de la épica en `bitacora-cierre-epica-11.md`.
-* La épica queda «✅ Certificada, lista para cierre»; el «🔒 Cerrada» lo declara el desarrollador.
+* La épica queda 🔒 Cerrada el 10-12-2026, «Completada con reservas», por declaración del desarrollador. D-06 se actualiza con la
+  división ejecutada (05 y 05b).
