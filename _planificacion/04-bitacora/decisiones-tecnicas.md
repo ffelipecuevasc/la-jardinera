@@ -547,3 +547,16 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
 * **Especificaciones de la Épica 10:** las de las Iteraciones 02 y 04 y la definición de la épica usan `node scripts/psi.mjs`;
   las demás se revisan al abrir cada iteración (la de la Iteración 01 es historial y no se edita).
 * **Registro:** DT-39 a DT-44 y la actualización de DT-38 están en `_planificacion/README.md` §12.
+
+---
+
+## Épica 11 · Iteración 07 — D-A: banner y franja de beneficios en Patrón B en tema oscuro — 10-12-2026
+
+* **Contexto:** el Escenario 1 de la It. 07 pide que en tema oscuro ningún bloque sea más claro que `surface-container-high`,
+  salvo fotografías y los botones `neutral-50`. El banner del Inicio y `FranjaBeneficios` usan `bg-primary-brand` sólido
+  (`#316944`) en ambos temas (Patrón B, It. 04 y 05) y en oscuro quedan ≈ 1,52× más claros que `surface-container-high`
+  [informado, Fase 2 de la It. 07].
+* **Decisión:** se acepta como excepción, por identidad de marca. Su texto pasa AA en oscuro: 49 mediciones en 7 viewports,
+  0 fallas, mínimos 3,45:1 en texto grande y 4,71:1 en el párrafo [medido, `it07-banner-oscuro-resultados.md`].
+* **Consecuencias:** documentada en `DESIGN.md` §2.7. Si la Épica 12 cambia la paleta, se revisa.
+* **Relacionada:** la excepción D-09-I08 (DT-62) consta en la nota del ADR-004 (10-12-2026).

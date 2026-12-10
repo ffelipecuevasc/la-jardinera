@@ -1,8 +1,8 @@
 # Épica 11: Refinamiento Visual (Perfeccionar el Diseño sin Cambiar su Estructura)
 
-> **Estado:** ⏳ En ejecución (actualizado el 10-12-2026). Iteraciones 01 a 06 completadas; It. 07 con las Fases 1 a 3
-> ejecutadas; It. 08 (excepcional, nuevas fotografías 2 a 4 del Hero, D-10) ejecutada en la misma rama. Falta la fusión a
-> `main` y la Fase 4 de la It. 07 (producción y cierre de la épica), en ese orden (§5).
+> **Estado:** ✅ Certificada, lista para cierre (10-12-2026; el «🔒 Cerrada» lo declara el desarrollador). Iteraciones 01 a 04
+> 🔒 cerradas; 05, 05b y 06 completadas con reservas; 08 (excepcional, D-10) completada con una excepción aceptada; 07
+> completada con reservas, con la Fase 4 en producción tras la fusión a `main`. Cierre: `bitacora-cierre-epica-11.md`.
 > **Origen:** análisis de diseño del sitio en producción y del repositorio (22-11-2026, skill de diseño `impeccable`),
 > con capturas del Inicio actual y refinado en 1280 y 390 px, en claro y oscuro. Revisión del código tras la Épica 10
 > (03-12-2026, `main@5a5badf`, [código]), §2.4.
@@ -201,22 +201,26 @@ final, con las fotografías nuevas.
 
 ## 7. Definition of Done
 
-* [ ] Propuestas -/+ de `DESIGN.md`, `tailwind.config.js` y, si corresponde, `AGENTS.md` aplicadas por el desarrollador,
+Estado al 10-12-2026; evidencia por casilla en `bitacora-cierre-epica-11.md` §4.
+
+* [x] Propuestas -/+ de `DESIGN.md`, `tailwind.config.js` y, si corresponde, `AGENTS.md` aplicadas por el desarrollador,
   y `DESIGN.md` §15 con el registro de la épica.
-* [ ] Defectos vigentes de §2.2 corregidos con evidencia [render] o [medido].
-* [ ] DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 resueltas con evidencia, o con desviación registrada, causa y decisión
+* [x] Defectos vigentes de §2.2 corregidos con evidencia [render] o [medido].
+* [x] DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 resueltas con evidencia, o con desviación registrada, causa y decisión
   del desarrollador.
-* [ ] 0 sobretítulos sobre encabezados, 0 `✦` como carácter y 0 `font-light` en cuerpo en `src/`.
-* [ ] Contraste WCAG 2.1 AA medido en render real en ambos temas, incluido el hero (protocolo de `DESIGN.md` §2.10), y
-  anillos de foco ≥ 3:1 contra su entorno.
-* [ ] Sello de origen en las ubicaciones decididas en la It. 06, legible en ambos temas.
-* [ ] Textos modificados con aprobación de la clienta registrada (tabla consolidada en la bitácora de cierre).
-* [ ] Sin regresiones de estructura: mismo orden de secciones y mismo DOM salvo lo especificado.
-* [ ] 6 páginas × 7 viewports (320×640, 360×740, 412×915, 768×1024, 740×360, 1024×768 y 1280×800) × 2 temas revisados.
-* [ ] Invariantes de `AGENTS.md` §5 intactos, incluido el script del tema (ADR-003).
-* [ ] Metas de D-07 en producción tras la fusión (mediana de 3, 5 páginas indexables, móvil y escritorio): Performance
+* [x] 0 sobretítulos sobre encabezados, 0 `✦` como carácter y 0 `font-light` en cuerpo en `src/` (desviación aprobada: la
+  Galería conserva sus sobretítulos, It. 05b).
+* [x] Contraste WCAG 2.1 AA medido en render real en ambos temas, incluido el hero (protocolo de `DESIGN.md` §2.10), y
+  anillos de foco ≥ 3:1 contra su entorno (excepciones D-A y D-09-I08 / DT-62).
+* [x] Sello de origen en las ubicaciones decididas en la It. 06, legible en ambos temas.
+* [x] Textos modificados con aprobación de la clienta registrada (tabla consolidada en `bitacora-iteracion-07.md` §4.6).
+* [x] Sin regresiones de estructura: mismo orden de secciones y mismo DOM salvo lo especificado (reserva DT-61).
+* [x] 6 páginas × 7 viewports (320×640, 360×740, 412×915, 768×1024, 740×360, 1024×768 y 1280×800) × 2 temas revisados.
+* [x] Invariantes de `AGENTS.md` §5 intactos, incluido el script del tema (ADR-003).
+* [x] Metas de D-07 en producción tras la fusión (mediana de 3, 5 páginas indexables, móvil y escritorio): Performance
   móvil ≥ 85, escritorio ≥ 95, CLS ≤ 0,1, Accesibilidad, Best Practices y SEO 100; ninguna página por debajo de su
-  cifra de cierre de la Épica 10; o brecha registrada con causa y decisión.
+  cifra de cierre de la Épica 10; o brecha registrada con causa y decisión (móvil 97 a 100 y escritorio 100; 13 de 30
+  corridas independientes).
 
 ---
 
@@ -251,3 +255,14 @@ final, con las fotografías nuevas.
   (10-12-2026); entran en la tabla consolidada de textos de la bitácora de cierre (§7).
 * Se acepta la excepción D-09-I08 (enlace activo del header sobre la foto 4 en tema claro, 4,17 y 4,39:1) y se registra
   DT-62, con destino propuesto en la Épica 12.
+
+### Enmienda — 10-12-2026 (cierre de la épica)
+
+* Fase 4 de la It. 07 ejecutada en producción tras la fusión (`main` = `c66f1bd` al medir): móvil 97 a 100, escritorio 100,
+  Accesibilidad, Best Practices y SEO 100 y CLS 0 en 30 corridas, de ellas 13 independientes [medido]. Las casillas del §7
+  quedan marcadas con su evidencia en `bitacora-cierre-epica-11.md`.
+* Excepción D-A (banner y franja en Patrón B en tema oscuro) aceptada y registrada en `DESIGN.md` §2.7 y en
+  `decisiones-tecnicas.md`. Deuda nueva DT-57 a DT-61.
+* La Tarea 5 de la It. 07 pedía la bitácora de cierre en `bitacora-cierre-epica-11.md`; el detalle quedó en
+  `bitacora-iteracion-07.md` y el resumen de la épica en `bitacora-cierre-epica-11.md`.
+* La épica queda «✅ Certificada, lista para cierre»; el «🔒 Cerrada» lo declara el desarrollador.
