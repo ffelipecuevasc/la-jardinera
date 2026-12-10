@@ -85,12 +85,13 @@ dependencias de iconografía externa.
 │   ├── fonts/                 # Montserrat, Noto Serif y Noto Serif Display (WOFF2) y sus licencias OFL
 │   ├── robots.txt
 │   ├── icons/                 # Logotipos de terceros en SVG
-│   ├── logos/                 # Logotipo de La Jardinera (variante clara y blanca)
+│   ├── logos/                 # Isotipo (claro y blanco), íconos del navegador y PNG originales del logotipo
 │   └── images/                # Fotografías .webp y videos .mp4 por sección
 ├── src/
 │   ├── pages/                 # index, servicios, suscripcion-floral, galeria, contacto y 404 (.astro) y sitemap.xml.js (endpoint)
 │   ├── layouts/               # BaseLayout.astro: <head>, header, footer y script
-│   ├── components/            # SiteHeader, SiteFooter y SeoHead; secciones/ con FranjaBeneficios
+│   ├── components/            # SiteHeader, SiteFooter y SeoHead; secciones/ (EncabezadoSeccion, FranjaBeneficios) y marca/ (Ramita, IlustracionTallos, SelloOrigen)
+│   ├── assets/marca/          # SVG de marca en línea (sello-valdivia.svg)
 │   ├── data/navegacion.js     # Fuente única de rutas, etiquetas y descripciones (navegación, SEO y sitemap)
 │   ├── css/input.css          # Capa base, variables de tema y componentes CSS
 │   └── js/
@@ -243,6 +244,9 @@ El proyecto se desarrolla con apoyo de agentes de IA bajo reglas estrictas:
    generados como HTML estático en compilación, con el mismo contenido, diseño y despliegue en Cloudflare Pages.
 3. **Épica 09 — Revisión móvil** (completada con reservas, 25-10-2026): textos de la clienta, carrusel del hero, hero móvil, trampa de foco del panel, modales de Servicios y tema en la primera visita.
 4. **Épica 10 — Rendimiento y calidad Lighthouse** (completada con reservas, 02-12-2026): imágenes, fuentes, videos, hero de Suscripción Floral y accesibilidad, medidos con PageSpeed Insights; queda la brecha de Suscripción Floral móvil.
+5. **Épica 11 — Refinamiento visual** (completada con reservas, 10-12-2026): iteraciones 01 a 08 (con la 05b y la 08 excepcional):
+   tipografía Display, isotipo e íconos, Hero del Inicio, banner y reseñas, Servicios y Suscripción, Galería, Contacto y 404, sello de
+   origen de Valdivia, nuevas fotos del Hero y cierre con modo oscuro y accesibilidad. Producción: móvil 97 a 100 y escritorio 100.
 
 ---
 
