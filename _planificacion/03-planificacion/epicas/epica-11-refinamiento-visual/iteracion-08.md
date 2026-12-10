@@ -38,8 +38,8 @@ la de esta iteración la reemplaza y la bitácora de cierre de la épica cita la
 
 ## 1. Objetivo de la Iteración
 
-Reemplazar las fotografías 2, 3 y 4 del carrusel del Hero del Inicio por las 3 nuevas que entregó la clienta (2048 × 1143 px,
-WebP), manteniendo CLS 0, contraste AA del Hero, la dirección de arte móvil (`<picture>`), la carga diferida de las fotos
+Reemplazar las fotografías 2, 3 y 4 del carrusel del Hero del Inicio por las 3 nuevas que entregó la clienta (WebP; la clienta informó 2048 × 1143 px, pero miden 4096 × 2286 px [medido el 09-12-2026],
+manteniendo CLS 0, contraste AA del Hero, la dirección de arte móvil (`<picture>`), la carga diferida de las fotos
 2 a 4 y las metas de rendimiento.
 
 ### 1.1 Decisiones aplicables
@@ -49,20 +49,21 @@ WebP), manteniendo CLS 0, contraste AA del Hero, la dirección de arte móvil (`
 | D-05 (Épica 10 · It. 02) | Foto 1 con `fetchpriority="high"`; fotos 2 a 4 con `loading="lazy"` y `hidden`: la 2 se habilita tras `load` y la 3 y la 4 cuando entra la anterior. | Vigente; no cambia |
 | D-09 (Épica 09 · It. 02; `DESIGN.md` §13 «Excepción (D-09)») | Las versiones verticales cuyo original no alcanza se generan por recorte central nativo, sin agrandar. | Vigente; se aplica igual |
 | D-01-I08 | Qué fotografía nueva ocupa la posición 2, la 3 y la 4. | Pendiente: lo indica el desarrollador al entregar los archivos |
-| D-02-I08 | Versión vertical (móvil): las nuevas son horizontales. Opción A (por defecto): recorte vertical de altura completa, 9:16 (≈ 643 × 1143 px, sin agrandar), centrado, con punto focal ajustable por foto. Opción B: el desarrollador entrega versiones verticales (≥ 1080 × 1920 px) y se usan en lugar del recorte. | Por defecto A; el desarrollador decide tras ver las capturas de la Tarea 3.5 |
-| D-03-I08 | Resolución. **Escritorio:** las fuentes miden 2048 px de ancho (las anteriores, 2752); no se agrandan y en pantallas de más de 2048 px físicos la foto se ve algo menos nítida. **Móvil (opción A):** el recorte mide ≈ 643 px de ancho y un teléfono de 412 px con densidad 2,6 necesita ≈ 1070 px; las fotos 2 a 4 se verán más blandas que la foto 1 (que tiene variantes de 828 y 1536 px). Es una pérdida de nitidez conocida, no un defecto. | Pendiente de aceptación explícita del desarrollador tras ver las capturas; si no la acepta, se usa la opción B |
-| D-04-I08 | Contraste: se aplica el protocolo de `DESIGN.md` §2.10. Si una foto no cumple con la tarjeta en `/60`, la única corrección permitida es subir el tinte a `/65` (§11.7, punto 1); si `/65` tampoco basta, el agente se detiene e informa: se cambia la fotografía, no se agregan scrims. | Decidida |
+| D-02-I08 | Versión vertical (móvil): las nuevas son horizontales. Recorte vertical de altura completa, 9:16 (≈ 1286 × 2286 px en la fuente), centrado (punto focal: el centro, indicado por el desarrollador), reducido a 1080 × 1920 px. Sin versiones verticales entregadas por la clienta. | Decidida (09-12-2026) |
+| D-03-I08 | Resolución. Las fuentes miden 4096 × 2286 px: no se agrandan. Escritorio: 2752 × 1536 (igual que las fotos actuales). Vertical: 1080 × 1920 y variante de 540 px de ancho (sin variante de 828 px). Metas de peso 300 KB (escritorio) y 200 KB (vertical); si alguno las supera, el agente lo reporta y espera la decisión del desarrollador. | Decidida (09-12-2026) |
+| D-04-I08 | Contraste: se aplica el protocolo de `DESIGN.md` §2.10. Si una foto no cumple con la tarjeta en `/60`, la única corrección permitida es subir el tinte a `/65` (§11.7, punto 1); si `/65` tampoco basta, el agente se detiene e informa: se cambia la fotografía, no se agregan scrims. El desarrollador decidió (09-12-2026) medir primero y decidir con datos: **no se autoriza `/70` ni `/75`**. Estimación del desarrollador (calculada, no oficial, con desenfoque): foto 2 ≈ 4,25:1 en `/60` y ≈ 4,70:1 en `/65` (justa); foto 3 ≈ 3,41:1 y ≈ 3,79:1 (probablemente falla); foto 4 ≈ 5,14:1 (pasa). | Decidida |
 | D-05-I08 | Textos alternativos: describen solo lo visible (§14.9). Valdivia o su río solo con aprobación de la clienta; el máximo sigue siendo 3 en todo el sitio (hoy: `index.astro:61`, `index.astro:366` y `galeria.astro:576`). Si el alt nuevo de la foto 4 no nombra Valdivia, la lista pasa a 2. | Decidida |
 | D-06-I08 | Los archivos reemplazados conservan su nombre; los que queden sin uso (`hero-03-mobile-828.webp`) los propone el agente y los retira el desarrollador con `git rm`. | Decidida |
 | D-07-I08 | Los documentos de la épica que dan por cerrada la numeración en la 07 (`definicion-epica.md`, `iteracion-07.md`) se actualizan en esta iteración, antes de la Fase 4 de la 07. Las bitácoras y propuestas de iteraciones cerradas no se reescriben. | Decidida |
+| D-08-I08 | En la foto 4 el gato queda detrás de la tarjeta de vidrio en escritorio (solo asoman las orejas). Decisión del desarrollador: no importa; lo que importa son las flores. No se reencuadra ni se cambia el punto focal por el gato. | Decidida (09-12-2026) |
 
 ### 1.2 Datos de entrada
 
-El desarrollador deja las 3 fotografías originales (WebP, 2048 × 1143 px) en
+El desarrollador deja las 3 fotografías originales (WebP, 4096 × 2286 px) en
 `_planificacion/03-planificacion/epicas/epica-11-refinamiento-visual/recursos/hero-it08/`, con el nombre de su posición:
 `foto-2-original.webp`, `foto-3-original.webp` y `foto-4-original.webp`. Son archivos de entrada: no se editan, se
 copian. El desarrollador indica, además, el punto focal horizontal preferido para el recorte vertical de cada una
-(izquierda, centro o derecha) si lo tiene, y si entrega versiones verticales (opción B).
+(izquierda, centro o derecha) si lo tiene (en esta iteración: el centro). Los nombres originales de los archivos no se conocen (eran cadenas alfanuméricas ilegibles); se registran su SHA-256 y sus bytes.
 
 ### 1.3 Estructura actual del Hero que se conserva (`DESIGN.md` §13)
 
@@ -80,7 +81,7 @@ y el interés visual en los bordes.
 
 1. Rama, árbol limpio y build; **mide** el número de archivos de `_site/` (se esperan 202 tras el retiro de los 4 WebP de logos;
    no lo supongas) y el SHA-256 del script del tema (`65a74ed8…8a67`).
-2. De cada original: formato WebP real (cabecera), ancho × alto reales (deben ser 2048 × 1143), bytes, SHA-256
+2. De cada original: formato WebP real (cabecera), ancho × alto reales (deben ser 4096 × 2286; el desarrollador midió 530, 398 y 541 KB para las fotos 2, 3 y 4), bytes, SHA-256
    (`Get-FileHash`) y relación de aspecto frente a las actuales (2752 × 1536 = 1,7917). Si una no mide lo esperado,
    detente y avisa. Confirma que no trae metadatos (EXIF) que conservar.
 3. Inventario del código actual: los 4 `<picture>` de `src/pages/index.astro` (líneas, `src`, `srcset`, `sizes`,
@@ -96,12 +97,11 @@ y el interés visual en los bordes.
 
 Modo `hero-inicio-it08` (o equivalente), determinista y sin ampliar, calidad 80. Por cada posición N = 2, 3 y 4:
 
-* `hero-0N-desktop.webp` = el original (si ya pesa ≤ 300 KB se copia sin recodificar; si pesa más, se recodifica a
-  calidad 80 manteniendo 2048 × 1143).
-* `hero-0N-mobile.webp` = recorte vertical 9:16 de altura completa (≈ 643 × 1143) con el punto focal de la §1.2 (centro por
-  defecto), sin agrandar (D-02-I08, opción A); o la versión vertical entregada (opción B).
+* `hero-0N-desktop.webp` = el original reducido a 2752 × 1536 (calidad 80; meta ≤ 300 KB).
+* `hero-0N-mobile.webp` = recorte vertical 9:16 de altura completa (≈ 1286 × 2286 en la fuente), centrado (§1.2), reducido a
+  1080 × 1920 (D-02-I08; meta ≤ 200 KB).
 * `hero-0N-mobile-540.webp` = la anterior reducida a 540 px de ancho (≈ 540 × 960).
-* No se generan variantes de 828 px (no se puede sin agrandar). Sin filtros, sin oscurecer, sin retocar.
+* No se generan variantes de 828 px (decisión D-03-I08; el `srcset` del `<source>` vertical queda en `540w` y `1080w`). Sin filtros, sin oscurecer, sin retocar.
 * Corrige el mapa de variantes del modo del Hero (líneas 81 a 84: `hero-03-mobile` con `[540, 828]`) para que las fotos 2 a 4 solo
   generen `[540]` o queden excluidas de ese modo.
 * Reporta bytes y dimensiones de cada archivo. Metas de peso: desktop ≤ 300 KB y móvil ≤ 200 KB; si alguno las supera,
@@ -109,7 +109,7 @@ Modo `hero-inicio-it08` (o equivalente), determinista y sin ampliar, calidad 80.
 
 ### Tarea 2: `src/pages/index.astro` [código]
 
-Actualiza solo los 3 `<picture>` de las fotos 2 a 4 (`DESIGN.md` §13): `width` y `height` reales de cada archivo (2048 × 1143
+Actualiza solo los 3 `<picture>` de las fotos 2 a 4 (`DESIGN.md` §13): `width` y `height` reales de cada archivo (2752 × 1536
 en el `<img>` de escritorio), `srcset` y `sizes` del `<source>` vertical con las variantes nuevas (la foto 3 deja de citar
 `-mobile-828`) y los `alt` nuevos (D-05-I08). Conservan `loading="lazy"`, `hidden` y el resto de los atributos; la foto 1 no
 cambia. Propón el literal de cada `alt` (describe solo lo visible; sin adjetivos de calidad; especies solo si se reconocen
@@ -134,7 +134,7 @@ si menciona Valdivia, indícalo para que lo apruebe la clienta. Cuenta cuántos 
    neutros, ≥ 4,5:1) en los 7 viewports y ambos temas, medido con `scripts/medir-contraste-it04.mjs` (el script del Hero no
    tiene esos elementos; no se le agregan). Mediciones [medido], no [calculado].
 5. **Composición móvil [render]:** capturas de cada foto a 320 × 640, 360 × 740, 412 × 915 y 740 × 360 (horizontal), junto a las
-   «antes». Es aprobación visual del desarrollador (recorte, punto focal y nitidez, D-02-I08 y D-03-I08).
+   «antes». Es aprobación visual del desarrollador (recorte y nitidez, D-02-I08 y D-03-I08).
 6. **Movimiento reducido:** foto 1 fija, control oculto y sin descargar las fotos 2 a 4 [render].
 7. Consola sin errores.
 
@@ -183,7 +183,7 @@ corrida; si las 3 corridas salen idénticas al dígito, anótalo como posible ca
 
 * **Escenario 1: Fotografías fieles**
     * **Dado** los 3 originales entregados,
-    * **Entonces** cada versión de escritorio es el original (mismo SHA-256) o su recodificación documentada, y la foto 1 no cambió.
+    * **Entonces** cada versión de escritorio y vertical es la reducción determinista del original (cuyo SHA-256 queda registrado), sin agrandar, y la foto 1 no cambió.
 * **Escenario 2: Dirección de arte y carga**
     * **Dado** pantallas verticales y horizontales,
     * **Entonces** se pide la variante que corresponde, las fotos 2 a 4 no se descargan antes de `load` y no queda ninguna

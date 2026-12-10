@@ -14,7 +14,9 @@
  *   node scripts/optimizar-imagenes.mjs favicon                    → solo favicon.ico, con el recorte cerrado CAJA_FAVICON (D-07-I02)
  *   (isotipo e iconos-navegador también escriben en `referencia/e11-it02-originales/`, el «antes» de DT-43)
  *   node scripts/optimizar-imagenes.mjs hero-suscripcion [ancho]   → hero de Suscripción en vertical para móvil (Épica 11 · It. 05, DT-27)
- *   node scripts/optimizar-imagenes.mjs todo                      → logos + recomprimir + variantes
+ *   node scripts/optimizar-imagenes.mjs hero-inicio-it08           → fotos 2 a 4 del hero del Inicio desde los originales (Épica 11 · It. 08)
+ *   node scripts/optimizar-imagenes.mjs hero-inicio-it08-prevuelo [actuales] → prevuelo de contraste calculado; no escribe nada
+ *   node scripts/optimizar-imagenes.mjs todo                     → logos + recomprimir + variantes
  *
  * Reglas:
  * - Lee solo del disco; sin red. Solo escribe dentro de `public/` y `referencia/it02-originales/`.
@@ -78,10 +80,9 @@ const PLAN = {
     // Mismo recorte que el original; solo cambia el ancho.
     variantesIt05: {
         'images/suscripcion/mapa.webp': [400, 800],
+        // Épica 11 · It. 08: las fotos 2 a 4 se generan con el modo `hero-inicio-it08` (variante única de 540 px, sin 828).
+        // Quedan fuera de este mapa para que una corrida futura no regenere `-mobile-828` ni parta de copias antiguas.
         'images/inicio/hero-01-mobile.webp': [540, 828],
-        'images/inicio/hero-02-mobile.webp': [540],
-        'images/inicio/hero-03-mobile.webp': [540, 828],
-        'images/inicio/hero-04-mobile.webp': [540],
     },
 };
 
@@ -290,6 +291,106 @@ async function heroSuscripcion(ancho = 828) {
     }
 }
 
+/**
+ * Épica 11 · Iteración 08: fotografías 2 a 4 del hero del Inicio (D-02-I08, D-03-I08).
+ * Fuente: `_planificacion/.../recursos/hero-it08/foto-N-original.webp` (4096 × 2286, WebP sin metadatos). No se editan.
+ * - `hero-0N-desktop.webp`    = el original reducido a 2752 × 1536.
+ * - `hero-0N-mobile.webp`     = recorte 9:16 de altura completa, centrado (≈ 1286 × 2286), reducido a 1080 × 1920.
+ * - `hero-0N-mobile-540.webp` = el mismo recorte reducido a 540 × 960.
+ * Calidad 80, sin agrandar, sin filtros. Determinista: misma fuente y mismos parámetros, mismos bytes.
+ */
+const HERO_IT08_ORIGEN = join(RAIZ, '_planificacion', '03-planificacion', 'epicas', 'epica-11-refinamiento-visual', 'recursos', 'hero-it08');
+const HERO_IT08_SALIDAS = [
+    ['desktop', 2752, 1536, false],
+    ['mobile', 1080, 1920, true],
+    ['mobile-540', 540, 960, true],
+];
+
+/** Caja del recorte vertical 9:16 de altura completa, centrado. */
+function cajaVertical(width, height) {
+    const ancho = Math.round(height * 9 / 16);
+    return { left: Math.round((width - ancho) / 2), top: 0, width: ancho, height };
+}
+
+async function heroInicioIt08() {
+    for (const n of [2, 3, 4]) {
+        const src = rutaSegura(HERO_IT08_ORIGEN, `foto-${n}-original.webp`);
+        const { width, height } = await sharp(src).metadata();
+        for (const [sufijo, ancho, alto, vertical] of HERO_IT08_SALIDAS) {
+            const caja = vertical ? cajaVertical(width, height) : { left: 0, top: 0, width, height };
+            if (ancho > caja.width || alto > caja.height) throw new Error(`foto ${n} ${sufijo}: se ampliaría (${caja.width}x${caja.height})`);
+            const nombre = `images/inicio/hero-0${n}-${sufijo}.webp`;
+            const info = await sharp(src).extract(caja).resize(ancho, alto, { fit: 'cover', position: 'centre' })
+                .webp({ quality: CALIDAD, effort: 6 }).toFile(rutaSegura(PUBLIC, nombre));
+            console.log(`${nombre}\t${info.width}x${info.height}\t${info.size}\t(recorte ${caja.width}x${caja.height} en x=${caja.left} de ${width}x${height})`);
+        }
+    }
+}
+
+/**
+ * Prevuelo de contraste [calculado] de la It. 08 (Tarea 0.5). SOLO LECTURA: no escribe archivos.
+ * Geometría medida con getBoundingClientRect en la vista previa local (09-12-2026, tema claro, HEAD d7ebe69):
+ * sección `#titular` (W × H), párrafo de la tarjeta y tarjeta `.hero-glass` (x, y, ancho, alto), en px CSS.
+ * Modelo: la foto cubre la sección (`object-cover`, centrada; en vertical, el recorte 9:16 centrado), desenfoque gaussiano
+ * de 24 px (`backdrop-blur-xl`), `saturate(1.5)` con la matriz de CSS, tinte `dark-background` al 60 % y al 65 % mezclado en
+ * sRGB. Se toma el percentil 95 de la luminancia del fondo tintado dentro del rectángulo y se compara con `neutral-50`.
+ * Franja superior: los 80 px bajo el header, sin desenfoque ni tinte (dato informativo). Ignora el borde y la sombra.
+ */
+const PREVUELO_GEOMETRIA = [
+    // [ancho, alto, vertical, sección [W, H], párrafo [x, y, w, h], tarjeta [x, y, w, h]]
+    [320, 640, true, [320, 799], [45, 237, 230, 192], [20, 96, 280, 623]],
+    [360, 740, true, [360, 735], [45, 237, 270, 144], [20, 96, 320, 559]],
+    [412, 915, true, [412, 842], [45, 302, 322, 120], [20, 161, 372, 535]],
+    [768, 1024, true, [768, 942], [85, 399, 598, 88], [20, 266, 728, 443]],
+    [740, 360, false, [740, 551], [98, 197, 544, 72], [20, 96, 700, 375]],
+    [1024, 768, false, [1024, 707], [206, 291, 612, 88], [72, 138, 880, 463]],
+    [1280, 800, false, [1280, 736], [334, 306, 612, 88], [200, 153, 880, 463]],
+];
+
+async function prevueloIt08(fuentes) {
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const N50 = hex('#F8F7F3'); const DB = hex('#1F2421');
+    const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    const razon = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const LN50 = lum(N50);
+    const s = 1.5; // matriz de saturate() (Filter Effects 1)
+    const M = [
+        [0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s],
+        [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s],
+        [0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s],
+    ];
+    const cl = (v) => Math.max(0, Math.min(255, v));
+    const p95 = (arr) => { arr.sort((a, b) => a - b); return arr[Math.min(arr.length - 1, Math.ceil(0.95 * arr.length) - 1)]; };
+    const r2 = (x) => x.toFixed(2).replace('.', ',');
+    console.log('Foto\tViewport\tL95 párrafo (sin tinte)\tPárrafo /60\tPárrafo /65\tTarjeta /60\tTarjeta /65\tL95 franja superior\tFranja vs neutral-50');
+    for (const [nombre, archivoH, archivoV] of fuentes) {
+        for (const [vw, vh, vertical, [W, H], par, tar] of PREVUELO_GEOMETRIA) {
+            const archivo = vertical ? archivoV : archivoH;
+            const meta = await sharp(archivo).metadata();
+            const base = vertical && meta.width > meta.height ? sharp(archivo).extract(cajaVertical(meta.width, meta.height)) : sharp(archivo);
+            const cubierta = await base.resize(W, H, { fit: 'cover', position: 'centre' }).removeAlpha().raw().toBuffer();
+            const borrosa = await sharp(cubierta, { raw: { width: W, height: H, channels: 3 } }).blur(24).raw().toBuffer();
+            const medir = (img, [x, y, w, h], alfa, filtro) => {
+                const L = [];
+                for (let j = Math.max(0, y); j < Math.min(H, y + h); j++) for (let i = Math.max(0, x); i < Math.min(W, x + w); i++) {
+                    const k = (j * W + i) * 3; let c = [img[k], img[k + 1], img[k + 2]];
+                    if (filtro) c = M.map((f) => cl(f[0] * c[0] + f[1] * c[1] + f[2] * c[2]));
+                    if (alfa) c = c.map((v, n) => alfa * DB[n] + (1 - alfa) * v);
+                    L.push(lum(c));
+                }
+                return p95(L);
+            };
+            const L0 = medir(borrosa, par, 0, true);
+            const p60 = razon(LN50, medir(borrosa, par, 0.6, true)); const p65 = razon(LN50, medir(borrosa, par, 0.65, true));
+            const t60 = razon(LN50, medir(borrosa, tar, 0.6, true)); const t65 = razon(LN50, medir(borrosa, tar, 0.65, true));
+            const Lf = medir(cubierta, [0, 0, W, 80], 0, false);
+            const marca = (v) => (v < 4.5 ? `**${r2(v)}**` : r2(v));
+            console.log(`${nombre}\t${vw}x${vh}\t${L0.toFixed(3)}\t${marca(p60)}\t${marca(p65)}\t${r2(t60)}\t${r2(t65)}\t${Lf.toFixed(3)}\t${r2(razon(LN50, Lf))}`);
+        }
+    }
+}
+
 const [accion, ruta, calidad] = process.argv.slice(2);
 switch (accion) {
     case 'logos':
@@ -323,12 +424,21 @@ switch (accion) {
     case 'hero-suscripcion':
         await heroSuscripcion(Number(ruta) || 828);
         break;
+    case 'hero-inicio-it08':
+        await heroInicioIt08();
+        break;
+    case 'hero-inicio-it08-prevuelo':
+        // `actuales` mide las fotos publicadas hoy (calibración del modelo frente a la medición oficial de la It. 07).
+        await prevueloIt08(ruta === 'actuales'
+            ? [1, 2, 3, 4].map((n) => [`actual ${n}`, rutaSegura(PUBLIC, `images/inicio/hero-0${n}-desktop.webp`), rutaSegura(PUBLIC, `images/inicio/hero-0${n}-mobile.webp`)])
+            : [2, 3, 4].map((n) => { const f = rutaSegura(HERO_IT08_ORIGEN, `foto-${n}-original.webp`); return [`nueva ${n}`, f, f]; }));
+        break;
     case 'todo':
         await logos();
         for (const rel of PLAN.recomprimir) await recomprimir(rel);
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
     default:
-        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|favicon|hero-suscripcion [ancho]|todo>');
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|favicon|hero-suscripcion [ancho]|hero-inicio-it08|hero-inicio-it08-prevuelo [actuales]|todo>');
         process.exitCode = 1;
 }
