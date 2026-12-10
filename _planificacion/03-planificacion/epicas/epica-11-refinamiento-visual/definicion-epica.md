@@ -1,8 +1,8 @@
 # Épica 11: Refinamiento Visual (Perfeccionar el Diseño sin Cambiar su Estructura)
 
-> **Estado:** ⏳ Planificada y replanificada tras el cierre de la Épica 10. Propuesta conceptual y vista previa del
-> Inicio aprobadas por el desarrollador el 22-11-2026; D-01, D-02, D-07, D-08 y D-09 decididas el 03-12-2026 (§6);
-> D-06 se decide antes de la It. 05. Lista para ejecutar la Iteración 01.
+> **Estado:** ⏳ En ejecución (actualizado el 10-12-2026). Iteraciones 01 a 06 completadas; It. 07 con las Fases 1 a 3
+> ejecutadas; It. 08 (excepcional, nuevas fotografías 2 a 4 del Hero, D-10) ejecutada en la misma rama. Falta la fusión a
+> `main` y la Fase 4 de la It. 07 (producción y cierre de la épica), en ese orden (§5).
 > **Origen:** análisis de diseño del sitio en producción y del repositorio (22-11-2026, skill de diseño `impeccable`),
 > con capturas del Inicio actual y refinado en 1280 y 390 px, en claro y oscuro. Revisión del código tras la Épica 10
 > (03-12-2026, `main@5a5badf`, [código]), §2.4.
@@ -52,6 +52,7 @@ Todo sin empeorar las metas de rendimiento y calidad que dejó la Épica 10 (§2
 | Páginas interiores | El mismo sistema en Servicios, Suscripción Floral, Galería, Contacto y 404; `FranjaBeneficios` corregida en su componente. | 05 |
 | Valdivia | Sello de origen (versión B) y voz con clima del sur en textos alternativos y microtextos. | 06 |
 | Cierre | Modo oscuro, accesibilidad, rendimiento y documentación. | 07 |
+| Hero del Inicio | Nuevas fotografías 2 a 4 del carrusel (pedido de la clienta; la foto 1 no cambia), con variantes, `alt` y contraste remedido. | 08 (excepcional) |
 
 ### 2.2 Defectos detectados en el análisis (22-11-2026), con su estado al 03-12-2026
 
@@ -165,11 +166,16 @@ el desarrollador en el panel de Cloudflare. DT-46 (marca de agua de `nmg4.mp4`) 
 | 05 | Propagación a las páginas interiores | Servicios, Suscripción Floral, Galería, Contacto y 404 con el mismo sistema; `FranjaBeneficios` con contraste AA; hero de Suscripción con variantes móviles y anillo de foco ≥ 3:1. | DT-27, DT-49 (Suscripción) | Sí (divisible en 05 y 05b, D-06) |
 | 06 | Presencia sutil de Valdivia | Sello de origen en sus ubicaciones; textos alternativos en español y voz del sur aprobados por la clienta. | — | Sí |
 | 07 | Modo oscuro, accesibilidad y cierre | 6 páginas × 7 viewports × 2 temas; contraste medido; rendimiento sin regresión (D-07); DT de la épica certificadas; bitácora de cierre. | DT-32; verificación de DT-27, DT-35, DT-43, DT-49 y DT-50 | Sí |
+| 08 | Nuevas fotografías 2 a 4 del Hero del Inicio (excepcional) | Archivos nuevos sin agrandar y ≤ 300 KiB (escritorio) / ≤ 200 KB (vertical); `alt` aprobados por la clienta; contraste del Hero remedido (808 mediciones, 0 fallas; excepción D-09-I08 en el header); PageSpeed de la vista previa sin regresión. | DT-49 (remedición); registra DT-62 | Sí (excepcional, D-10) |
 
 La 01 va primero porque todas las demás usan sus tokens. La 02 va antes de las páginas porque sus componentes
 (ornamentos, íconos, encabezado de sección) se usan en todas. El Inicio (03 y 04) va antes que las interiores (05)
 porque fija los patrones que luego se propagan. La 06 va al final del diseño porque el sello vive en el footer ya
 refinado. Cada DT se corrige en la iteración que ya rehace el elemento afectado, para no tocarlo dos veces (D-08).
+
+**Orden de cierre con la It. 08 (D-10):** Fase 3 de la It. 07 (ya ejecutada) → It. 08, en la misma rama → fusión a `main` →
+Fase 4 de la It. 07 (producción y cierre). Así el PageSpeed de producción y los documentos de cierre certifican el sitio
+final, con las fotografías nuevas.
 
 ---
 
@@ -186,6 +192,7 @@ refinado. Cada DT se corrige en la iteración que ya rehace el elemento afectado
 | D-07 | Método de medición de rendimiento | **El de la Épica 10** (D-03 de esa épica y su enmienda del ADR-005): API de PageSpeed Insights v5 solo con `node scripts/psi.mjs`, 4 categorías, 3 corridas secuenciales con pausa ≥ 15 s, mediana. Piso: las metas de D-01 de la Épica 10 (§2.5). Sin Lighthouse local para puntajes. JSON en `_planificacion/04-bitacora/bitacora-epica-11/pagespeed/`. | Decidido (03-12-2026) |
 | D-08 | Dónde se corrigen DT-49 y DT-50 | **En la iteración que rehace cada control** (DT-49 en las It. 03 y 05; DT-50 en la It. 04) y **verificación en la It. 07**. | Decidido (03-12-2026) |
 | D-09 | Alcance de DT-43 | **Rehacer los íconos del navegador con el isotipo**: `favicon.ico` (32 px), `icono-192.png` y `apple-touch-icon.png` (180 px) salen del isotipo recortado, con los mismos nombres y rutas. Depende de la aprobación de la clienta del isotipo (D-01-I02 de la It. 02). | Decidido (03-12-2026) |
+| D-10 | Iteración 08 excepcional | **Abrir la It. 08** para reemplazar las fotografías 2, 3 y 4 del carrusel del Hero del Inicio por las que entregó la clienta, en la misma rama y antes de la Fase 4 de la It. 07 (§5). Excepción al §4 («nuevas fotografías» fuera de alcance), limitada a esas 3 fotos. Fuente: pedido de la clienta y decisión del desarrollador. | Decidido (09-12-2026) |
 
 > **Nota sobre el D-09 de la Épica 12:** «si la clienta no aprueba el isotipo recortado (Épica 11, It. 02), el header
 > de temporada usa el logotipo B completo». Se resuelve con D-01-I02 de la It. 02 de esta épica.
@@ -234,3 +241,13 @@ refinado. Cada DT se corrige en la iteración que ya rehace el elemento afectado
   originales, aprobados el 22-11-2026, se recuperaron del commit `cd568b8` (29-11-2026) y son la base de esta versión.
 * **Replanificación:** se actualizaron con el estado del código tras la Épica 10 (§2.2, §2.4 y §3), la deuda repartida
   el 03-12-2026 (§2.3) y las decisiones D-01, D-02, D-07, D-08 y D-09.
+
+### Enmienda — 10-12-2026 (Iteración 08 excepcional)
+
+* La numeración de la épica ya no termina en la 07: se agrega la It. 08 (D-10, §2.1 y §5), ejecutada entre la Fase 3 y la
+  Fase 4 de la It. 07. La certificación del Hero del Inicio vigente es la de la It. 08; la de la Fase 2 de la It. 07 (808
+  mediciones) corresponde a las fotografías anteriores.
+* Excepción al §4 limitada a las fotos 2 a 4 del Hero. La clienta aprobó las 4 fotografías y los 3 `alt` nuevos
+  (10-12-2026); entran en la tabla consolidada de textos de la bitácora de cierre (§7).
+* Se acepta la excepción D-09-I08 (enlace activo del header sobre la foto 4 en tema claro, 4,17 y 4,39:1) y se registra
+  DT-62, con destino propuesto en la Épica 12.

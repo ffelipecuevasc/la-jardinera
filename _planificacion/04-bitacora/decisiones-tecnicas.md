@@ -419,6 +419,22 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   cierre de la It. 02.
 * **Límite:** verificado en Chrome *headless*; celular real, Safari y Firefox siguen 🕒 PENDIENTE.
 
+### Nota — 10-12-2026 (Épica 11 · Iteración 08, excepcional): fotos 2 a 4 reemplazadas
+
+* La clienta pidió reemplazar las fotos 2, 3 y 4 del carrusel; la foto 1 no cambia. Originales WebP de 4096 × 2286 px en
+  `_planificacion/03-planificacion/epicas/epica-11-refinamiento-visual/recursos/hero-it08/` (SHA-256 en la bitácora de la It. 08).
+* **Archivos (mismos nombres):** `hero-0N-desktop.webp` de 2752 × 1536 (calidad 70 en la foto 2, 80 en la 3 y 75 en la 4, por
+  la meta de ≤ 300 KiB); `hero-0N-mobile.webp` de 1080 × 1920 (recorte 9:16 centrado de altura completa, calidad 80) y
+  `hero-0N-mobile-540.webp` de 540 × 960. `srcset` del `<source>` vertical: `540w, 1080w`. Generados con
+  `node scripts/optimizar-imagenes.mjs hero-inicio-it08` (determinista).
+* `-mobile-828` queda solo en la foto 1: `hero-03-mobile-828.webp` se retiró (`git rm` del desarrollador). Termina la excepción
+  de 864 × 1536 de las fotos 2 y 4.
+* **Contraste:** tinte `/60` sin cambios; 56 escenas, 808 mediciones, 0 fallas; anillo de foco real ≥ 4,26:1 contra el botón y
+  ≥ 3,82:1 contra su entorno (24 escenas). Excepción D-09-I08 / DT-62: enlace activo del header sobre la foto 4 en tema claro
+  (4,17:1 a 1024 × 768 y 4,39:1 a 1280 × 800).
+* **Consecuencia:** tras `load`, las fotos 2 a 4 pesan ≈ 864 KB en escritorio (antes ≈ 731 KB) y ≈ 230 KB en móvil con DPR 1
+  (`-540`).
+
 ## ADR-005 — Navegador automatizado (Playwright MCP) para el agente
 
 * **Estado:** Aprobada (30-11-2026). Decisiones del desarrollador en el chat de diseño (29-11-2026): Edge en Windows, el

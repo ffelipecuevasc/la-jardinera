@@ -2,7 +2,7 @@
 
 **⚠️ DIRECTIVA DE INICIO (Chain of Thought):** Antes de empezar, lee `AGENTS.md` (completo), `_planificacion/README.md` §7
 y §8, `DESIGN.md` §2, §12.4 y §14, la definición de esta épica (§7, Definition of Done) las bitácoras de las
-Iteraciones 01 a 06 con sus reservas y las filas de DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 de
+Iteraciones 01 a 06 con sus reservas (y, para la Fase 4, la de la Iteración 08, excepcional, con su «Entrega a la Fase 4») y las filas de DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50 de
 `_planificacion/README.md` §12. Esta iteración no agrega diseño: verifica, corrige lo que encuentre dentro del
 alcance de la épica y la cierra. No inventes métricas.
 
@@ -41,7 +41,8 @@ Build, número de archivos en `_site/` y SHA-256 del script del tema [medido].
 ### Tarea 2: Accesibilidad [medido] [render]
 
 1. Contraste WCAG 2.1 AA de todo texto y componente no textual nuevo o cambiado, en ambos temas, medido en render
-   real; el hero con el protocolo de `DESIGN.md` §2.10.
+   real; el hero con el protocolo de `DESIGN.md` §2.10. **Nota (10-12-2026):** la certificación final del Hero del Inicio
+   es la de la Iteración 08 (fotos 2 a 4 nuevas); la de la Fase 2 de esta iteración corresponde a las fotografías anteriores.
 2. Teclado: orden de tabulación, foco visible en píldoras y círculos, carruseles de servicios y reseñas, control del
    hero, modales y Lightbox.
 3. Objetivos táctiles de 44 × 44 px en móvil.
@@ -80,14 +81,16 @@ Una brecha se registra con causa y decisión del desarrollador.
 
 6 páginas × 7 viewports × 2 temas contra las capturas de la Tarea 0 de la Iteración 01: mismo orden de secciones y mismos
 destinos de enlace; diferencias solo de lo especificado en la épica. Consola sin errores. Invariantes de `AGENTS.md`
-§5 por búsqueda de texto en `_site/**/*.html`.
+§5 por búsqueda de texto en `_site/**/*.html`. **Nota (10-12-2026):** en el Hero del Inicio solo la foto 1 sigue siendo
+comparable con la It. 01; las fotos 2 a 4 cambian por la Iteración 08 (sus capturas «después» son la nueva referencia).
 
 ### Tarea 5: Documentación de cierre
 
 1. `bitacora-epica-11/bitacora-cierre-epica-11.md`: DoD de la definición con evidencia por casilla, tabla consolidada de
    textos cambiados con la aprobación de la clienta, estado final de DT-27, DT-32, DT-35, DT-43, DT-49 y DT-50,
-   decisiones tomadas y deuda nueva.
-2. Propuestas -/+ finales para `DESIGN.md` §15 (registro de la Épica 11), para `_planificacion/README.md` §12 (estado
+   decisiones tomadas y deuda nueva. Incluye la Iteración 08 (excepcional): sus `alt` aprobados, su certificación del Hero,
+   D-09-I08 y DT-62.
+2. Propuestas -/+ finales para `DESIGN.md` §15 (registro de la Épica 11, con la It. 08), para `_planificacion/README.md` §12 (estado
    final de cada DT de la épica) y para cualquier sección que haya quedado desalineada con el código.
 3. Línea en `estado-actual.md` y mensaje de commit: `Épica 11 - Iteración 07: modo oscuro, accesibilidad y cierre del
    refinamiento visual.`
