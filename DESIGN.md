@@ -265,6 +265,7 @@ real enfocado, su borde suavizado la baja a 2,51–2,82:1 en 8 de 24 escenas (to
 
 **Hero de Suscripción Floral (DT-49, Épica 11 · It. 07):** mismo criterio, con Tab real y `:focus-visible` confirmado en 24 escenas
 (360×740, 768×1024 y 1280×800 × 4 fotos × 2 temas): mínimos **3,57:1 contra la corona** y **4,11:1 contra el botón**; 0 escenas bajo 3:1.
+
 ---
 
 ## 3. Tokens de contraste fijo (Hero y bloques fotográficos)
@@ -520,6 +521,9 @@ shadow-[0_8px_24px_rgba(53,54,58,0.12)]`. Fondo sólido, sin desenfoque ni trans
 - Foco (SM-02, `navigation.js`): al abrir, el foco pasa al primer enlace. Con el panel abierto, Tab y Shift+Tab ciclan
   entre la hamburguesa y los enlaces del panel (el botón de tema queda fuera). Escape y la capa tenue cierran y devuelven
   el foco a la hamburguesa; un enlace cierra y navega.
+- Cruce a escritorio (DT-32, Épica 11 · It. 07): al llegar a 1024 px con el foco en el panel, el panel se cierra y el foco
+  pasa al enlace de la barra con el mismo `href` o, desde la hamburguesa o sin equivalente, al botón de tema. El caso
+  inverso (de 1280 a 768 px con el foco en la barra) deja el foco en `body` (DT-57, abierta).
 
 ### 9.3 Capa tenue
 

@@ -196,6 +196,7 @@ sin cookies ni rastreo entre sitios, por lo que no requiere banner de consentimi
 | Performance (PageSpeed Insights) | Móvil 85 o más · escritorio 95 o más |
 | Lighthouse Accessibility | 100                         |
 | Lighthouse Best Practices| 100                         |
+| Lighthouse SEO           | 100 (páginas indexables)    |
 | First Contentful Paint   | Se registra, sin umbral     |
 | Cumulative Layout Shift  | 0,1 o menos (objetivo de código: 0) |
 
