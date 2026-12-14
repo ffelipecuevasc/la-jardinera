@@ -1,4 +1,4 @@
-# Bitácora de Ejecución - Épica 12 - Iteración 03 - Fase A (preparatoria, sin cambio visual)
+# Bitácora de Ejecución - Épica 12 - Iteración 03 - Fases A (preparatoria) y B (paleta, logotipo y clases)
 
 **Fecha de ejecución:** 14-12-2026
 **Agente:** Claude Code
@@ -132,3 +132,136 @@ La prueba se revirtió: `--color-banner-line: 49 105 68` y `--banner-line-alpha:
 ## 8. Mensaje de commit sugerido
 
 `Épica 12 - Iteración 03 (Fase A): variables previas de temporada sin cambio visual.`
+
+
+---
+
+# FASE B: paleta, logotipo de temporada y clases de texto de marca
+
+**Fecha de ejecución:** 14-12-2026
+**Agente:** Claude Code
+**Rama y base:** `feat/tema-vino-oro` sobre `e448f5e` [medido: `git log`], árbol limpio al iniciar.
+**Estado:** ✅ implementada y verificada con la temporada apagada y encendida (código y render, Edge sin cabeza). 🕒 **No se midió contraste AA** (es la Fase C). El repositorio queda con `TEMPORADA_ACTIVA = null`.
+**Precondición:** `tailwind.config.js` tiene la clave `"on-primary-brand": withOpacity('--color-on-primary-brand')` (líneas 83 y 84) [código]: la propuesta A de la Fase A ya estaba aplicada.
+
+## 9. Resumen ejecutivo de la Fase B
+
+* **Clases:** `text-neutral-50` → `text-on-primary-brand` en el botón «Explorar Servicios» (`index.astro:82`) y en la insignia «Más popular» (`suscripcion-floral.astro:274`); 2 comentarios corregidos (`index.astro:678` y `FranjaBeneficios.astro:5`, ahora `primary-brand-block`). Apagada: el color calculado es idéntico [render].
+* **Paleta:** `.vino-oro` con **41** variables y `.vino-oro.dark` con **25**, todas con el hexadecimal en el comentario y solo con los valores aprobados que entregó el desarrollador [código, medido en el CSS compilado].
+* **Logotipo:** modo nuevo `isotipo-vino-oro` en `scripts/optimizar-imagenes.mjs`; genera `public/logos/la-jardinera-isotipo-vino-oro.webp`, **160 × 116 px, 12.634 B** (≤ 15 KiB), con `CAJA_ISOTIPO` desde `recursos/la-jardinera-vino-oro.png` (3446 × 3504) [medido]. `SiteHeader.astro`: dos `SinTemporada` (una por isotipo permanente) y un `SoloTemporada` con **una** imagen.
+* **Apagada:** `_site/` difiere de la base solo en las 2 clases, el comentario del banner, el CSS (y su nombre) y el archivo nuevo `logos/la-jardinera-isotipo-vino-oro.webp`; `<header>` byte a byte idéntico en las 6 páginas; ninguna página referencia el logotipo de temporada; el navegador no lo pide [medido, render].
+* **Encendida (solo en local):** barrido de colores calculados de todos los elementos, 6 páginas × 2 modos × 2 viewports (más el Inicio en 7 viewports): **0 colores con matiz verde**. El mismo barrido con la temporada apagada marca 2.576 en el Inicio claro, lo que valida el detector [render].
+
+## 10. Línea base (Tarea 0, temporada apagada)
+
+| Dato | Valor | Etiqueta |
+|:--|:--|:--|
+| Build sobre `e448f5e` | Código 0, 6 páginas; CSS `Ramita.C5byuWiZ.css`, 57.346 B (el mismo de la compilación final de la Fase A) | [medido] |
+| Copia de `_site/` fuera del repositorio | 201 archivos | [medido] |
+| SHA-256 del script del tema | `65A74ED8017D1A2F7C9D3801BCE83298AE616A88AECDD4159233980137958A67`, idéntico en las 6 páginas, 1 `<script>` sin `src` por página | [medido] |
+| Referencia de render | Se usan los volcados y capturas de la Fase A (`n03-*`, que eran idénticos a `ap02-*`) | [render] |
+
+## 11. Cambios realizados (por archivo)
+
+| Archivo | Cambio | Líneas |
+|:--|:--|:--|
+| `src/css/tokens.css` | Bloques `.vino-oro` (41 variables) y `.vino-oro.dark` (25), con cabeceras nuevas. Sin tocar `:root` ni `.dark` | +103 / −4 |
+| `src/components/SiteHeader.astro` | Import de `SinTemporada` y `SoloTemporada`; el logotipo en tres envoltorios (dos `SinTemporada`, uno por isotipo, con sus comentarios afuera, y un `SoloTemporada`). Solo el logotipo | +10 / −4 |
+| `src/pages/index.astro` | `:82` `text-neutral-50` → `text-on-primary-brand`; `:678` comentario | +2 / −2 |
+| `src/pages/suscripcion-floral.astro` | `:274` `text-neutral-50` → `text-on-primary-brand` | +1 / −1 |
+| `src/components/secciones/FranjaBeneficios.astro` | `:5` comentario (`primary-brand-block`) | +1 / −1 |
+| `scripts/optimizar-imagenes.mjs` | Modo `isotipo-vino-oro` (documentado en la cabecera y en el texto de uso) | +21 / −1 |
+| `public/logos/la-jardinera-isotipo-vino-oro.webp` (nuevo) | Isotipo de la variante B, 12.634 B | nuevo |
+| `propuestas-it03.md` y esta bitácora | Ampliados | — |
+
+`src/css/input.css`, `tailwind.config.js` y todo archivo protegido: sin cambios. `src/data/temporada.js` se editó solo para encender la temporada en local y quedó **byte a byte igual a `HEAD`** (hash `51e7ec3…` igual al de `HEAD`; `git diff` vacío). Nota: `git status` lo sigue listando como modificado por un efecto de `core.autocrlf` (aviso «LF will be replaced by CRLF»), sin diferencias de contenido.
+
+### 11.1 Cómo se escribió la paleta
+
+Los tripletes RGB se generaron por programa desde la tabla de hexadecimales (no a mano), y el hexadecimal va en el comentario de cada variable. Reglas aplicadas:
+
+* **Todo token que `.dark` redeclara se escribe en ambos bloques de temporada** (`.vino-oro` va después de `.dark` y, con igual especificidad, gana en modo oscuro). Son los 9 reactivos que el desarrollador dio con dos valores (`background`, `surface`, `surface-container-low`, `surface-container`, `surface-container-high`, `on-surface`, `on-surface-variant`, `on-background`, `primary`) y las 3 variables de selección de la Fase A.
+* **`on-primary-container` se omite**, como se indicó: `.dark` lo redeclara (`180 241 193`, verde), así que en la temporada **sigue con su valor verde** en ambos modos. No hay ninguna clase que lo use [código: 0 usos en `src/`; barrido: 0 elementos con ese color], pero queda como variable verde en el CSS (se suma a la deuda DT-63).
+* **Un valor que no cambia entre claro y oscuro se escribe solo en `.vino-oro`**; el oscuro lo hereda. Los que cambian (13 tokens fijos y `banner-line`) están en los dos bloques.
+* **No se inventó ningún valor.** Variables nuevas de la fase: `--color-on-primary-brand` (3A0A13), `--color-banner-line` (E2C07E / D4B06C) con `--banner-line-alpha: 100%`, y la selección (fondo E2C07E / D4B06C, 70 % / 85 %, texto 3A0A13), todas de la lista entregada. Sin valor, por no usarse: `primary-fixed-dim`, `inverse-*`, `tertiary*`, `secondary-fixed*`, `secondary-light`, `secondary-hover`, `surface-dim` y afines; `surface-container-lowest`, `white` y `black` quedan fijos.
+* **Por construcción** (no medido en el contraste): `on-primary` = `on-primary-brand` = `on-primary-fixed` = `on-secondary-container` = `3A0A13` y `dark-background` = `2E0810` en ambos modos (D-16).
+
+### 11.2 Decisión de marcado del logotipo
+
+`SiteHeader.astro` se escribió para que, apagada, el HTML del header salga **idéntico byte a byte**. El primer intento (un solo `SinTemporada` con los dos `<img>` y sus comentarios adentro) daba un `<header>` distinto: Astro descarta los comentarios HTML dentro de la ranura y suma líneas en blanco. Se resolvió con un envoltorio por imagen, los comentarios de la Épica 11 afuera, el comentario de temporada como `{/* … */}` (que no se emite) y `<SoloTemporada>` pegado al cierre del segundo `SinTemporada`. Efecto secundario aceptado: con la temporada **encendida** quedan en el HTML los dos comentarios de los isotipos permanentes («variante original…», «variante blanca…»), sin imagen; no contienen ninguna palabra de la lista de exclusión.
+
+## 12. Verificación con la temporada apagada
+
+| Comprobación | Resultado | Etiqueta |
+|:--|:--|:--|
+| Build | Código 0; CSS `Ramita.CMkFV6yM.css`, **59.721 B** (+2.375 B frente a la base) | [medido] |
+| Archivos de `_site/` | 202 contra 201: cambian el CSS (nombre y contenido) y los 6 HTML; **nuevo** `logos/la-jardinera-isotipo-vino-oro.webp` (12.634 B) | [medido] |
+| HTML contra la base | `servicios`, `galeria`, `contacto` y `404`: idénticos salvo el nombre del CSS. `index`: solo `text-neutral-50` → `text-on-primary-brand` en el botón del Hero y el comentario de `:678`. `suscripcion-floral`: solo la clase de la insignia | [medido] |
+| `<header>` | **Idéntico byte a byte (con espacios y comentarios) en las 6 páginas** | [medido] |
+| CSS regla a regla | 602 reglas en la base y 605 en el nuevo; 0 solo en la base; 3 solo en el nuevo: `.vino-oro{…}` (41 variables), `.vino-oro.dark{…}` (25) y `.text-on-primary-brand`. Orden de las comunes igual | [medido] |
+| `vino-oro` | **HTML: 0.** CSS: 17 apariciones = las 15 inertes de `:is(.dark *,.vino-oro *)` más los 2 selectores de los bloques de temporada (las variables de la temporada son CSS que nunca coincide sin la clase, `AGENTS.md` regla 11). Demás recursos: 0 | [medido] |
+| Logotipo de temporada en `_site/` | El archivo existe en `_site/logos/`; **ninguna de las 6 páginas lo referencia** (0 apariciones en HTML) y ningún otro archivo lo nombra | [medido] |
+| Red apagada, Inicio | Pide `la-jardinera-isotipo.webp` y `la-jardinera-isotipo-blanco.webp`; **no** pide el de temporada | [render] |
+| Color calculado de las 2 clases | Muestra apagada: Inicio 1280 px y Suscripción Floral 412 px, claro y oscuro (4 combinaciones): los 4 volcados de estilo calculado (725 y 400 filas) son **idénticos a los de la Fase A** (0 filas distintas; incluyen el botón del Hero y la insignia) y las 4 capturas son idénticas píxel a píxel | [render] |
+
+## 13. Verificación con la temporada encendida (solo local, ya revertida)
+
+La constante se cambió a `'vino-oro'` en `src/data/temporada.js`, se compiló (`<html class="light vino-oro bg-background text-on-surface">` en las 6 páginas) y se sirvió en `localhost:4331`. Después se volvió a `null` y se recompiló (`<html class="light bg-background text-on-surface">`) [medido].
+
+| Comprobación | Resultado | Etiqueta |
+|:--|:--|:--|
+| Barrido de colores calculados | Por elemento y pseudoelemento con contenido: `color`, fondo, 4 bordes (solo los pintados), `outline` (solo si se pinta), `fill` y `stroke` de SVG, degradados, sombras, `caret`, `accent` y `scrollbar`. Se marca el matiz verde (70° a 170°, saturación ≥ 0,12, alfa ≥ 0,02). **Inicio:** 724 elementos × 7 viewports × claro y oscuro (14 pasadas). **Servicios, Suscripción Floral, Galería, Contacto y 404:** 356, 399, 554, 252 y 191 elementos × 1280 y 360 px × claro y oscuro (20 pasadas). **Resultado: 0 colores con matiz verde en las 34 pasadas** | [render] |
+| Validación del detector | Con la temporada apagada, la misma función marca 2.576 apariciones verdes en 23 combinaciones distintas en el Inicio claro (por ejemplo `caret-color`, `accent-color` y `scrollbar-color` de `<html>` y el `color` de 128 enlaces) | [render] |
+| Capturas del Inicio | 7 viewports × claro y oscuro (14 capturas, `v03-index-*`): la piel completa se ve en vino y dorado, sin verde. Con las 14 permanentes que ya existían de la Fase A, son las **4 combinaciones** (permanente/temporada × claro/oscuro) × 7 viewports | [render] |
+| Páginas interiores | 20 capturas más (Servicios, Suscripción Floral, Galería, Contacto y 404 × 1280 y 360 px × 2 modos) y capturas de página completa de Inicio (claro) y Contacto (claro y oscuro). Revisadas a ojo: ver §15 | [render] |
+| Campos de Contacto | `#contact-name` en oscuro: fondo `rgb(20, 6, 10)`, texto `rgb(243, 232, 224)`, borde `rgb(212, 176, 108)`, marcador de posición `rgba(212, 189, 180, 0.7)`. En claro (D-15) los campos también salen en vino oscuro con borde dorado | [render] |
+| Menú móvil (360 px, abierto, claro y oscuro) | Panel `rgb(20, 6, 10)` en oscuro (por `dark-surface-container-low` con la variante ampliada, también en claro), borde dorado al 30 %, enlace activo `rgb(212, 176, 108)`. Legible a simple vista; contraste sin medir | [render] |
+| Selección de texto | En 5 páginas: fondo `color(srgb 0.886 0.753 0.494 / 0.7)` (E2C07E al 70 %) en claro y `…0.831 0.690 0.424 / 0.85` (D4B06C al 85 %) en oscuro, texto `rgb(58, 10, 19)`. **Galería:** su `<body>` lleva `selection:bg-primary/20 selection:text-primary`: claro `rgba(226, 192, 126, 0.2)` con texto `rgb(226, 192, 126)`; oscuro `rgba(212, 176, 108, 0.2)` con `rgb(212, 176, 108)`. Es dorada como las demás, pero con otro estilo (translúcida, texto dorado) | [render] |
+| Logotipo | 1 `<img>` de logotipo por página: `la-jardinera-isotipo-vino-oro.webp`, `alt="Logotipo La Jardinera"`, `width="160" height="116"`, `h-[38px] w-auto … block` (HTML y `_site/` encendidos); `la-jardinera-isotipo.webp` y `-blanco` no aparecen | [medido] |
+| Red encendida, Inicio | Pide `la-jardinera-isotipo-vino-oro.webp`; **no** pide `la-jardinera-isotipo.webp` ni `la-jardinera-isotipo-blanco.webp` | [render] |
+| Marco del banner | Visible en el banner del Inicio (dorado, 1 px, sobre el vino) en la captura de página completa | [render] |
+
+## 14. Invariantes y listas (ambos estados)
+
+| Comprobación | Apagada | Encendida | Etiqueta |
+|:--|:--|:--|:--|
+| 0 `style="`, 0 `onclick`, 0 `<style`, 0 `href="#"`, 0 IDs duplicados | ✅ | ✅ | [medido] |
+| 1 `<script>` sin `src` por página con el SHA-256 `65A74ED8…8A67` | ✅ (6 de 6) | ✅ (6 de 6) | [medido] |
+| Lista de exclusión (límites de palabra) en `_site/` | 0 (202 archivos por bytes) | 0 (202 archivos por bytes) | [medido] |
+| Lista de exclusión en `src/` (35 archivos) y nombres de archivo | 0 | 0 | [medido] |
+| Hexadecimales fuera de `tokens.css` | Líneas agregadas fuera de `tokens.css` en `src/` con hexadecimal o `rgb()` literal: **0**; en el script, 0. Quedan los del grupo (c): `#FFC2C6` de `SelloOrigen.astro` y 4 `#000` de máscaras | igual | [medido] |
+| `TEMPORADA_ACTIVA` | `null` (verificado con `git diff` y por hash) | `'vino-oro'` solo durante la prueba | [medido] |
+
+## 15. Hallazgos visuales para la Fase C (sin medir contraste)
+
+1. **«La Jardinera» del header (`.fx-spotlight`) se ve tenue** en la temporada, en ambos modos: el efecto deja la tinta «apagada» al 32 % de `on-surface` (`--spotlight-unlit`) y sobre el vino queda poco legible. Es texto de marca y está en la medición D-21 del header.
+2. **Hero, tarjeta de vidrio sobre fotos claras:** en Suscripción Floral la foto del hero es gris claro y la tarjeta (tinta `#2E0810` al 60 %) queda en un malva donde el texto crema se lee, pero hay que medirlo con el protocolo de `DESIGN.md` §2.10. El titular del Inicio (crema y dorado) y el botón dorado se ven bien sobre la foto 1.
+3. **Botón de contorno «Suscripción Floral» y «Descubrir más» del Hero:** borde y texto crema semitransparentes sobre la foto; con el menú móvil abierto, el Hero queda bajo el velo y esos controles se ven apagados. Medir.
+4. **Marcadores de posición de Contacto** (`#D4BDB4` al 70 % sobre vino casi negro): se leen suave. Medir (AA para texto).
+5. **Galería:** la selección de texto es dorado translúcido con texto dorado (otro estilo que el resto); decidir si se alinea con las variables de selección.
+6. **Íconos del header (redes y botón de tema):** los círculos son un vino algo más claro que el fondo y los íconos se ven; medir el no-texto (3:1).
+7. **Anillos de foco, hover y activos** no se recorrieron (solo estado en reposo). Los anillos usan `primary-fixed` (E8C987) y `neutral-50`; el `ring-offset` del banner es `primary-brand-block` (3A0A13).
+8. **El marco dorado del banner queda bajo la textura `.bg-noise`** (20 %, `mix-blend-overlay`): se ve, con el borde modulado por el ruido.
+9. **Las fotos de «Imágenes de nuestros ramos» del Inicio salieron en blanco en la captura de página completa** (imágenes diferidas): artefacto de la captura, no de la temporada.
+10. **`on-primary-container` sigue verde como variable** (sin uso), y `--color-primary-fixed-dim`, `inverse-*`, `tertiary*`, etc. conservan su valor verde o rosa de la paleta permanente (sin uso; DT-63).
+
+## 16. Reservas de la Fase B
+
+1. **No se midió contraste AA** (Fase C). Los hallazgos de §15 son de inspección visual.
+2. **Barrido de colores en reposo:** no cubre hover, foco, `:active`, modales (el modal de servicios está en el DOM y se barre, pero no se abrió), Lightbox, estados de error del formulario ni el menú móvil más allá de la captura. El detector mira solo el matiz verde; no valida que el color sea el «correcto».
+3. **Matiz verde:** umbral 70°–170° con saturación ≥ 0,12 y alfa ≥ 0,02. Un verde muy desaturado o casi transparente no se marcaría. No se listó ninguna excepción porque no hubo ninguna.
+4. **Viewports de las páginas interiores:** barrido y captura solo a 1280 y 360 px (el Inicio sí en los 7); las otras 5 páginas en los otros 5 viewports quedan 🕒 PENDIENTES para la Fase C.
+5. **Modo oscuro por `classList`** (método de las fases anteriores), no con el botón de tema.
+6. **Solo Edge sin cabeza.** Apagada: 4 combinaciones medidas contra la referencia, no las 84; el cambio de la fase en apagado es acotado (2 clases y el `<header>` idéntico) y el CSS nuevo son 3 reglas.
+7. **El archivo del logotipo de temporada se publica con la temporada apagada** (queda en `_site/logos/`, sin referencia). `AGENTS.md` regla 11 dice que con `null` no puede quedar rastro «ni imágenes» en el HTML ni en los recursos. La indicación de esta fase aceptó que el archivo exista en `_site/logos/` si ninguna página lo referencia, y así quedó (se sirve si alguien pide la URL; ninguna página lo descarga). Si se quiere que no exista en `_site/`, habría que sacarlo de `public/` o generarlo en la compilación, cosa que esta fase no hace; conviene decidirlo antes de cerrar la iteración.
+8. **Los dos comentarios del HTML de los isotipos permanentes** quedan en el HTML encendido (§11.2).
+9. **`git status` lista `src/data/temporada.js` como modificado** sin diferencias de contenido (§11).
+
+## 17. Archivos modificados y propuestas para archivos protegidos (Fase B)
+
+* **Modificados:** los de §11. **Creado:** `public/logos/la-jardinera-isotipo-vino-oro.webp`.
+* **Propuestas -/+ (`propuestas-it03.md`):** las secciones A y B de la Fase A ya están aplicadas por el desarrollador; la **sección C** (nueva) propone 3 bloques para `DESIGN.md` (§2.1: `.vino-oro` con 41 y 25 variables; §2.4: fila de `on-primary-brand`; §2.8: logotipo de temporada). Sus 5 líneas `-` se verificaron por programa como idénticas a la línea completa del archivo actual y con una única coincidencia [medido]. La sección «Temas de temporada», la regla del marco en §2.7 y la nota de DT-62 en §2.10 quedan para el cierre de la iteración, después de la Fase C.
+
+## 18. Mensaje de commit sugerido (Fase B)
+
+`Épica 12 - Iteración 03 (Fase B): paleta Vino y Oro, logotipo de temporada y clases de texto de marca.`

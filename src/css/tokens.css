@@ -180,16 +180,115 @@
 }
 
 /* ---------------------------------------------------------------------------
-   3. TEMA DE TEMPORADA · CLARO
-   Vacío a propósito: la paleta se completa en la Iteración 03 con los roles de
-   definicion-epica.md §2.3. La clase no existe en el HTML hasta la Iteración 02.
+   3. TEMA DE TEMPORADA · CLARO (Épica 12 · Iteración 03)
+   Paleta «Vino y Oro» de definicion-epica.md §2.3. Solo redefine variables; un valor
+   que no cambia entre claro y oscuro se escribe solo aquí y lo hereda .vino-oro.dark.
+   Los dos modos de la temporada son pieles de fondo oscuro (D-15). Sin valor, por no
+   usarse en el DOM (DT-63): primary-fixed-dim, inverse-*, tertiary*, secondary-fixed*,
+   secondary-light, secondary-hover, surface-dim y afines. Quedan fijos:
+   surface-container-lowest, white y black, y on-primary-container (sin uso en clases).
    --------------------------------------------------------------------------- */
 .vino-oro {
+    /* Reactivos. Todo token que .dark redeclara se escribe también en .vino-oro.dark: la regla .vino-oro va después y,
+    a igual especificidad, ganaría a .dark en modo oscuro. */
+    --color-background: 91 20 33; /* #5B1421 */
+    --color-surface: 106 27 42; /* #6A1B2A */
+    --color-surface-container-low: 77 15 27; /* #4D0F1B */
+    --color-surface-container: 122 37 53; /* #7A2535 */
+    --color-surface-container-high: 138 45 64; /* #8A2D40 */
+    --color-on-surface: 247 236 223; /* #F7ECDF */
+    --color-on-surface-variant: 230 207 196; /* #E6CFC4 */
+    --color-on-background: 247 236 223; /* #F7ECDF */
+    --color-primary: 226 192 126; /* #E2C07E */
+
+    /* Selección de texto (Fase A): fondo dorado y texto vino oscuro. */
+    --color-selection-bg: 226 192 126; /* #E2C07E */
+    --selection-bg-pct: 70%;
+    --color-selection-text: 58 10 19; /* #3A0A13 */
+
+    /* Marca fija: botón principal (primary-brand) dorado con texto vino oscuro; botón secundario (secondary) crema con texto vino. */
+    --color-primary-brand: 217 180 108; /* #D9B46C */
+    --color-on-primary-brand: 58 10 19; /* #3A0A13 */
+    --color-on-primary: 58 10 19; /* #3A0A13 */
+    --color-primary-container: 217 180 108; /* #D9B46C */
+    --color-primary-fixed: 232 201 135; /* #E8C987 */
+    --color-on-primary-fixed: 58 10 19; /* #3A0A13 */
+    --color-secondary: 247 236 223; /* #F7ECDF */
+    --color-on-secondary: 91 20 33; /* #5B1421 */
+    --color-secondary-container: 244 185 192; /* #F4B9C0 */
+    --color-on-secondary-container: 58 10 19; /* #3A0A13 */
+    --color-hero-accent: 232 201 135; /* #E8C987 */
+
+    /* Banner del Inicio y FranjaBeneficios (primary-brand-block) en vino profundo, con marco dorado interior de 1 px. */
+    --color-primary-brand-block: 58 10 19; /* #3A0A13 */
+    --color-banner-line: 226 192 126; /* #E2C07E */
+    --banner-line-alpha: 100%;
+
+    /* Neutrales: el crema, el crema atenuado y la sombra, sobre fondos vino. */
+    --color-neutral-50: 247 236 223; /* #F7ECDF */
+    --color-neutral-100: 230 207 196; /* #E6CFC4 */
+    --color-neutral-900: 20 6 10; /* #14060A */
+
+    /* Líneas y contornos: dorado. */
+    --color-outline: 226 192 126; /* #E2C07E */
+    --color-outline-variant: 226 192 126; /* #E2C07E */
+
+    /* Superficie de la variante dark: (D-15: con la temporada actúa en claro y en oscuro). */
+    --color-surface-dark: 77 15 27; /* #4D0F1B */
+    --color-on-surface-dark: 247 236 223; /* #F7ECDF */
+    --color-outline-dark: 226 192 126; /* #E2C07E */
+    --color-dark-surface-container-low: 77 15 27; /* #4D0F1B */
+    --color-dark-surface-variant: 226 192 126; /* #E2C07E */
+    --color-dark-on-surface-variant: 230 207 196; /* #E6CFC4 */
+
+    /* Contraste fijo: Hero, Lightbox y bloques fotográficos. Tinta de la tarjeta del Hero #2E0810 en ambos modos (D-16). */
+    --color-dark-background: 46 8 16; /* #2E0810 */
+    --color-dark-on-background: 247 236 223; /* #F7ECDF */
+    --color-dark-neutral-50: 230 207 196; /* #E6CFC4 */
+    --color-dark-neutral-100: 212 189 180; /* #D4BDB4 */
 }
 
 /* ---------------------------------------------------------------------------
    4. TEMA DE TEMPORADA · OSCURO
-   Vacío a propósito, igual que el bloque anterior (Iteración 03).
+   Vino casi negro. Va después de .dark: repite todo token que .dark redeclara y todo
+   el que cambia respecto del claro de la temporada.
    --------------------------------------------------------------------------- */
 .vino-oro.dark {
+    /* Reactivos. Todo token que .dark redeclara se escribe también en .vino-oro.dark: la regla .vino-oro va después y,
+    a igual especificidad, ganaría a .dark en modo oscuro. */
+    --color-background: 28 8 12; /* #1C080C */
+    --color-surface: 42 14 20; /* #2A0E14 */
+    --color-surface-container-low: 20 6 10; /* #14060A */
+    --color-surface-container: 58 18 27; /* #3A121B */
+    --color-surface-container-high: 74 24 34; /* #4A1822 */
+    --color-on-surface: 243 232 224; /* #F3E8E0 */
+    --color-on-surface-variant: 212 189 180; /* #D4BDB4 */
+    --color-on-background: 243 232 224; /* #F3E8E0 */
+    --color-primary: 212 176 108; /* #D4B06C */
+
+    /* Selección de texto (Fase A): fondo dorado y texto vino oscuro. */
+    --color-selection-bg: 212 176 108; /* #D4B06C */
+    --selection-bg-pct: 85%;
+    --color-selection-text: 58 10 19; /* #3A0A13 */
+
+    /* Marca fija: botón principal (primary-brand) dorado con texto vino oscuro; botón secundario (secondary) crema con texto vino. */
+    --color-primary-brand: 201 163 94; /* #C9A35E */
+    --color-primary-container: 201 163 94; /* #C9A35E */
+    --color-secondary-container: 235 169 177; /* #EBA9B1 */
+
+    /* Banner del Inicio y FranjaBeneficios (primary-brand-block) en vino profundo, con marco dorado interior de 1 px. */
+    --color-primary-brand-block: 58 14 23; /* #3A0E17 */
+    --color-banner-line: 212 176 108; /* #D4B06C */
+
+    /* Líneas y contornos: dorado. */
+    --color-outline: 212 176 108; /* #D4B06C */
+    --color-outline-variant: 212 176 108; /* #D4B06C */
+
+    /* Superficie de la variante dark: (D-15: con la temporada actúa en claro y en oscuro). */
+    --color-surface-dark: 20 6 10; /* #14060A */
+    --color-on-surface-dark: 243 232 224; /* #F3E8E0 */
+    --color-outline-dark: 212 176 108; /* #D4B06C */
+    --color-dark-surface-container-low: 20 6 10; /* #14060A */
+    --color-dark-surface-variant: 212 176 108; /* #D4B06C */
+    --color-dark-on-surface-variant: 212 189 180; /* #D4BDB4 */
 }

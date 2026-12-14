@@ -5,6 +5,8 @@
 // paginaActiva: clave de la página en curso ('inicio' | 'servicios' | 'suscripcion-floral' | 'galeria' | 'contacto') o
 // null en la 404, donde ningún enlace queda activo.
 import { NAVEGACION } from '../data/navegacion.js';
+import SinTemporada from './temporada/SinTemporada.astro';
+import SoloTemporada from './temporada/SoloTemporada.astro';
 
 const { paginaActiva = null } = Astro.props;
 ---
@@ -15,17 +17,21 @@ const { paginaActiva = null } = Astro.props;
         <div class="flex items-center">
             <a class="flex items-center min-h-11 gap-3 sm:gap-4 group" data-path="inicio" href="/">
                 <!-- Isotipo WebP (solo el ramo, 160 × 116) — variante original (modo claro); Épica 11 · It. 02 -->
-                <img src="/logos/la-jardinera-isotipo.webp"
+                <SinTemporada><img src="/logos/la-jardinera-isotipo.webp"
                      alt="Logotipo La Jardinera"
                      class="h-[38px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 block dark:hidden"
                      width="160"
-                     height="116"/>
+                     height="116"/></SinTemporada>
                 <!-- Isotipo WebP (solo el ramo, 160 × 116) — variante blanca (modo oscuro); Épica 11 · It. 02 -->
-                <img src="/logos/la-jardinera-isotipo-blanco.webp"
+                <SinTemporada><img src="/logos/la-jardinera-isotipo-blanco.webp"
                      alt="Logotipo La Jardinera"
                      class="h-[38px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 hidden dark:block"
                      width="160"
-                     height="116"/>
+                     height="116"/></SinTemporada>{/* Isotipo de temporada (variante B, 160 × 116; Épica 12 · It. 03): UNA sola imagen en claro y en oscuro, porque los dos fondos de la temporada son oscuros. Va pegado al cierre anterior para que, apagada, el HTML del header salga idéntico. */}<SoloTemporada><img src="/logos/la-jardinera-isotipo-vino-oro.webp"
+                     alt="Logotipo La Jardinera"
+                     class="h-[38px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 block"
+                     width="160"
+                     height="116"/></SoloTemporada>
                 <!-- Separador Vertical Elegante (solo desde sm) -->
                 <div class="hidden sm:block w-px h-8 bg-outline-variant/60 group-hover:bg-primary/40 transition-colors duration-300" aria-hidden="true"></div>
                 <!-- Texto del Logotipo (una sola línea: 18px en móvil, 24px desde sm) -->

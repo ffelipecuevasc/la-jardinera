@@ -10,6 +10,7 @@
  *   node scripts/optimizar-imagenes.mjs posteres                   → pósteres WebP de los videos de la Galería (It. 04)
  *   node scripts/optimizar-imagenes.mjs variantes-it05             → variantes del mapa y del carrusel móvil del Inicio (It. 05)
  *   node scripts/optimizar-imagenes.mjs isotipo                    → isotipo (solo el ramo) recortado de los PNG originales (Épica 11 · It. 02)
+ *   node scripts/optimizar-imagenes.mjs isotipo-vino-oro           → isotipo de la temporada «Vino y Oro» (variante B) recortado de su PNG, con CAJA_ISOTIPO (Épica 12 · It. 03)
  *   node scripts/optimizar-imagenes.mjs iconos-navegador           → favicon.ico, icono-192.png y apple-touch-icon.png desde el mismo recorte (DT-43)
  *   node scripts/optimizar-imagenes.mjs favicon                    → solo favicon.ico, con el recorte cerrado CAJA_FAVICON (D-07-I02)
  *   (isotipo e iconos-navegador también escriben en `referencia/e11-it02-originales/`, el «antes» de DT-43)
@@ -238,6 +239,22 @@ async function isotipo() {
     }
 }
 
+/**
+ * Épica 12 · Iteración 03 (D-09, D-10): isotipo de la temporada «Vino y Oro», variante B «Crema y rubor».
+ * Fuente: `_planificacion/.../epica-12-tema-vino-oro/recursos/la-jardinera-vino-oro.png` (3446 × 3504). Mismo recorte
+ * (CAJA_ISOTIPO) y mismo ancho que el isotipo permanente: 160 × 116 px, ≤ 15 KiB. No se copia el
+ * `la-jardinera-isotipo-vino-oro.webp` de `recursos/` (160 × 114, otro recorte). Una sola imagen sirve en claro y en oscuro.
+ */
+const ISOTIPO_TEMPORADA_ORIGEN = join(RAIZ, '_planificacion', '03-planificacion', 'epicas', 'epica-12-tema-vino-oro', 'recursos', 'la-jardinera-vino-oro.png');
+
+async function isotipoVinoOro() {
+    const { width, height } = await sharp(ISOTIPO_TEMPORADA_ORIGEN).metadata();
+    const info = await sharp(ISOTIPO_TEMPORADA_ORIGEN).extract(CAJA_ISOTIPO)
+        .resize({ width: ISOTIPO_ANCHO, withoutEnlargement: true })
+        .webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile(rutaSegura(PUBLIC, 'logos/la-jardinera-isotipo-vino-oro.webp'));
+    console.log(`logos/la-jardinera-isotipo-vino-oro.webp\t${info.width}x${info.height}\t${info.size}\t(de ${width}x${height})\t${info.size <= ISOTIPO_TOPE ? 'OK (≤ 15 KiB)' : 'SOBRE EL TOPE DE 15 KiB'}`);
+}
+
 /** favicon.ico (32 px) con el recorte cerrado CAJA_FAVICON (D-07-I02); respalda el «antes» solo si aún no existe. */
 async function favicon() {
     await respaldarE11('favicon.ico');
@@ -419,6 +436,9 @@ switch (accion) {
     case 'isotipo':
         await isotipo();
         break;
+    case 'isotipo-vino-oro':
+        await isotipoVinoOro();
+        break;
     case 'iconos-navegador':
         await iconosNavegador();
         break;
@@ -443,6 +463,6 @@ switch (accion) {
         for (const [rel, anchos] of Object.entries(PLAN.variantes)) await variantes(rel, anchos);
         break;
     default:
-        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|iconos-navegador|favicon|hero-suscripcion [ancho]|hero-inicio-it08|hero-inicio-it08-prevuelo [actuales]|todo>');
+        console.error('Uso: node scripts/optimizar-imagenes.mjs <logos|recomprimir [ruta calidad]|variantes|posteres|variantes-it05|isotipo|isotipo-vino-oro|iconos-navegador|favicon|hero-suscripcion [ancho]|hero-inicio-it08|hero-inicio-it08-prevuelo [actuales]|todo>');
         process.exitCode = 1;
 }
