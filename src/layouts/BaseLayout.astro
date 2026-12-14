@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SeoHead from '../components/SeoHead.astro';
 import { NAVEGACION } from '../data/navegacion.js';
+import { esTemporada } from '../data/temporada.js';
 
 const { title, description, noindex = false, bodyClass, paginaActiva = null } = Astro.props;
 
@@ -17,7 +18,7 @@ if (indexable && !entrada) {
 ---
 
 <!DOCTYPE html>
-<html class="light bg-background text-on-surface" lang="es">
+<html class={esTemporada('vino-oro') ? 'light vino-oro bg-background text-on-surface' : 'light bg-background text-on-surface'} lang="es">
 <head>
     <meta charset="utf-8"/>
     <script is:inline>

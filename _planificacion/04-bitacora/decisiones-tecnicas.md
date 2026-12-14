@@ -560,3 +560,54 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   0 fallas, mínimos 3,45:1 en texto grande y 4,71:1 en el párrafo [medido, `it07-banner-oscuro-resultados.md`].
 * **Consecuencias:** documentada en `DESIGN.md` §2.7. Si la Épica 12 cambia la paleta, se revisa.
 * **Relacionada:** la excepción D-09-I08 (DT-62) consta en la nota del ADR-004 (10-12-2026).
+---
+
+## ADR-006 — Temas de temporada por constante de compilación (Épica 12)
+
+* **Estado:** Aprobada (10-12-2026; D-02 y D-15 de `definicion-epica.md` de la Épica 12). Implementada en la Iteración 02 (14-12-2026).
+
+### Contexto
+
+* La Épica 12 agrega el tema de temporada «Vino y Oro» y debe poder encenderse y apagarse sin dejar rastro, sin JavaScript en el
+  navegador y sin parpadeo. Cloudflare Pages construye cada push de `main` y genera una vista previa por rama.
+* El script de arranque del tema (ADR-003) y `theme.js` solo agregan, quitan o reemplazan las clases `light` y `dark` de `<html>`.
+* Con `darkMode: "class"`, las variantes `dark:` siguen solo a `.dark`. El tema de temporada define su modo claro y su modo
+  oscuro por variables (`.vino-oro` y `.vino-oro.dark` en `src/css/tokens.css`), así que las variantes `dark:` deben aplicarse en
+  ambos modos mientras dure la temporada.
+
+### Decisión
+
+* **Constante de compilación.** `src/data/temporada.js` exporta `TEMPORADA_ACTIVA` (`null` = diseño permanente; `'vino-oro'`),
+  `TEMPORADAS = ['vino-oro']` y `esTemporada(clave)`. Si `TEMPORADA_ACTIVA` no es `null` ni un valor de `TEMPORADAS`, el módulo
+  lanza un error al importarse y la compilación falla con un mensaje que indica los valores válidos (mismo patrón que `BaseLayout.astro`
+  con `NAVEGACION`).
+* **Clase en `<html>`.** `BaseLayout.astro` agrega `vino-oro` a la clase de `<html>` en compilación cuando `esTemporada('vino-oro')`;
+  con `null` el atributo queda idéntico. El script de arranque del tema no cambia (mismo SHA-256) y, por lo que hace, no borra la clase.
+* **Componentes condicionales.** `src/components/temporada/SoloTemporada.astro` y `SinTemporada.astro` renderizan su ranura según la
+  temporada activa (prop opcional `clave`); sin JavaScript ni clases. Con `null`, lo que va dentro de `SoloTemporada` no existe en el HTML.
+* **Variante `dark:` ampliada (D-15).** `tailwind.config.js` pasa de `darkMode: "class"` a
+  `darkMode: ['variant', '&:is(.dark *, .vino-oro *)']` (propuesta -/+ de la It. 02, la aplica el desarrollador). Los íconos de sol y luna
+  del botón de tema siguen solo a `.dark` con las variantes literales `[.dark_&]:hidden` y `[.dark_&]:inline`.
+* **Encender y apagar.** Cambiar el valor de la constante, con commit y push del desarrollador (`definicion-epica.md` §5).
+
+### Alternativas descartadas
+
+* **Variable de entorno de Cloudflare o activación por fecha (D-02).** El estado de la temporada no quedaría en el historial de Git, no se
+  revertiría con un commit y la vista previa de una rama no sería reproducible desde el repositorio.
+* **Activar la temporada con JavaScript del navegador** (clase agregada por `theme.js`, por el script de arranque o desde `localStorage`).
+  Habría parpadeo, exigiría enmendar el ADR-003 (contenido exacto del único script en línea) y dejaría código de temporada en el sitio
+  con la temporada apagada.
+
+### Consecuencias
+
+* **Apagada (`null`):** `_site/` no contiene `vino-oro` en ningún HTML ni CSS (0 apariciones); el HTML difiere del anterior solo en el
+  *hash* del CSS y en las clases de los dos íconos del botón de tema [medido, bitácora de la It. 02 §4].
+* **Encendida:** las variantes `dark:` actúan también en modo claro. Hasta que la It. 03 redefina en `.vino-oro` los tokens `*-dark` y los
+  `dark-*` usados como superficie, esas piezas salen con su valor oscuro actual en modo claro (por ejemplo, los campos del formulario de
+  Contacto) [render].
+* **Pendiente en la It. 03:** los dos logotipos del header (`dark:hidden` y `dark:block`) se verían siempre en su versión oscura, y las
+  reglas escritas a mano con `.dark` (`.dark ::selection`) no siguen la variante ampliada.
+* **Documentos protegidos:** `AGENTS.md` §5 (regla 11), `DESIGN.md` §2.1 y §2.8 y `tailwind.config.js` se actualizan por propuesta -/+
+  (`bitacora-epica-12/propuestas-it02.md`).
+* Un valor inválido aborta toda la compilación, también en Cloudflare Pages: evita publicar un sitio a medias. En Windows, `pnpm run build:cf`
+  termina entonces con un código de salida distinto de 0.

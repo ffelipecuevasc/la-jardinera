@@ -1,0 +1,10 @@
+---
+// Renderiza su contenido solo cuando NO hay un tema de temporada activo (Épica 12 · Iteración 02): es el diseño permanente.
+// Con la prop opcional `clave` (por ejemplo 'vino-oro') basta con que esa temporada no esté activa; sin ella, exige que no
+// haya ninguna. Sin JavaScript ni clases. Pareja de SoloTemporada.astro.
+import { TEMPORADA_ACTIVA, esTemporada } from '../../data/temporada.js';
+
+const { clave } = Astro.props;
+const mostrar = clave === undefined ? TEMPORADA_ACTIVA === null : !esTemporada(clave);
+---
+{mostrar && <slot />}

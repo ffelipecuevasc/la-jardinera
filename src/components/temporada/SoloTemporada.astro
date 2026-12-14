@@ -1,0 +1,10 @@
+---
+// Renderiza su contenido solo cuando hay un tema de temporada activo (Épica 12 · Iteración 02). Con la prop opcional `clave`
+// (por ejemplo 'vino-oro') exige esa temporada; sin ella, sirve cualquiera. Con TEMPORADA_ACTIVA = null no emite nada: el
+// contenido no existe en el HTML. Sin JavaScript ni clases. Pareja de SinTemporada.astro.
+import { TEMPORADA_ACTIVA, esTemporada } from '../../data/temporada.js';
+
+const { clave } = Astro.props;
+const mostrar = clave === undefined ? TEMPORADA_ACTIVA !== null : esTemporada(clave);
+---
+{mostrar && <slot />}
