@@ -1,6 +1,8 @@
 // Autoprueba de los hooks. Uso:  node .claude/hooks/pruebas/probar-hooks.mjs
-// Cada caso envía una entrada al hook (igual que Claude Code) y compara el código de salida:
-//   2 = el hook BLOQUEA,  0 = el hook DEJA PASAR.   Termina con código 1 si algún caso no coincide.
+// Cada caso envía una entrada al hook (igual que Claude Code) y compara el resultado:
+//   2 = el hook BLOQUEA (salida 2),  0 = el hook DEJA PASAR (salida 0 sin decisión),
+//   'pregunta' = salida 0 con JSON permissionDecision "ask" (Claude Code pide confirmación al desarrollador).
+//   Termina con código 1 si algún caso no coincide.
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +12,8 @@ const pw = (herramienta, entrada) => ({ tool_name: 'mcp__playwright__' + herrami
 const sh = (comando) => ({ tool_name: 'Bash', tool_input: { command: comando } });
 const ps = (comando) => ({ tool_name: 'PowerShell', tool_input: { command: comando } });
 const lee = (ruta) => ({ tool_name: 'Read', tool_input: { file_path: ruta } });
+const ev = (codigo) => pw('browser_evaluate', { function: codigo });
+const EV = 'revisar-evaluate-playwright';
 
 const L = 'http://127.0.0.1:4331';
 const CASOS = [
@@ -102,15 +106,52 @@ const CASOS = [
   ['bloquear-comandos-riesgosos', 'PASA  · buscar en playwright.config.json', sh('grep -n ico .claude/mcp/playwright.config.json'), 0],
   ['bloquear-comandos-riesgosos', 'BLOQUEA · ejecutable de Playwright tras la carpeta de salida', sh('.playwright-mcp/../node_modules/.bin/playwright test'), 2],
   ['bloquear-comandos-riesgosos', 'BLOQUEA · playwright tras un playwright.config', sh('cat .claude/mcp/playwright.config.json; playwright test'), 2],
+  // ---- revisar-evaluate-playwright (browser_evaluate está en "allow"; el hook decide) ----
+  [EV, 'PASA  · color calculado para contraste', ev("() => { const s = getComputedStyle(document.querySelector('header a')); return { color: s.color, fondo: s.backgroundColor }; }"), 0],
+  [EV, 'PASA  · medidas con destructuración {top, left}', ev("() => { const { top, left, width } = document.querySelector('#mobile-menu-scrim').getBoundingClientRect(); return { top, left, width }; }"), 0],
+  [EV, 'PASA  · desborde horizontal en 320 px', ev('() => document.documentElement.scrollWidth > innerWidth'), 0],
+  [EV, 'PASA  · window.getComputedStyle y matchMedia', ev("() => [window.getComputedStyle(document.body).fontFamily, matchMedia('(prefers-reduced-motion: reduce)').matches]"), 0],
+  [EV, 'PASA  · leer el tema guardado y la clase dark', ev("() => [localStorage.getItem('tema'), document.documentElement.classList.contains('dark')]"), 0],
+  [EV, 'PASA  · canvas para normalizar un color', ev("() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = 'oklch(0.5 0.1 150)'; return c.fillStyle; }"), 0],
+  [EV, 'PASA  · foco y objetivos táctiles de 44 px', ev("(el) => { el.focus(); const r = el.getBoundingClientRect(); return [document.activeElement === el, r.width >= 44 && r.height >= 44]; }"), 0],
+  [EV, 'PASA  · comparación con === y flecha =>', ev("() => [...document.querySelectorAll('input')].filter((i) => i.value === '').length"), 0],
+  [EV, 'PASA  · esperar fuentes y un setTimeout con función', ev('async () => { await document.fonts.ready; await new Promise((r) => setTimeout(r, 300)); return document.fonts.size; }'), 0],
+  [EV, 'PASA  · otra herramienta del navegador (no es evaluate)', pw('browser_click', { element: 'Botón de tema', target: 'e3' }), 0],
+  [EV, 'BLOQUEA · fetch a un sitio externo', ev("() => fetch('https://sitio-externo.test/x')"), 2],
+  [EV, 'BLOQUEA · fetch partido con un comentario', ev("() => fe/**/tch('/x')"), 2],
+  [EV, 'BLOQUEA · fetch armado con corchetes', ev("() => window['fe' + 'tch']('/x')"), 2],
+  [EV, 'BLOQUEA · window como valor', ev('() => Object.keys(window).length'), 2],
+  [EV, 'BLOQUEA · location.href', ev("() => { location.href = '/contacto'; }"), 2],
+  [EV, 'BLOQUEA · globalThis.open', ev("() => globalThis.open('/x')"), 2],
+  [EV, 'BLOQUEA · atob (ofuscación)', ev("() => atob('aHR0cHM6Ly9zaXRpby5leHRlcm5v')"), 2],
+  [EV, 'BLOQUEA · escape unicode', ev("() => document.title.includes('\\u0066etch')"), 2],
+  [EV, 'BLOQUEA · constructor de Function', ev("() => [].map.constructor('return 1')()"), 2],
+  [EV, 'BLOQUEA · clic simulado (usar browser_click)', ev("() => document.querySelector('#theme-toggle').click()"), 2],
+  [EV, 'BLOQUEA · enviar el formulario por código', ev("() => document.querySelector('form').requestSubmit()"), 2],
+  [EV, 'BLOQUEA · crear un script', ev("() => document.head.append(document.createElement('script'))"), 2],
+  [EV, 'BLOQUEA · tocar el guardia de inicio-pagina.js', ev('() => { delete window.__ljGuardia; }'), 2],
+  [EV, 'BLOQUEA · portapapeles', ev('async () => navigator.clipboard.readText()'), 2],
+  [EV, 'BLOQUEA · history.back (usar browser_navigate_back)', ev('() => history.back()'), 2],
+  [EV, 'BLOQUEA · sin el parámetro function', pw('browser_evaluate', { expresion: '1' }), 2],
+  [EV, 'BLOQUEA · entrada ilegible (falla cerrado)', 'esto no es JSON', 2],
+  [EV, 'PREGUNTA · forzar el modo oscuro con classList', ev("() => document.documentElement.classList.add('dark')"), 'pregunta'],
+  [EV, 'PREGUNTA · guardar el tema en localStorage', ev("() => localStorage.setItem('tema', 'oscuro')"), 'pregunta'],
+  [EV, 'PREGUNTA · cambiar un estilo en línea', ev("() => { document.querySelector('header').style.height = '90px'; }"), 'pregunta'],
+  [EV, 'PREGUNTA · reemplazar HTML', ev("() => { document.querySelector('main').innerHTML = ''; }"), 'pregunta'],
+  [EV, 'PREGUNTA · escribir un valor en un campo (usar browser_type)', ev("(el) => { el.value = 'Ana Prueba'; }"), 'pregunta'],
+  [EV, 'PREGUNTA · código de más de 3000 caracteres', ev('() => [' + '1,'.repeat(1600) + '1].length'), 'pregunta'],
 ];
 
 let fallas = 0;
 for (const [hook, nombre, entrada, esperado] of CASOS) {
   const texto = typeof entrada === 'string' ? entrada : JSON.stringify(entrada);
   const r = spawnSync(process.execPath, [join(CARPETA, hook + '.mjs')], { input: texto, encoding: 'utf8' });
-  const bien = r.status === esperado;
+  let decision = null;
+  try { decision = JSON.parse(r.stdout || 'null')?.hookSpecificOutput?.permissionDecision ?? null; } catch { decision = 'json-invalido'; }
+  const obtenido = r.status === 0 && decision === 'ask' ? 'pregunta' : r.status === 0 && decision !== null ? 'decision-' + decision : r.status;
+  const bien = obtenido === esperado;
   if (!bien) fallas++;
-  console.log(`${bien ? 'OK   ' : 'FALLA'} [${hook}] ${nombre} (salida ${r.status}, esperada ${esperado})`);
+  console.log(`${bien ? 'OK   ' : 'FALLA'} [${hook}] ${nombre} (resultado ${obtenido}, esperado ${esperado})`);
 }
 console.log(fallas === 0 ? `\nTodos los casos coinciden (${CASOS.length}).` : `\n${fallas} caso(s) no coinciden.`);
 process.exit(fallas === 0 ? 0 : 1);

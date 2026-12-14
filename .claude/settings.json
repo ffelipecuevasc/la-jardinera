@@ -154,6 +154,9 @@
       "mcp__playwright__browser_network_requests",
       "mcp__playwright__browser_handle_dialog",
       "mcp__playwright__browser_emulate_media",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_network_request",
+      "mcp__playwright__browser_drag",
       "Bash(pnpm preview --port 4331)",
       "Bash(pnpm preview stop)",
       "Bash(pnpm preview status)",
@@ -178,10 +181,7 @@
       "Edit(/_planificacion/01-vision/**)",
       "Edit(/_planificacion/02-arquitectura/**)",
       "Edit(/astro.config.mjs)",
-      "Edit(/.gitignore)",
-      "mcp__playwright__browser_evaluate",
-      "mcp__playwright__browser_network_request",
-      "mcp__playwright__browser_drag"
+      "Edit(/.gitignore)"
     ]
   },
   "hooks": {
@@ -212,6 +212,16 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/limitar-playwright-a-local.mjs\" || exit 2",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__playwright__browser_evaluate",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/revisar-evaluate-playwright.mjs\" || exit 2",
             "timeout": 10
           }
         ]
