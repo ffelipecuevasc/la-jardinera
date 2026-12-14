@@ -157,14 +157,11 @@
         scrollbar-color: rgb(var(--color-primary) / 0.35) transparent;
     }
 
+    /* Una sola regla: el fondo, su porcentaje y el texto salen de variables de tokens.css (:root y .dark). Así el
+       tema de temporada solo redefine variables y no depende de la clase .dark (Épica 12 · It. 03). */
     ::selection {
-        background-color: color-mix(in srgb, rgb(var(--color-secondary-container)) 70%, transparent);
-        color: rgb(var(--color-on-surface));
-    }
-
-    .dark ::selection {
-        background-color: color-mix(in srgb, rgb(var(--color-secondary)) 85%, transparent);
-        color: rgb(var(--color-neutral-50));
+        background-color: color-mix(in srgb, rgb(var(--color-selection-bg)) var(--selection-bg-pct), transparent);
+        color: rgb(var(--color-selection-text));
     }
 
     main > :first-child {
@@ -358,6 +355,24 @@ html.dark::view-transition-new(root) {
         background-image: radial-gradient(ellipse 60% 90% at 100% 0,
         rgb(var(--color-primary-container) / 0.28),
         transparent 70%);
+
+        /* Marco interior de 1 px (Épica 12 · It. 03). Sin efecto en el diseño permanente: la opacidad de
+           --banner-line-alpha es 0 %. Es un outline con desplazamiento negativo y no una box-shadow: no
+           ocupa espacio (el layout no se mueve) y ninguna utilidad de sombra o de anillo de Tailwind
+           (shadow-*, ring-*) puede pisarlo. El radio se hereda del contenedor (rounded-2xl) para que la línea
+           siga sus esquinas. */
+        border-radius: inherit;
+        outline: 1px solid rgb(var(--color-banner-line) / var(--banner-line-alpha));
+        outline-offset: -1px;
+    }
+
+    /* Alto contraste forzado: el navegador pinta todo outline con un color opaco del sistema, aunque su color sea
+       transparente (medido en Edge: negro opaco). El marco es solo decorativo: se quita, y así el diseño
+       permanente no cambia para quien usa ese modo. */
+    @media (forced-colors: active) {
+        .bg-brillo {
+            outline: none;
+        }
     }
 
     .bg-noise {

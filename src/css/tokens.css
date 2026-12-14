@@ -47,6 +47,13 @@
     --color-primary: 49 105 68; /* #316944 */
     --color-on-primary-container: 26 84 49; /* #1A5431 */
 
+    /* Selección de texto (DESIGN.md §12.5; Épica 12 · It. 03): color del fondo, su porcentaje de
+       opacidad y color del texto. La regla ::selection de input.css solo lee estas variables.
+       Claro: secondary-container al 70 % y on-surface. (cambian en .dark) */
+    --color-selection-bg: 255 194 198; /* #FFC2C6 */
+    --selection-bg-pct: 70%;
+    --color-selection-text: 25 28 25; /* #191C19 */
+
     /* Desde aquí, valores iguales en claro y oscuro: .dark no los repite */
 
     /* Superficies fijas */
@@ -69,6 +76,17 @@
        banner. Hoy valen lo mismo. */
     --color-primary-brand: 49 105 68; /* #316944 */
     --color-primary-brand-block: 49 105 68; /* #316944 */
+
+    /* Texto sobre primary-brand (D-14, Épica 12 · It. 03): el del botón «Explorar Servicios» del
+       Hero y el de la insignia «Más popular». Hoy vale lo mismo que neutral-50, el crema de los
+       bloques oscuros; la temporada los pinta distinto (vino oscuro sobre el botón dorado). */
+    --color-on-primary-brand: 248 247 243; /* #F8F7F3 */
+
+    /* Marco interior de 1 px del banner del Inicio y de FranjaBeneficios (.bg-brillo en
+       input.css): color y opacidad. En el diseño permanente la opacidad es 0 %, así que no se
+       ve; la temporada lo pinta dorado. */
+    --color-banner-line: 49 105 68; /* #316944 */
+    --banner-line-alpha: 0%;
     --color-on-primary: 31 36 33; /* #1F2421 */
     --color-primary-container: 140 199 154; /* #8CC79A */
     --color-primary-fixed: 180 241 193; /* #B4F1C1 */
@@ -154,6 +172,11 @@
     /* Marca: se aclara para cumplir contraste AA sobre superficies oscuras */
     --color-primary: 140 199 154; /* #8CC79A */
     --color-on-primary-container: 180 241 193; /* #B4F1C1 */
+
+    /* Selección de texto: secondary al 85 % y neutral-50 */
+    --color-selection-bg: 128 82 86; /* #805256 */
+    --selection-bg-pct: 85%;
+    --color-selection-text: 248 247 243; /* #F8F7F3 */
 }
 
 /* ---------------------------------------------------------------------------

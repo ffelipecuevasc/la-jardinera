@@ -600,8 +600,11 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
 
 ### Consecuencias
 
-* **Apagada (`null`):** `_site/` no contiene `vino-oro` en ningún HTML ni CSS (0 apariciones); el HTML difiere del anterior solo en el
-  *hash* del CSS y en las clases de los dos íconos del botón de tema [medido, bitácora de la It. 02 §4].
+* **Apagada (`null`):** `_site/` no contiene `vino-oro` en ningún HTML ni en ningún otro recurso (0 apariciones); el HTML difiere del anterior solo en el
+  *hash* del CSS y en las clases de los dos íconos del botón de tema [medido, bitácora de la It. 02 §4]. Con `darkMode` ampliado
+  (`['variant', '&:is(.dark *, .vino-oro *)']`, aplicado en `f47411a`), el CSS compilado sí lleva 15 apariciones inertes de `vino-oro`:
+  los selectores `:is(.dark *, .vino-oro *)` de las variantes `dark:`. Son reglas que nunca coinciden sin la clase en `<html>`, no un rastro de la
+  temporada; lo que debe ser 0 es el HTML y los demás recursos (imágenes, fuentes y scripts) [medido, bitácora de la It. 03, Fase A].
 * **Encendida:** las variantes `dark:` actúan también en modo claro. Hasta que la It. 03 redefina en `.vino-oro` los tokens `*-dark` y los
   `dark-*` usados como superficie, esas piezas salen con su valor oscuro actual en modo claro (por ejemplo, los campos del formulario de
   Contacto) [render].
