@@ -19,7 +19,7 @@ module.exports = {
             colors: {
                 /* ============================================================
                    1. SUPERFICIES — REACTIVAS (Light/Dark vía CSS Custom Properties)
-                   Fuente de verdad: src/css/input.css (:root / .dark)
+                   Fuente de verdad: src/css/tokens.css (:root / .dark)
                    Ver DESIGN.md §2.2
                    ============================================================ */
                 "background": withOpacity('--color-background'),
@@ -34,14 +34,14 @@ module.exports = {
                    bloques de fondo fijo (Hero/CTA), o sin uso actual en el DOM.
                    Ver DESIGN.md §2.3
                    ============================================================ */
-                "surface-container-highest": "#e1e3de",
-                "surface-container-lowest": "#ffffff",
-                "surface-dim": "#d8dbd5",
-                "surface-variant": "#e1e3de",
-                "surface-bright": "#f8faf4",
-                "surface-tint": "#316944",
-                "inverse-surface": "#2e312e",
-                "inverse-on-surface": "#eff1ec",
+                "surface-container-highest": withOpacity('--color-surface-container-highest'),
+                "surface-container-lowest": withOpacity('--color-surface-container-lowest'),
+                "surface-dim": withOpacity('--color-surface-dim'),
+                "surface-variant": withOpacity('--color-surface-variant'),
+                "surface-bright": withOpacity('--color-surface-bright'),
+                "surface-tint": withOpacity('--color-surface-tint'),
+                "inverse-surface": withOpacity('--color-inverse-surface'),
+                "inverse-on-surface": withOpacity('--color-inverse-on-surface'),
 
                 /* ============================================================
                    3. TEXTO Y CONTORNOS — REACTIVOS
@@ -55,8 +55,8 @@ module.exports = {
                    outline-variant se usa siempre con opacidad (/20, /30): la
                    transparencia ya resuelve el contraste en ambos temas.
                    ============================================================ */
-                "outline": "#717971",
-                "outline-variant": "#c0c9bf",
+                "outline": withOpacity('--color-outline'),
+                "outline-variant": withOpacity('--color-outline-variant'),
 
                 /* ============================================================
                    5. MARCA — PRIMARY (REACTIVO)
@@ -69,50 +69,53 @@ module.exports = {
 
                 /* ============================================================
                    6. MARCA — PRIMARY (ESTÁTICOS)
-                   "primary-brand" (NUEVO) congela el verde original (#316944)
-                   para elementos de marca que deben verse IGUAL en ambos temas:
-                   botón CTA del Hero y degradado del banner de newsletter, ambos
-                   combinados con texto blanco fijo (text-neutral-50). Si esos
-                   usos apuntaran al "primary" reactivo, el texto quedaría
-                   ilegible en dark mode. Ver DESIGN.md §2.4.
+                   "primary-brand" congela el verde de marca (#316944) para los elementos
+                   que deben verse IGUAL en ambos temas: el botón "Explorar Servicios" del Hero
+                   y la insignia "Más popular". "primary-brand-block" (D-14, Épica 12) es el mismo
+                   verde en su otro rol: fondo del banner del Inicio y de FranjaBeneficios y
+                   ring-offset de los botones del banner. Ambos van con texto fijo (text-neutral-50):
+                   si apuntaran al "primary" reactivo, el texto quedaría ilegible en dark mode. Ver DESIGN.md §2.4.
                    ============================================================ */
-                "primary-brand": "#316944",
-                "on-primary": "#1F2421",
-                "primary-container": "#8cc79a",
-                "primary-fixed": "#b4f1c1",
-                "primary-fixed-dim": "#99d4a6",
-                "on-primary-fixed-variant": "#17512e",
-                "on-primary-fixed": "#00210d",
-                "inverse-primary": "#99d4a6",
+                "primary-brand": withOpacity('--color-primary-brand'),
+                "primary-brand-block": withOpacity('--color-primary-brand-block'),
+                "on-primary": withOpacity('--color-on-primary'),
+                "primary-container": withOpacity('--color-primary-container'),
+                "primary-fixed": withOpacity('--color-primary-fixed'),
+                "primary-fixed-dim": withOpacity('--color-primary-fixed-dim'),
+                "on-primary-fixed-variant": withOpacity('--color-on-primary-fixed-variant'),
+                "on-primary-fixed": withOpacity('--color-on-primary-fixed'),
+                "inverse-primary": withOpacity('--color-inverse-primary'),
 
                 /* ============================================================
                    7. MARCA — SECONDARY (ESTÁTICOS)
                    Autosuficientes en contraste: siempre se combinan con su
                    "on-*" correspondiente sobre un relleno propio (botones/chips).
                    ============================================================ */
-                "secondary": "#805256",
-                "on-secondary": "#ffffff",
-                "secondary-container": "#ffc2c6",
-                "on-secondary-container": "#7b4d51",
-                "secondary-light": "#F8D4D8",
-                "secondary-hover": "#E89DA5",
-                "secondary-fixed": "#ffdadb",
-                "secondary-fixed-dim": "#f3b7bb",
-                "on-secondary-fixed": "#321115",
-                "on-secondary-fixed-variant": "#653b3f",
+                "secondary": withOpacity('--color-secondary'),
+                "on-secondary": withOpacity('--color-on-secondary'),
+                "secondary-container": withOpacity('--color-secondary-container'),
+                "on-secondary-container": withOpacity('--color-on-secondary-container'),
+                "secondary-light": withOpacity('--color-secondary-light'),
+                "secondary-hover": withOpacity('--color-secondary-hover'),
+                "secondary-fixed": withOpacity('--color-secondary-fixed'),
+                "secondary-fixed-dim": withOpacity('--color-secondary-fixed-dim'),
+                "on-secondary-fixed": withOpacity('--color-on-secondary-fixed'),
+                "on-secondary-fixed-variant": withOpacity('--color-on-secondary-fixed-variant'),
+                /* "hero-accent" (D-14, Épica 12): acento del titular del Hero (.fx-starlight y su variante --accent). Mismo rosa que secondary-container, que conserva el resto de los usos; la temporada los pinta distinto. */
+                "hero-accent": withOpacity('--color-hero-accent'),
 
                 /* ============================================================
                    8. MARCA — TERTIARY (ESTÁTICOS — sin uso actual en el DOM)
                    Ver DESIGN.md §5 (Notas de Auditoría)
                    ============================================================ */
-                "tertiary": "#8d4a57",
-                "tertiary-container": "#f6a3b1",
-                "tertiary-fixed": "#ffd9de",
-                "tertiary-fixed-dim": "#ffb2be",
-                "on-tertiary": "#ffffff",
-                "on-tertiary-container": "#743643",
-                "on-tertiary-fixed": "#3a0816",
-                "on-tertiary-fixed-variant": "#703340",
+                "tertiary": withOpacity('--color-tertiary'),
+                "tertiary-container": withOpacity('--color-tertiary-container'),
+                "tertiary-fixed": withOpacity('--color-tertiary-fixed'),
+                "tertiary-fixed-dim": withOpacity('--color-tertiary-fixed-dim'),
+                "on-tertiary": withOpacity('--color-on-tertiary'),
+                "on-tertiary-container": withOpacity('--color-on-tertiary-container'),
+                "on-tertiary-fixed": withOpacity('--color-on-tertiary-fixed'),
+                "on-tertiary-fixed-variant": withOpacity('--color-on-tertiary-fixed-variant'),
 
                 /* ============================================================
                    9. ESTADOS Y SEMÁNTICA (ESTÁTICOS — convención estándar de UI)
@@ -130,31 +133,45 @@ module.exports = {
                    Uso puntual sobre bloques de color/foto que ya son fijos
                    en ambos temas (Hero, CTA de newsletter).
                    ============================================================ */
-                "neutral-50": "#F8F7F3",
-                "neutral-100": "#F1EEE8",
-                "neutral-300": "#D9DDD8",
-                "neutral-500": "#676A70",
-                "neutral-900": "#35363A",
+                "neutral-50": withOpacity('--color-neutral-50'),
+                "neutral-100": withOpacity('--color-neutral-100'),
+                "neutral-300": withOpacity('--color-neutral-300'),
+                "neutral-500": withOpacity('--color-neutral-500'),
+                "neutral-900": withOpacity('--color-neutral-900'),
 
                 /* ============================================================
                    11. CONTRASTE FIJO — HERO / BLOQUES FOTOGRÁFICOS
                    NO reactivos al theme. No confundir con el sistema de dark
                    mode del sitio. Ver DESIGN.md §3.
                    ============================================================ */
-                "dark-background": "#1F2421",
-                "dark-on-background": "#F3F3F0",
-                "dark-surface-container-low": "#2B302D",
-                "dark-surface-variant": "#5A615D",
-                "dark-neutral-50": "#BFC5BE",
-                "dark-neutral-100": "#8A918B",
-                "dark-neutral-300": "#5A615D",
-                "dark-on-surface-variant": "#BFC5BE",
+                "dark-background": withOpacity('--color-dark-background'),
+                "dark-on-background": withOpacity('--color-dark-on-background'),
+                "dark-surface-container-low": withOpacity('--color-dark-surface-container-low'),
+                "dark-surface-variant": withOpacity('--color-dark-surface-variant'),
+                "dark-neutral-50": withOpacity('--color-dark-neutral-50'),
+                "dark-neutral-100": withOpacity('--color-dark-neutral-100'),
+                "dark-neutral-300": withOpacity('--color-dark-neutral-300'),
+                "dark-on-surface-variant": withOpacity('--color-dark-on-surface-variant'),
+
+                /* ============================================================
+                   12. SUPERFICIE DEL MODO OSCURO (ESTÁTICOS, D-14 · Épica 12)
+                   Se usan solo con la variante dark: sobre superficies del sitio.
+                   Los bloques fotográficos conservan dark-background,
+                   dark-on-background y dark-neutral-100 (grupo 11). Hoy valen lo
+                   mismo que ellos; la temporada los pinta distinto. Ver DESIGN.md §3.
+                   ============================================================ */
+                /* "surface-dark": fondo de los campos del formulario de Contacto y velo de un panel de Suscripción Floral, en modo oscuro. */
+                "surface-dark": withOpacity('--color-surface-dark'),
+                /* "on-surface-dark": texto de tarjetas y campos sobre superficies del modo oscuro (Contacto, Suscripción Floral y 404). */
+                "on-surface-dark": withOpacity('--color-on-surface-dark'),
+                /* "outline-dark": borde de los campos del formulario de Contacto en modo oscuro. */
+                "outline-dark": withOpacity('--color-outline-dark'),
             },
             borderRadius: {
                 "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "glass": "1.25rem"
             },
             boxShadow: {
-                "glass": "inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px -30px rgb(53 54 58 / 0.6)"
+                "glass": "inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px -30px rgb(var(--color-neutral-900) / 0.6)"
             },
             maxWidth: {
                 "hero-glass": "55rem",
