@@ -103,8 +103,8 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
   sobre fotografía (§3) o (c) se usa siempre con opacidad reducida. Los estados (§2.6) son la única excepción: siguen
   como hexadecimal en `tailwind.config.js`. Los colores `white` y `black` de Tailwind no son tokens (§2.6).
 - **`src/css/tokens.css` (Épica 12 · It. 01):** única fuente de los colores del sitio, importada al inicio de
-  `input.css`. Tiene cuatro bloques: `:root` (diseño permanente, claro; 64 variables), `.dark` (diseño permanente, oscuro;
-  10 variables, solo las reactivas), `.vino-oro` y `.vino-oro.dark` (tema de temporada, vacíos hasta la It. 03). **Un
+  `input.css`. Tiene cuatro bloques: `:root` (diseño permanente, claro; 70 variables), `.dark` (diseño permanente, oscuro;
+  13 variables, solo las reactivas), `.vino-oro` y `.vino-oro.dark` (tema de temporada, vacíos hasta la It. 03). **Un
   componente nunca declara un color: solo lee una variable**, mediante la clase de su token o `rgb(var(--color-…))`.
 - **Un token, un rol (D-14):** si un token cumple dos funciones que la temporada pinta distinto, se divide en dos tokens
   con el mismo valor actual. Divisiones de la Épica 12 · It. 01: `primary-brand` → `primary-brand` y `primary-brand-block`
@@ -116,8 +116,8 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
   `'vino-oro'` en `src/data/temporada.js`, la clase `vino-oro` de `<html>` activa las variantes `dark:` en claro y en oscuro, y
   los dos modos se distinguen solo por las variables de `.vino-oro` y `.vino-oro.dark` (`tokens.css`). **Excepción:** los
   íconos de sol y luna del botón de tema siguen solo a `.dark` y se escriben con la variante literal `[.dark_&]:hidden` y
-  `[.dark_&]:inline` (`SiteHeader.astro`). Una regla escrita a mano con `.dark` (por ejemplo `.dark ::selection`) no sigue la
-  variante ampliada: debe recibir su valor de temporada por variable.
+  `[.dark_&]:inline` (`SiteHeader.astro`). Una regla escrita a mano con `.dark` no sigue la
+  variante ampliada: debe leer sus colores de variables de `tokens.css` (la selección de texto ya lo hace, §12.5).
 
 **Regla de pareja fondo/primer plano:** todo relleno reactivo obliga a que su texto e íconos también sean reactivos.
 Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primary` + `text-neutral-50` sin variante
@@ -812,9 +812,10 @@ reducido parten en pausa y solo muestran el póster.
 
 ### 12.5 Superficies del navegador
 
-En `@layer base` de `input.css`, con tokens: `::selection` con `secondary-container` al 70 % y texto `on-surface` (en
-`.dark`, `secondary` al 85 % con texto `neutral-50`); `caret-color` y `accent-color` en `primary`; `scrollbar-color` del
-documento con `primary` al 35 %. Son colores estáticos del navegador: no animan.
+En `@layer base` de `input.css`, con tokens: una sola regla `::selection` que lee las variables `--color-selection-bg`,
+`--selection-bg-pct` y `--color-selection-text` de `tokens.css` (claro: `secondary-container` al 70 % y texto `on-surface`; en
+`.dark`, `secondary` al 85 % y `neutral-50`; la temporada las redefine); `caret-color` y `accent-color` en `primary`;
+`scrollbar-color` del documento con `primary` al 35 %. Son colores estáticos del navegador: no animan.
 
 ---
 

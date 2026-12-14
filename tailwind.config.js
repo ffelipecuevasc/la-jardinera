@@ -80,6 +80,8 @@ module.exports = {
                    ============================================================ */
                 "primary-brand": withOpacity('--color-primary-brand'),
                 "primary-brand-block": withOpacity('--color-primary-brand-block'),
+                /* "on-primary-brand" (D-14, Épica 12 · It. 03): texto sobre primary-brand (botón "Explorar Servicios" del Hero e insignia "Más popular"). Hoy vale lo mismo que neutral-50; la temporada lo pinta distinto. */
+                "on-primary-brand": withOpacity('--color-on-primary-brand'),
                 "on-primary": withOpacity('--color-on-primary'),
                 "primary-container": withOpacity('--color-primary-container'),
                 "primary-fixed": withOpacity('--color-primary-fixed'),
