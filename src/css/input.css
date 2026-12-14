@@ -1,4 +1,7 @@
-﻿@tailwind base;
+﻿/* Tokens de color (Épica 12 · It. 01): única fuente de colores. Va primero: @import debe preceder a todo. */
+@import './tokens.css';
+
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -126,47 +129,7 @@
         /* Easing de transición exponencial */
         --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-        /* ============================================================
-           TOKENS REACTIVOS DE TEMA (Light / Dark)
-           Formato "R G B" sin comas: permite que Tailwind aplique
-           opacidad con la sintaxis bg-surface/50, text-on-surface/80, etc.
-           ============================================================ */
-
-        /* Superficies */
-        --color-background: 248 247 243; /* #F8F7F3 */
-        --color-surface: 252 251 248; /* #FCFBF8 */
-        --color-surface-container-low: 241 238 232; /* #F1EEE8 */
-        --color-surface-container: 237 239 233; /* #edefe9 */
-        --color-surface-container-high: 231 233 227; /* #e7e9e3 */
-
-        /* Texto */
-        --color-on-surface: 25 28 25; /* #191c19 */
-        --color-on-surface-variant: 65 73 65; /* #414941 */
-        --color-on-background: 25 28 25; /* #191c19 */
-
-        /* Marca (acento de texto/ícono — NO usar para rellenos de marca fijos,
-           para eso existe el token estático "primary-brand") */
-        --color-primary: 49 105 68; /* #316944 */
-        --color-on-primary-container: 26 84 49; /* #1a5431 */
-    }
-
-    .dark {
-        /* Superficies — rampa de elevación: background < surface <
-           surface-container-low < surface-container < surface-container-high */
-        --color-background: 31 36 33; /* #1F2421 */
-        --color-surface: 37 43 39; /* #252B27 */
-        --color-surface-container-low: 43 48 45; /* #2B302D */
-        --color-surface-container: 51 58 54; /* #333A36 */
-        --color-surface-container-high: 61 69 64; /* #3D4540 */
-
-        /* Texto */
-        --color-on-surface: 243 243 240; /* #F3F3F0 */
-        --color-on-surface-variant: 191 197 190; /* #BFC5BE */
-        --color-on-background: 243 243 240; /* #F3F3F0 */
-
-        /* Marca — se aclaran para cumplir contraste AA sobre superficies oscuras */
-        --color-primary: 140 199 154; /* #8CC79A */
-        --color-on-primary-container: 180 241 193; /* #B4F1C1 */
+        /* Los colores (variables --color-*, claro y oscuro) viven en src/css/tokens.css (DESIGN.md §2.1). */
     }
 
     html, body {
@@ -195,13 +158,13 @@
     }
 
     ::selection {
-        background-color: color-mix(in srgb, theme('colors.secondary-container') 70%, transparent);
+        background-color: color-mix(in srgb, rgb(var(--color-secondary-container)) 70%, transparent);
         color: rgb(var(--color-on-surface));
     }
 
     .dark ::selection {
-        background-color: color-mix(in srgb, theme('colors.secondary') 85%, transparent);
-        color: theme('colors.neutral-50');
+        background-color: color-mix(in srgb, rgb(var(--color-secondary)) 85%, transparent);
+        color: rgb(var(--color-neutral-50));
     }
 
     main > :first-child {
@@ -392,8 +355,8 @@ html.dark::view-transition-new(root) {
     /* Brillo radial suave del banner del Inicio, arriba a la derecha (Patrón B, Épica 11 · It. 04).
        Usa un token estático con opacidad; se ve igual en ambos temas. */
     .bg-brillo {
-        background-image: radial-gradient(ellipse 60% 90% at 100% 0%,
-        theme('colors.primary-container / 28%'),
+        background-image: radial-gradient(ellipse 60% 90% at 100% 0,
+        rgb(var(--color-primary-container) / 0.28),
         transparent 70%);
     }
 
@@ -409,8 +372,9 @@ html.dark::view-transition-new(root) {
 /* Tres campos de destellos titilan sobre el relleno de las  */
 /* letras mientras un brillo lineal recorre el titular.      */
 /* El Hero es un bloque de contraste fijo (DESIGN.md §3):    */
-/* los colores son tokens estáticos leídos con theme(), por  */
-/* lo que el efecto se ve igual en modo claro y oscuro.      */
+/* los colores son tokens estáticos leídos de las variables  */
+/* de tokens.css, por lo que el efecto se ve igual en modo   */
+/* claro y oscuro.                                           */
 /*                                                           */
 /* Tamaños en "em": el efecto escala con el titular (48 px   */
 /* en móvil, 64 px desde lg). Cada capa se desplaza          */
@@ -419,9 +383,9 @@ html.dark::view-transition-new(root) {
 
 .fx-starlight {
     /* Tokens del efecto: se sobrescriben por variante */
-    --ink: theme('colors.neutral-50');
-    --ink-3: theme('colors.secondary-container');
-    --star: theme('colors.surface-container-lowest');
+    --ink: rgb(var(--color-neutral-50));
+    --ink-3: rgb(var(--color-secondary-container));
+    --star: rgb(var(--color-surface-container-lowest));
 
     /* Respaldo legible para navegadores sin background-clip: text */
     color: var(--ink);
@@ -430,8 +394,8 @@ html.dark::view-transition-new(root) {
 /* Variante del nombre en cursiva: invierte los tonos para
    conservar la jerarquía de DESIGN.md §7.3 */
 .fx-starlight--accent {
-    --ink: theme('colors.secondary-container');
-    --ink-3: theme('colors.neutral-50');
+    --ink: rgb(var(--color-secondary-container));
+    --ink-3: rgb(var(--color-neutral-50));
 
     /* La tinta de la cursiva sobresale de la caja del span (la "J" al abrir
        línea y la "a" final) y background-clip: text no pinta fuera de ella:
@@ -550,7 +514,7 @@ html.dark::view-transition-new(root) {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .hero-glass {
-        background-color: color-mix(in srgb, theme('colors.dark-background') 85%, transparent);
+        background-color: color-mix(in srgb, rgb(var(--color-dark-background)) 85%, transparent);
     }
 }
 

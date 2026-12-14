@@ -1,0 +1,155 @@
+/* ============================================================================
+   TOKENS DE COLOR (Épica 12 · Iteración 01)
+   Fuente única de todos los colores del sitio (DESIGN.md §2.1). input.css lo importa
+   al inicio; tailwind.config.js lee cada variable con withOpacity('--color-…') y los
+   componentes usan la clase del token, nunca un valor.
+
+   REGLA: un componente nunca declara un color, solo lee una variable.
+   UN TOKEN, UN ROL (D-14): si un token cumple dos funciones que la temporada pinta
+   distinto, se divide en dos tokens con el mismo valor actual.
+
+   FORMATO: tres componentes RGB separados por espacios, con el hexadecimal en el
+   comentario. Así Tailwind aplica opacidad (bg-surface/50).
+
+   BLOQUES (en este orden):
+     1. :root           Diseño permanente, claro. Declara todos los tokens.
+     2. .dark           Diseño permanente, oscuro. Solo los tokens que cambian en oscuro.
+     3. .vino-oro       Tema de temporada, claro. Solo redefine variables (Iteración 03).
+     4. .vino-oro.dark  Tema de temporada, oscuro. Ídem.
+
+   FUERA DE ESTE ARCHIVO (grupo c de la Iteración 01):
+     - Estados error, on-error, error-container, on-error-container, warning, success e
+       info: siguen como hexadecimal en tailwind.config.js.
+     - La textura .bg-noise y los trazos sin color propio (máscaras con #000).
+     - El rosa fijo de los sellos de origen (D-20), dentro de sus SVG.
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   1. DISEÑO PERMANENTE · CLARO
+   --------------------------------------------------------------------------- */
+:root {
+    /* Superficies reactivas (cambian en .dark) */
+    --color-background: 248 247 243; /* #F8F7F3 */
+    --color-surface: 252 251 248; /* #FCFBF8 */
+    --color-surface-container-low: 241 238 232; /* #F1EEE8 */
+    --color-surface-container: 237 239 233; /* #EDEFE9 */
+    --color-surface-container-high: 231 233 227; /* #E7E9E3 */
+
+    /* Texto reactivo (cambia en .dark) */
+    --color-on-surface: 25 28 25; /* #191C19 */
+    --color-on-surface-variant: 65 73 65; /* #414941 */
+    --color-on-background: 25 28 25; /* #191C19 */
+
+    /* Marca reactiva: acento de texto e ícono. No usar para rellenos de marca fijos:
+       para eso existen primary-brand y primary-brand-block. (cambia en .dark) */
+    --color-primary: 49 105 68; /* #316944 */
+    --color-on-primary-container: 26 84 49; /* #1A5431 */
+
+    /* Desde aquí, valores iguales en claro y oscuro: .dark no los repite */
+
+    /* Superficies fijas */
+    --color-surface-container-highest: 225 227 222; /* #E1E3DE */
+    --color-surface-container-lowest: 255 255 255; /* #FFFFFF */
+    --color-surface-dim: 216 219 213; /* #D8DBD5 */
+    --color-surface-variant: 225 227 222; /* #E1E3DE */
+    --color-surface-bright: 248 250 244; /* #F8FAF4 */
+    --color-surface-tint: 49 105 68; /* #316944 */
+    --color-inverse-surface: 46 49 46; /* #2E312E */
+    --color-inverse-on-surface: 239 241 236; /* #EFF1EC */
+
+    /* Contornos */
+    --color-outline: 113 121 113; /* #717971 */
+    --color-outline-variant: 192 201 191; /* #C0C9BF */
+
+    /* Marca fija (primary). Token dividido (D-14): primary-brand es el botón «Explorar
+       Servicios» del Hero y la insignia «Más popular»; primary-brand-block es el fondo
+       del banner del Inicio y de FranjaBeneficios y el ring-offset de los botones del
+       banner. Hoy valen lo mismo. */
+    --color-primary-brand: 49 105 68; /* #316944 */
+    --color-primary-brand-block: 49 105 68; /* #316944 */
+    --color-on-primary: 31 36 33; /* #1F2421 */
+    --color-primary-container: 140 199 154; /* #8CC79A */
+    --color-primary-fixed: 180 241 193; /* #B4F1C1 */
+    --color-primary-fixed-dim: 153 212 166; /* #99D4A6 */
+    --color-on-primary-fixed-variant: 23 81 46; /* #17512E */
+    --color-on-primary-fixed: 0 33 13; /* #00210D */
+    --color-inverse-primary: 153 212 166; /* #99D4A6 */
+
+    /* Marca fija (secondary) */
+    --color-secondary: 128 82 86; /* #805256 */
+    --color-on-secondary: 255 255 255; /* #FFFFFF */
+    --color-secondary-container: 255 194 198; /* #FFC2C6 */
+    --color-on-secondary-container: 123 77 81; /* #7B4D51 */
+    --color-secondary-light: 248 212 216; /* #F8D4D8 */
+    --color-secondary-hover: 232 157 165; /* #E89DA5 */
+    --color-secondary-fixed: 255 218 219; /* #FFDADB */
+    --color-secondary-fixed-dim: 243 183 187; /* #F3B7BB */
+    --color-on-secondary-fixed: 50 17 21; /* #321115 */
+    --color-on-secondary-fixed-variant: 101 59 63; /* #653B3F */
+
+    /* Marca fija (tertiary), sin uso en el DOM */
+    --color-tertiary: 141 74 87; /* #8D4A57 */
+    --color-tertiary-container: 246 163 177; /* #F6A3B1 */
+    --color-tertiary-fixed: 255 217 222; /* #FFD9DE */
+    --color-tertiary-fixed-dim: 255 178 190; /* #FFB2BE */
+    --color-on-tertiary: 255 255 255; /* #FFFFFF */
+    --color-on-tertiary-container: 116 54 67; /* #743643 */
+    --color-on-tertiary-fixed: 58 8 22; /* #3A0816 */
+    --color-on-tertiary-fixed-variant: 112 51 64; /* #703340 */
+
+    /* Neutrales */
+    --color-neutral-50: 248 247 243; /* #F8F7F3 */
+    --color-neutral-100: 241 238 232; /* #F1EEE8 */
+    --color-neutral-300: 217 221 216; /* #D9DDD8 */
+    --color-neutral-500: 103 106 112; /* #676A70 */
+    --color-neutral-900: 53 54 58; /* #35363A */
+
+    /* Contraste fijo: Hero, Lightbox y bloques fotográficos (DESIGN.md §3). El prefijo
+       dark- es heredado y significa «contraste fijo», no «modo oscuro». */
+    --color-dark-background: 31 36 33; /* #1F2421 */
+    --color-dark-on-background: 243 243 240; /* #F3F3F0 */
+    --color-dark-surface-container-low: 43 48 45; /* #2B302D */
+    --color-dark-surface-variant: 90 97 93; /* #5A615D */
+    --color-dark-neutral-50: 191 197 190; /* #BFC5BE */
+    --color-dark-neutral-100: 138 145 139; /* #8A918B */
+    --color-dark-neutral-300: 90 97 93; /* #5A615D */
+    --color-dark-on-surface-variant: 191 197 190; /* #BFC5BE */
+}
+
+/* ---------------------------------------------------------------------------
+   2. DISEÑO PERMANENTE · OSCURO
+   Solo los tokens reactivos. Rampa de elevación: background < surface <
+   surface-container-low < surface-container < surface-container-high.
+   --------------------------------------------------------------------------- */
+.dark {
+    /* Superficies */
+    --color-background: 31 36 33; /* #1F2421 */
+    --color-surface: 37 43 39; /* #252B27 */
+    --color-surface-container-low: 43 48 45; /* #2B302D */
+    --color-surface-container: 51 58 54; /* #333A36 */
+    --color-surface-container-high: 61 69 64; /* #3D4540 */
+
+    /* Texto */
+    --color-on-surface: 243 243 240; /* #F3F3F0 */
+    --color-on-surface-variant: 191 197 190; /* #BFC5BE */
+    --color-on-background: 243 243 240; /* #F3F3F0 */
+
+    /* Marca: se aclara para cumplir contraste AA sobre superficies oscuras */
+    --color-primary: 140 199 154; /* #8CC79A */
+    --color-on-primary-container: 180 241 193; /* #B4F1C1 */
+}
+
+/* ---------------------------------------------------------------------------
+   3. TEMA DE TEMPORADA · CLARO
+   Vacío a propósito: la paleta se completa en la Iteración 03 con los roles de
+   definicion-epica.md §2.3. La clase no existe en el HTML hasta la Iteración 02.
+   --------------------------------------------------------------------------- */
+.vino-oro {
+}
+
+/* ---------------------------------------------------------------------------
+   4. TEMA DE TEMPORADA · OSCURO
+   Vacío a propósito, igual que el bloque anterior (Iteración 03).
+   --------------------------------------------------------------------------- */
+.vino-oro.dark {
+}

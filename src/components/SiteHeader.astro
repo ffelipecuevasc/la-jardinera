@@ -9,7 +9,7 @@ import { NAVEGACION } from '../data/navegacion.js';
 const { paginaActiva = null } = Astro.props;
 ---
 
-<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(53,54,58,0.06)]">
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgb(var(--color-neutral-900)/0.06)]">
     <div class="h-20 max-w-[80rem] mx-auto px-margin-mobile lg:px-margin-desktop flex items-center justify-between">
         <!-- Logotipo - PNG & TEXTO -->
         <div class="flex items-center">
@@ -126,7 +126,7 @@ const { paginaActiva = null } = Astro.props;
     </div>
 
     <!-- Menú Móvil Desplegable (panel anclado bajo la barra) -->
-    <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-surface dark:bg-dark-surface-container-low border-t border-outline-variant/30 shadow-[0_8px_24px_rgba(53,54,58,0.12)]">
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-surface dark:bg-dark-surface-container-low border-t border-outline-variant/30 shadow-[0_8px_24px_rgb(var(--color-neutral-900)/0.12)]">
         <nav class="flex flex-col px-margin-mobile" aria-label="Navegación móvil">{NAVEGACION.map((item) => (
             <a aria-current={item.clave === paginaActiva ? 'page' : undefined}
                class={item.clave === paginaActiva

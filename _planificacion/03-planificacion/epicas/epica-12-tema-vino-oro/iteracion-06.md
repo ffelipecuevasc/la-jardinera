@@ -26,8 +26,10 @@ Build y SHA-256 del script del tema; las 4 combinaciones de las 6 páginas como 
 
 ### Tarea 1: Rama de vista previa (la ejecuta el desarrollador)
 
-1. Instrucciones para el desarrollador: crear `temporada/vino-oro` desde la rama de la épica ya fusionada, cambiar solo
-   `TEMPORADA_ACTIVA` a `'vino-oro'` y hacer push. Cloudflare Pages genera la URL `*.pages.dev` de la rama.
+1. Instrucciones para el desarrollador: crear `temporada/vino-oro` desde `feat/tema-vino-oro` (D-07) **antes de
+   fusionar** la épica, porque la aprobación de la clienta es parte del cierre; cambiar solo `TEMPORADA_ACTIVA` a
+   `'vino-oro'` y hacer push. Cloudflare Pages genera la URL `*.pages.dev` de la rama. Tras la fusión de la épica a
+   `main`, el desarrollador incorpora `main` a `temporada/vino-oro` (Tarea 1.4).
 2. Verificación sobre la URL informada: las 6 páginas con la temporada; `noindex` propio de las vistas previas de
    Cloudflare. La URL no se publica en el sitio ni en redes.
 3. Registro de la aprobación de la clienta (fecha, dispositivo, comentarios), informado por el desarrollador.
@@ -46,8 +48,9 @@ verificar que vuelve al diseño permanente sin restos (sin clase, sin ornamentos
 2. **Encendida:** las 6 páginas × 7 viewports × 2 temas; contraste AA medido; hero con el protocolo de §2.10.
 3. **Lista de exclusión** (definición §2.6) en `_site/` en ambos estados y en el contenido de `public/` y `src/`: 0
    coincidencias.
-4. **Rendimiento:** método de la Épica 10 (PageSpeed Insights) en la vista previa de `temporada/vino-oro` y, tras la
-   fusión, en producción con la temporada apagada. Registrar la diferencia de peso entre ambas pieles.
+4. **Rendimiento:** método de la Épica 10 (`node scripts/psi.mjs`) en la vista previa de `temporada/vino-oro` y, tras la
+   fusión, en producción con la temporada apagada. Registrar la diferencia de peso entre ambas pieles y cuántos análisis
+   son independientes (caché de PageSpeed, lección de la Épica 11).
 5. Invariantes de `AGENTS.md` §5 y SHA-256 del script del tema.
 
 ### Tarea 4: Documentación
@@ -62,7 +65,7 @@ verificar que vuelve al diseño permanente sin restos (sin clase, sin ornamentos
    * la aprobación de la clienta;
    * la fecha acordada para encender y la fecha para apagar;
    * la deuda nueva;
-   * la nota de traspaso a la Épica 13 (Cloudflare Workers): la rama de vista previa y el interruptor deben seguir funcionando tras la migración.
+   * la nota de traspaso a la Épica 13 (Cloudflare Workers): la rama de vista previa y el interruptor deben seguir funcionando tras la migración, que empieza con la temporada apagada en producción (DT-30, Node 22).
 3. Línea en `estado-actual.md` y mensaje de commit:
    `Épica 12 - Iteración 06: vista previa para la clienta, procedimiento de activación y cierre del tema Vino y Oro.`
 
