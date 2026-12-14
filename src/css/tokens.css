@@ -20,6 +20,8 @@
    FUERA DE ESTE ARCHIVO (grupo c de la Iteración 01):
      - Estados error, on-error, error-container, on-error-container, warning, success e
        info: siguen como hexadecimal en tailwind.config.js.
+     - Los colores white y black de Tailwind sobre fotografías (text-white, bg-black/40,
+       border-white/10, ring-white…): quedan fijos, no son tokens del proyecto.
      - La textura .bg-noise y los trazos sin color propio (máscaras con #000).
      - El rosa fijo de los sellos de origen (D-20), dentro de sus SVG.
    ============================================================================ */
@@ -87,6 +89,12 @@
     --color-on-secondary-fixed: 50 17 21; /* #321115 */
     --color-on-secondary-fixed-variant: 101 59 63; /* #653B3F */
 
+    /* Marca fija (acento del titular). Token dividido (D-14): hero-accent es el acento
+       de .fx-starlight (--ink-3 y la variante --accent del titular del Hero).
+       secondary-container conserva el rosa de comillas, «especial», capullo de la
+       Ramita, números, segmento activo y medallón. Hoy valen lo mismo. */
+    --color-hero-accent: 255 194 198; /* #FFC2C6 */
+
     /* Marca fija (tertiary), sin uso en el DOM */
     --color-tertiary: 141 74 87; /* #8D4A57 */
     --color-tertiary-container: 246 163 177; /* #F6A3B1 */
@@ -103,6 +111,15 @@
     --color-neutral-300: 217 221 216; /* #D9DDD8 */
     --color-neutral-500: 103 106 112; /* #676A70 */
     --color-neutral-900: 53 54 58; /* #35363A */
+
+    /* Superficie del modo oscuro. Tokens divididos (D-14): se usan solo con la variante
+       dark: (campos de Contacto, velo de un panel de Suscripción, texto y bordes de
+       tarjetas). Los bloques fotográficos conservan dark-background, dark-on-background
+       y dark-neutral-100 (contraste fijo, más abajo). Hoy valen lo mismo que ellos. Valen
+       igual en claro y oscuro: .dark no los repite. */
+    --color-surface-dark: 31 36 33; /* #1F2421 */
+    --color-on-surface-dark: 243 243 240; /* #F3F3F0 */
+    --color-outline-dark: 138 145 139; /* #8A918B */
 
     /* Contraste fijo: Hero, Lightbox y bloques fotográficos (DESIGN.md §3). El prefijo
        dark- es heredado y significa «contraste fijo», no «modo oscuro». */

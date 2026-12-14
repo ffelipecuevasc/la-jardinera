@@ -384,7 +384,7 @@ html.dark::view-transition-new(root) {
 .fx-starlight {
     /* Tokens del efecto: se sobrescriben por variante */
     --ink: rgb(var(--color-neutral-50));
-    --ink-3: rgb(var(--color-secondary-container));
+    --ink-3: rgb(var(--color-hero-accent));
     --star: rgb(var(--color-surface-container-lowest));
 
     /* Respaldo legible para navegadores sin background-clip: text */
@@ -394,7 +394,7 @@ html.dark::view-transition-new(root) {
 /* Variante del nombre en cursiva: invierte los tonos para
    conservar la jerarquía de DESIGN.md §7.3 */
 .fx-starlight--accent {
-    --ink: rgb(var(--color-secondary-container));
+    --ink: rgb(var(--color-hero-accent));
     --ink-3: rgb(var(--color-neutral-50));
 
     /* La tinta de la cursiva sobresale de la caja del span (la "J" al abrir

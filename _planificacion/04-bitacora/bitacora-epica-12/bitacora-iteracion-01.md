@@ -1,9 +1,9 @@
-# Bitácora de Ejecución - Épica 12 - Iteración 01 (parcial: Fase A)
+# Bitácora de Ejecución - Épica 12 - Iteración 01 (parcial: Fases A y A.2)
 
-**Fecha de ejecución:** 14-12-2026 (Fase A)
+**Fecha de ejecución:** 14-12-2026 (Fase A y Fase A.2)
 **Agente:** Claude Code
 **Objetivo:** que todo color del sitio salga de una variable CSS declarada en `src/css/tokens.css`, sin cambiar un solo píxel.
-**Estado:** 🕒 Fase A ejecutada y verificada; **Fase B pendiente** de que el desarrollador aplique `tailwind.config.js`.
+**Estado:** 🕒 Fases A y A.2 ejecutadas y verificadas; **Fase B pendiente** de que el desarrollador aplique `tailwind.config.js` (propuestas en `propuestas-it01.md`, sección A).
 
 Etiquetas: [código] confirmado por lectura o búsqueda en el código; [medido] salida de un comando o de una medición; [render] confirmado en el
 navegador del agente (Edge sin cabeza, `http://localhost:4331`); [informado] dicho por el desarrollador. Lo no medido va como 🕒 PENDIENTE.
@@ -12,15 +12,17 @@ navegador del agente (Edge sin cabeza, `http://localhost:4331`); [informado] dic
 
 ## 1. Resumen ejecutivo
 
-* Se creó `src/css/tokens.css` con **60 variables en `:root`** y **10 en `.dark`**, más los bloques `.vino-oro` y `.vino-oro.dark` vacíos [código, medido].
+* Se creó `src/css/tokens.css` con **60 variables en `:root`** (64 desde la Fase A.2) y **10 en `.dark`**, más los bloques `.vino-oro` y `.vino-oro.dark` vacíos [código, medido].
   Los 20 valores que ya existían en `input.css` se movieron sin cambios (20 de 20 iguales, comprobado por programa) [medido].
+* **Fase A.2 (decisiones del desarrollador, 10 a 14-12-2026) [informado]:** se agregan 4 variables al grupo (d), con el mismo valor actual: `hero-accent` (`255 194 198`), `surface-dark` (`31 36 33`),
+  `on-surface-dark` (`243 243 240`) y `outline-dark` (`138 145 139`). `.fx-starlight` y `.fx-starlight--accent` las leen (`--color-hero-accent`). `.dark` no las repite. Los 27 tokens sin uso se quedan como variables (DT-63 propuesta) y `white` y `black` de Tailwind sobre fotos quedan fijos (grupo c). Ninguna clase del marcado cambió [medido: `git diff` vacío sobre `src/**/*.astro` y `src/js`].
 * `input.css` importa `tokens.css` al inicio, ya no declara variables de color y sus 6 reglas con `theme('colors.…')` leen variables [código].
 * Se agregaron los marcadores sin estilo `patron-seccion` (15 `<section>` en el código: 14 en 4 páginas y la de `FranjaBeneficios`, que se repite en 3 páginas; 17 apariciones en `_site/`) y `patron-pie` (footer) [código, medido].
 * Las dos sombras del header leen `--color-neutral-900` [código].
 * **Verificación [render] de las 84 combinaciones** (6 páginas × 7 viewports × 2 temas): 0 diferencias de estilo calculado; la única diferencia de
   geometría es el ancho de un indicador decorativo del carrusel de reseñas (≤ 0,4 px con la página asentada); 67 de 84 capturas idénticas píxel a píxel
   y las otras 17 dentro del ruido medido de la propia referencia (§4).
-* No se tocó `tailwind.config.js` ni ningún archivo protegido. Las propuestas `-/+` están en `propuestas-it01.md` (84 líneas `-` verificadas por programa).
+* No se tocó `tailwind.config.js` ni ningún archivo protegido. Las propuestas `-/+` están en `propuestas-it01.md` (91 líneas `-` verificadas por programa tras la Fase A.2; 84 en la Fase A).
 
 ## 2. Línea base (estado inicial, Tarea 0)
 
@@ -52,8 +54,8 @@ navegador del agente (Edge sin cabeza, `http://localhost:4331`); [informado] dic
 
 | Archivo | Cambio | Líneas (+/-) |
 |:--|:--|:--|
-| `src/css/tokens.css` (nuevo, 155 líneas, CRLF sin BOM) | Cabecera con la regla «un componente nunca declara un color» y «un token, un rol»; `:root` (60 variables), `.dark` (10), `.vino-oro` y `.vino-oro.dark` vacíos y remitidos a la It. 03 | +155 |
-| `src/css/input.css` | `@import './tokens.css';` al inicio; se quitan las 20 variables de color de `@layer base` (queda `--expo-out`); `::selection`, `.dark ::selection`, `.bg-brillo`, `.fx-starlight`, `.fx-starlight--accent` y el respaldo de `.hero-glass` pasan de `theme('colors.…')` a `rgb(var(--color-…))` | +19 / −55 |
+| `src/css/tokens.css` (nuevo, CRLF sin BOM) | Cabecera con la regla «un componente nunca declara un color» y «un token, un rol»; `:root`, `.dark` (10), `.vino-oro` y `.vino-oro.dark` vacíos y remitidos a la It. 03. Fase A: 155 líneas y 60 variables en `:root`. **Fase A.2:** +17 líneas (172 en total), 64 variables en `:root`: `hero-accent` (después de la familia `secondary`) y `surface-dark`, `on-surface-dark` y `outline-dark` (antes del contraste fijo), con el hexadecimal comentado; `white` y `black` de Tailwind agregados a la lista «fuera de este archivo» | +155 (Fase A) y +17 (Fase A.2) |
+| `src/css/input.css` | `@import './tokens.css';` al inicio; se quitan las 20 variables de color de `@layer base` (queda `--expo-out`); `::selection`, `.dark ::selection`, `.bg-brillo`, `.fx-starlight`, `.fx-starlight--accent` y el respaldo de `.hero-glass` pasan de `theme('colors.…')` a `rgb(var(--color-…))`. **Fase A.2:** `.fx-starlight` (`--ink-3`) y `.fx-starlight--accent` (`--ink`) leen `--color-hero-accent` en lugar de `--color-secondary-container` | +19 / −55 (Fase A) y +2 / −2 (Fase A.2) |
 | `src/components/SiteHeader.astro` | `shadow-[0_1px_8px_rgba(53,54,58,0.06)]` y `shadow-[0_8px_24px_rgba(53,54,58,0.12)]` pasan a `rgb(var(--color-neutral-900)/0.06)` y `/0.12` | +2 / −2 |
 | `src/components/SiteFooter.astro` | `patron-pie` en la raíz `<footer>` | +1 / −1 |
 | `src/components/secciones/FranjaBeneficios.astro` | `patron-seccion` en su `<section>` | +1 / −1 |
@@ -106,6 +108,21 @@ Detalles que difieren del texto literal de la especificación:
 Es el indicador decorativo de progreso del carrusel de reseñas (Inicio). Su ancho lo calcula `carousel.js` (`clientWidth / scrollWidth`) y se actualiza con un `resize` con retardo.
 Con el arnés leyendo justo después de `browser_resize`, la misma base dio 48,7 y 51,8 px a 1024 px en dos cargas; el código nuevo dio 55,4 px. Repetida la lectura **esperando 700 ms**,
 la base y el código nuevo coinciden en 1024 px y difieren 0,2 px (412 px) y 0,4 px (768 px). Conclusión [render]: lectura atrasada del arnés más ruido de subpíxel; no hay cambio de maquetación.
+
+### 4.3 Verificación de la Fase A.2 (14-12-2026)
+
+| Comprobación | Resultado | Etiqueta |
+|:--|:--|:--|
+| `pnpm run build:cf` | Código 0; «6 page(s) built in 5.59s»; CSS `Ramita.D-gzaqsG.css`, 55.119 B (+115 B frente a los 55.004 B de la Fase A) | [medido] |
+| 4 variables nuevas en el CSS compilado | `--color-hero-accent:255 194 198`, `--color-surface-dark:31 36 33`, `--color-on-surface-dark:243 243 240`, `--color-outline-dark:138 145 139`; 74 declaraciones `--color-*` en total (70 + 4) | [medido] |
+| `.fx-starlight` y `.fx-starlight--accent` compilados | 6 reglas `.fx-starlight*` antes y después: 4 idénticas y 2 que solo cambian el nombre de la variable (`--ink-3` y `--ink`: de `rgb(var(--color-secondary-container))` a `rgb(var(--color-hero-accent))`). Las dos variables valen `255 194 198`, así que el valor calculado es el mismo | [medido] la comparación de reglas; el valor calculado es por construcción, no se repitió el render |
+| Script del tema (ADR-003) | Mismo SHA-256 `65A74ED8…8A67` en las 6 páginas; 1 `<script>` sin `src` por página | [medido] |
+| Lista de exclusión (definición §2.6), con `\b…\b` | `_site/`: 21 archivos de texto, 0 coincidencias; `src/`: 32 archivos, 0 coincidencias; 0 nombres de archivo o carpeta con coincidencia | [medido] |
+| Invariantes en `_site/*.html` | 0 `style="`, 0 `onclick`, 0 `<style` | [medido] |
+| Clases del marcado cambiadas | 0: `git diff` sobre `src/**/*.astro` y `src/js` vacío; el único cambio de la fase en `src/` son `tokens.css` (+17) e `input.css` (+2 / −2) | [medido] |
+| Propuestas `-/+` | 29 bloques, 91 líneas `-` (57 de `tailwind.config.js`, 30 de `DESIGN.md`, 1 de `README.md`, 1 de `AGENTS.md`, 2 de `_planificacion/README.md`), todas idénticas a una línea del archivo original y con una única coincidencia | [medido] por programa |
+| `tailwind.config.js` con la propuesta aplicada (copia fuera del repositorio) | 64 colores leen variable y 7 siguen en hexadecimal (los estados); el nombre de la clase es el de su variable en 64 de 64; 0 variables de `:root` sin clase; los 49 hexadecimales actuales que pasan a variable valen igual que su variable (0 diferencias); el hexadecimal comentado coincide con el RGB en las 74 variables; llaves y paréntesis balanceados; `boxShadow.glass` usa `--color-neutral-900` | [medido] por lectura del texto; 🕒 **no se ejecutó** como JavaScript (el hook del repositorio solo deja correr `node scripts/*.mjs`) |
+| Render en navegador, estados de interacción, otros navegadores | No se repitieron: ninguna clase del marcado cambió y las dos reglas modificadas leen el mismo triplete | 🕒 PENDIENTE (Fase B) |
 
 ## 5. Inventario de colores (Tarea 1) [código]
 
@@ -160,8 +177,8 @@ Además, `input.css` ya leía `rgb(var(--color-…))` en 19 reglas (cursor, cont
 
 `surface-container-highest`, `surface-dim`, `surface-variant`, `surface-bright`, `surface-tint`, `inverse-surface`, `inverse-on-surface`, `primary-fixed-dim`, `on-primary-fixed-variant`, `inverse-primary`,
 `secondary-light`, `secondary-hover`, `secondary-fixed`, `secondary-fixed-dim`, `on-secondary-fixed`, `on-secondary-fixed-variant`, los 8 de la familia `tertiary`, `neutral-300`, `neutral-500` y `dark-neutral-300`.
-**Decisión a confirmar:** la iteración no los nombra. Se convirtieron para que `tailwind.config.js` quede «solo variables, salvo estados» (DoD de la épica). Si prefieres dejarlos como hexadecimal o eliminarlos, se
-quitan de `tokens.css` y de la propuesta sin efecto visual.
+**Decidido por el desarrollador (10 a 14-12-2026) [informado]:** se quedan como variables en `tokens.css` y como clases en `tailwind.config.js`. Una revisión posterior decide cuáles se eliminan: deuda **DT-63**
+(propuesta -/+ en `_planificacion/README.md`, `propuestas-it01.md` sección E). Comprobado por programa: 0 usos como clase en `src/` y 1 declaración cada uno (en `tokens.css`) [medido].
 
 ### 5.4 Los `dark-*` separados por uso (bloque fotográfico o superficie del modo oscuro)
 
@@ -189,8 +206,8 @@ clases que esta iteración no pide (ver §5.6, opción B).
 | `#FFC2C6` fijo de los pétalos del sello | `src/assets/marca/sello-valdivia.svg` y comentario de `SelloOrigen.astro` | D-20 |
 | `#000` de las máscaras `.carousel-fade` | `input.css` (4 apariciones) | Máscara de opacidad: no pinta color |
 
-**Consulta (no decidida, no tocada):** los colores por defecto de Tailwind `white` y `black` no son tokens del proyecto y quedan fijos sobre fotografías: `text-white` ×37, `bg-black/40` ×34, `border-white/10` ×7,
-`text-white/70` ×3, `ring-white` ×3, `border-white/15` ×3, `border-white/20` ×1 y `bg-black/30` ×1 (el velo de la foto del hero de Suscripción). Siguen igual con la temporada salvo que decidas lo contrario;
+**Decidido por el desarrollador (14-12-2026) [informado]:** los colores por defecto de Tailwind `white` y `black` no son tokens del proyecto y **quedan fijos sobre fotografías** (grupo c), igual con la temporada: `text-white` ×37, `bg-black/40` ×34, `border-white/10` ×7,
+`text-white/70` ×3, `ring-white` ×3, `border-white/15` ×3, `border-white/20` ×1 y `bg-black/30` ×1 (el velo de la foto del hero de Suscripción) [código, conteo de la Fase A]. Quedan documentados en `tokens.css` (lista «fuera de este archivo») y en la propuesta de `DESIGN.md` §2.6;
 nótese que `bg-black/30` es un velo oscuro sobre una foto y `DESIGN.md` §11.7 prohíbe los scrims en el Hero del Inicio (el de Suscripción es otra página).
 
 ### 5.6 Literales de color
@@ -208,41 +225,60 @@ nótese que `bg-black/30` es un velo oscuro sobre una foto y `DESIGN.md` §11.7 
 | Token actual | Rol 1 (se queda) | Rol 2 (se separa) | Nombre propuesto (valor actual igual) | Estado |
 |:--|:--|:--|:--|:--|
 | `primary-brand` | botón «Explorar Servicios» e insignia «Más popular» | fondo del banner del Inicio, de `FranjaBeneficios` y `ring-offset` del banner | `primary-brand-block` (`--color-primary-brand-block`) | **Decidido (D-14)**; variable ya en `tokens.css`; clases en la Fase B |
-| `secondary-container` | rosa: comillas, «especial», capullo de la `Ramita`, números 02/04 y «06», segmento activo, medallón | acento del titular del Hero: `--ink` de `.fx-starlight--accent` y `--ink-3` de `.fx-starlight` | **`hero-accent`** (`--color-hero-accent`, hoy `255 194 198`) | **Propuesto**, sin aplicar |
-| `dark-background` | bloque fotográfico (se queda con el nombre) | superficie del modo oscuro (campos de Contacto ×6, velo `/90` ×1) | **`surface-dark`** (`--color-surface-dark`, hoy `31 36 33`) | **Propuesto**, sin aplicar |
-| `dark-on-background` | bloque fotográfico (se queda) | texto sobre superficies oscuras (28 usos con `dark:`: 26) | **`on-surface-dark`** (`--color-on-surface-dark`, hoy `243 243 240`) | **Propuesto**, sin aplicar |
-| `dark-neutral-100` | bloque fotográfico (se queda) | borde de campos de Contacto (6) | **`outline-dark`** (`--color-outline-dark`, hoy `138 145 139`) | **Propuesto**, sin aplicar |
+| `secondary-container` | rosa: comillas, «especial», capullo de la `Ramita`, números 02/04 y «06», segmento activo, medallón | acento del titular del Hero: `--ink` de `.fx-starlight--accent` y `--ink-3` de `.fx-starlight` | **`hero-accent`** (`--color-hero-accent`, hoy `255 194 198`) | **Decidido (14-12-2026)**; variable en `tokens.css` y `.fx-starlight` ya la lee (Fase A.2); clase en `tailwind.config.js` pendiente (propuesta A) |
+| `dark-background` | bloque fotográfico (se queda con el nombre) | superficie del modo oscuro (campos de Contacto ×6, velo `/90` ×1) | **`surface-dark`** (`--color-surface-dark`, hoy `31 36 33`) | **Decidido (14-12-2026)**; variable en `tokens.css`; clases del marcado en la Fase B |
+| `dark-on-background` | bloque fotográfico (se queda) | texto sobre superficies oscuras (28 usos con `dark:`: 26) | **`on-surface-dark`** (`--color-on-surface-dark`, hoy `243 243 240`) | **Decidido (14-12-2026)**; variable en `tokens.css`; clases del marcado en la Fase B |
+| `dark-neutral-100` | bloque fotográfico (se queda) | borde de campos de Contacto (6) | **`outline-dark`** (`--color-outline-dark`, hoy `138 145 139`) | **Decidido (14-12-2026)**; variable en `tokens.css`; clases del marcado en la Fase B |
 
 Criterio de los nombres: sufijo `-dark` = valor de la variante `dark:` (superficie), prefijo `dark-` = contraste fijo (heredado, `DESIGN.md` §3). `dark-surface-container-low`, `dark-surface-variant`,
 `dark-on-surface-variant` y `dark-neutral-50` tienen un solo rol y **no** se dividen.
 
-* **Opción A (recomendada):** aplicar la división con los nombres de arriba: 4 variables nuevas en `tokens.css`, 4 tokens nuevos en `tailwind.config.js`, 39 clases cambiadas (7 + 26 + 6: `dark:bg-dark-background` → `dark:bg-surface-dark`,
-  etc.) y las 2 líneas del acento en `.fx-starlight`. Sin cambio visual. Es una pasada adicional pequeña antes de cerrar la iteración.
-* **Opción B:** eliminar los pares redundantes (por ejemplo, `text-on-surface dark:text-dark-on-background` → `text-on-surface`), porque el token reactivo ya vale lo mismo en oscuro. Reduce tokens, pero toca hasta 54 clases
+* **Opción A (elegida por el desarrollador, 14-12-2026):** aplicar la división con los nombres de arriba: 4 variables nuevas en `tokens.css` ✅ (Fase A.2), las 2 líneas del acento en `.fx-starlight` ✅ (Fase A.2), 4 tokens nuevos en `tailwind.config.js` (propuesta A, a cargo del desarrollador) y
+  39 clases cambiadas (7 + 26 + 6: `dark:bg-dark-background` → `dark:bg-surface-dark`, etc.) en la Fase B. Sin cambio visual. **El bloque fotográfico conserva `dark-*`; solo la superficie del modo oscuro pasa a los nombres nuevos.**
+  `.dark` no redeclara las 4 variables: valen igual en claro y oscuro, solo se leen con `dark:` o en el Hero (bloque fijo) y la temporada las redefinirá en `.vino-oro` y `.vino-oro.dark` (It. 03).
+* **Opción B (descartada):** eliminar los pares redundantes (por ejemplo, `text-on-surface dark:text-dark-on-background` → `text-on-surface`), porque el token reactivo ya vale lo mismo en oscuro. Reduce tokens, pero toca hasta 54 clases
   (26 + 21 + 7) y la iteración no lo pide.
 * **Candidatos a vigilar en la It. 03** (no son (d) según la definición, no se proponen cambios): `primary-fixed` (anillo de foco sobre foto frente a precios en oscuro) y `neutral-50` (crema de texto frente al relleno del
   botón «Agendar Reunión»).
 
-## 6. Marcadores de patrón (Tarea 3.2) [código, medido]
+## 6. Marcadores de patrón (Tarea 3.2): tabla definitiva por página [código, medido]
 
-`patron-seccion` solo en `<section>` con fondo visible `background` o `surface-container-low`, sin heros ni bloques con foto de fondo. Tailwind no genera CSS para ellos (0 coincidencias en el CSS compilado) [medido].
+Criterio (D-17, D-19): `patron-seccion` va en cada `<section>` de contenido cuyo fondo visible es `background` o `surface-container-low`, sin heros, sin bloques con foto de fondo, sin tarjetas ni modales. La sección que contiene el banner del Inicio o `FranjaBeneficios` la lleva. Tailwind no genera CSS para el marcador (0 coincidencias en el CSS compilado) [medido].
+«Fondo visible» es el de la propia sección o, si no declara uno, el de `<main>` (`bg-background`) o el del `<body>` (`bg-background`). «Ancho»: **full-bleed** = la caja de la sección ocupa todo el ancho (`w-full`, con el tope `max-w-[80rem]` solo en un `<div>` interior); **max-w** = el tope de 80 rem está en la propia `<section>`, así que su caja (y un patrón de fondo) cubre solo 1280 px.
 
-| Página | Con `patron-seccion` | Sin él, y por qué |
-|:--|:--|:--|
-| Inicio | 6: franja operativa (`bg-surface-container-low`), `#servicios`, `#suscripcion` (`bg-surface-container-low`), `#galeria`, reseñas (`bg-surface-container-low`), sección del banner (D-19) | `#titular` (hero) |
-| Servicios | 1: la sección del catálogo (`max-w-[80rem]`, ver nota) + la de `FranjaBeneficios` | `<section id="modal-gallery-section">` (dentro de un modal) |
-| Suscripción Floral | 2: `#info-suscripcion` (`max-w-[80rem]`, ver nota) y `#planes` + la de `FranjaBeneficios` | el hero (`h-[80vh]`) |
-| Galería | 5: `#suscripcion-floral`, `#gift-cards`, `#decoracion-mesas`, `#ramos-de-novia`, `#floristeria` + la de `FranjaBeneficios` | el encabezado de página (`bg-surface`, no es `background` ni `surface-container-low`) y `#novias-magu` (foto de fondo) |
-| Contacto | 0 | su única `<section>` es la tarjeta del formulario (`bg-surface`) |
-| 404 | 0 | no tiene `<section>`: el contenido va directo en `<main>` |
-| Footer (6 páginas) | `patron-pie` en la raíz `<footer>` de `SiteFooter.astro` | — |
+| Página | Sección | Archivo:línea | Fondo visible | Ancho | Marcador |
+|:--|:--|:--|:--|:--|:--|
+| Inicio | Hero `#titular` | `index.astro:16` | `dark-background` con fotos | full-bleed (`w-full -mt-20`) | No (hero) |
+| Inicio | Franja operativa | `index.astro:149` | `surface-container-low` | full-bleed | **Sí** |
+| Inicio | `#servicios` | `index.astro:188` | `background` (de `<main>`) | full-bleed | **Sí** |
+| Inicio | `#suscripcion` | `index.astro:359` | `surface-container-low` | full-bleed | **Sí** |
+| Inicio | `#galeria` | `index.astro:458` | `background` (de `<main>`) | full-bleed | **Sí** |
+| Inicio | Reseñas | `index.astro:595` | `surface-container-low` | full-bleed | **Sí** |
+| Inicio | Sección del banner | `index.astro:675` | `background` (de `<main>`); el banner `primary-brand` va en un `<div>` interior | full-bleed | **Sí** (D-19) |
+| Servicios | Catálogo de servicios | `servicios.astro:14` | `background` (de `<main>`) | **max-w** (`w-full max-w-[80rem] mx-auto` en la propia `<section>`) | **Sí** |
+| Servicios | `FranjaBeneficios` | `FranjaBeneficios.astro:9` (usada en `servicios.astro:364`, dentro de `<main>`) | `background` (de `<main>`); la franja `primary-brand` va en un `<div>` interior | full-bleed | **Sí** (D-19) |
+| Servicios | `#modal-gallery-section` | `servicios.astro:394` | el del modal de servicio (dentro de `#service-modal`) | n/a (modal) | No (modal) |
+| Suscripción Floral | Hero | `suscripcion-floral.astro:16` | foto de fondo | full-bleed (`h-[80vh] md:h-[600px]`) | No (hero) |
+| Suscripción Floral | `#info-suscripcion` | `suscripcion-floral.astro:96` | `background` (de `<main>`) | **max-w** (`w-full max-w-[80rem] mx-auto` en la propia `<section>`) | **Sí** |
+| Suscripción Floral | `#planes` | `suscripcion-floral.astro:192` | `background` (de `<main>`) | full-bleed (el `max-w-[80rem]` está en el `<div>` de la línea 193) | **Sí** |
+| Suscripción Floral | `FranjaBeneficios` | `FranjaBeneficios.astro:9` (usada en `suscripcion-floral.astro:415`, fuera de `<main>`) | `background` (del `<body>`) | full-bleed | **Sí** (D-19) |
+| Galería | Encabezado de página | `galeria.astro:15` | `surface` | full-bleed | No (fondo `surface`) |
+| Galería | `#suscripcion-floral` | `galeria.astro:42` | `background` | full-bleed | **Sí** |
+| Galería | `#gift-cards` | `galeria.astro:152` | `surface-container-low` | full-bleed | **Sí** |
+| Galería | `#decoracion-mesas` | `galeria.astro:201` | `background` | full-bleed | **Sí** |
+| Galería | `#ramos-de-novia` | `galeria.astro:286` | `surface-container-low` | full-bleed | **Sí** |
+| Galería | `#floristeria` | `galeria.astro:395` | `background` | full-bleed | **Sí** |
+| Galería | `#novias-magu` | `galeria.astro:492` | `dark-background` con foto de fondo | full-bleed | No (foto de fondo) |
+| Galería | `FranjaBeneficios` | `FranjaBeneficios.astro:9` (usada en `galeria.astro:633`, fuera de `<main>`) | `background` (del `<body>`) | full-bleed | **Sí** (D-19) |
+| Contacto | Tarjeta del formulario | `contacto.astro:81` | `surface` (`dark:dark-surface-container-low`) | tarjeta (`max-w-4xl`) | No (tarjeta) |
+| 404 | — | — | — | — | No tiene `<section>`: el contenido va directo en `<main>` |
+| Todas | Footer | `SiteFooter.astro:11` | `surface-container-low` | full-bleed | `patron-pie` **Sí** |
 
-`FranjaBeneficios` es un componente único: su `<section>` lleva la clase una vez y aparece en Servicios, Suscripción Floral y Galería. Totales en `_site/`: `patron-seccion` ×17 en 4 páginas (index 6, galeria 6, servicios 2,
-suscripción 3) y `patron-pie` ×6 [medido].
+**Totales** [código, medido]: 21 `<section>` en `src/` (index 7, galería 7, suscripción 3, servicios 2, contacto 1 y `FranjaBeneficios` 1); 15 llevan `patron-seccion` y 6 no (el hero del Inicio, `#modal-gallery-section`, el hero de Suscripción, el encabezado de la Galería, `#novias-magu` y la tarjeta de Contacto). `FranjaBeneficios` es un componente único: su `<section>` lleva la clase una vez y aparece en 3 páginas. En `_site/`: `patron-seccion` ×17 (index 6, galeria 6, servicios 2, suscripción 3) y `patron-pie` ×6.
 
-**Nota para la It. 04 (no corregida aquí):** en Servicios (catálogo) y en Suscripción (`#info-suscripcion`) la `<section>` tiene `max-w-[80rem] mx-auto`; un patrón de fondo pintaría solo esos 1280 px y no el ancho completo.
-Habrá que decidir si el marcador va en un contenedor de ancho completo o si el ancho máximo pasa al `<div>` interior.
+**Corrección del reporte de la Fase A [informado por el desarrollador, verificado en el código]:** el reporte final de la Fase A decía que el catálogo de Servicios y `#info-suscripcion` «quedaron sin marcador» por tener `max-w-[80rem]`. Es falso: ambos **sí** llevan `patron-seccion` (`servicios.astro:14` y `suscripcion-floral.astro:96`) y ya estaban contados en los 15 y en la tabla de la Fase A. Lo que no se resolvió es otra cosa: esas dos `<section>` tienen el tope de ancho en la propia caja.
 
+**Nota para la It. 04 (no corregida aquí; ningún marcador se movió):** en esas dos secciones (`servicios.astro:14` y `suscripcion-floral.astro:96`) un patrón de fondo pintaría solo 1280 px centrados y dejaría lisos los márgenes en pantallas más anchas. La It. 04 decide si el tope pasa a un `<div>` interior (como `#planes`) o si el marcador va en un contenedor de ancho completo.
 ## 7. Desviaciones, hallazgos y deuda fuera de alcance
 
 1. **Rama inexistente al iniciar.** La especificación decía que `feat/tema-vino-oro` ya estaba creada; el repositorio estaba en `main`. El agente no puede crear ramas (§3 de `AGENTS.md`); el desarrollador la creó y se confirmó con `git status` [medido].
@@ -255,20 +291,27 @@ Habrá que decidir si el marcador va en un contenedor de ancho completo o si el 
 7. **Hallazgo:** los pares `X dark:dark-X` redundantes con tokens reactivos (§5.4).
 8. **Hallazgo:** secciones con `max-w-[80rem]` que no cubrirán el ancho completo con un patrón (§6).
 9. **Hallazgo (contexto):** `_planificacion/02-arquitectura/stack-tecnologico.md` §2 aún dice «darkMode: 'class'»; es coherente con esta iteración (el cambio es de la It. 02). Se actualizará con su autorización.
+10. **Nota: commit `dc3cae8` (cambio del arnés, ajeno a la iteración) [medido: `git show --stat`].** `Épica 12 - Arnés: browser_evaluate sin aprobación manual, revisado por hook que bloquea red y ofuscación y pregunta si altera la página`, del desarrollador el 14-12-2026: toca solo `.claude/hooks/pruebas/probar-hooks.mjs` (+51), `.claude/hooks/revisar-evaluate-playwright.mjs` (nuevo, 111 líneas) y `.claude/settings.json` (+172 / −10 en total). No toca `src/`, ni el sitio ni ningún archivo de la iteración, y el agente no lo editó ni lo revisó (`.claude/**` es de solo lectura para el agente). Se registra solo para que el historial no lo confunda con trabajo de la Iteración 01; en la Fase B cambia cómo se aprueba `browser_evaluate` en el navegador del agente.
+11. **Corrección de un error del reporte de la Fase A:** ver §6. El catálogo de Servicios y `#info-suscripcion` sí llevan `patron-seccion`; la tabla por página de §6 es la definitiva (21 `<section>`: 15 con marcador, 6 sin él) [código].
+12. **El commit `4df9840` ya usó el mensaje «Iteración 01: colores centralizados…»** (el que esta bitácora reservaba para la Fase B), y contiene la Fase A. Los cambios de la Fase A.2 quedan sin commitear; se sugieren mensajes distintos en §10 [medido: `git log`].
+13. **Verificación de la config propuesta sin ejecutarla:** el hook `bloquear-comandos-riesgosos.mjs` solo deja correr `node scripts/*.mjs`; un script de comprobación en la carpeta de trabajo del agente fue bloqueado, y se rehízo la comprobación en PowerShell (lectura de texto, §4.3). No se evadió el bloqueo.
 
 ## 8. Archivos modificados y propuestas para archivos protegidos
 
-* Modificados: `src/css/input.css`, `src/components/SiteHeader.astro`, `SiteFooter.astro`, `secciones/FranjaBeneficios.astro`, `src/pages/index.astro`, `galeria.astro`, `servicios.astro`, `suscripcion-floral.astro`.
-* Nuevos: `src/css/tokens.css`, `_planificacion/04-bitacora/bitacora-epica-12/bitacora-iteracion-01.md` y `propuestas-it01.md`.
-* Propuestas `-/+` (**sin aplicar**): `propuestas-it01.md` — A. `tailwind.config.js` (57 líneas `-`), B. `DESIGN.md` (25), C. `README.md` (1), D. `AGENTS.md` (1, opcional). Las 84 líneas `-` se verificaron por programa como idénticas a las del archivo.
+* Modificados en la Fase A (ya en `4df9840`): `src/css/input.css`, `src/components/SiteHeader.astro`, `SiteFooter.astro`, `secciones/FranjaBeneficios.astro`, `src/pages/index.astro`, `galeria.astro`, `servicios.astro`, `suscripcion-floral.astro`.
+* Nuevos en la Fase A (ya en `4df9840`): `src/css/tokens.css`, `_planificacion/04-bitacora/bitacora-epica-12/bitacora-iteracion-01.md` y `propuestas-it01.md`.
+* **Tocados en la Fase A.2:** `src/css/tokens.css` (+17), `src/css/input.css` (+2 / −2), `_planificacion/04-bitacora/bitacora-epica-12/propuestas-it01.md` y `bitacora-iteracion-01.md` (actualizados). Ningún `.astro`, ningún `.js`.
+* Propuestas `-/+` (**sin aplicar**): `propuestas-it01.md` — A. `tailwind.config.js` (57 líneas `-`, 5 tokens nuevos), B. `DESIGN.md` (30), C. `README.md` (1), D. `AGENTS.md` (1, opcional), E. `_planificacion/README.md` (2: DT-63 y su fila del historial). Las 91 líneas `-` se verificaron por programa como idénticas a las del archivo original.
 
 ## 9. Pendiente de la Fase B (cuando el desarrollador aplique `tailwind.config.js`)
 
 1. `bg-primary-brand` → `bg-primary-brand-block` en el banner del Inicio (index 679) y en `FranjaBeneficios` (13), y `focus-visible:ring-offset-primary-brand` → `…-primary-brand-block` en los botones del banner (index 718, 728). Sin tocar el botón «Explorar Servicios» (82) ni la insignia «Más popular» (suscripción 274).
-2. Repetir la verificación completa (84 volcados y 84 capturas), más la comparación regla a regla del CSS compilado y estados de interacción forzados.
-3. 0 hexadecimales (b) fuera de `tokens.css` y `tailwind.config.js`; mismo SHA-256 del script del tema; View Transition; lista de exclusión.
-4. Cerrar esta bitácora y agregar la línea a `estado-actual.md`.
+2. **Pasada de clases del grupo (d), opción A (decidida el 14-12-2026):** solo en superficies del modo oscuro (el bloque fotográfico conserva `dark-*`): `dark:bg-dark-background` → `dark:bg-surface-dark` (7), `dark:text-dark-on-background` → `dark:text-on-surface-dark` (26) y `dark:border-dark-neutral-100` → `dark:border-outline-dark` (6), con las variantes de opacidad (`/90`) y de estado que existan. 39 clases según el inventario de la Fase A (§5.4): se recuentan por programa antes de editar. Requiere los 4 tokens en `tailwind.config.js` (propuesta A).
+3. Repetir la verificación completa (84 volcados y 84 capturas), más la comparación regla a regla del CSS compilado y estados de interacción forzados.
+4. 0 hexadecimales (b) fuera de `tokens.css` y `tailwind.config.js`; mismo SHA-256 del script del tema; View Transition; lista de exclusión.
+5. Cerrar esta bitácora y agregar la línea a `estado-actual.md`.
 
 ## 10. Mensaje de commit sugerido
 
-Fase B (al cerrar la iteración): `Épica 12 - Iteración 01: colores centralizados en tokens.css sin cambios visuales.`
+* **Fase A.2** (este cierre parcial: `tokens.css`, `input.css` y propuestas): `Épica 12 - Iteración 01: variables hero-accent, surface-dark, on-surface-dark y outline-dark en tokens.css y propuestas definitivas.`
+* **Fase B** (al cerrar la iteración; el mensaje `Épica 12 - Iteración 01: colores centralizados en tokens.css sin cambios visuales.` ya se usó en `4df9840`): `Épica 12 - Iteración 01: bloques de marca y superficies del modo oscuro con sus tokens, sin cambios visuales.`

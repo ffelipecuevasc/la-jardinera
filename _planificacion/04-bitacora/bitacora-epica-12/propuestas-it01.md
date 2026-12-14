@@ -1,14 +1,14 @@
 # Propuestas -/+ de la Iteración 01 (Épica 12): archivos protegidos
 
-Generado al cerrar la **Fase A**. Las líneas `-` están copiadas literalmente de cada archivo (se verificó por programa que existen tal cual); las líneas `+` son la propuesta. **Ninguna se aplicó.** Las secciones A y B son las que pide la iteración; lo marcado **adicional** es consecuencia directa de ellas.
+Generado al cerrar la **Fase A** y actualizado en la **Fase A.2** (14-12-2026), con las decisiones del desarrollador: los 27 tokens sin uso se quedan como variables (deuda DT-63, sección E), `white` y `black` de Tailwind sobre fotos quedan fijos (grupo c) y el grupo (d) se divide con la opción A (`hero-accent`, `surface-dark`, `on-surface-dark`, `outline-dark`). Cada línea `-` es la línea completa del archivo precedida de `- ` (guion y un espacio), y cada línea `+` la propuesta precedida de `+ `; se verificó por programa que cada `-` existe tal cual en su archivo. **Ninguna se aplicó.** Las secciones A y B son las que pide la iteración; lo marcado **adicional** es consecuencia directa de ellas.
 
-> **Orden:** aplicar primero la sección A (`tailwind.config.js`) y avisar; recién entonces se ejecuta la Fase B (`bg-primary-brand-block` en el banner y en `FranjaBeneficios`). Las secciones B a D se pueden aplicar en cualquier momento.
+> **Orden:** aplicar primero la sección A (`tailwind.config.js`) y avisar; recién entonces se ejecuta la Fase B (`bg-primary-brand-block` en el banner y en `FranjaBeneficios`, y la pasada de clases del grupo d: `dark:…-dark-background` → `dark:…-surface-dark`, etc.). Las propuestas de `DESIGN.md` que describen los 4 tokens nuevos (§2.4, §3 y §7.2) quedan correctas solo cuando esa pasada de clases esté hecha; se aplican junto con ella. El resto de las secciones B a E se puede aplicar en cualquier momento.
 
 ---
 
 ## A. `tailwind.config.js`
 
-Los grupos (a), (b) y (d) pasan de hexadecimal a `withOpacity('--color-…')` **con el mismo nombre de clase**; `primary-brand-block` es el token nuevo; los 7 estados (grupo c) no cambian; `darkMode` no cambia (es de la It. 02).
+Los grupos (a), (b) y (d) pasan de hexadecimal a `withOpacity('--color-…')` **con el mismo nombre de clase**; los tokens nuevos son 5, todos del grupo (d) y con el mismo valor actual: `primary-brand-block`, `hero-accent`, `surface-dark`, `on-surface-dark` y `outline-dark`; los 7 estados (grupo c) no cambian; `darkMode` no cambia (es de la It. 02). Resultado: `tailwind.config.js` queda con 64 colores leídos de variables (10 reactivos + 49 existentes + 5 nuevos), igual que las 64 variables de `:root` en `tokens.css`, y 7 estados en hexadecimal.
 
 ### Propuesta de edición — `tailwind.config.js`
 **Sección:** Comentario «1. SUPERFICIES — REACTIVAS»
@@ -37,8 +37,8 @@ Los grupos (a), (b) y (d) pasan de hexadecimal a `withOpacity('--color-…')` **
 ```
 
 ### Propuesta de edición — `tailwind.config.js`
-**Sección:** `theme.extend.colors` (49 tokens: grupos a, b y d; los 10 reactivos ya leen su variable y no cambian)
-**Motivo:** que `tokens.css` sea la única fuente de colores. Mismos nombres de clase, mismos valores (verificados contra `tokens.css`). Se agrega `primary-brand-block` justo después de `primary-brand`.
+**Sección:** `theme.extend.colors` (49 tokens existentes pasan a variable y se agregan 5 nuevos; los 10 reactivos ya leen su variable y no cambian)
+**Motivo:** que `tokens.css` sea la única fuente de colores. Mismos nombres de clase, mismos valores (verificados contra `tokens.css`). Se agrega `primary-brand-block` justo después de `primary-brand`, `hero-accent` después de la familia `secondary` y los 3 tokens de superficie del modo oscuro (`surface-dark`, `on-surface-dark`, `outline-dark`) en un grupo nuevo, el 12, al final de `colors`. Cada token nuevo lleva un comentario con su rol.
 ```diff
 -                 "surface-container-highest": "#e1e3de",
 +                 "surface-container-highest": withOpacity('--color-surface-container-highest'),
@@ -97,6 +97,8 @@ Los grupos (a), (b) y (d) pasan de hexadecimal a `withOpacity('--color-…')` **
 +                 "on-secondary-fixed": withOpacity('--color-on-secondary-fixed'),
 -                 "on-secondary-fixed-variant": "#653b3f",
 +                 "on-secondary-fixed-variant": withOpacity('--color-on-secondary-fixed-variant'),
++                 /* "hero-accent" (D-14, Épica 12): acento del titular del Hero (.fx-starlight y su variante --accent). Mismo rosa que secondary-container, que conserva el resto de los usos; la temporada los pinta distinto. */
++                 "hero-accent": withOpacity('--color-hero-accent'),
 -                 "tertiary": "#8d4a57",
 +                 "tertiary": withOpacity('--color-tertiary'),
 -                 "tertiary-container": "#f6a3b1",
@@ -139,9 +141,23 @@ Los grupos (a), (b) y (d) pasan de hexadecimal a `withOpacity('--color-…')` **
 +                 "dark-neutral-300": withOpacity('--color-dark-neutral-300'),
 -                 "dark-on-surface-variant": "#BFC5BE",
 +                 "dark-on-surface-variant": withOpacity('--color-dark-on-surface-variant'),
++ 
++                 /* ============================================================
++                    12. SUPERFICIE DEL MODO OSCURO (ESTÁTICOS, D-14 · Épica 12)
++                    Se usan solo con la variante dark: sobre superficies del sitio.
++                    Los bloques fotográficos conservan dark-background,
++                    dark-on-background y dark-neutral-100 (grupo 11). Hoy valen lo
++                    mismo que ellos; la temporada los pinta distinto. Ver DESIGN.md §3.
++                    ============================================================ */
++                 /* "surface-dark": fondo de los campos del formulario de Contacto y velo de un panel de Suscripción Floral, en modo oscuro. */
++                 "surface-dark": withOpacity('--color-surface-dark'),
++                 /* "on-surface-dark": texto de tarjetas y campos sobre superficies del modo oscuro (Contacto, Suscripción Floral y 404). */
++                 "on-surface-dark": withOpacity('--color-on-surface-dark'),
++                 /* "outline-dark": borde de los campos del formulario de Contacto en modo oscuro. */
++                 "outline-dark": withOpacity('--color-outline-dark'),
 ```
 
-_Líneas cambiadas: 49; token nuevo: 1._
+_Líneas `-` de este bloque: 49 (una por cada token existente que pasa a variable). Tokens nuevos: 5 (`primary-brand-block`, `hero-accent`, `surface-dark`, `on-surface-dark`, `outline-dark`)._
 
 ### Propuesta de edición — `tailwind.config.js`
 **Sección:** `theme.extend.boxShadow.glass`
@@ -171,13 +187,16 @@ _Líneas cambiadas: 49; token nuevo: 1._
 + - **Estático:** variable `--color-*` declarada solo en `:root`, igual en claro y oscuro (`.dark` no la repite). Solo es
 +   válido cuando el color (a) va con su propio `on-*` sobre un relleno propio, (b) vive en un bloque de contraste fijo
 +   sobre fotografía (§3) o (c) se usa siempre con opacidad reducida. Los estados (§2.6) son la única excepción: siguen
-+   como hexadecimal en `tailwind.config.js`.
++   como hexadecimal en `tailwind.config.js`. Los colores `white` y `black` de Tailwind no son tokens (§2.6).
 + - **`src/css/tokens.css` (Épica 12 · It. 01):** única fuente de los colores del sitio, importada al inicio de
-+   `input.css`. Tiene cuatro bloques: `:root` (diseño permanente, claro), `.dark` (diseño permanente, oscuro), `.vino-oro`
-+   y `.vino-oro.dark` (tema de temporada, vacíos hasta la It. 03). **Un componente nunca declara un color: solo lee una
-+   variable**, mediante la clase de su token o `rgb(var(--color-…))`.
++   `input.css`. Tiene cuatro bloques: `:root` (diseño permanente, claro; 64 variables), `.dark` (diseño permanente, oscuro;
++   10 variables, solo las reactivas), `.vino-oro` y `.vino-oro.dark` (tema de temporada, vacíos hasta la It. 03). **Un
++   componente nunca declara un color: solo lee una variable**, mediante la clase de su token o `rgb(var(--color-…))`.
 + - **Un token, un rol (D-14):** si un token cumple dos funciones que la temporada pinta distinto, se divide en dos tokens
-+   con el mismo valor actual (`primary-brand` y `primary-brand-block`, §2.4).
++   con el mismo valor actual. Divisiones de la Épica 12 · It. 01: `primary-brand` → `primary-brand` y `primary-brand-block`
++   (§2.4); `secondary-container` → `secondary-container` y `hero-accent` (§2.4); `dark-background`, `dark-on-background` y
++   `dark-neutral-100` → los mismos, para el bloque fotográfico, y `surface-dark`, `on-surface-dark` y `outline-dark`, para
++   la superficie del modo oscuro (§3).
 ```
 
 ### Propuesta de edición — `DESIGN.md`
@@ -220,6 +239,15 @@ _Líneas cambiadas: 49; token nuevo: 1._
 ```
 
 ### Propuesta de edición — `DESIGN.md`
+**Sección:** §2.4 Marca, fila `secondary-container` (nueva fila `hero-accent`)
+**Motivo:** D-14 y decisión del 14-12-2026: el acento del titular del Hero pasa a `hero-accent`; `secondary-container` conserva el resto de los usos rosa. Mismo valor hoy. La clase `hero-accent` no existe en el marcado: el titular lo lee por `.fx-starlight` en `input.css`, que ya usa `--color-hero-accent`.
+```diff
+- | `secondary-container`      | `#FFC2C6` | Estático   | Acentos sobre bloques oscuros fijos (Hero, capítulo Novias MaGu), capullo de la `Ramita` y números «02» y «04» de la Galería en oscuro (8,82:1). |
++ | `secondary-container`      | `#FFC2C6` | Estático   | Acentos rosa sobre bloques oscuros fijos (capítulo Novias MaGu, segmento activo del control del Hero, «especial» del banner), comillas de las reseñas, capullo de la `Ramita`, medallón de ícono y números «02» y «04» de la Galería en oscuro (8,82:1). El acento del titular del Hero pasó a `hero-accent`. |
++ | `hero-accent`              | `#FFC2C6` | Estático   | **Solo** el acento del titular del Hero: `--ink-3` de `.fx-starlight` y `--ink` de `.fx-starlight--accent` (§7.2). Hoy vale lo mismo que `secondary-container`; la temporada los pinta distinto (D-14, Épica 12 · It. 01). |
+```
+
+### Propuesta de edición — `DESIGN.md`
 **Sección:** §2.5 Texto, contornos y neutrales
 **Motivo:** Indica que estos tokens son variables fijas de `tokens.css`.
 ```diff
@@ -231,10 +259,12 @@ _Líneas cambiadas: 49; token nuevo: 1._
 
 ### Propuesta de edición — `DESIGN.md`
 **Sección:** §2.6 Estados
-**Motivo:** Deja explícito que los estados son la excepción: siguen como hexadecimal en `tailwind.config.js` (grupo c).
+**Motivo:** Deja explícito que los estados son la excepción: siguen como hexadecimal en `tailwind.config.js` (grupo c), y que `white` y `black` de Tailwind sobre fotografías quedan fijos (decisión del desarrollador, 14-12-2026).
 ```diff
 - `error #D96A6A` · `success #6FBF73` · `warning #E7B857` (estrellas de reseñas) · `info #73A8D8`. Iguales en ambos temas.
 + `error #D96A6A` · `success #6FBF73` · `warning #E7B857` (estrellas de reseñas) · `info #73A8D8`. Iguales en ambos temas. Son la única excepción a las variables de `tokens.css`: quedan como hexadecimal en `tailwind.config.js` (`error`, `on-error`, `error-container`, `on-error-container`, `warning`, `success`, `info`).
++ 
++ Los colores `white` y `black` de Tailwind sobre fotografías (`text-white`, `bg-black/40`, `border-white/10`, `ring-white` y variantes con opacidad) **no son tokens del proyecto y quedan fijos**: no cambian con la temporada. Forman parte del grupo (c), igual que la textura `.bg-noise`, los trazos de máscara `#000` y el rosa fijo de los sellos de origen. Un uso nuevo sobre fotografía se agrega solo con esos colores, no con un token.
 ```
 
 ### Propuesta de edición — `DESIGN.md`
@@ -293,6 +323,39 @@ _Líneas cambiadas: 49; token nuevo: 1._
 + prefijo `dark-` es heredado; conceptualmente significa "contraste fijo", no "modo oscuro".
 + Son variables fijas de `tokens.css` (`:root`): valen lo mismo en claro y en oscuro y no cambian con el modo, pero un tema de
 + temporada puede redefinirlas en `.vino-oro` / `.vino-oro.dark`.
+```
+
+### Propuesta de edición — `DESIGN.md`
+**Sección:** §3 Tokens de contraste fijo, después de la «Restricción de uso» (nueva regla de nombres y tabla de superficie del modo oscuro)
+**Motivo:** D-14 y decisión del 14-12-2026 (opción A): el bloque fotográfico conserva `dark-*`; la superficie del modo oscuro pasa a `*-dark`. Los 3 tokens valen hoy lo mismo que su `dark-*`. Aplicar junto con la pasada de clases de la Fase B.
+```diff
+- (≈ 1,5–2,3:1 a 11 px). No usarlo para texto sobre fotografía; usar `neutral-50` (§11.7).
++ (≈ 1,5–2,3:1 a 11 px). No usarlo para texto sobre fotografía; usar `neutral-50` (§11.7).
++ 
++ **Regla de nombres (D-14, Épica 12):** el bloque fotográfico conserva `dark-*`; la superficie del modo oscuro usa `*-dark`. El
++ prefijo `dark-` significa «contraste fijo»; el sufijo `-dark` significa «valor de la variante `dark:` sobre una superficie del sitio».
++ Un componente de superficie nunca usa `dark-background`, `dark-on-background` ni `dark-neutral-100`: usa su par `-dark`.
++ 
++ | Token             | Valor     | Uso                                                                                          |
++ |:------------------|:----------|:---------------------------------------------------------------------------------------------|
++ | `surface-dark`    | `#1F2421` | `dark:bg-surface-dark`: campos del formulario de Contacto y velo de un panel de Suscripción Floral. |
++ | `on-surface-dark` | `#F3F3F0` | `dark:text-on-surface-dark`: texto de tarjetas y campos en modo oscuro (Contacto, Suscripción Floral y 404). |
++ | `outline-dark`    | `#8A918B` | `dark:border-outline-dark`: borde de los campos del formulario de Contacto.                  |
++ 
++ Son variables de `:root` en `tokens.css`; `.dark` no las repite porque solo se leen con `dark:`. Hoy valen lo mismo que
++ `dark-background`, `dark-on-background` y `dark-neutral-100`; la temporada puede pintarlos distinto.
+```
+
+### Propuesta de edición — `DESIGN.md`
+**Sección:** §7.2 Tokens del efecto (tabla) y §7.3 Jerarquía tipográfica
+**Motivo:** El acento del titular del Hero lee `hero-accent` (D-14); el efecto ya usa `--color-hero-accent` en `input.css`.
+```diff
+- | `--ink`   | `neutral-50`           | `secondary-container`   |
+- | `--ink-3` | `secondary-container`  | `neutral-50`            |
++ | `--ink`   | `neutral-50`           | `hero-accent`           |
++ | `--ink-3` | `hero-accent`          | `neutral-50`            |
+- | "La Jardinera"    | 400  | Cursiva | `secondary-container` |
++ | "La Jardinera"    | 400  | Cursiva | `hero-accent`         |
 ```
 
 ### Adicional (consecuencias de la sección A)
@@ -372,3 +435,26 @@ _Líneas cambiadas: 49; token nuevo: 1._
 + 4. **Solo tokens de `DESIGN.md`, `tailwind.config.js` y `src/css/tokens.css`.** Prohibido inventar colores, tamaños o clases. Los tonos
 ```
 
+---
+
+## E. `_planificacion/README.md`
+
+Deuda nueva con el siguiente número libre tras DT-62. El texto de las filas `-` (DT-62 y la última del historial) se tomó de las líneas 283 y 305 del archivo, que se verificaron por programa. Mismo formato de tabla que las filas vecinas.
+
+### Propuesta de edición — `_planificacion/README.md`
+**Sección:** §12 Registro de deuda técnica abierta, después de DT-62
+**Motivo:** Registrar la decisión del desarrollador: los 27 tokens sin uso se quedan como variables y se revisa después cuáles se eliminan.
+```diff
+- | DT-62 | Enlace activo del header bajo el mínimo AA sobre la foto 4 del Hero, en tema claro, de 1024 a 1280 px (transitorio: solo mientras se muestra esa foto). Medido en la Épica 11 · It. 08 (10-12-2026, `scripts/medir-contraste-it04.mjs`): 4,17:1 a 1024×768 y 4,39:1 a 1280×800 (`text-primary` sobre `bg-surface/80` con desenfoque y follaje oscuro detrás); en tema oscuro pasa (mínimo 4,54:1) y con las fotos 1 a 3 pasa en ambos temas. Excepción D-09-I08 aceptada por el desarrollador; sin cambios en `SiteHeader.astro`. | Baja | Épica 12 (tema vino-oro, redefine la paleta del header) |
++ | DT-62 | Enlace activo del header bajo el mínimo AA sobre la foto 4 del Hero, en tema claro, de 1024 a 1280 px (transitorio: solo mientras se muestra esa foto). Medido en la Épica 11 · It. 08 (10-12-2026, `scripts/medir-contraste-it04.mjs`): 4,17:1 a 1024×768 y 4,39:1 a 1280×800 (`text-primary` sobre `bg-surface/80` con desenfoque y follaje oscuro detrás); en tema oscuro pasa (mínimo 4,54:1) y con las fotos 1 a 3 pasa en ambos temas. Excepción D-09-I08 aceptada por el desarrollador; sin cambios en `SiteHeader.astro`. | Baja | Épica 12 (tema vino-oro, redefine la paleta del header) |
++ | DT-63 | 27 tokens de color sin uso en el DOM se conservan como variables en `src/css/tokens.css` y como clases en `tailwind.config.js` (decisión del desarrollador, 10 a 14-12-2026, Épica 12 · It. 01): `surface-container-highest`, `surface-dim`, `surface-variant`, `surface-bright`, `surface-tint`, `inverse-surface`, `inverse-on-surface`, `primary-fixed-dim`, `on-primary-fixed-variant`, `inverse-primary`, `secondary-light`, `secondary-hover`, `secondary-fixed`, `secondary-fixed-dim`, `on-secondary-fixed`, `on-secondary-fixed-variant`, los 8 de la familia `tertiary` (`tertiary`, `tertiary-container`, `tertiary-fixed`, `tertiary-fixed-dim`, `on-tertiary`, `on-tertiary-container`, `on-tertiary-fixed`, `on-tertiary-fixed-variant`), `neutral-300`, `neutral-500` y `dark-neutral-300`. Revisar cuáles se eliminan de `tokens.css`, `tailwind.config.js` y `DESIGN.md` y cuáles se dejan reservados. Sin efecto visual [medido: 0 usos como clase en `src/` y 1 declaración cada uno, en `tokens.css`]. | Baja | Por decidir (revisión al cerrar la Épica 12) |
+```
+
+### Propuesta de edición — `_planificacion/README.md`
+**Sección:** §13 Historial de esta carpeta, al final de la tabla
+**Motivo:** Registrar el cambio.
+```diff
+- | 10-12-2026  | Épica 11 · It. 07 (cierre): DT-27, DT-32, DT-35, DT-49 y DT-50 resueltas y DT-43 certificada en producción; DT-52 pasa a «Por decidir»; se registran DT-57 a DT-61. |
++ | 10-12-2026  | Épica 11 · It. 07 (cierre): DT-27, DT-32, DT-35, DT-49 y DT-50 resueltas y DT-43 certificada en producción; DT-52 pasa a «Por decidir»; se registran DT-57 a DT-61. |
++ | 14-12-2026  | Épica 12 · It. 01 (Fase A.2): se registra DT-63 (27 tokens de color sin uso, conservados como variables). |
+```
