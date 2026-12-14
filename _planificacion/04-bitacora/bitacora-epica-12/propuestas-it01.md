@@ -1,12 +1,12 @@
 # Propuestas -/+ de la Iteración 01 (Épica 12): archivos protegidos
 
-Generado al cerrar la **Fase A** y actualizado en la **Fase A.2** (14-12-2026), con las decisiones del desarrollador: los 27 tokens sin uso se quedan como variables (deuda DT-63, sección E), `white` y `black` de Tailwind sobre fotos quedan fijos (grupo c) y el grupo (d) se divide con la opción A (`hero-accent`, `surface-dark`, `on-surface-dark`, `outline-dark`). Cada línea `-` es la línea completa del archivo precedida de `- ` (guion y un espacio), y cada línea `+` la propuesta precedida de `+ `; se verificó por programa que cada `-` existe tal cual en su archivo. **Ninguna se aplicó.** Las secciones A y B son las que pide la iteración; lo marcado **adicional** es consecuencia directa de ellas.
+Generado al cerrar la **Fase A**, actualizado en la **Fase A.2** y vuelto a verificar al cerrar la **Fase B** (14-12-2026). **Estado tras la Fase B: la sección A ya fue aplicada por el desarrollador (commit `903581e`) y las secciones B, C, D y E son aplicables ahora** (la pasada de clases de la Fase B ya está hecha en el código). Decisiones del desarrollador: los 27 tokens sin uso se quedan como variables (deuda DT-63, sección E), `white` y `black` de Tailwind sobre fotos quedan fijos (grupo c) y el grupo (d) se divide con la opción A (`hero-accent`, `surface-dark`, `on-surface-dark`, `outline-dark`). Cada línea `-` es la línea completa del archivo precedida de `- ` (guion y un espacio), y cada línea `+` la propuesta precedida de `+ `; se verificó por programa que cada `-` de las secciones B a E (34 líneas: 30 de `DESIGN.md`, 1 de `README.md`, 1 de `AGENTS.md` y 2 de `_planificacion/README.md`) existe tal cual y con una única coincidencia en su archivo actual; las 57 de la sección A ya no están en `tailwind.config.js` porque se aplicaron. **Las secciones B a E no se aplicaron: las aplica el desarrollador.** Las secciones A y B son las que pide la iteración; lo marcado **adicional** es consecuencia directa de ellas.
 
-> **Orden:** aplicar primero la sección A (`tailwind.config.js`) y avisar; recién entonces se ejecuta la Fase B (`bg-primary-brand-block` en el banner y en `FranjaBeneficios`, y la pasada de clases del grupo d: `dark:…-dark-background` → `dark:…-surface-dark`, etc.). Las propuestas de `DESIGN.md` que describen los 4 tokens nuevos (§2.4, §3 y §7.2) quedan correctas solo cuando esa pasada de clases esté hecha; se aplican junto con ella. El resto de las secciones B a E se puede aplicar en cualquier momento.
+> **Orden (cumplido hasta la Fase B):** 1) sección A (`tailwind.config.js`), aplicada por el desarrollador en `903581e`; 2) Fase B, ejecutada por el agente: `bg-primary-brand-block` en el banner y en `FranjaBeneficios` y la pasada de 39 clases del grupo (d) (`dark:…-dark-background` → `dark:…-surface-dark`, etc.); 3) **ahora, en este orden: B (`DESIGN.md`), C (`README.md`), D (`AGENTS.md`, opcional) y E (`_planificacion/README.md`)**. Las de `DESIGN.md` que describen los 4 tokens nuevos (§2.4, §3 y §7.2) ya son correctas porque la pasada de clases está hecha. La sección A se conserva solo como registro de lo aplicado: su contenido coincide con el `tailwind.config.js` actual salvo un salto de línea al final [medido].
 
 ---
 
-## A. `tailwind.config.js`
+## A. `tailwind.config.js` (YA APLICADA en `903581e`; solo registro)
 
 Los grupos (a), (b) y (d) pasan de hexadecimal a `withOpacity('--color-…')` **con el mismo nombre de clase**; los tokens nuevos son 5, todos del grupo (d) y con el mismo valor actual: `primary-brand-block`, `hero-accent`, `surface-dark`, `on-surface-dark` y `outline-dark`; los 7 estados (grupo c) no cambian; `darkMode` no cambia (es de la It. 02). Resultado: `tailwind.config.js` queda con 64 colores leídos de variables (10 reactivos + 49 existentes + 5 nuevos), igual que las 64 variables de `:root` en `tokens.css`, y 7 estados en hexadecimal.
 
@@ -327,7 +327,7 @@ _Líneas `-` de este bloque: 49 (una por cada token existente que pasa a variabl
 
 ### Propuesta de edición — `DESIGN.md`
 **Sección:** §3 Tokens de contraste fijo, después de la «Restricción de uso» (nueva regla de nombres y tabla de superficie del modo oscuro)
-**Motivo:** D-14 y decisión del 14-12-2026 (opción A): el bloque fotográfico conserva `dark-*`; la superficie del modo oscuro pasa a `*-dark`. Los 3 tokens valen hoy lo mismo que su `dark-*`. Aplicar junto con la pasada de clases de la Fase B.
+**Motivo:** D-14 y decisión del 14-12-2026 (opción A): el bloque fotográfico conserva `dark-*`; la superficie del modo oscuro pasa a `*-dark`. Los 3 tokens valen hoy lo mismo que su `dark-*`. La pasada de clases de la Fase B ya está hecha en el código: aplicable ahora.
 ```diff
 - (≈ 1,5–2,3:1 a 11 px). No usarlo para texto sobre fotografía; usar `neutral-50` (§11.7).
 + (≈ 1,5–2,3:1 a 11 px). No usarlo para texto sobre fotografía; usar `neutral-50` (§11.7).

@@ -32,7 +32,7 @@ import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
                     </svg>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h2 class="font-headline-md text-headline-sm text-on-surface dark:text-dark-on-background">
+                    <h2 class="font-headline-md text-headline-sm text-on-surface dark:text-on-surface-dark">
                         Escríbenos por WhatsApp</h2>
                     <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant group-hover:text-primary transition-colors">
                         +56 9 9770 2832</p>
@@ -57,7 +57,7 @@ import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
                     </svg>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h2 class="font-headline-md text-headline-sm text-on-surface dark:text-dark-on-background">Envíanos
+                    <h2 class="font-headline-md text-headline-sm text-on-surface dark:text-on-surface-dark">Envíanos
                         un Correo</h2>
                     <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant group-hover:text-primary transition-colors break-all">
                         lajardinera.floreria@gmail.com</p>
@@ -83,7 +83,7 @@ import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
                 aria-labelledby="form-title">
             <div class="mb-space-6">
                 <h2 id="form-title"
-                    class="font-headline-lg text-headline-md lg:text-headline-lg text-on-surface dark:text-dark-on-background">
+                    class="font-headline-lg text-headline-md lg:text-headline-lg text-on-surface dark:text-on-surface-dark">
                     Envíanos tu consulta</h2>
                 <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant mt-1">
                     Cuéntanos qué necesitas y te responderemos a la brevedad.</p>
@@ -91,7 +91,7 @@ import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
 
             <!-- Aviso de servicio precargado: lo muestra contact-form.js cuando la URL trae ?service= -->
             <p id="service-notice"
-               class="hidden mb-space-4 flex items-center gap-space-2 rounded-lg bg-primary/10 px-space-3 py-space-2 font-body-sm text-body-sm text-on-surface dark:text-dark-on-background"
+               class="hidden mb-space-4 flex items-center gap-space-2 rounded-lg bg-primary/10 px-space-3 py-space-2 font-body-sm text-body-sm text-on-surface dark:text-on-surface-dark"
                role="status">
                 <svg class="w-5 h-5 shrink-0 text-primary" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <!-- Lucide (ISC) -->
@@ -106,40 +106,40 @@ import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
                 <!-- Nombre -->
                 <div class="flex flex-col gap-1.5">
                     <label for="contact-name"
-                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-dark-on-background">Nombre
+                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-on-surface-dark">Nombre
                         <span class="text-primary" aria-hidden="true">*</span></label>
                     <input id="contact-name" name="nombre" type="text" required autocomplete="name" maxlength="80"
                            placeholder="Tu nombre"
-                           class="w-full rounded-xl bg-background dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-dark-on-background placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
+                           class="w-full rounded-xl bg-background dark:bg-surface-dark border border-outline dark:border-outline-dark px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-on-surface-dark placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
                 </div>
 
                 <!-- Email -->
                 <div class="flex flex-col gap-1.5">
                     <label for="contact-email"
-                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-dark-on-background">Email
+                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-on-surface-dark">Email
                         <span class="text-primary" aria-hidden="true">*</span></label>
                     <input id="contact-email" name="email" type="email" required autocomplete="email" maxlength="120"
                            placeholder="tu@correo.com"
-                           class="w-full rounded-xl bg-background dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-dark-on-background placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
+                           class="w-full rounded-xl bg-background dark:bg-surface-dark border border-outline dark:border-outline-dark px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-on-surface-dark placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
                 </div>
 
                 <!-- Teléfono -->
                 <div class="flex flex-col gap-1.5">
                     <label for="contact-phone"
-                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-dark-on-background">Teléfono
+                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-on-surface-dark">Teléfono
                         <span class="normal-case tracking-normal font-normal text-on-surface-variant dark:text-dark-on-surface-variant">(opcional)</span></label>
                     <input id="contact-phone" name="telefono" type="tel" autocomplete="tel" maxlength="20"
                            placeholder="+56 9 1234 5678"
-                           class="w-full rounded-xl bg-background dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-dark-on-background placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
+                           class="w-full rounded-xl bg-background dark:bg-surface-dark border border-outline dark:border-outline-dark px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-on-surface-dark placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
                 </div>
 
                 <!-- Servicio de interés (se precarga desde ?service=) -->
                 <div class="flex flex-col gap-1.5">
                     <label for="contact-service"
-                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-dark-on-background">Servicio
+                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-on-surface-dark">Servicio
                         de interés</label>
                     <select id="contact-service" name="servicio"
-                            class="w-full rounded-xl bg-background dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-dark-on-background focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors cursor-pointer">
+                            class="w-full rounded-xl bg-background dark:bg-surface-dark border border-outline dark:border-outline-dark px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-on-surface-dark focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors cursor-pointer">
                         <option value="">Selecciona una opción</option>
                         <optgroup label="Servicios">
                             <option value="Suscripción floral">Suscripción floral</option>
@@ -163,21 +163,21 @@ import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
                 <!-- Fecha del evento -->
                 <div class="flex flex-col gap-1.5 md:col-span-2">
                     <label for="contact-date"
-                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-dark-on-background">Fecha
+                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-on-surface-dark">Fecha
                         del evento o entrega <span
                                 class="normal-case tracking-normal font-normal text-on-surface-variant dark:text-dark-on-surface-variant">(opcional)</span></label>
                     <input id="contact-date" name="fecha" type="date"
-                           class="w-full md:w-1/2 md:pr-space-2 rounded-xl bg-background dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-dark-on-background dark:[color-scheme:dark] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
+                           class="w-full md:w-1/2 md:pr-space-2 rounded-xl bg-background dark:bg-surface-dark border border-outline dark:border-outline-dark px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-on-surface-dark dark:[color-scheme:dark] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"/>
                 </div>
 
                 <!-- Mensaje -->
                 <div class="flex flex-col gap-1.5 md:col-span-2">
                     <label for="contact-message"
-                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-dark-on-background">Mensaje
+                           class="font-label-md text-label-md uppercase tracking-wider text-on-surface dark:text-on-surface-dark">Mensaje
                         <span class="text-primary" aria-hidden="true">*</span></label>
                     <textarea id="contact-message" name="mensaje" rows="5" required maxlength="1500"
                               placeholder="Cuéntanos sobre tu idea, ocasión, colores favoritos o cualquier detalle que nos ayude a cotizar."
-                              class="w-full resize-y rounded-xl bg-background dark:bg-dark-background border border-outline dark:border-dark-neutral-100 px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-dark-on-background placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"></textarea>
+                              class="w-full resize-y rounded-xl bg-background dark:bg-surface-dark border border-outline dark:border-outline-dark px-space-2 py-3 font-body-md text-body-md text-on-surface dark:text-on-surface-dark placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors"></textarea>
                 </div>
 
                 <!-- Pie del formulario -->
