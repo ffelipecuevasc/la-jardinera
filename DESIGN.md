@@ -111,6 +111,13 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
   (§2.4); `secondary-container` → `secondary-container` y `hero-accent` (§2.4); `dark-background`, `dark-on-background` y
   `dark-neutral-100` → los mismos, para el bloque fotográfico, y `surface-dark`, `on-surface-dark` y `outline-dark`, para
   la superficie del modo oscuro (§3).
+- **Variante `dark:` y temporada (Épica 12 · It. 02, D-15):** `tailwind.config.js` declara
+  `darkMode: ['variant', '&:is(.dark *, .vino-oro *)']`. Con la temporada apagada equivale a `darkMode: "class"`; con
+  `'vino-oro'` en `src/data/temporada.js`, la clase `vino-oro` de `<html>` activa las variantes `dark:` en claro y en oscuro, y
+  los dos modos se distinguen solo por las variables de `.vino-oro` y `.vino-oro.dark` (`tokens.css`). **Excepción:** los
+  íconos de sol y luna del botón de tema siguen solo a `.dark` y se escriben con la variante literal `[.dark_&]:hidden` y
+  `[.dark_&]:inline` (`SiteHeader.astro`). Una regla escrita a mano con `.dark` (por ejemplo `.dark ::selection`) no sigue la
+  variante ampliada: debe recibir su valor de temporada por variable.
 
 **Regla de pareja fondo/primer plano:** todo relleno reactivo obliga a que su texto e íconos también sean reactivos.
 Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primary` + `text-neutral-50` sin variante
@@ -228,6 +235,10 @@ Copiar el degradado sin las variantes de primer plano reproduce el fallo de cont
 Ambas etiquetas `<img>` llevan el mismo `alt` («Logotipo La Jardinera»), `width="160" height="116"` y `h-[38px] w-auto`, sin
 `srcset` (Épica 11 · It. 02). Prohibido resolverlo con `<picture>` y `prefers-color-scheme`: el tema del sitio depende de la
 clase `.dark`, no del sistema operativo. Los íconos del navegador no dependen del tema (§13).
+
+**Con la temporada encendida (Épica 12):** los dos isotipos del header usan `dark:hidden` y `dark:block`, que siguen la variante
+ampliada (§2.1): en temporada se verían siempre en su versión oscura. Se mantienen sin cambios en la It. 02; la It. 03 los
+reemplaza por el isotipo de temporada con `SoloTemporada` y `SinTemporada`.
 
 ### 2.9 Contrastes medidos en render real (panel móvil, Iteración 10)
 

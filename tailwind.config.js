@@ -10,7 +10,9 @@ function withOpacity(variableName) {
 }
 
 module.exports = {
-    darkMode: "class",
+    /* Variante dark: (D-15, Épica 12 · It. 02): sigue a .dark y, con la temporada encendida, también a .vino-oro.
+       Con la temporada apagada equivale a "class". Los íconos de tema usan [.dark_&]: para seguir solo a .dark. */
+    darkMode: ['variant', '&:is(.dark *, .vino-oro *)'],
     content: [
         "./src/**/*.{astro,html,js}"
     ],

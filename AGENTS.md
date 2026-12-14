@@ -130,7 +130,7 @@ Notas:
 3. **Módulos ES6.** Toda la lógica vive en `src/js/modules/*.js`, se importa de forma estática en `src/js/main.js` y exporta una
    función `initX()` con cláusula de guarda (`if (!elemento) return;`). Selectores en caché, delegación de eventos,
    nada en `window`, módulos desacoplados.
-4. **Solo tokens de `DESIGN.md`, `tailwind.config.js` y `src/css/tokens.css`.** Prohibido inventar colores, tamaños o clases. Los tonos
+4. **Solo tokens de `DESIGN.md`, `tailwind.config.js` y `src/css/tokens.css`.** Prohibido inventar colores, tamaños o clases. Los tonos por defecto de Tailwind que no están declarados en el proyecto no deben usarse en código nuevo.
 5. **Clases de Tailwind siempre literales.** Tailwind no detecta clases armadas con plantillas (`` `sm:grid-cols-${n}` ``).
    Si una clase se construye dinámicamente, debe existir escrita en forma literal en algún archivo del `content`.
 6. **Header y footer son componentes únicos** (`src/components/SiteHeader.astro` y `SiteFooter.astro`) y sus enlaces
@@ -152,6 +152,14 @@ Notas:
    `public/`.
 10. **Accesibilidad:** objetivos táctiles de 44 × 44 px, foco visible, `aria-*` sincronizados, trampas de foco en
     modales, contraste WCAG 2.1 AA verificado en modo claro **y** oscuro.
+11. **Temas de temporada por constante de compilación (Épica 12, ADR-006).** `src/data/temporada.js` exporta
+    `TEMPORADA_ACTIVA` (`null` o un valor de `TEMPORADAS`); `BaseLayout.astro` agrega la clase del tema a `<html>` y los
+    componentes de `src/components/temporada/` (`SoloTemporada.astro` y `SinTemporada.astro`) condicionan el marcado en
+    compilación. Prohibido activar una temporada con JavaScript del navegador, por fecha o con variables de entorno. Con
+    `null` no puede quedar rastro de la temporada en el HTML ni en los recursos (ni la clase de `<html>`, ni marcado, ni imágenes, fuentes o scripts); el CSS solo lleva sus variables y selectores inertes. Un valor inválido hace
+    fallar la compilación. El repositorio se entrega con `null` salvo que el desarrollador pida lo contrario. El nombre de la
+    temporada se escribe solo como `vino-oro`. Las clases `dark:` siguen la variante ampliada de `tailwind.config.js`; los
+    íconos de sol y luna del botón de tema usan `[.dark_&]:hidden` y `[.dark_&]:inline` para seguir solo a `.dark`.
 
 ---
 
