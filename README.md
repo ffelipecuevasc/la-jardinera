@@ -93,7 +93,8 @@ dependencias de iconografía externa.
 │   ├── components/            # SiteHeader, SiteFooter y SeoHead; secciones/ (EncabezadoSeccion, FranjaBeneficios) y marca/ (Ramita, IlustracionTallos, SelloOrigen)
 │   ├── assets/marca/          # SVG de marca en línea (sello-valdivia.svg)
 │   ├── data/navegacion.js     # Fuente única de rutas, etiquetas y descripciones (navegación, SEO y sitemap)
-│   ├── css/input.css          # Capa base, variables de tema y componentes CSS
+│   ├── css/tokens.css         # Variables de color: única fuente (claro, oscuro y tema de temporada)
+│   ├── css/input.css          # Capa base, componentes CSS y efectos (importa tokens.css)
 │   └── js/
 │       ├── main.js            # Orquestador de módulos (importaciones estáticas)
 │       ├── data/              # services.js, reviews.js

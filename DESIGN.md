@@ -94,17 +94,31 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
 
 ### 2.1 Arquitectura: tokens reactivos y estáticos
 
-- **Reactivo:** variable CSS `--color-*` en `src/css/input.css` con un valor en `:root` (claro) y otro en `.dark`
-  (oscuro), conectada en `tailwind.config.js` con `withOpacity()`. Formato obligatorio: tres componentes RGB separados
-  por espacios (`--color-primary: 49 105 68;`) para permitir opacidad (`bg-primary/40`).
-- **Estático:** hexadecimal fijo. Solo es válido cuando el color (a) va con su propio `on-*` sobre un relleno propio,
-  (b) vive en un bloque de contraste fijo sobre fotografía (§3) o (c) se usa siempre con opacidad reducida.
+- **Reactivo:** variable CSS `--color-*` declarada en `src/css/tokens.css` con un valor en `:root` (claro) y otro en
+  `.dark` (oscuro), conectada en `tailwind.config.js` con `withOpacity()`. Formato obligatorio: tres componentes RGB
+  separados por espacios, con el hexadecimal en el comentario (`--color-primary: 49 105 68; /* #316944 */`), para
+  permitir opacidad (`bg-primary/40`).
+- **Estático:** variable `--color-*` declarada solo en `:root`, igual en claro y oscuro (`.dark` no la repite). Solo es
+  válido cuando el color (a) va con su propio `on-*` sobre un relleno propio, (b) vive en un bloque de contraste fijo
+  sobre fotografía (§3) o (c) se usa siempre con opacidad reducida. Los estados (§2.6) son la única excepción: siguen
+  como hexadecimal en `tailwind.config.js`. Los colores `white` y `black` de Tailwind no son tokens (§2.6).
+- **`src/css/tokens.css` (Épica 12 · It. 01):** única fuente de los colores del sitio, importada al inicio de
+  `input.css`. Tiene cuatro bloques: `:root` (diseño permanente, claro; 64 variables), `.dark` (diseño permanente, oscuro;
+  10 variables, solo las reactivas), `.vino-oro` y `.vino-oro.dark` (tema de temporada, vacíos hasta la It. 03). **Un
+  componente nunca declara un color: solo lee una variable**, mediante la clase de su token o `rgb(var(--color-…))`.
+- **Un token, un rol (D-14):** si un token cumple dos funciones que la temporada pinta distinto, se divide en dos tokens
+  con el mismo valor actual. Divisiones de la Épica 12 · It. 01: `primary-brand` → `primary-brand` y `primary-brand-block`
+  (§2.4); `secondary-container` → `secondary-container` y `hero-accent` (§2.4); `dark-background`, `dark-on-background` y
+  `dark-neutral-100` → los mismos, para el bloque fotográfico, y `surface-dark`, `on-surface-dark` y `outline-dark`, para
+  la superficie del modo oscuro (§3).
 
 **Regla de pareja fondo/primer plano:** todo relleno reactivo obliga a que su texto e íconos también sean reactivos.
 Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primary` + `text-neutral-50` sin variante
 `dark:`) está prohibido fuera del Patrón C (§2.7).
 
 ### 2.2 Tokens reactivos
+
+Variables de `tokens.css` con un valor en `:root` y otro en `.dark`; `tailwind.config.js` las lee con `withOpacity('--color-…')`.
 
 | Token                    | Uso principal                               | Claro     | Oscuro    |
 |:-------------------------|:--------------------------------------------|:----------|:----------|
@@ -121,6 +135,8 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 
 ### 2.3 Superficies estáticas
 
+Variables de `:root` en `tokens.css`, iguales en claro y oscuro. Ninguna se declara como hexadecimal en `tailwind.config.js`.
+
 | Token                      | Valor     | Uso autorizado                                                                 |
 |:---------------------------|:----------|:-------------------------------------------------------------------------------|
 | `surface-container-lowest` | `#FFFFFF` | Con opacidad (`/10`, `/15`, `/20`, `/30`) en botones "vidrio" sobre foto y en el Patrón C (siempre con pareja `dark:`); opaco en `dark:bg-surface-container-lowest` del botón primario del banner; destellos del efecto Starlight (§7). |
@@ -128,10 +144,13 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 
 ### 2.4 Marca
 
+Variables de `:root` en `tokens.css` (todas, salvo `primary`, que es reactiva). Un token, un rol (D-14): `primary-brand` se dividió en dos.
+
 | Token                      | Valor     | Naturaleza | Uso                                                                            |
 |:---------------------------|:----------|:-----------|:-------------------------------------------------------------------------------|
 | `primary`                  | reactivo  | Reactivo   | Acentos, enlace activo, rellenos de botones primarios con su pareja `dark:`.   |
-| `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero, insignia "Más popular" sobre foto, fondo del banner del Inicio y de la franja de beneficios (§2.7) y `ring-offset` de los botones del banner. |
+| `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero e insignia "Más popular" sobre foto. |
+| `primary-brand-block`      | `#316944` | Estático   | **Solo** fondo del banner del Inicio y de la franja de beneficios (§2.7) y `ring-offset` de los botones del banner (D-14, Épica 12 · It. 01). Hoy vale lo mismo que `primary-brand`; la temporada los pinta distinto. |
 | `on-primary`               | `#1F2421` | Estático   | Texto oscuro sobre verde claro (modo oscuro).                                  |
 | `primary-container`        | `#8CC79A` | Estático   | Solo el brillo `.bg-brillo` (al 28 %) del banner del Inicio y de la franja de beneficios. |
 | `primary-fixed`            | `#B4F1C1` | Estático   | Extremo del degradado en oscuro, precios en oscuro y anillos de foco de los botones y enlaces del Hero del Inicio y de las tarjetas del carrusel de la Galería. No en los botones de pausa (`ring-neutral-50`, DT-49). |
@@ -139,10 +158,13 @@ Mezclar un fondo reactivo con un primer plano congelado (por ejemplo, `bg-primar
 | `on-primary-fixed-variant` | `#17512E` | Estático   | Sin uso en el DOM desde la Épica 11 · It. 05 (la franja de beneficios pasó al Patrón B). |
 | `secondary`                | `#805256` | Estático   | Botón "Explorar las suscripciones", capullo de la `Ramita` y números «02» y «04» de los capítulos de la Galería (modo claro). |
 | `on-secondary`             | `#FFFFFF` | Estático   | Texto sobre `secondary`.                                                       |
-| `secondary-container`      | `#FFC2C6` | Estático   | Acentos sobre bloques oscuros fijos (Hero, capítulo Novias MaGu), capullo de la `Ramita` y números «02» y «04» de la Galería en oscuro (8,82:1). |
+| `secondary-container`      | `#FFC2C6` | Estático   | Acentos rosa sobre bloques oscuros fijos (capítulo Novias MaGu, segmento activo del control del Hero, «especial» del banner), comillas de las reseñas, capullo de la `Ramita`, medallón de ícono y números «02» y «04» de la Galería en oscuro (8,82:1). El acento del titular del Hero pasó a `hero-accent`. |
+| `hero-accent`              | `#FFC2C6` | Estático   | **Solo** el acento del titular del Hero: `--ink-3` de `.fx-starlight` y `--ink` de `.fx-starlight--accent` (§7.2). Hoy vale lo mismo que `secondary-container`; la temporada los pinta distinto (D-14, Épica 12 · It. 01). |
 | `tertiary` y derivados     | —         | Estático   | Sin uso en el DOM.                                                             |
 
 ### 2.5 Texto, contornos y neutrales
+
+Variables de `:root` en `tokens.css`, iguales en claro y oscuro.
 
 | Token              | Valor     | Uso                                                                  |
 |:-------------------|:----------|:---------------------------------------------------------------------|
@@ -158,7 +180,9 @@ Los tonos `neutral-200/400/600/700/800/950` que Tailwind trae por defecto **no**
 
 ### 2.6 Estados
 
-`error #D96A6A` · `success #6FBF73` · `warning #E7B857` (estrellas de reseñas) · `info #73A8D8`. Iguales en ambos temas.
+`error #D96A6A` · `success #6FBF73` · `warning #E7B857` (estrellas de reseñas) · `info #73A8D8`. Iguales en ambos temas. Son la única excepción a las variables de `tokens.css`: quedan como hexadecimal en `tailwind.config.js` (`error`, `on-error`, `error-container`, `on-error-container`, `warning`, `success`, `info`).
+
+Los colores `white` y `black` de Tailwind sobre fotografías (`text-white`, `bg-black/40`, `border-white/10`, `ring-white` y variantes con opacidad) **no son tokens del proyecto y quedan fijos**: no cambian con la temporada. Forman parte del grupo (c), igual que la textura `.bg-noise`, los trazos de máscara `#000` y el rosa fijo de los sellos de origen. Un uso nuevo sobre fotografía se agrega solo con esos colores, no con un token.
 
 ### 2.7 Patrones de composición autorizados
 
@@ -166,16 +190,16 @@ Los tonos `neutral-200/400/600/700/800/950` que Tailwind trae por defecto **no**
   `text-on-surface-variant` o `text-primary`.
 - **Patrón B — relleno estático autosuficiente + su `on-*`.** Botones y chips que no dependen del tema:
   `bg-secondary text-on-secondary`, `bg-primary-brand text-neutral-50`, y todo bloque de contraste fijo (§3).
-  **Banner del Inicio (Épica 11 · It. 04):** `bg-primary-brand text-neutral-50` con el brillo `.bg-brillo` (degradado radial de
+  **Banner del Inicio (Épica 11 · It. 04):** `bg-primary-brand-block text-neutral-50` con el brillo `.bg-brillo` (degradado radial de
   `primary-container` al 28 %, arriba a la derecha, definido en `input.css`) y la textura `.bg-noise`; igual en ambos temas, sin
   variantes `dark:`. Titular `text-neutral-50` con "especial" en itálica `text-secondary-container`; párrafo y nota de reserva
   `text-neutral-50` (con `neutral-100` el párrafo medía 4,36:1 a 740×360); botón primario `bg-neutral-50 text-on-primary-fixed`
   y botón de contorno `border-neutral-50/70 text-neutral-50`. Mínimos medidos: titular 4,66:1, párrafo 4,71:1, nota y botón de
   contorno 5,37:1, botón primario 16,01:1 y borde del contorno 3,51:1 (el párrafo en oscuro a 740×360 solo está calculado).
   **Franja de beneficios (Épica 11 · It. 05):** `FranjaBeneficios.astro` (Servicios, Suscripción y Galería) con el mismo tratamiento:
-  `bg-primary-brand text-neutral-50` + `.bg-brillo` + `.bg-noise`, sin variantes `dark:`; títulos y párrafos `text-neutral-50`, íconos
+  `bg-primary-brand-block text-neutral-50` + `.bg-brillo` + `.bg-noise`, sin variantes `dark:`; títulos y párrafos `text-neutral-50`, íconos
   de trazo `w-8 h-8` sin medallón y sin píldoras (D-01-I05). Sin tallos: solapaban el texto entre 1024 y 1040 px. Mínimo medido 4,58:1.
-  **Excepción D-A (Épica 11 · It. 07):** en tema oscuro, el banner y la franja (`primary-brand` sólido) quedan ≈ 1,52× más claros que
+  **Excepción D-A (Épica 11 · It. 07):** en tema oscuro, el banner y la franja (`primary-brand-block` sólido) quedan ≈ 1,52× más claros que
   `surface-container-high`, contra la regla del modo oscuro diseñado. Se aceptan por identidad de marca; su texto pasa AA en oscuro
   (banner: 49 mediciones, 0 fallas, mínimo 4,71:1 en el párrafo).
 - **Patrón C — bloque de marca reactivo.** Fondo `from-primary to-primary-container dark:to-primary-fixed` con primer
@@ -266,6 +290,18 @@ real enfocado, su borde suavizado la baja a 2,51–2,82:1 en 8 de 24 escenas (to
 **Hero de Suscripción Floral (DT-49, Épica 11 · It. 07):** mismo criterio, con Tab real y `:focus-visible` confirmado en 24 escenas
 (360×740, 768×1024 y 1280×800 × 4 fotos × 2 temas): mínimos **3,57:1 contra la corona** y **4,11:1 contra el botón**; 0 escenas bajo 3:1.
 
+### 2.11 Marcadores de patrón (`patron-seccion` y `patron-pie`)
+
+Clases **sin estilo**: Tailwind no genera CSS para ellas (Épica 12 · It. 01, D-17). Marcan dónde pondrá un patrón de fondo el
+tema de temporada; con el diseño permanente no producen ningún efecto.
+
+- `patron-seccion`: cada `<section>` de contenido cuyo fondo visible es `background` o `surface-container-low`. Quedan fuera
+  los heros (Inicio y Suscripción Floral), los bloques con fotografía de fondo (capítulo «Novias MaGu» de la Galería), las
+  tarjetas y los modales. La sección que contiene el banner del Inicio o `FranjaBeneficios` **sí** la lleva (D-19): el
+  patrón va en la sección, nunca dentro del bloque de marca.
+- `patron-pie`: elemento raíz de `SiteFooter.astro`.
+- Una clase nueva de este tipo se agrega solo con tokens y sin estilo propio; el estilo lo da el tema, en `input.css`.
+
 ---
 
 ## 3. Tokens de contraste fijo (Hero y bloques fotográficos)
@@ -273,6 +309,8 @@ real enfocado, su borde suavizado la baja a 2,51–2,82:1 en 8 de 24 escenas (to
 Estos tokens **no** pertenecen al sistema reactivo: estilizan bloques oscuros en ambos temas porque tienen fotografía o
 fondo fijo (Hero del Inicio, capítulo "Novias MaGu" de la Galería, visor Lightbox, rótulo del modal de servicio). El
 prefijo `dark-` es heredado; conceptualmente significa "contraste fijo", no "modo oscuro".
+Son variables fijas de `tokens.css` (`:root`): valen lo mismo en claro y en oscuro y no cambian con el modo, pero un tema de
+temporada puede redefinirlas en `.vino-oro` / `.vino-oro.dark`.
 
 | Token                        | Valor     |
 |:-----------------------------|:----------|
@@ -289,6 +327,19 @@ tarjetas en modo oscuro. Es un uso heredado y aceptado; no se extiende a compone
 
 **Restricción de uso:** `dark-neutral-100` (`#8A918B`) no alcanza AA como texto sobre la tarjeta de vidrio del Hero
 (≈ 1,5–2,3:1 a 11 px). No usarlo para texto sobre fotografía; usar `neutral-50` (§11.7).
+
+**Regla de nombres (D-14, Épica 12):** el bloque fotográfico conserva `dark-*`; la superficie del modo oscuro usa `*-dark`. El
+prefijo `dark-` significa «contraste fijo»; el sufijo `-dark` significa «valor de la variante `dark:` sobre una superficie del sitio».
+Un componente de superficie nunca usa `dark-background`, `dark-on-background` ni `dark-neutral-100`: usa su par `-dark`.
+
+| Token             | Valor     | Uso                                                                                          |
+|:------------------|:----------|:---------------------------------------------------------------------------------------------|
+| `surface-dark`    | `#1F2421` | `dark:bg-surface-dark`: campos del formulario de Contacto y velo de un panel de Suscripción Floral. |
+| `on-surface-dark` | `#F3F3F0` | `dark:text-on-surface-dark`: texto de tarjetas y campos en modo oscuro (Contacto, Suscripción Floral y 404). |
+| `outline-dark`    | `#8A918B` | `dark:border-outline-dark`: borde de los campos del formulario de Contacto.                  |
+
+Son variables de `:root` en `tokens.css`; `.dark` no las repite porque solo se leen con `dark:`. Hoy valen lo mismo que
+`dark-background`, `dark-on-background` y `dark-neutral-100`; la temporada puede pintarlos distinto.
 
 ---
 
@@ -335,17 +386,17 @@ de componentes. Para ritmo entre secciones y bloques, usar siempre los tokens `s
 
 | Uso                         | Clase                                           |
 |:----------------------------|:------------------------------------------------|
-| Header                      | `shadow-[0_1px_8px_rgba(53,54,58,0.06)]`        |
-| Panel móvil                 | `shadow-[0_8px_24px_rgba(53,54,58,0.12)]`       |
+| Header                      | `shadow-[0_1px_8px_rgb(var(--color-neutral-900)/0.06)]` |
+| Panel móvil                 | `shadow-[0_8px_24px_rgb(var(--color-neutral-900)/0.12)]` |
 | Tarjeta en reposo / hover   | `shadow-sm` → `hover:shadow-md` (o `hover:shadow-lg`) |
 | Banners y bloques destacados| `shadow-xl`                                     |
 | Modales                     | `shadow-2xl`                                    |
 | Tarjeta de vidrio del Hero  | `shadow-glass` (token propio, §11.7)             |
 
-El color de las sombras personalizadas deriva de `neutral-900` (`#35363A`).
+El color de las sombras personalizadas deriva de `neutral-900` (`#35363A`) y se lee de la variable `--color-neutral-900` (`tokens.css`).
 
 `shadow-glass` (Épica 11 · It. 03) es un token de `tailwind.config.js`: `inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 70px
--30px rgb(53 54 58 / 0.6)`, es decir, un brillo interior de 1 px en el borde superior y una sombra con desplazamiento real.
+-30px rgb(var(--color-neutral-900) / 0.6)`, es decir, un brillo interior de 1 px en el borde superior y una sombra con desplazamiento real.
 Es exclusivo de la tarjeta de vidrio del Hero; `shadow-2xl` queda para los modales.
 
 ### 4.5 Capas (z-index)
@@ -429,12 +480,12 @@ tarjeta, por eso ya no lleva `mb-space-4`.
 
 ### 7.2 Tokens del efecto
 
-Definidos dentro de la clase (no en `:root`) mediante `theme()` para quedar atados a `tailwind.config.js`:
+Definidos dentro de la clase (no en `:root`) con `rgb(var(--color-…))`, para leer las variables de `tokens.css`:
 
 | Variable  | Frase principal        | Variante `--accent`     |
 |:----------|:-----------------------|:------------------------|
-| `--ink`   | `neutral-50`           | `secondary-container`   |
-| `--ink-3` | `secondary-container`  | `neutral-50`            |
+| `--ink`   | `neutral-50`           | `hero-accent`           |
+| `--ink-3` | `hero-accent`          | `neutral-50`            |
 | `--star`  | `surface-container-lowest` | `surface-container-lowest` |
 
 El Hero es un bloque de contraste fijo (§3), por eso el efecto usa tokens estáticos y se ve igual en ambos temas.
@@ -444,7 +495,7 @@ El Hero es un bloque de contraste fijo (§3), por eso el efecto usa tokens está
 | Elemento          | Peso | Estilo  | Color base            |
 |:------------------|:-----|:--------|:----------------------|
 | "Florería"        | 500  | Redonda | `neutral-50`          |
-| "La Jardinera"    | 400  | Cursiva | `secondary-container` |
+| "La Jardinera"    | 400  | Cursiva | `hero-accent`         |
 
 El efecto conserva la tipografía del sistema: **no** cambia familia, tracking ni tamaño.
 
@@ -494,7 +545,7 @@ panel desde `src/data/navegacion.js`. Devuelve el `<header>` y `#mobile-menu-scr
 
 ### 9.1 Barra (todas las páginas)
 
-`<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(53,54,58,0.06)]">`
+`<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgb(var(--color-neutral-900)/0.06)]">`
 con contenedor `h-20` y tres bloques:
 
 1. **Marca:** enlace `flex items-center gap-3 sm:gap-4 group` con los dos PNG (`h-11 w-auto shrink-0`), separador
@@ -511,7 +562,7 @@ con contenedor `h-20` y tres bloques:
 
 `#mobile-menu`: `hidden lg:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto
 overscroll-contain bg-surface dark:bg-dark-surface-container-low border-t border-outline-variant/30
-shadow-[0_8px_24px_rgba(53,54,58,0.12)]`. Fondo sólido, sin desenfoque ni transparencia, sin animación de entrada.
+shadow-[0_8px_24px_rgb(var(--color-neutral-900)/0.12)]`. Fondo sólido, sin desenfoque ni transparencia, sin animación de entrada.
 
 - Enlaces: `flex items-center min-h-[3rem] border-b border-outline-variant/30 font-label-md text-label-md uppercase
   tracking-wider` + `text-on-surface-variant hover:text-on-surface` (neutro) o `text-primary font-semibold` con

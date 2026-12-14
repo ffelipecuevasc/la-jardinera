@@ -130,8 +130,7 @@ Notas:
 3. **Módulos ES6.** Toda la lógica vive en `src/js/modules/*.js`, se importa de forma estática en `src/js/main.js` y exporta una
    función `initX()` con cláusula de guarda (`if (!elemento) return;`). Selectores en caché, delegación de eventos,
    nada en `window`, módulos desacoplados.
-4. **Solo tokens de `DESIGN.md` y `tailwind.config.js`.** Prohibido inventar colores, tamaños o clases. Los tonos
-   `neutral-*` por defecto de Tailwind que no están declarados en el proyecto no deben usarse en código nuevo.
+4. **Solo tokens de `DESIGN.md`, `tailwind.config.js` y `src/css/tokens.css`.** Prohibido inventar colores, tamaños o clases. Los tonos
 5. **Clases de Tailwind siempre literales.** Tailwind no detecta clases armadas con plantillas (`` `sm:grid-cols-${n}` ``).
    Si una clase se construye dinámicamente, debe existir escrita en forma literal en algún archivo del `content`.
 6. **Header y footer son componentes únicos** (`src/components/SiteHeader.astro` y `SiteFooter.astro`) y sus enlaces
