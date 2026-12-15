@@ -104,7 +104,7 @@ peso**. Siempre se usan en pareja: `font-headline-md text-headline-md`.
   como hexadecimal en `tailwind.config.js`. Los colores `white` y `black` de Tailwind no son tokens (§2.6).
 - **`src/css/tokens.css` (Épica 12 · It. 01):** única fuente de los colores del sitio, importada al inicio de
   `input.css`. Tiene cuatro bloques: `:root` (diseño permanente, claro; 70 variables), `.dark` (diseño permanente, oscuro;
-  13 variables, solo las reactivas), `.vino-oro` y `.vino-oro.dark` (tema de temporada, vacíos hasta la It. 03). **Un
+  13 variables, solo las reactivas), `.vino-oro` y `.vino-oro.dark` (tema de temporada, con la paleta «Vino y Oro» desde la It. 03: 41 y 25 variables). **Un
   componente nunca declara un color: solo lee una variable**, mediante la clase de su token o `rgb(var(--color-…))`.
 - **Un token, un rol (D-14):** si un token cumple dos funciones que la temporada pinta distinto, se divide en dos tokens
   con el mismo valor actual. Divisiones de la Épica 12 · It. 01: `primary-brand` → `primary-brand` y `primary-brand-block`
@@ -158,6 +158,7 @@ Variables de `:root` en `tokens.css` (todas, salvo `primary`, que es reactiva). 
 | `primary`                  | reactivo  | Reactivo   | Acentos, enlace activo, rellenos de botones primarios con su pareja `dark:`.   |
 | `primary-brand`            | `#316944` | Estático   | **Solo** botón "Explorar Servicios" del Hero e insignia "Más popular" sobre foto. |
 | `primary-brand-block`      | `#316944` | Estático   | **Solo** fondo del banner del Inicio y de la franja de beneficios (§2.7) y `ring-offset` de los botones del banner (D-14, Épica 12 · It. 01). Hoy vale lo mismo que `primary-brand`; la temporada los pinta distinto. |
+| `on-primary-brand`         | `#F8F7F3` | Estático   | **Solo** el texto del botón «Explorar Servicios» del Hero y de la insignia «Más popular», que van sobre `primary-brand` (D-14, Épica 12 · It. 03). Hoy vale lo mismo que `neutral-50`; la temporada lo pinta vino oscuro sobre el dorado. |
 | `on-primary`               | `#1F2421` | Estático   | Texto oscuro sobre verde claro (modo oscuro).                                  |
 | `primary-container`        | `#8CC79A` | Estático   | Solo el brillo `.bg-brillo` (al 28 %) del banner del Inicio y de la franja de beneficios. |
 | `primary-fixed`            | `#B4F1C1` | Estático   | Extremo del degradado en oscuro, precios en oscuro y anillos de foco de los botones y enlaces del Hero del Inicio y de las tarjetas del carrusel de la Galería. No en los botones de pausa (`ring-neutral-50`, DT-49). |
@@ -236,9 +237,7 @@ Ambas etiquetas `<img>` llevan el mismo `alt` («Logotipo La Jardinera»), `widt
 `srcset` (Épica 11 · It. 02). Prohibido resolverlo con `<picture>` y `prefers-color-scheme`: el tema del sitio depende de la
 clase `.dark`, no del sistema operativo. Los íconos del navegador no dependen del tema (§13).
 
-**Con la temporada encendida (Épica 12):** los dos isotipos del header usan `dark:hidden` y `dark:block`, que siguen la variante
-ampliada (§2.1): en temporada se verían siempre en su versión oscura. Se mantienen sin cambios en la It. 02; la It. 03 los
-reemplaza por el isotipo de temporada con `SoloTemporada` y `SinTemporada`.
+**Con la temporada encendida (Épica 12 · It. 03):** cada isotipo permanente va dentro de su propio `SinTemporada` y, con la temporada, `SoloTemporada` muestra **una sola** imagen en claro y en oscuro (los dos fondos de la temporada son oscuros): `public/logos/la-jardinera-isotipo-vino-oro.webp` (160 × 116, 12.634 B), con el mismo `alt`, `width="160" height="116"` y `h-[38px] w-auto`, sin variantes `dark:`. Se genera con `node scripts/optimizar-imagenes.mjs isotipo-vino-oro` desde `recursos/la-jardinera-vino-oro.png` con `CAJA_ISOTIPO`; no se copia el `.webp` de `recursos/`. Con la temporada apagada el HTML del header sale idéntico y el navegador no pide el archivo de temporada; encendida, no pide los dos isotipos permanentes [render].
 
 ### 2.9 Contrastes medidos en render real (panel móvil, Iteración 10)
 

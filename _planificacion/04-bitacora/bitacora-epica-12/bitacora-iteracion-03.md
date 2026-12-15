@@ -265,3 +265,304 @@ La constante se cambió a `'vino-oro'` en `src/data/temporada.js`, se compiló (
 ## 18. Mensaje de commit sugerido (Fase B)
 
 `Épica 12 - Iteración 03 (Fase B): paleta Vino y Oro, logotipo de temporada y clases de texto de marca.`
+
+
+---
+
+# FASE C: contraste y registro
+
+**Fecha de ejecución:** 14-12-2026
+**Agente:** Claude Code
+**Rama y base:** `feat/tema-vino-oro` sobre `35191a6` [medido: `git log`]. Al iniciar el árbol estaba limpio; durante la fase aparece `DESIGN.md` modificado por el desarrollador (aplicó la sección C de las propuestas) [medido: `git status`]; no se tocó.
+**Estado:** ✅ mediciones hechas con la temporada encendida en local (temporal) y revertida: `src/data/temporada.js` queda byte a byte igual a `HEAD`. **No se cambió ningún hexadecimal aprobado ni `tokens.css`**: el protocolo del Hero pasa, así que no hizo falta oscurecer la tinta (D-16). 🔴 **3 fallas de contraste y 1 hallazgo** requieren decisión del desarrollador (§22). Quedan 🕒 las reservas de §23.
+
+Etiquetas: [código] lectura del código; [medido] salida de un comando o de una medición; [render] medido en el navegador del agente (Edge sin cabeza, `http://localhost:4331`); [cálculo] razón calculada desde los hexadecimales aprobados.
+
+## 19. Resumen ejecutivo de la Fase C
+
+* **Hero (§2.10), 808 mediciones [render]:** 56 escenas (4 fotos × 7 viewports × 2 temas) con `medir-contraste-hero.mjs`: **0 fallas** en texto, borde del contorno, íconos, segmento activo y anillo. Mínimos: «Florería» 5,08:1; «La Jardinera» 4,29:1 (texto grande, umbral 3); párrafo 4,96:1; el resto de los textos sobre 5,4:1. El anillo de foco con Tab real, 24 escenas: 0 bajo 3:1 (mínimos 4,63 contra el botón y 4,04 contra el entorno).
+* **Hero de Suscripción Floral (foto gris clara), 72 mediciones [render]:** 0 fallas; mínimo 7,81:1.
+* **Pares de tokens, 6 páginas × 2 modos [render]:** 85 pares distintos de texto, campo, marcador de posición, borde e ícono: **0 fallas** (mínimo de texto 5,49:1; marcador de posición 5,56:1 y 5,77:1).
+* **Banner y franja (D-19) [render]:** 154 mediciones por píxeles: 0 fallas (mínimo 7,27:1); marco dorado: mediana 8,2:1, mínimo 4,87:1.
+* **Header (D-21) [render]:** enlaces neutros 5,32:1 (0 fallas) y texto de marca iluminado 6,20:1 (0 fallas). 🔴 **Texto de marca «apagado» (32 %): 56 de 56 escenas bajo 4,5:1 (1,97 a 2,60:1).** 🔴 **Enlace activo: 1 falla, 4,47:1** (foto 3, 1280×800, claro; las otras 15 pasan).
+* 🔴 **Selección de texto de la Galería: falla AA en claro sobre `surface-container` (3,93:1) y `surface-container-high` (3,45:1)** [cálculo]; en las demás páginas el mínimo es 5,54:1.
+* **Apagada:** `_site/` idéntico al de la Fase B: 202 de 202 archivos con el mismo SHA-256 (HTML byte a byte y CSS `CMkFV6yM`) y 0 coincidencias de la lista de exclusión [medido].
+
+## 20. Método
+
+| Tema | Detalle |
+|:--|:--|
+| Estado | `TEMPORADA_ACTIVA = 'vino-oro'` compilado en local (`<html class="light vino-oro …">`), vista previa en `localhost:4331`. Después `null` y recompilación. Movimiento normal para el Hero (el carrusel se pausó con su botón); movimiento reducido para los barridos de pares. Modo oscuro por `classList` (método de las fases anteriores). |
+| Hero y header | `medir-contraste-hero.mjs` y `medir-contraste-it04.mjs` sobre escenas con el primer plano transparente y los rellenos visibles, protocolo de `DESIGN.md` §2.10: percentil 95 de la luminancia del fondo por línea, peor línea por elemento. Las 56 escenas sirven al Hero y al header (D-21). Los colores del primer plano **salen del render** (`getComputedStyle` y `--ink`), no de constantes. |
+| Constantes del script del Hero | `medir-contraste-hero.mjs` trae `neutral-50 = #F8F7F3` y `dark-background = #1F2421` fijos del diseño permanente. Los usa para el **borde del botón de contorno, los segmentos inactivos y el anillo en escenas normales**. Con la temporada valen `#F7ECDF` y `#2E0810`. Esos 5 valores se **recalcularon** con los colores reales (réplica en Python de las mismas fórmulas, sobre las mismas capturas); el informe del script para ellos no es válido para la temporada. Las diferencias: borde 4,32 → 4,04; anillo vs botón 5,07 → 4,67; vs entorno 5,21 → 4,79; vs separación 14,70 → 15,55; segmentos inactivos 2,58 → 2,46. Los elementos de texto no usan esas constantes (su color viene del JSON) y no cambian. |
+| Cambios al protocolo | El arnés actual bloquea `.click()` y la creación de `<style>` desde la página. Se pausó el carrusel con `browser_click`, el primer plano se ocultó con estilos en línea puestos y retirados desde la medición (la página original queda intacta al recargar) y la foto se fijó con `hidden` y clases, como en la Épica 11. El ícono de pausa se midió en el círculo de 36 px: con el carrusel pausado el glifo visible es el de «reanudar» (mismo tamaño). |
+| Pares de tokens | Barrido de todo el texto visible (colores calculados del render, fondos translúcidos compuestos sobre sus ancestros; lo que está sobre foto, desenfoque o degradado se mide por píxeles aparte) y de campos, marcadores de posición, bordes de campo e íconos del header y del footer. |
+| Calculado vs medido | Las tablas de §21.5 y §21.6 son [cálculo] desde los hexadecimales aprobados; contrastan, no reemplazan, a las mediciones de render. |
+
+## 21. Resultados
+
+### 21.1 Tarea 1: pares de tokens en render real (6 páginas × claro y oscuro, 1280×800)
+
+Cobertura pedida: Inicio y una página interior (Contacto) en las 4 combinaciones, ampliada a Servicios, Suscripción Floral, Galería y 404. Tabla consolidada por par de colores [render]: **mínimo por modo (n elementos; página del mínimo)**. Los fondos «compuesto» son tarjetas translúcidas ya mezcladas con lo que tienen debajo. Falsa alarma descartada: el barrido marcó 1 «ícono» a 1,06:1 a 1,40:1 en cada página; es el sello de Valdivia del footer (`SelloOrigen`, `decorativo`, SVG con sus propios trazos en `currentColor` = `primary`): el detector leyó el `fill` negro por defecto de la raíz del SVG. Su trazo real es `primary` sobre el footer (8,63:1 claro y 9,65:1 oscuro, como los demás íconos del footer).
+
+| Tipo | Primer plano (token) | Fondo (token) | Claro: mín. (n) | Oscuro: mín. (n) | Umbral | Resultado |
+|:--|:--|:--|--:|--:|--:|:--|
+| Texto | secondary-container (claro) | compuesto #78303C | 5,49 (5; index) | — | 4,5 | cumple |
+| Marcador de posición | compuesto #B89591 | surface-container-low / surface-dark (claro) | 5,56 (4; contacto) | — | 4,5 | cumple |
+| Texto | primary (claro) | compuesto #762C32 | 5,56 (5; index) | — | 4,5 | cumple |
+| Marcador de posición | compuesto #9A8681 | surface-container-low / surface-dark (oscuro) | — | 5,77 (4; contacto) | 4,5 | cumple |
+| Texto | compuesto #E4CEC5 | surface-container (claro) | 6,51 (4; index) | — | 4,5 | cumple |
+| Ícono (no textual) | on-surface-variant (claro) | surface-container (claro) | 6,57 (36; 404) | — | 3 | cumple |
+| Texto | primary (claro) | surface (claro) | 6,70 (17; galeria) | — | 4,5 | cumple |
+| Texto grande | primary (claro) | surface (claro) | 6,70 (2; galeria) | — | 3 | cumple |
+| Texto grande | secondary-container (claro) | surface (claro) | 6,96 (10; index) | — | 3 | cumple |
+| Texto | on-primary / on-primary-brand | primary-brand (oscuro) | — | 7,21 (2; index) | 4,5 | cumple |
+| Texto | secondary-container (oscuro) | compuesto #3F2428 | — | 7,26 (5; index) | 4,5 | cumple |
+| Texto | primary (oscuro) | compuesto #3B1E1D | — | 7,35 (5; index) | 4,5 | cumple |
+| Texto | primary (claro) | background (claro) / on-secondary | 7,71 (8; galeria) | — | 4,5 | cumple |
+| Texto grande | primary (claro) | background (claro) / on-secondary | 7,71 (1; 404) | — | 3 | cumple |
+| Texto | on-surface-variant (claro) | surface (claro) | 7,81 (21; galeria) | — | 4,5 | cumple |
+| Texto | on-primary / on-primary-brand | primary (oscuro) | — | 8,30 (3; 404) | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | surface-container (claro) | 8,41 (4; index) | — | 3 | cumple |
+| Texto grande | hero-accent / primary-fixed | compuesto #541820 | 8,58 (1; suscripcion-floral) | — | 3 | cumple |
+| Borde de campo (no textual) | primary (claro) | surface-container-low / surface-dark (claro) | 8,63 (6; contacto) | — | 3 | cumple |
+| Borde de campo vs relleno (no textual) | primary (claro) | surface-container-low / surface-dark (claro) | 8,63 (6; contacto) | — | 3 | cumple |
+| Ícono (no textual) | primary (claro) | surface-container-low / surface-dark (claro) | 8,63 (36; 404) | — | 3 | cumple |
+| Texto | primary (claro) | surface-container-low / surface-dark (claro) | 8,63 (17; 404) | — | 4,5 | cumple |
+| Texto grande | primary (claro) | surface-container-low / surface-dark (claro) | 8,63 (1; index) | — | 3 | cumple |
+| Texto grande | secondary-container (oscuro) | primary-brand-block (oscuro) | — | 8,64 (1; index) | 3 | cumple |
+| Texto | on-primary / on-primary-brand | primary-brand (claro) | 8,68 (2; index) | — | 4,5 | cumple |
+| Texto | primary (oscuro) | surface (oscuro) | — | 8,73 (17; galeria) | 4,5 | cumple |
+| Texto grande | primary (oscuro) | surface (oscuro) | — | 8,73 (2; galeria) | 3 | cumple |
+| Texto | secondary-container (claro) | surface-container-low / surface-dark (claro) | 8,96 (2; galeria) | — | 4,5 | cumple |
+| Texto | on-surface-variant (claro) | background (claro) / on-secondary | 8,99 (20; 404) | — | 4,5 | cumple |
+| Ícono (no textual) | on-surface-variant (oscuro) | surface-container (oscuro) | — | 9,15 (36; 404) | 3 | cumple |
+| Texto | on-surface-variant (claro) | compuesto #541820 | 9,20 (1; suscripcion-floral) | — | 4,5 | cumple |
+| Texto grande | secondary-container (oscuro) | surface (oscuro) | — | 9,26 (10; index) | 3 | cumple |
+| Texto | secondary-container (oscuro) | compuesto #2E0810 | — | 9,36 (1; galeria) | 4,5 | cumple |
+| Texto grande | hero-accent / primary-fixed | surface-container-low / surface-dark (claro) | 9,38 (2; suscripcion-floral) | — | 3 | cumple |
+| Texto | primary (oscuro) | background (oscuro) | — | 9,39 (8; galeria) | 4,5 | cumple |
+| Texto grande | primary (oscuro) | background (oscuro) | — | 9,39 (1; 404) | 3 | cumple |
+| Borde de campo (no textual) | primary (oscuro) | surface-container-low / surface-dark (oscuro) | — | 9,65 (6; contacto) | 3 | cumple |
+| Borde de campo vs relleno (no textual) | primary (oscuro) | surface-container-low / surface-dark (oscuro) | — | 9,65 (6; contacto) | 3 | cumple |
+| Ícono (no textual) | primary (oscuro) | surface-container-low / surface-dark (oscuro) | — | 9,65 (36; 404) | 3 | cumple |
+| Texto | primary (oscuro) | surface-container-low / surface-dark (oscuro) | — | 9,65 (17; 404) | 4,5 | cumple |
+| Texto grande | primary (oscuro) | surface-container-low / surface-dark (oscuro) | — | 9,65 (1; index) | 3 | cumple |
+| Texto | on-primary / on-primary-brand | primary (claro) | 9,80 (3; 404) | — | 4,5 | cumple |
+| Texto | on-surface / neutral-50 (claro) | compuesto #6C1C2B | 9,83 (4; index) | — | 4,5 | cumple |
+| Texto | on-surface / neutral-50 (claro) | surface (claro) | 9,99 (22; index) | — | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | surface (claro) | 9,99 (9; galeria) | — | 3 | cumple |
+| Texto | on-surface-variant (oscuro) | surface (oscuro) | — | 10,02 (21; galeria) | 4,5 | cumple |
+| Texto | on-surface-variant (claro) | surface-container-low / surface-dark (claro) | 10,06 (112; 404) | — | 4,5 | cumple |
+| Texto | on-surface-variant (oscuro) | compuesto #2E0810 | 10,13 (1; galeria) | 10,13 (1; galeria) | 4,5 | cumple |
+| Texto grande | secondary-container (claro) | primary-brand-block (claro) | 10,18 (1; index) | — | 3 | cumple |
+| Texto | secondary-container (oscuro) | surface-container-low / surface-dark (oscuro) | — | 10,23 (2; galeria) | 4,5 | cumple |
+| Texto | compuesto #DBCBC2 | surface-container (oscuro) | — | 10,41 (4; index) | 4,5 | cumple |
+| Texto | on-surface-variant (oscuro) | compuesto #1E0F0F | — | 10,42 (1; suscripcion-floral) | 4,5 | cumple |
+| Texto | on-surface-variant (oscuro) | background (oscuro) | — | 10,77 (20; 404) | 4,5 | cumple |
+| Texto | secondary-container (claro) | compuesto #2E0810 | 10,83 (1; galeria) | — | 4,5 | cumple |
+| Texto | on-surface-variant (oscuro) | surface-container-low / surface-dark (oscuro) | — | 11,07 (112; 404) | 4,5 | cumple |
+| Texto | background (claro) / on-secondary | on-surface / neutral-50 (claro) | 11,50 (1; index) | 11,50 (1; index) | 4,5 | cumple |
+| Texto | on-surface / neutral-50 (claro) | background (claro) / on-secondary | 11,50 (3; suscripcion-floral) | — | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | background (claro) / on-secondary | 11,50 (15; 404) | — | 3 | cumple |
+| Texto grande | hero-accent / primary-fixed | compuesto #1E0F0F | — | 11,66 (1; suscripcion-floral) | 3 | cumple |
+| Texto | on-surface / neutral-50 (claro) | compuesto #541820 | 11,77 (4; suscripcion-floral) | — | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | compuesto #541820 | 11,77 (1; suscripcion-floral) | — | 3 | cumple |
+| Texto | on-surface-variant (claro) | compuesto #2E0810 | 12,16 (1; galeria) | 12,16 (1; galeria) | 4,5 | cumple |
+| Texto grande | hero-accent / primary-fixed | surface-container-low / surface-dark (oscuro) | — | 12,39 (2; suscripcion-floral) | 3 | cumple |
+| Texto de campo | on-surface / neutral-50 (claro) | surface-container-low / surface-dark (claro) | 12,87 (6; contacto) | — | 4,5 | cumple |
+| Marcador de posición | on-surface / neutral-50 (claro) | surface-container-low / surface-dark (claro) | 12,87 (1; contacto) | — | 4,5 | cumple |
+| Texto | on-surface / neutral-50 (claro) | surface-container-low / surface-dark (claro) | 12,87 (30; 404) | — | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | surface-container-low / surface-dark (claro) | 12,87 (20; 404) | — | 3 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | surface-container (oscuro) | — | 14,05 (4; index) | 3 | cumple |
+| Texto | on-surface / neutral-50 (claro) | primary-brand-block (oscuro) | — | 14,36 (9; galeria) | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | primary-brand-block (oscuro) | — | 14,36 (7; galeria) | 3 | cumple |
+| Texto | on-primary / on-primary-brand | on-surface / neutral-50 (claro) | 14,62 (1; index) | 14,62 (1; index) | 4,5 | cumple |
+| Texto | on-surface / neutral-50 (claro) | primary-brand-block (claro) | 14,62 (9; galeria) | — | 4,5 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | primary-brand-block (claro) | 14,62 (7; galeria) | — | 3 | cumple |
+| Texto | on-surface (oscuro) | compuesto #2C0E15 | — | 14,76 (4; index) | 4,5 | cumple |
+| Texto | on-surface (oscuro) | surface (oscuro) | — | 14,88 (22; index) | 4,5 | cumple |
+| Texto grande | on-surface (oscuro) | surface (oscuro) | — | 14,88 (9; galeria) | 3 | cumple |
+| Texto | on-surface (oscuro) | compuesto #1E0F0F | — | 15,47 (4; suscripcion-floral) | 4,5 | cumple |
+| Texto grande | on-surface (oscuro) | compuesto #1E0F0F | — | 15,47 (1; suscripcion-floral) | 3 | cumple |
+| Texto grande | on-surface / neutral-50 (claro) | compuesto #2E0810 | 15,55 (1; galeria) | 15,55 (1; galeria) | 3 | cumple |
+| Texto | on-surface (oscuro) | background (oscuro) | — | 16,00 (3; suscripcion-floral) | 4,5 | cumple |
+| Texto grande | on-surface (oscuro) | background (oscuro) | — | 16,00 (15; 404) | 3 | cumple |
+| Texto de campo | on-surface (oscuro) | surface-container-low / surface-dark (oscuro) | — | 16,44 (6; contacto) | 4,5 | cumple |
+| Marcador de posición | on-surface (oscuro) | surface-container-low / surface-dark (oscuro) | — | 16,44 (1; contacto) | 4,5 | cumple |
+| Texto | on-surface (oscuro) | surface-container-low / surface-dark (oscuro) | — | 16,44 (30; 404) | 4,5 | cumple |
+| Texto grande | on-surface (oscuro) | surface-container-low / surface-dark (oscuro) | — | 16,44 (20; 404) | 3 | cumple |
+
+Pares pedidos, con su fila en la tabla y su medición:
+
+| Par pedido | Resultado en render | Umbral |
+|:--|:--|--:|
+| `on-surface` y `on-surface-variant` sobre los fondos y las 4 superficies | texto normal mínimo 5,49 a 6,51:1 en las tarjetas translúcidas del Inicio; 7,81:1 sobre `surface`; 8,99:1 sobre `background` | 4,5 |
+| `primary` sobre `background`, `surface` y los contenedores | 7,71:1, 6,70:1 y 8,63:1 (claro); 9,39:1, 8,73:1 y 9,65:1 (oscuro) | 4,5 |
+| `on-primary-brand` / `primary-brand` (botón del Hero e insignia «Más popular») | 8,68:1 (claro) y 7,21:1 (oscuro) | 4,5 |
+| `on-primary` / `primary` (botones primarios) | 9,80:1 (claro) y 8,30:1 (oscuro) | 4,5 |
+| `on-secondary` / `secondary` («Explorar las suscripciones») | 11,50:1 | 4,5 |
+| `on-secondary-container` / `secondary-container` (medallón) | 10,18:1 y 8,80:1 [cálculo] | 3 |
+| `neutral-50` sobre `primary-brand-block` | banner y franja: 11,23:1 a 14,62:1 [render por píxeles, §21.4] | 4,5 |
+| `hero-accent` | «La Jardinera» del Hero 4,29:1 (grande; §21.2); `$30.000` en Suscripción 8,58:1 | 3 |
+| Marcadores de posición y texto de campos de Contacto (`outline-dark`, `surface-dark`) | marcador 5,56:1 (claro) y 5,77:1 (oscuro); texto 12,87:1 y 16,44:1 | 4,5 |
+| Texto de tarjetas y 404 | 404: mínimo 8,30:1 (botón) y 8,63:1 (texto); tarjetas: ver tabla | 4,5 |
+
+**No textuales (3:1) [render]:**
+
+| Elemento | Resultado | Método |
+|:--|:--|:--|
+| Borde de campos de Contacto (`outline-dark`) contra el entorno y contra el relleno | 8,63:1 (claro) y 9,65:1 (oscuro) | colores calculados |
+| Íconos del header y del footer | círculo `on-surface-variant` sobre `surface-container`: 6,57:1 y 9,15:1; `primary`: 8,63:1 y 9,65:1 | colores calculados |
+| Anillos de foco con **Tab real** (`:focus-visible` confirmado): enlaces de Contacto, 6 campos y textarea | anillo dorado de 2 px contra el fondo: 7,71:1 (claro) y 9,39:1 (oscuro) en los enlaces; 8,63:1 y 9,65:1 en los campos | 8 paradas × 2 modos |
+| Anillo del botón «Enviar por WhatsApp» | anillo dorado contra el fondo 8,63:1 y 9,65:1. 🔴 hallazgo en §22.4 (halo blanco) | 1 parada × 2 modos |
+| Anillos de los botones del banner (`ring-neutral-50`, desplazamiento `primary-brand-block`) | 14,62:1 (claro) y 14,36:1 (oscuro) | 2 paradas × 2 modos |
+| Anillo del botón de pausa del Hero | ver §21.2 | 24 escenas |
+| Marco dorado del banner y de la franja (D-19, decorativo) | mediana 8,16:1; percentil 5 por escena de 5,31 a 5,39:1; mínimo absoluto 4,87:1 | píxel de la línea contra el interior, a lo largo del borde superior, 28 capturas |
+
+**Selección de texto (`::selection`):**
+
+| Página | Resultado | Método |
+|:--|:--|:--|
+| Normal (variables, Fase A): fondo dorado al 70 % (claro) / 85 % (oscuro), texto `#3A0A13` | mínimo **5,54:1** (claro, sobre `surface-container-low`) y **6,14:1** (oscuro); sobre `background` 5,70 y 6,18 | [render, Fase B] valores calculados del `::selection` en 5 páginas + [cálculo] sobre los 5 fondos |
+| Galería (`<body>` con `selection:bg-primary/20 selection:text-primary`): texto `primary` sobre `primary` al 20 % | claro: `background` 5,13; `surface-container-low` 5,68; `surface` 4,54; 🔴 **`surface-container` 3,93; `surface-container-high` 3,45**. Oscuro: mínimo 4,78 (`surface-container-high`) | [render, Fase B] valores + [cálculo] sobre los 5 fondos |
+
+La Galería usa `background` (5 veces), `surface-container-low` (3), `surface-container` (1: un botón) y `surface` (1) [código]; la falla en claro alcanza al texto seleccionado sobre `surface-container` y es marginal (4,54:1) sobre `surface`.
+
+### 21.2 Tarea 2: Hero del Inicio en temporada (protocolo §2.10 completo)
+
+56 escenas = 4 fotos × 7 viewports (320×640, 360×740, 412×915, 768×1024, 740×360, 1024×768, 1280×800) × 2 temas: **808 mediciones, 1.120 líneas** [render]. Titular: «Florería» en `neutral-50` (`#F7ECDF`) y «La Jardinera» en `hero-accent` (`#E8C987`), tinta de la tarjeta `#2E0810` al 60 % (la clase `bg-dark-background/60`, D-16, sin tocar).
+
+| Elemento | Umbral | Mediciones | Mínimo | Peor caso (viewport · foto · tema) | Fallas |
+|:--|--:|--:|--:|:--|--:|
+| «Florería» (crema) | 3 | 56 | 5,08 | 768×1024 · foto 3 · claro | 0 |
+| «La Jardinera» (dorado) | 3 | 56 | 4,29 | 412×915 · foto 3 · claro | 0 |
+| Párrafo | 4,5 | 56 | 4,96 | 768×1024 · foto 3 · claro | 0 |
+| «Explorar Servicios» (`on-primary-brand` sobre el relleno dorado) | 4,5 | 56 | 7,21 | 1024×768 · foto 1 · oscuro | 0 |
+| «Suscripción Floral» (botón de contorno) | 4,5 | 56 | 6,39 | 768×1024 · foto 3 · claro | 0 |
+| Borde del botón de contorno (recalculado, §20) | 3 | 56 | 4,04 | 768×1024 · foto 3 · claro | 0 |
+| Ubicación | 4,5 | 24 | 5,49 | 768×1024 · foto 3 · claro | 0 |
+| «Descubrir más» | 4,5 | 56 | 6,35 | 768×1024 · foto 3 · claro | 0 |
+| Contador | 4,5 | 56 | 6,95 | 740×360 · foto 4 · claro | 0 |
+| Ícono de pausa | 3 | 56 | 4,63 | 412×915 · foto 4 · claro | 0 |
+| Segmento activo (`secondary-container`) | 3 | 56 | 3,59 | 1024×768 · foto 4 · oscuro | 0 |
+| Anillo vs botón (recalculado) | 3 | 56 | 4,67 | 412×915 · foto 4 · claro | 0 |
+| Anillo vs entorno, corona de 22 a 27 px (recalculado) | 3 | 56 | 4,79 | 768×1024 · foto 3 · claro | 0 |
+| Anillo vs separación (`ring-offset-dark-background`, recalculado) | 3 | 56 | 15,55 | todas | 0 |
+| **Total** | | **808** | | | **0** |
+| Segmentos inactivos (`neutral-50/40`; excepción decorativa, `aria-hidden`) | 3 | 56 | 2,46 | 1280×800 · foto 4 · claro | 32 de 56 bajo 3 (excepción, igual que en el diseño permanente) |
+
+* **Titular con movimiento:** el protocolo mide la tinta base de cada palabra (con movimiento reducido el texto queda sólido). Con animación, la tinta de «Florería» y «La Jardinera» pasa entre crema y dorado; como dato adicional, **«Florería» con el dorado `#E8C987` (peor caso) mide 3,71:1 como mínimo** (768×1024 · foto 3 · claro), sobre el umbral de 3 del texto grande [render].
+* **Anillo de foco con Tab real, 24 escenas** (360×740, 768×1024 y 1280×800 × 4 fotos × 2 temas; clic en el titular y 4 pulsaciones de Tab hasta el botón; `:focus-visible` confirmado en las 24; anillo `rgb(247, 236, 223)` y separación `rgb(46, 8, 16)`): contra el botón mínimo **4,63:1**, contra la separación **11,62:1**, contra el entorno (corona oficial) **4,04:1**; **0 de 24 bajo 3:1**. Dato adicional, banda de 2 px: mínimo 2,68:1 (borde suavizado del anillo, 360×740; no cuenta); 1 px más afuera, 5,84:1.
+* **Tinta (D-16):** el protocolo no falla, así que la tinta `#2E0810` y el `/60` quedan como están [código].
+* **Hero de Suscripción Floral** (foto gris clara; 4 fotos × 3 viewports × 2 modos = 24 escenas, 72 mediciones con `medir-contraste-it04.mjs` [render]): la tarjeta es `bg-surface/85` y, por la variante `dark:` ampliada, `dark:bg-dark-surface-container-low/85` (`rgba(77, 15, 27, .85)` en claro y `rgba(20, 6, 10, .85)` en oscuro) con desenfoque sobre la foto y `bg-black/30`; no usa la tinta del Hero. Título (`on-surface-dark`) mínimo 10,05:1 (umbral 3), lema y párrafo (`dark-on-surface-variant`) 7,81:1 (umbral 4,5); **0 fallas**.
+
+### 21.3 Tarea 3: header de temporada sobre las 4 fotos (D-21)
+
+56 escenas (las mismas del Hero); `medir-contraste-it04.mjs` y una réplica en Python para el detalle por escena [render]. Los enlaces de la barra solo existen desde 1024 px (16 escenas).
+
+| Elemento | Umbral | Mediciones | Mínimo | Peor caso | Fallas |
+|:--|--:|--:|--:|:--|--:|
+| Texto de marca «La Jardinera», tramo iluminado (`on-surface`) | 4,5 | 56 | 6,20 (claro) y 8,74 (oscuro) | foto 3 · 1280×800 · claro | 0 |
+| 🔴 Texto de marca, **tramo apagado (`--spotlight-unlit` al 32 %)** | 4,5 | 56 | **1,97** (claro) y **2,30** (oscuro) | foto 3 · 1280×800 · claro | **56** (rango 1,97 a 2,42 en claro; 2,30 a 2,60 en oscuro) |
+| Enlaces neutros (`on-surface-variant`) | 4,5 | 16 | 5,32 | foto 2 · 1024×768 · claro | 0 |
+| 🔴 Enlace activo (`primary`) | 4,5 | 16 | **4,47** | **foto 3 · 1280×800 · claro** | **1** (el siguiente peor: 4,75 en foto 3 · 1024×768 · claro) |
+
+La DT-62 del diseño permanente no se corrige (D-21). La falla del enlace activo en la temporada es la misma situación que la DT-62 (enlace `text-primary` sobre `bg-surface/80` con desenfoque, foto con follaje oscuro, tema claro), esta vez con el dorado, y de 0,03:1 por debajo del umbral.
+
+### 21.4 Banner y franja de beneficios (D-19) [render]
+
+28 capturas de página completa con el texto transparente: banner del Inicio y franja de Servicios, 7 viewports × 2 modos; `medir-contraste-it04.mjs`. El texto va sobre `primary-brand-block` con el brillo `.bg-brillo` (dorado al 28 %) y la textura `.bg-noise`.
+
+| Elemento | Umbral | Mediciones | Mínimo | Peor caso | Fallas |
+|:--|--:|--:|--:|:--|--:|
+| Banner: titular (`neutral-50`, grande) | 3 | 14 | 11,38 | 320×640 · claro | 0 |
+| Banner: «especial» (`secondary-container`, grande) | 3 | 14 | 7,27 | 740×360 · oscuro (`#EBA9B1`) | 0 |
+| Banner: párrafo y nota de reserva (`neutral-50`) | 4,5 | 28 | 11,23 | 740×360 · claro | 0 |
+| Banner: texto del botón «Agendar Reunión» (`on-primary-fixed` sobre `neutral-50`) | 4,5 | 14 | 14,62 | 1024×768 · claro | 0 |
+| Banner: texto del botón de WhatsApp (`neutral-50`) | 4,5 | 14 | 13,87 | 1280×800 · oscuro | 0 |
+| Franja: títulos (grande) y párrafos (`neutral-50`) | 3 y 4,5 | 28 | 11,11 | 768×1024 · claro | 0 |
+| Íconos de la franja y del banner (no textuales) | 3 | 42 | 13,15 | 768×1024 · oscuro | 0 |
+| **Total** | | **154** | | | **0** |
+
+Se excluyó la ilustración `IlustracionTallos` (72 px, `neutral-50/25`, decorativa).
+
+### 21.5 Pares de superficie calculados desde los hexadecimales aprobados [cálculo]
+
+| Token | Claro (`background` / `surface` / `container-low` / `container` / `container-high`) | Oscuro (ídem) |
+|:--|:--|:--|
+| `on-surface` | 11,50 / 9,99 / 12,87 / 8,41 / 7,12 | 16,00 / 14,88 / 16,44 / 13,59 / 12,06 |
+| `on-surface-variant` | 8,99 / 7,81 / 10,06 / 6,57 / 5,57 | 10,77 / 10,02 / 11,07 / 9,15 / 8,12 |
+| `primary` | 7,71 / 6,70 / 8,63 / 5,63 / 4,77 | 9,39 / 8,73 / 9,65 / 7,98 / 7,08 |
+
+Todos sobre 4,5:1; el mínimo es `primary` claro sobre `surface-container-high` (4,77:1), que ningún texto del sitio usa hoy como fondo.
+
+### 21.6 Pares fijos calculados [cálculo]
+
+`on-primary-brand`/`primary-brand` 8,68 y 7,21; `on-primary`/`primary` 9,80 y 8,30; `on-secondary`/`secondary` 11,50; `on-secondary-container`/`secondary-container` 10,18 y 8,80; `neutral-50`/`primary-brand-block` 14,62 y 14,36; `hero-accent`/tinta `#2E0810` 11,34; `neutral-50`/tinta 15,55; `secondary-container`/`primary-brand-block` 10,18 y 8,64. Coinciden con las mediciones de render (mismas razones donde el fondo es sólido).
+
+### 21.7 Tarea 4: apagada
+
+Con `TEMPORADA_ACTIVA = null`, `pnpm run build:cf` (código 0, 6 páginas): **202 de 202 archivos con el mismo SHA-256 que la compilación de la Fase B**, incluidos los 6 HTML (byte a byte) y `_astro/Ramita.CMkFV6yM.css`; 0 archivos distintos, 0 solo en una de las dos. Lista de exclusión (límites de palabra) por bytes: **0** en los 202 archivos apagados y **0** en los 202 encendidos. `src/data/temporada.js`: mismo hash que `HEAD` (`51e7ec3…`) [medido].
+
+## 22. Fallas y hallazgos que requieren decisión del desarrollador
+
+No se corrigió ninguna; no se cambió ningún hexadecimal aprobado.
+
+### 22.1 🔴 Texto de marca «La Jardinera» del header, tramo apagado (56 de 56 escenas)
+
+* **Valor:** 1,97 a 2,42:1 en claro y 2,30 a 2,60:1 en oscuro (umbral 4,5). El tramo iluminado (centro del efecto) sí pasa: 6,20:1 y 8,74:1.
+* **Causa:** `.fx-spotlight` (`input.css`) deja el texto fuera del haz con `--spotlight-unlit: rgb(var(--color-on-surface) / 0.32)`. Con crema al 32 % sobre el vino del header, ya no alcanza. Es la misma regla del diseño permanente; en él no se midió el tramo apagado.
+* **Candidatos (ninguno aplicado):**
+  1. **No cambiar nada**: el texto de un logotipo o nombre de marca está exento de contraste mínimo en WCAG 1.4.3 («texto que forma parte de un logotipo o nombre de marca»). Es lo que justificaría dejarlo.
+  2. Subir la opacidad del tramo apagado en la temporada con una variable por tema (por ejemplo `--spotlight-unlit-alpha` en `tokens.css`, 32 % en el diseño permanente): para llegar a 4,5:1 en el peor caso medido haría falta **78 % en claro y 62 % en oscuro** (mediana 66 % y 54 %) [cálculo sobre los fondos medidos]. Cambia el efecto en la temporada.
+  3. Una opacidad fija de 80 % para las dos pieles. Reduce el efecto a casi nada.
+* Hay que tocar `input.css` (permitido en una iteración posterior) y, si se hace por variable, `tokens.css`.
+
+### 22.2 🔴 Enlace activo del header, 4,47:1 (1 de 16)
+
+* **Valor:** 4,47:1 (umbral 4,5) con la foto 3 a 1280×800 en claro; 4,75:1 con la foto 3 a 1024×768. Las otras 14 escenas: 5,39:1 o más.
+* **Causa:** `text-primary` (`#E2C07E`) sobre `bg-surface/80` con desenfoque (`backdrop-blur-xl`) y la foto 3 detrás (fondo `#7E3F4B` en el percentil 95).
+* **Candidatos con hexadecimales ya aprobados (ninguno aplicado):**
+  1. `primary-fixed` / `hero-accent` `#E8C987` para el enlace activo: **4,87:1** en la peor escena (5,17 y 5,86 en las siguientes). Cambia `SiteHeader.astro` (clases del enlace activo y `data-active-classes`) y `src/js` si el módulo de navegación usa la clase.
+  2. `on-surface` `#F7ECDF` como color del enlace activo (6,67:1): pierde la distinción de color; quedaría solo el subrayado.
+  3. Subir `bg-surface/80` a `/85` o `/90` en el header de temporada: más fondo sólido, menos efecto de vidrio (se afecta el diseño permanente si no se condiciona).
+  4. Aceptar como excepción transitoria, como la D-09-I08 del diseño permanente (la falla ocurre solo mientras se muestra la foto 3).
+
+### 22.3 🔴 Selección de texto de la Galería (claro): 3,93:1 y 3,45:1
+
+* **Valor:** texto `primary` (`#E2C07E`) sobre `primary` al 20 % compuesto sobre el fondo: `surface-container` 3,93:1 y `surface-container-high` 3,45:1; `surface` 4,54:1 (marginal); en oscuro el mínimo es 4,78:1 [cálculo].
+* **Causa:** `galeria.astro:9` pone `selection:bg-primary/20 selection:text-primary` en el `<body>`, que gana a la regla global del sitio. Es el mismo estilo del diseño permanente (en el permanente, `primary` verde sobre su 20 %).
+* **Candidatos (no se editó `galeria.astro`):**
+  1. **Alinear la Galería a las variables del sitio**: quitar las dos utilidades `selection:` del `<body>` de `galeria.astro`. La selección pasa a dorado al 70 % con texto `#3A0A13`: mínimo **5,54:1** (claro) y 6,14:1 (oscuro). Es también lo coherente con la Fase A (una sola regla que lee variables).
+  2. Mantener el estilo propio y cambiar el texto seleccionado a `on-surface` (`selection:text-on-surface`): mínimo 5,15:1 (claro) y 8,15:1 (oscuro).
+
+### 22.4 Hallazgo: halo blanco del botón «Enviar por WhatsApp» (no es una falla de contraste)
+
+El botón de envío de Contacto usa `focus-visible:ring-offset-2` sin color de desplazamiento, así que el anillo dorado de 2 px lleva por dentro un halo de 2 px de `#FFFFFF` (blanco fijo de Tailwind, grupo (c)) [render: `box-shadow` `rgb(255, 255, 255) 0 0 0 2px, rgb(226, 192, 126) 0 0 0 4px`]. El anillo contra el fondo de la página sí cumple (8,63:1 y 9,65:1), pero queda un doble anillo blanco y dorado que en el diseño permanente (fondo claro) pasaba inadvertido. Candidato: un `ring-offset-*` con token del sitio en `contacto.astro` (fuera del alcance de esta fase).
+
+### 22.5 Registro: `--color-on-primary-container` queda verde y sin uso
+
+`--color-on-primary-container` no tiene valor de temporada (así se pidió): `.dark` lo redeclara en verde (`180 241 193`) y `:root` en `26 84 49`, de modo que en la temporada **sigue verde en ambos modos**. Ninguna clase lo usa (0 usos en `src/`; 0 elementos con ese color en el barrido de la Fase B), así que no se ve. Se anota en la sección D de `propuestas-it03.md` y en la deuda DT-63 (variables sin uso).
+
+## 23. Reservas
+
+1. **Solo estado en reposo:** no se midió hover, `:active`, modales (servicio y Lightbox), el menú móvil abierto ni estados de error del formulario.
+2. **Fuera del barrido de pares por píxeles (sobre foto o degradado):** etiquetas y títulos de las tarjetas de Servicios y de la Galería del Inicio (4 + 4 tarjetas con imagen), leyendas de la Galería, **capítulo «Novias MaGu»** (el barrido lo midió contra su tinta sólida `#2E0810`, entre 9,36 y 15,55:1, sin contar la foto de fondo ni el degradado), el modal de servicio y el Lightbox. Quedan 🕒 PENDIENTES de una pasada con el método de la It. 04.
+3. **Pares de tokens solo a 1280×800** (las 6 páginas); el Hero y el header, en los 7 viewports. Los pares usan los mismos tokens en todos los anchos, pero la maquetación cambia qué fondo toca cada texto.
+4. **Hero de Suscripción Floral:** 3 viewports (360, 768, 1280), no los 7. **El anillo de foco del botón de pausa de Suscripción (DT-49) no se repitió** (usa las mismas clases `ring-neutral-50` y `ring-offset-dark-background` y el mismo relleno que el del Inicio, pero no se midió).
+5. **Anillos de foco:** con Tab real en Contacto (8 paradas) y en el banner (2) y en el botón de pausa del Hero; no en el header, el footer ni los demás enlaces.
+6. **La réplica en Python** de `medir-contraste-hero.mjs` y `medir-contraste-it04.mjs` usa las mismas fórmulas sobre las mismas capturas, pero no es el script del repositorio; se usó solo para los 5 valores que el script calcula con constantes del diseño permanente y para el detalle por escena (§20).
+7. **Otras limitaciones:** el modo oscuro se activó por `classList`; el color del texto de la marca apagada se tomó como `on-surface` al 32 % (el alfa del código), no desde el degradado renderizado; el peor caso real depende de qué letras caigan fuera del haz.
+8. **El barrido de verdes de la Fase B y esta fase** miran colores calculados en reposo; los fondos de las tarjetas de reseñas y de las tarjetas de planes son translúcidos y se compusieron sobre sus ancestros (no por píxeles).
+9. **Solo Edge sin cabeza**; ninguna medición en Firefox, Safari ni dispositivos reales.
+10. **Estado del repositorio al cerrar:** `TEMPORADA_ACTIVA = null`; `_site/` compilado apagado; vista previa detenida; archivos de la fase: esta bitácora, `propuestas-it03.md` (sección D) y una línea en `estado-actual.md`. `DESIGN.md` figura modificado por el desarrollador (propuestas de la sección C), ajeno a esta fase.
+
+## 24. Archivos modificados y propuestas (Fase C)
+
+* **Modificados:** `_planificacion/04-bitacora/bitacora-epica-12/bitacora-iteracion-03.md` (esta sección), `propuestas-it03.md` (sección D) y `_planificacion/04-bitacora/estado-actual.md` (una línea al final, con BOM y CRLF). **Sin cambios:** `tokens.css`, `input.css`, `tailwind.config.js`, todo `.astro` y `.js`, y los archivos protegidos.
+* **Propuestas -/+ de la sección D** (para aplicar con la decisión de §22): `DESIGN.md` (a) sección nueva §2.12 «Temas de temporada», (b) §2.7 marco del banner, (c) §2.10 nota de la DT-62 (D-21); `AGENTS.md` (d) regla 11, «sin rastro» reformulado como «no se referencia ni se descarga».
+
+## 25. Mensaje de commit sugerido (Fase C)
+
+`Épica 12 - Iteración 03 (Fase C): mediciones de contraste y registro.`
