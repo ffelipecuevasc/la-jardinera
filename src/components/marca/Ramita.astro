@@ -5,18 +5,24 @@
     * Decorativa: siempre aria-hidden. Hojas y filetes en currentColor (las de atrás y los filetes con
     * opacidad); el capullo en secondary (claro) y secondary-container (oscuro).
     * Proporción 164 × 24. Ver DESIGN.md §11.1 y §13.
+    * Épica 12 · It. 04: con una temporada activa se pinta RamitaCorazon (mismo tamaño y `class`); la Ramita permanente va
+    * dentro de SinTemporada, pegada a su cierre para que, apagada, el HTML salga idéntico al de la It. 03.
     */
+import RamitaCorazon from './RamitaCorazon.astro';
+import SinTemporada from '../temporada/SinTemporada.astro';
+import SoloTemporada from '../temporada/SoloTemporada.astro';
+
 interface Props {
     class?: string;
 }
 
 const { class: clase = "w-[176px] h-auto text-primary" } = Astro.props;
 ---
-<svg class={clase} viewBox="0 0 164 24" width="164" height="24" fill="none" stroke="none" aria-hidden="true" focusable="false">
+<SinTemporada><svg class={clase} viewBox="0 0 164 24" width="164" height="24" fill="none" stroke="none" aria-hidden="true" focusable="false">
     <path d="M8.7 15L50.2 14.43Q50.89 15 50.2 15.57ZM155.3 15L113.8 14.43Q113.11 15 113.8 15.57Z" fill="currentColor" fill-opacity=".6"/>
     <circle cx="5.1" cy="15" r="0.8" fill="currentColor" fill-opacity=".6"/>
     <circle cx="158.9" cy="15" r="0.8" fill="currentColor" fill-opacity=".6"/>
     <path d="M81.5 14.6C81.07 10.69 75.81 7.27 72.39 5.96C74.2 9.32 78.61 13.83 81.5 14.6ZM82.5 14.6C85.39 13.83 89.8 9.32 91.61 5.96C88.19 7.27 82.93 10.69 82.5 14.6Z" fill="currentColor" fill-opacity=".42"/>
     <path d="M81.2 15.2C76.65 11.19 65.07 11.16 57.32 12.35C64.88 14.75 76.36 16.69 81.2 15.2ZM82.8 15.2C87.64 16.69 99.12 14.75 106.68 12.35C98.93 11.16 87.35 11.19 82.8 15.2Z" fill="currentColor"/>
     <path d="M82 14.8C85.25 13.48 84.47 6.88 82 3.8C79.53 6.88 78.75 13.48 82 14.8Z" class="fill-secondary dark:fill-secondary-container"/>
-</svg>
+</svg></SinTemporada><SoloTemporada><RamitaCorazon class={clase}/></SoloTemporada>

@@ -1,0 +1,28 @@
+---
+/**
+ * IlustracionCorazon: variante de temporada de IlustracionTallos para el banner del Inicio (Épica 12 · It. 04, D-18).
+ * Un tallo central sostiene un corazón grande de línea; dos ramitas llevan un corazón pequeño cada una y un tercero
+ * flota sobre la muesca. Va en el mismo lugar y tamaño que IlustracionTallos (arriba a la derecha, 72 px, desde `lg`) y
+ * se pinta solo con una temporada activa: el banner la elige con SoloTemporada y deja IlustracionTallos en SinTemporada.
+ * Decorativa: siempre aria-hidden. Sin hexadecimales: trazo y rellenos usan currentColor; el color y su opacidad
+ * vienen de `class` (por defecto neutral-50 al 25 %, como IlustracionTallos). Proporción 200 × 300.
+ * La base del tallo se corta en el borde inferior del viewBox, igual que IlustracionTallos (D-06-I02): el contenedor
+ * debe llevar `overflow-hidden`.
+ * Cada corazón es el trazado del sello de la temporada (caja de 24, centro 12 / 13), puesto con transform; el grosor de
+ * trazo de cada uno ya viene dividido por su escala para que todas las líneas midan lo mismo que las de IlustracionTallos.
+ */
+interface Props {
+    class?: string;
+}
+
+const { class: clase = "w-[200px] h-auto text-neutral-50/25 pointer-events-none select-none" } = Astro.props;
+---
+<svg class={clase} viewBox="0 0 200 300" width="200" height="300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M100 300C99 266 101.5 232 100 192M100.5 268C86 262 66 258 52 240M100.5 250C118 246 136 242 150 226" stroke-width="1.6"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(100 126) scale(8.4) translate(-12 -13)" stroke-width=".19"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(100 128) scale(5.2) translate(-12 -13)" fill="currentColor" fill-opacity=".28" stroke-width=".25"/>
+    <path d="M99.6 288Q86 284 72 270Q88 270 99.6 288ZM100.4 280Q114 277 128 262Q112 262 100.4 280ZM30 112Q16 104 10 88Q26 90 30 112ZM170 112Q184 104 190 88Q174 90 170 112Z" fill="currentColor" fill-opacity=".28" stroke-width="1.3"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(46.6 233.5) rotate(-40) scale(1.1) translate(-12 -13)" fill="currentColor" fill-opacity=".35" stroke-width="1.18"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(154.8 219.1) rotate(35) scale(1.1) translate(-12 -13)" fill="currentColor" fill-opacity=".35" stroke-width="1.18"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(100 36) scale(1) translate(-12 -13)" fill="currentColor" fill-opacity=".35" stroke-width="1.3"/>
+</svg>

@@ -1,0 +1,27 @@
+---
+/**
+    * RamitaCorazon: variante de temporada de la Ramita (Épica 12 · It. 04, D-17). Mismo viewBox (164 × 24), mismos filetes y
+    * mismo tamaño que `Ramita`; las hojas y el capullo central pasan a ser corazones. Solo se pinta con una temporada activa:
+    * `Ramita.astro` la elige con SoloTemporada y deja la permanente en SinTemporada, así que todos los usos de la marca de
+    * sección quedan cubiertos sin tocar las páginas.
+    * Decorativa: siempre aria-hidden. Hojas en currentColor (las de atrás con menos opacidad); el corazón central en
+    * secondary-container (el rosa de la temporada, igual en claro y oscuro) con un perfil fino en currentColor.
+    * Cada corazón es el trazado del sello de la temporada (caja de 24, centro 12 / 13), puesto con transform: sin IDs ni <use>,
+    * para no repetir identificadores en la página. Ver DESIGN.md §11.1 y §13.
+    */
+interface Props {
+    class?: string;
+}
+
+const { class: clase = "w-[176px] h-auto text-primary" } = Astro.props;
+---
+<svg class={clase} viewBox="0 0 164 24" width="164" height="24" fill="none" stroke="none" aria-hidden="true" focusable="false">
+    <path d="M8.7 15L50.2 14.43Q50.89 15 50.2 15.57ZM155.3 15L113.8 14.43Q113.11 15 113.8 15.57Z" fill="currentColor" fill-opacity=".6"/>
+    <circle cx="5.1" cy="15" r="0.8" fill="currentColor" fill-opacity=".6"/>
+    <circle cx="158.9" cy="15" r="0.8" fill="currentColor" fill-opacity=".6"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(57 14.6) rotate(105) scale(.4) translate(-12 -13)" fill="currentColor" fill-opacity=".5"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(107 14.6) rotate(-105) scale(.4) translate(-12 -13)" fill="currentColor" fill-opacity=".5"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(67.5 13.4) rotate(108) scale(.58) translate(-12 -13)" fill="currentColor" fill-opacity=".8"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(96.5 13.4) rotate(-108) scale(.58) translate(-12 -13)" fill="currentColor" fill-opacity=".8"/>
+    <path d="M12 20.6C6.2 16.9 3.2 13.6 3.2 9.9a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9c0 3.7-3 7-8.8 10.7z" transform="translate(82 9.3) scale(.72) translate(-12 -13)" class="fill-secondary-container" fill-opacity=".92" stroke="currentColor" stroke-width="1" stroke-opacity=".75" stroke-linejoin="round"/>
+</svg>

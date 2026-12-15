@@ -6,8 +6,15 @@
     * Trazos y letras en currentColor (por defecto text-primary); los pétalos quedan fijos en #FFC2C6 en ambos temas.
     * Propiedades: class (tamaño y color) y decorativo (agrega aria-hidden="true"; si no, se anuncia con su <title>).
     * Tamaño mínimo: 96 px de ancho. Ver DESIGN.md §10 y §13.
+    * Épica 12 · It. 04 (D-20): con una temporada activa se pinta sello-valdivia-vino-oro.svg (copia exacta de
+    * recursos/sello-valdivia-vino-oro.svg: un corazón en lugar de la flor; el rosa #F4B9C0 queda fijo en ambos modos,
+    * excepción documentada). Cada variante va dentro de SinTemporada / SoloTemporada, pegadas, para que apagada el HTML
+    * salga idéntico al de la It. 03.
     */
 import SelloValdivia from '../../assets/marca/sello-valdivia.svg';
+import SelloValdiviaVinoOro from '../../assets/marca/sello-valdivia-vino-oro.svg';
+import SinTemporada from '../temporada/SinTemporada.astro';
+import SoloTemporada from '../temporada/SoloTemporada.astro';
 
 interface Props {
     class?: string;
@@ -16,4 +23,4 @@ interface Props {
 
 const { class: clase = "w-28 h-auto text-primary", decorativo = false } = Astro.props;
 ---
-<SelloValdivia class={clase} aria-hidden={decorativo ? "true" : undefined} focusable="false"/>
+<SinTemporada><SelloValdivia class={clase} aria-hidden={decorativo ? "true" : undefined} focusable="false"/></SinTemporada><SoloTemporada><SelloValdiviaVinoOro class={clase} aria-hidden={decorativo ? "true" : undefined} focusable="false"/></SoloTemporada>

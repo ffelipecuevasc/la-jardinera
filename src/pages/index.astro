@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EncabezadoSeccion from '../components/secciones/EncabezadoSeccion.astro';
 import Ramita from '../components/marca/Ramita.astro';
 import IlustracionTallos from '../components/marca/IlustracionTallos.astro';
+import IlustracionCorazon from '../components/marca/IlustracionCorazon.astro';
+import SinTemporada from '../components/temporada/SinTemporada.astro';
+import SoloTemporada from '../components/temporada/SoloTemporada.astro';
 ---
 
 <BaseLayout
@@ -372,7 +375,7 @@ import IlustracionTallos from '../components/marca/IlustracionTallos.astro';
                         <!-- Insignia: bajo la foto bajo 768 px; superpuesta desde 768 px (DT-45: md:right-0 lg:-right-6) -->
                         <div class="relative mt-space-2 md:mt-0 md:absolute md:bottom-6 md:right-0 lg:-right-6 z-20 bg-surface p-space-3 rounded-xl shadow-lg max-w-xs flex items-center gap-space-2">
                             <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container flex-shrink-0">
-                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <SinTemporada><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <!-- Lucide (ISC) -->
                                     <circle cx="12" cy="12" r="3"/>
                                     <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>
@@ -384,7 +387,10 @@ import IlustracionTallos from '../components/marca/IlustracionTallos.astro';
                                     <path d="M14.12 9.88 16 8"/>
                                     <path d="m8 16 1.88-1.88"/>
                                     <path d="M14.12 14.12 16 16"/>
-                                </svg>
+                                </svg></SinTemporada><SoloTemporada><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <!-- Lucide (ISC) -->
+                                    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+                                </svg></SoloTemporada>
                             </div>
                             <div>
                                 <p class="font-label-md text-label-md text-on-surface font-semibold">Florería Fresca</p>
@@ -686,7 +692,7 @@ import IlustracionTallos from '../components/marca/IlustracionTallos.astro';
                     </div>
 
                     <!-- Ilustración de tallos, esquina superior derecha, detrás del contenido -->
-                    <IlustracionTallos class="hidden lg:block absolute -top-space-1 right-space-2 w-[72px] h-auto text-neutral-50/25 pointer-events-none select-none"/>
+                    <SinTemporada><IlustracionTallos class="hidden lg:block absolute -top-space-1 right-space-2 w-[72px] h-auto text-neutral-50/25 pointer-events-none select-none"/></SinTemporada><SoloTemporada><IlustracionCorazon class="hidden lg:block absolute -top-space-1 right-space-2 w-[72px] h-auto text-neutral-50/25 pointer-events-none select-none"/></SoloTemporada>
 
                     <!-- BLOQUE DE TEXTOS (z-10 para quedar sobre la textura) -->
                     <div class="max-w-xl relative z-10">

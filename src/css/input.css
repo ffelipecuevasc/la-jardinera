@@ -746,3 +746,79 @@ html.dark::view-transition-new(root) {
         background-position: 50% 0;
     }
 }
+
+/* ========================================================= */
+/* PATRONES DE FONDO DE TEMPORADA (Épica 12 · Iteración 04)   */
+/* Ver DESIGN.md §2.11 y §2.12                                */
+/*                                                           */
+/* TODO este bloque vive dentro del ámbito .vino-oro: con la  */
+/* temporada apagada ninguna regla coincide y el navegador no */
+/* pide las imágenes (sus rutas están en tokens.css, como     */
+/* --patron-secciones y --patron-footer).                     */
+/*                                                           */
+/* Cada marcador (.patron-seccion, .patron-pie) recibe una    */
+/* capa ::before DETRÁS de su contenido: la sección crea su   */
+/* propio contexto de apilamiento (isolation) y la capa va en */
+/* z-index -1, así queda sobre el fondo de la sección y bajo  */
+/* el texto, las tarjetas y los bloques de marca (el banner y */
+/* FranjaBeneficios tienen fondo sólido: el patrón no entra,  */
+/* D-19). Sin cambios en el HTML. La intensidad del patrón    */
+/* es la opacidad interna de cada SVG de                      */
+/* public/images/temporada/ (calibrada en la It. 04).         */
+/* ========================================================= */
+
+.vino-oro .patron-seccion,
+.vino-oro .patron-pie {
+    position: relative;
+    isolation: isolate;
+}
+
+.vino-oro .patron-seccion::before,
+.vino-oro .patron-pie::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: repeat;
+}
+
+/* Puntos y corazones: azulejo de 112 px. */
+.vino-oro .patron-seccion::before {
+    background-image: var(--patron-secciones);
+    background-size: 112px 112px;
+}
+
+/* Secciones alternadas (surface-container-low): el azulejo se desplaza medio azulejo respecto de las demás. */
+.vino-oro .patron-seccion.bg-surface-container-low::before {
+    background-position: 56px 56px;
+}
+
+/* Secciones angostas (max-w-[80rem], Servicios y Suscripción Floral): la capa se ensancha al ancho de la ventana sin
+   tocar el HTML. Sin transform (el medio píxel de translateX(-50%) desenfocaría el trazo fino). 100vw incluye la barra
+   de desplazamiento: el exceso lo recorta `main` (regla siguiente), así que no aparece scroll horizontal. */
+.vino-oro .patron-seccion.max-w-\[80rem\]::before {
+    right: auto;
+    left: calc(50% - 50vw);
+    width: 100vw;
+}
+
+/* overflow-x: clip no crea contenedor de desplazamiento (el header y los elementos sticky siguen funcionando) y recorta
+   solo en el eje horizontal el exceso de la capa ancha, a la altura del ancho útil de la ventana. */
+.vino-oro main {
+    overflow-x: clip;
+}
+
+/* Damasco de corazones: azulejo de 40 × 56 px en el pie (elemento raíz de SiteFooter.astro). */
+.vino-oro .patron-pie::before {
+    background-image: var(--patron-footer);
+    background-size: 40px 56px;
+}
+
+/* Alto contraste forzado: sin patrones (son solo decorativos y el sistema impone sus colores). */
+@media (forced-colors: active) {
+    .vino-oro .patron-seccion::before,
+    .vino-oro .patron-pie::before {
+        background-image: none;
+    }
+}

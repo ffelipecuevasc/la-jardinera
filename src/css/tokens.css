@@ -246,6 +246,12 @@
     --color-dark-on-background: 247 236 223; /* #F7ECDF */
     --color-dark-neutral-50: 230 207 196; /* #E6CFC4 */
     --color-dark-neutral-100: 212 189 180; /* #D4BDB4 */
+
+    /* Patrones de fondo (Épica 12 · It. 04): puntos y corazones en las secciones (.patron-seccion) y damasco en el pie
+       (.patron-pie). Son las únicas variables que nombran un recurso de la temporada: sin la clase .vino-oro en <html>
+       ninguna regla las lee y el navegador no pide las imágenes. Reglas en input.css. */
+    --patron-secciones: url('/images/temporada/patron-puntos-corazones-claro.svg');
+    --patron-footer: url('/images/temporada/patron-damasco-corazones-claro.svg');
 }
 
 /* ---------------------------------------------------------------------------
@@ -291,4 +297,8 @@
     --color-dark-surface-container-low: 20 6 10; /* #14060A */
     --color-dark-surface-variant: 212 176 108; /* #D4B06C */
     --color-dark-on-surface-variant: 212 189 180; /* #D4BDB4 */
+
+    /* Patrones de fondo, variante oscura (ver el bloque .vino-oro). */
+    --patron-secciones: url('/images/temporada/patron-puntos-corazones-oscuro.svg');
+    --patron-footer: url('/images/temporada/patron-damasco-corazones-oscuro.svg');
 }
