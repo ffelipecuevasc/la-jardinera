@@ -156,7 +156,7 @@ Notas:
     `TEMPORADA_ACTIVA` (`null` o un valor de `TEMPORADAS`); `BaseLayout.astro` agrega la clase del tema a `<html>` y los
     componentes de `src/components/temporada/` (`SoloTemporada.astro` y `SinTemporada.astro`) condicionan el marcado en
     compilación. Prohibido activar una temporada con JavaScript del navegador, por fecha o con variables de entorno. Con
-    `null` no puede quedar rastro de la temporada en el HTML ni en los recursos (ni la clase de `<html>`, ni marcado, ni imágenes, fuentes o scripts); el CSS solo lleva sus variables y selectores inertes. Un valor inválido hace
+    `null`, ninguna página referencia ni descarga recursos de la temporada (ni la clase de `<html>`, ni marcado, ni imágenes, fuentes o scripts en el HTML); el logotipo de temporada puede existir en `public/` y en `_site/` mientras ninguna página lo referencie; el CSS solo lleva sus variables y selectores inertes. Un valor inválido hace
     fallar la compilación. El repositorio se entrega con `null` salvo que el desarrollador pida lo contrario. El nombre de la
     temporada se escribe solo como `vino-oro`. Las clases `dark:` siguen la variante ampliada de `tailwind.config.js`; los
     íconos de sol y luna del botón de tema usan `[.dark_&]:hidden` y `[.dark_&]:inline` para seguir solo a `.dark`.
