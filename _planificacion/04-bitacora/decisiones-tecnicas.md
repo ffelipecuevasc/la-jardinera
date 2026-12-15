@@ -614,3 +614,26 @@ Aplicadas en `src/components/SeoHead.astro`, `src/layouts/BaseLayout.astro`, `sr
   (`bitacora-epica-12/propuestas-it02.md`).
 * Un valor inválido aborta toda la compilación, también en Cloudflare Pages: evita publicar un sitio a medias. En Windows, `pnpm run build:cf`
   termina entonces con un código de salida distinto de 0.
+
+## ADR-007 — Patrones de fondo de temporada: capa `::before` detrás del contenido y `overflow-x: clip` en `main` (Épica 12 · It. 04)
+
+* **Estado:** Implementada en la Iteración 04 (14-12-2026). Opacidades finales elegidas por el desarrollador.
+
+### Decisión
+
+* **Capa de patrón sin tocar el HTML.** Cada marcador (`patron-seccion`, `patron-pie`) recibe, solo bajo `.vino-oro`, una capa `::before`
+  en `z-index: -1` dentro de una sección con `position: relative; isolation: isolate`: queda sobre el fondo de la sección y bajo el
+  texto, las tarjetas y los bloques de marca (que tienen fondo opaco, D-19). Las rutas de los SVG viven en `tokens.css`
+  (`--patron-secciones`, `--patron-footer`): sin la clase `.vino-oro` ninguna regla las lee y el navegador no las pide.
+* **Secciones angostas** (`max-w-[80rem]`, Servicios y Suscripción Floral): la capa se ensancha con `left: calc(50% - 50vw); width: 100vw`
+  (sin `transform`, para no desenfocar el trazo de 0,7 px) y `.vino-oro main { overflow-x: clip }` recorta el exceso que `100vw`
+  produce con barra de desplazamiento. `clip` no crea contenedor de desplazamiento. Sin `clip` quedan 8 px de desborde con una barra de 15 px [medido].
+* **Opacidad dentro del SVG** (atributo `opacity` del `<g>`): puntos 0,30 claro / 0,32 oscuro; damasco 0,24 claro / 0,18 oscuro.
+
+### Consecuencias
+
+* El p95 del §2.10 no detecta los puntos (cubren menos del 5 % del rectángulo de una línea): para los puntos se mide también el peor
+  píxel (p100). En claro los puntos no pueden superar 0,30 (valor en el límite: 4,71:1).
+* Los 4 SVG de `public/images/temporada/` y `_astro/sello-valdivia-vino-oro.*.svg` se despliegan aunque la temporada esté apagada; ninguna
+  página los referencia (0 peticiones) [medido].
+* Detalle y mediciones: `bitacora-epica-12/bitacora-iteracion-04.md`; propuestas para `DESIGN.md` y `AGENTS.md`: `propuestas-it04.md`.
