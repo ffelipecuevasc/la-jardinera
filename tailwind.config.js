@@ -75,8 +75,9 @@ module.exports = {
                    que deben verse IGUAL en ambos temas: el botón "Explorar Servicios" del Hero
                    y la insignia "Más popular". "primary-brand-block" (D-14, Épica 12) es el mismo
                    verde en su otro rol: fondo del banner del Inicio y de FranjaBeneficios y
-                   ring-offset de los botones del banner. Ambos van con texto fijo (text-neutral-50):
-                   si apuntaran al "primary" reactivo, el texto quedaría ilegible en dark mode. Ver DESIGN.md §2.4.
+                   ring-offset de los botones del banner. "primary-brand" lleva el texto "on-primary-brand" (D-14, Época 12 · It. 03: apagada vale lo mismo que
+                   neutral-50; la temporada lo pinta distinto) y "primary-brand-block" lleva text-neutral-50: si apuntaran al
+                   "primary" reactivo, el texto quedaría ilegible en dark mode. Ver DESIGN.md §2.4 y §2.12.
                    ============================================================ */
                 "primary-brand": withOpacity('--color-primary-brand'),
                 "primary-brand-block": withOpacity('--color-primary-brand-block'),
