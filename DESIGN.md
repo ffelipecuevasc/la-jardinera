@@ -312,10 +312,21 @@ tema de temporada; con el diseño permanente no producen ningún efecto.
   patrón va en la sección, nunca dentro del bloque de marca.
 - `patron-pie`: elemento raíz de `SiteFooter.astro`.
 - Una clase nueva de este tipo se agrega solo con tokens y sin estilo propio; el estilo lo da el tema, en `input.css`.
+- Con la temporada activa, `input.css` (bloque «Patrones de fondo de temporada», todo bajo `.vino-oro`) agrega a cada marcador una
+  capa `::before` **detrás** del contenido: la sección es `position: relative; isolation: isolate` y la capa va en `z-index: -1`, así que
+  queda sobre el fondo de la sección y bajo el texto, las tarjetas y los bloques de marca (que tienen fondo opaco: el banner y
+  `FranjaBeneficios` no reciben patrón, D-19). Sin cambios en el HTML. Las rutas de los SVG viven en `tokens.css`
+  (`--patron-secciones` y `--patron-footer`): sin la clase `.vino-oro` en `<html>` ninguna regla las lee y el navegador no las pide.
+- `patron-seccion`: azulejo de 112 px. Las secciones que además llevan `bg-surface-container-low` (`index.astro` ×3 y `galeria.astro` ×2)
+  desplazan el azulejo medio azulejo (56 px × 56 px). Las que llevan `max-w-[80rem]` (Servicios y Suscripción Floral) ensanchan la capa a
+  `100vw` con `left: calc(50% - 50vw)` y `.vino-oro main` lleva `overflow-x: clip`, que recorta el exceso cuando hay barra de desplazamiento
+  sin crear un contenedor de desplazamiento (el header sticky y los anillos de foco no cambian). `patron-pie`: azulejo de 40 × 56 px.
+  Contacto y la 404 no llevan `patron-seccion`: solo reciben el patrón del pie.
+- Con colores forzados (`@media (forced-colors: active)`) una regla explícita quita ambos patrones.
 
 ### 2.12 Temas de temporada («Vino y Oro», Épica 12)
 
-Una segunda piel del sitio, activable con una constante de compilación (`src/data/temporada.js`, ADR-006; `AGENTS.md` §5, regla 11) y definida solo por variables de `tokens.css`: `.vino-oro` (41 variables, claro) y `.vino-oro.dark` (25, oscuro). Los dos modos son pieles de fondo oscuro (D-15) y las variantes `dark:` actúan en ambos (§2.1). Con `null` ninguna página referencia ni descarga un recurso de la temporada; el logotipo de temporada puede existir en `public/` y en `_site/` (§2.8). Las 41 variables (las 25 de `.vino-oro.dark` repiten las que cambian respecto del claro o que `.dark` también declara; el resto se hereda):
+Una segunda piel del sitio, activable con una constante de compilación (`src/data/temporada.js`, ADR-006; `AGENTS.md` §5, regla 11) y definida solo por variables de `tokens.css`: `.vino-oro` (41 variables, claro) y `.vino-oro.dark` (25, oscuro). Los dos modos son pieles de fondo oscuro (D-15) y las variantes `dark:` actúan en ambos (§2.1). Con `null` ninguna página referencia ni descarga un recurso de la temporada; el logotipo, los 4 patrones de fondo y el sello de temporada pueden existir en `public/`, `_astro/` y `_site/` mientras ninguna página los referencie (§2.8, §13). Las 41 variables (las 25 de `.vino-oro.dark` repiten las que cambian respecto del claro o que `.dark` también declara; el resto se hereda):
 
 | Variable | Rol | Claro (`.vino-oro`) | Oscuro (`.vino-oro.dark`) |
 |:--|:--|:--|:--|
@@ -362,6 +373,35 @@ Una segunda piel del sitio, activable con una constante de compilación (`src/da
 | `--color-dark-neutral-100` | Texto de leyendas de «Novias MaGu» | `#D4BDB4` | ídem (hereda) |
 
 **Qué no cambia de valor y por qué.** `--color-on-primary-container` no tiene valor de temporada y **queda verde** en ambos modos (`:root` `26 84 49`, `.dark` `180 241 193`); no lo usa ninguna clase, así que no se ve (DT-63). Tampoco tienen valor los tokens sin uso (`primary-fixed-dim`, `inverse-*`, `tertiary*`, `secondary-fixed*`, `secondary-light`, `secondary-hover`, `surface-dim` y afines), `surface-container-lowest`, `white` ni `black`.
+
+**Ornamentos y patrones de temporada (Épica 12 · It. 04, 14-12-2026).** Con la temporada activa los componentes de marca eligen su variante con `SoloTemporada` / `SinTemporada`; con `null` las 6 páginas salen idénticas a las de la It. 03 (solo cambia el *hash* de la hoja de estilos) y ninguna pide un recurso de `/images/temporada/` [medido]:
+
+| Pieza | Diseño permanente | Temporada |
+|:--|:--|:--|
+| Marca de sección | `Ramita` (§11.1) | `RamitaCorazon` (164 × 24; hojas y capullo en forma de corazón), elegida dentro de `Ramita.astro` |
+| Ilustración del banner | `IlustracionTallos` | `IlustracionCorazon` (72 px, mismo lugar; holgura mínima de 8 px de 1024 a 1920 px) |
+| Sello de origen | `sello-valdivia.svg` | `sello-valdivia-vino-oro.svg` (copia exacta del recurso; rosa `#F4B9C0` fijo, excepción D-20, §13) |
+| Medallón «Florería Fresca» (Inicio) | ícono `flower` de Lucide | ícono `heart` de Lucide, exacto (`lucide-static` 1.88.0, ISC; trazo 1,6): no es una excepción de §13 |
+| Comillas de reseñas | `&ldquo;` en `secondary` | sin cambio de glifo: toman el acento rosa por variable |
+
+**Patrones de fondo (marcadores de §2.11).** Los 4 SVG de `public/images/temporada/` (menos de 2 KB cada uno) **ya no son copia exacta** de `recursos/` de la épica: solo cambian el atributo `opacity` del `<g>` y el comentario, calibrados el 14-12-2026:
+
+| Patrón | Superficie | Claro | Oscuro |
+|:--|:--|--:|--:|
+| Puntos y corazones (112 × 112 px) | `patron-seccion` | 0,30 | 0,32 |
+| Damasco de corazones (40 × 56 px) | `patron-pie` | 0,24 | 0,18 |
+
+Valores de partida de la épica: 0,30 (claro) y 0,24 (oscuro) para ambos. Se separó la opacidad del damasco porque a 0,30 pesaba visiblemente más que los puntos. **Techo en claro:** los puntos no deben pasar de 0,30; a 0,36 el dorado `#E2C07E` mide 4,21:1 en el peor píxel y 2 líneas bajan de 4,5:1 (a 0,42, 3,79:1).
+
+**Contraste del texto sobre los patrones (It. 04; 24 escenas: 6 páginas × 360 y 1280 px × 2 modos; 2.128 líneas dentro de los marcadores, 1.062 medidas).** Protocolo de §2.10 (percentil 95 del fondo de cada línea) y, además, el peor píxel absoluto (p100), porque los puntos cubren menos del 5 % del rectángulo de una línea y el p95 no los ve. 0 fallas en ambos:
+
+| Superficie | Mínimo p95 (claro / oscuro) | Mínimo p100 (claro / oscuro) |
+|:--|:--|:--|
+| Sección directa sobre el patrón | 7,71 / 9,39:1 | **4,71** / 5,68:1 |
+| Sección alternada (5 secciones) | 8,63 / 9,65:1 | 5,12 / 5,93:1 |
+| Pie sobre el damasco | 6,51 / 8,36:1 | 5,97 / 7,88:1 |
+
+El 4,71:1 (dorado `#E2C07E` sobre los puntos, claro) queda en el límite: subir la opacidad de los puntos en claro lo rompe. Se excluyen del conteo las líneas sobre fondo opaco (1.048: tarjetas, botones, banner y franja) y 18 líneas de tarjetas de reseñas fuera de la ventana; ninguna línea queda sobre un fondo translúcido sin ancestro opaco. Medido con `scripts/medir-contraste-it04-patron.mjs`.
 
 **Contraste medido en render real (Épica 12 · It. 03, Fases C y D, 14-12-2026; temporada encendida, Edge sin cabeza).** Resultados con el protocolo de §2.10:
 
@@ -717,6 +757,7 @@ versión de la It. 02 era de 96 × 28 y 116 px). Dos filetes que se afinan hacia
 `fill-secondary dark:fill-secondary-container`. El Inicio, Servicios, Suscripción Floral, Contacto y el encabezado de página de la Galería usan el componente; la 404 usa la `Ramita` sola y los capítulos de la
 Galería conservan su marcado (desviación aprobada, It. 05b). Sin rombo `✦` en el sitio desde la It. 05b. En la cita de Suscripción va en `text-primary` para que el capullo se distinga.
 Medida en el Inicio: 4 por página, 176 px de ancho, 8 px de holgura hasta el título y 0 solapes (7 viewports + 390 px, ambos temas).
+Con la temporada activa (Épica 12 · It. 04), `Ramita.astro` pinta `RamitaCorazon` (mismo `viewBox`, mismo `class` y mismos filetes; hojas y capullo en forma de corazón, el central en `secondary-container` con perfil `currentColor`) y la `Ramita` permanente queda dentro de `SinTemporada`, pegada a su cierre para que, apagada, el HTML salga idéntico. Todos los usos pasan por el componente.
 
 ### 11.2 Tarjeta estándar
 
@@ -840,6 +881,7 @@ primer plano, idéntico en ambos temas.
 Componente `src/components/marca/SelloOrigen.astro` (Épica 11 · It. 06): sello «Hecho a mano en *Valdivia* · Los Ríos · Chile» (versión B,
 «Óvalo editorial»), `viewBox="0 0 200 152"`, en línea. Propiedades `class` (por defecto `w-28 h-auto text-primary`) y `decorativo` (`aria-hidden`).
 Usos: footer (96 / 112 px, decorativo, §10), «Zonas de envío» de Suscripción (128 px, `self-end`, `role="img"`) y 404 (140 px, decorativo). Mínimo 96 px. Trazo ≥ 5,61:1.
+Con la temporada activa (Épica 12 · It. 04, D-20) pinta `src/assets/marca/sello-valdivia-vino-oro.svg` (un corazón en lugar de la flor central), con las mismas propiedades, el mismo tamaño mínimo y el mismo `aria-hidden` en los usos decorativos. Ver la excepción de color en §13.
 
 ---
 
@@ -896,9 +938,11 @@ En `@layer base` de `input.css`, con tokens: una sola regla `::selection` que le
   se corta 0,8 unidades a propósito y el contenedor lleva `overflow-hidden`, D-06-I02). Ambos con `aria-hidden="true"`. En el banner del
   Inicio los tallos se muestran solo desde `lg` (`hidden lg:block`, `w-[72px]`, holgura de 8 a 21 px respecto del texto); con 64 px había
   solape entre 964 y 1020 px y con 80 px rozaban 10 px a 768 px.
+  Con la temporada activa (Épica 12 · It. 04, D-18), el banner pinta `IlustracionCorazon` (`viewBox` 200 × 300: un tallo con un corazón grande de línea, dos ramitas con un corazón pequeño y un tercero flotante) en el mismo lugar y tamaño (`hidden lg:block`, `w-[72px]`, `text-neutral-50/25`); `IlustracionTallos` queda en `SinTemporada` en `index.astro`. Holgura mínima medida de 1024 a 1920 px: 8 px (a 1024 px, 21 px). `Ramita` elige `RamitaCorazon` por dentro (§11.1).
 - **SVG de marca en línea (Épica 11 · It. 06):** los SVG de marca que deben heredar el color del tema viven en `src/assets/marca/` y se
   importan como componente de Astro (en línea, sin petición). `sello-valdivia.svg` es copia exacta del maestro de la épica (SHA-256 `E93FC362…A857`).
   Excepción de color: sus pétalos quedan fijos en `#FFC2C6` (`secondary-container`) al 65 % en ambos temas; trazos y letras en `currentColor`.
+  **Excepción D-20 (Épica 12 · It. 04):** `sello-valdivia-vino-oro.svg` es copia exacta de `recursos/sello-valdivia-vino-oro.svg` de la épica (SHA-256 `F8DA3F34…D58E`); su corazón queda fijo en `#F4B9C0` al 80 % en ambos modos (mismo criterio que el `#FFC2C6` del sello permanente); trazos y letras en `currentColor`. `SelloOrigen.astro` importa los dos SVG y elige con `SinTemporada` / `SoloTemporada`.
 - **Imágenes:** `.webp` en `public/images/<sección>/`, videos `.mp4` en `public/images/galeria/` (540 px de ancho, H.264
   y póster WebP en `public/images/galeria/posters/`, del mismo tamaño que el video). Siempre con `width`,
   `height` (los del archivo de `src`) y `alt`. `fetchpriority="high"` para la imagen principal sobre el pliegue;
