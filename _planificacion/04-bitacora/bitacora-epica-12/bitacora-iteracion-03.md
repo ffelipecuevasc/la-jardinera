@@ -566,3 +566,105 @@ El botón de envío de Contacto usa `focus-visible:ring-offset-2` sin color de d
 ## 25. Mensaje de commit sugerido (Fase C)
 
 `Épica 12 - Iteración 03 (Fase C): mediciones de contraste y registro.`
+
+
+---
+
+# FASE D: decisiones sobre las fallas y cierre
+
+**Fecha de ejecución:** 14-12-2026
+**Agente:** Claude Code
+**Rama y base:** `feat/tema-vino-oro` sobre `9b8f1f4`, árbol limpio al iniciar [medido: `git status`].
+**Estado:** ✅ decisiones aplicadas y verificadas (código y render). El repositorio queda con `TEMPORADA_ACTIVA = null`.
+
+## 26. Decisiones sobre las fallas y cierre
+
+### 26.1 Decisiones del desarrollador (14-12-2026)
+
+| ID | Decisión | Efecto |
+|:--|:--|:--|
+| D-22 | Enlace activo del header en temporada (4,47:1; foto 3, 1280×800, claro): **excepción transitoria**, resuelta junto con la DT-62 (destino «Por decidir»). | Sin cambio de código. Registrada en `definicion-epica.md`, en la DT-62 y en la propuesta de `DESIGN.md`. |
+| D-23 | Texto de marca «La Jardinera», tramo apagado (`--spotlight-unlit` al 32 %; 1,97 a 2,60:1, 56 de 56 escenas): **se deja**. Excepción justificada por la exención de marca de la WCAG 1.4.3; la regla es la misma del diseño permanente. | Sin cambio de código. |
+| D-24 | Selección de la Galería: se quita de `galeria.astro:9` (`bodyClass`) solo `selection:bg-primary/20 selection:text-primary`. | Cambio de código (§26.2). Cambio deliberado del diseño permanente (§26.4). |
+| DT-64 | Halo blanco del botón «Enviar por WhatsApp» de Contacto: deuda nueva. **No se toca `contacto.astro`.** | Fila DT-64 en la propuesta para `_planificacion/README.md`. |
+
+`definicion-epica.md` tiene la tabla de decisiones (§6, hasta D-21): se agregaron **D-22, D-23 y D-24** con el formato existente (`Decidido (14-12-2026)`) y sin tocar las demás filas [medido: `git diff`]. La DT-64 no va ahí (es deuda, no decisión de la épica).
+
+**Estado de las fallas de la Fase C:** la falla de la selección de la Galería queda **resuelta**; el texto de marca y el enlace activo quedan como **excepciones documentadas** (D-23 y D-22). Fallas de contraste abiertas sin decisión: **0**. Excepciones: 2.
+
+### 26.2 Cambio de código
+
+`src/pages/galeria.astro:9` [medido: `git diff`, 1 línea cambiada, el resto idéntico]:
+
+```diff
+-    bodyClass="bg-background font-body-md text-body-md text-on-surface selection:bg-primary/20 selection:text-primary"
++    bodyClass="bg-background font-body-md text-body-md text-on-surface"
+```
+
+Antes de editar, `grep "selection:" src` dio **1 coincidencia** (la de `galeria.astro:9`); después, **0**: solo la Galería usaba utilidades `selection:` [medido].
+
+### 26.3 Verificación
+
+**Apagada (`TEMPORADA_ACTIVA = null`)** contra la compilación previa (CSS `CMkFV6yM`, 202 archivos) [medido]:
+
+| Comprobación | Resultado |
+|:--|:--|
+| Build | Código 0, 6 páginas; CSS `Ramita.BeIDupUw.css`, **58.893 B** (−828 B). |
+| HTML | `index`, `servicios`, `suscripcion-floral`, `contacto` y `404`: **idénticos byte a byte** salvo el nombre del CSS. `galeria.html`: cambia **solo** el `class` del `<body>` (se va `selection:bg-primary/20 selection:text-primary`). |
+| CSS regla a regla | 605 reglas → 597: **8 reglas solo en la base** y 0 solo en el nuevo; las otras 597 idénticas y en el mismo orden. Las 8: `.selection\:bg-primary\/20 ::selection`, `… ::-moz-selection`, `.selection\:bg-primary\/20::selection`, `… ::-moz-selection`, `.selection\:text-primary ::selection`, `… ::-moz-selection`, `.selection\:text-primary::selection` y `… ::-moz-selection`. |
+| Archivos | 202 contra 202: cambian el CSS (nombre y contenido) y los 6 HTML (por el nombre del CSS). |
+| `vino-oro` | HTML 0; CSS 17 (las mismas 17 de antes: 15 inertes de `:is(.dark *, .vino-oro *)` y los 2 bloques de temporada). |
+| Lista de exclusión (límites de palabra, por bytes) | **0** en los 202 archivos. |
+| SHA-256 del script del tema | `65A74ED8…8A67`, 1 `<script>` sin `src` por página, igual en las 6 (línea base de esta fase). |
+
+**`::selection` de la Galería, antes y después, apagada** [render: `getComputedStyle(párrafo, '::selection')`]:
+
+| Modo | Antes (con `selection:` en el `<body>`) | Después (regla del sitio) | Otra página (Servicios), antes y después |
+|:--|:--|:--|:--|
+| Claro | fondo `rgba(49, 105, 68, 0.2)`, texto `rgb(49, 105, 68)` | fondo `color(srgb 1 0.760784 0.776471 / 0.7)` (`#FFC2C6` al 70 %), texto `rgb(25, 28, 25)` | `color(srgb 1 0.760784 0.776471 / 0.7)` y `rgb(25, 28, 25)`, sin cambio |
+| Oscuro | fondo `rgba(140, 199, 154, 0.2)`, texto `rgb(140, 199, 154)` | fondo `color(srgb 0.501961 0.321569 0.337255 / 0.85)` (`#805256` al 85 %), texto `rgb(248, 247, 243)` | `color(srgb 0.501961 0.321569 0.337255 / 0.85)` y `rgb(248, 247, 243)`, sin cambio |
+
+### 26.4 El cambio es deliberado en el diseño permanente
+
+Con la temporada apagada, la Galería **sí cambia**: la selección de texto pasa de verde translúcido (`primary` al 20 %, texto verde) al rosa del sitio (`secondary-container` al 70 % en claro y `secondary` al 85 % en oscuro). Es el único cambio visible de esta fase con la temporada apagada, decidido por el desarrollador (D-24). Queda documentado con los valores anteriores en la propuesta para `DESIGN.md` §12.5.
+
+**Encendida (solo en local, ya revertida)** [render]: `<html class="light vino-oro …">`; la Galería (34 elementos) y Servicios (37) muestran **un único valor** de selección cada una y es el mismo: claro `color(srgb 0.886 0.753 0.494 / 0.7)` (`#E2C07E` al 70 %), oscuro `color(srgb 0.831 0.690 0.424 / 0.85)` (`#D4B06C` al 85 %), texto `rgb(58, 10, 19)` (`#3A0A13`) en ambos modos. El `<body>` de la Galería ya no lleva ninguna clase `selection:`.
+
+**Contraste de la selección sobre los 5 fondos** [cálculo desde los hexadecimales aprobados; el fondo de la selección compuesto sobre el fondo de la página]:
+
+| Modo | `background` | `surface` | `surface-container-low` | `surface-container` | `surface-container-high` | Mínimo |
+|:--|--:|--:|--:|--:|--:|--:|
+| Claro | 5,70 | 5,90 | 5,54 | 6,16 | 6,40 | **5,54** |
+| Oscuro | 6,18 | 6,28 | 6,14 | 6,36 | 6,46 | **6,14** |
+
+Todo sobre 4,5:1 (esperado ≥ 5,54:1: cumple). Antes, la Galería en claro bajaba a 3,93:1 y 3,45:1.
+
+Lista de exclusión con la temporada encendida: **0** en los 202 archivos. Constante revertida: `src/data/temporada.js` con el mismo hash que `HEAD` (`51e7ec3…`) y `git status` sin ese archivo [medido]. Recompilado apagado: mismo CSS `BeIDupUw` y mismos resultados de arriba.
+
+### 26.5 Documentos y propuestas
+
+* `definicion-epica.md`: D-22 a D-24 agregadas (permitido en esta fase).
+* `propuestas-it03.md`, **sección E** (A a D intactas): **E.1** `DESIGN.md` §2.12 final (reemplaza al bloque D de la §2.12; aplica uno u otro), con la tabla de las **41 variables** (las 25 de `.vino-oro.dark` marcadas) y las decisiones en lugar de «fallas abiertas»; **E.2** `DESIGN.md` §12.5 con el cambio de la Galería; **E.3** `_planificacion/README.md`: DT-62 (destino «Por decidir», D-21, D-22), DT-63 (con `--color-on-primary-container` verde y sin uso) y DT-64, más una fila del historial. Las 7 líneas `-` se verificaron por programa como idénticas y únicas; el texto de la DT-62 de `propuestas-it01.md` coincide con la línea actual del README.
+* **Aclaración:** la línea de la It. 03 de `estado-actual.md` decía «propuestas de las secciones C y D por aplicar»: **la C ya está aplicada** y la D está pendiente (reemplazada en la §2.12 por E.1). La línea nueva de la Fase D lo deja dicho; no se editó la anterior.
+
+### 26.6 Reservas abiertas al cierre de la iteración
+
+1. **Solo Edge sin cabeza.** Ninguna medición en Firefox, Safari ni dispositivos reales.
+2. **Solo estado en reposo:** sin hover, `:active`, estados de error del formulario ni menú móvil abierto medido.
+3. **Pares de tokens medidos solo a 1280×800** (las 6 páginas); el Hero y el header, en los 7 viewports; el Hero de Suscripción en 3, y su anillo de pausa (DT-49) no se repitió.
+4. **Colores forzados emulados** (`forcedColors: active`, que quita el marco): no se probó el alto contraste real de Windows.
+5. **Modo oscuro por `classList`**, no con el botón de tema.
+6. **Pendientes de la It. 05** (cobertura de las páginas interiores): modales de servicio y Lightbox, formulario con error y envío, y las 6 páginas en los 7 viewports y 4 combinaciones.
+7. **Contraste sobre foto fuera del Hero** sin medir por píxeles: etiquetas de las tarjetas de Servicios, leyendas de la Galería y el capítulo «Novias MaGu» (el barrido lo midió solo contra su tinta sólida).
+8. **Excepciones vigentes (decisiones del desarrollador):** enlace activo del header en la temporada (D-22, junto con la DT-62), texto de marca apagado (D-23), segmentos inactivos del contador (decorativos; ya documentados).
+9. **Deuda nueva:** DT-64 (halo blanco); DT-63 ampliada (`--color-on-primary-container` verde y sin uso).
+10. **Propuestas sin aplicar:** secciones D y E de `propuestas-it03.md` (`DESIGN.md`, `AGENTS.md`, `_planificacion/README.md`); la C ya está aplicada.
+11. **Reservas de la It. 04 en adelante, sin tocar:** ornamentos y patrones de fondo (Épica 12 · It. 04) y vista previa para la clienta (It. 06).
+
+### 26.7 Archivos modificados (Fase D)
+
+`src/pages/galeria.astro` (1 línea); `definicion-epica.md` (3 filas); esta bitácora; `propuestas-it03.md` (sección E); `_planificacion/04-bitacora/estado-actual.md` (una línea nueva al final). Sin cambios: `tokens.css`, `input.css`, `tailwind.config.js`, el resto de `.astro` y `.js`, y los archivos protegidos.
+
+### 26.8 Mensaje de commit sugerido (Fase D)
+
+`Épica 12 - Iteración 03 (Fase D): selección de la Galería alineada a las variables y decisiones sobre las fallas de contraste.`

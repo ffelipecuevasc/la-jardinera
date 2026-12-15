@@ -192,3 +192,126 @@ Las 5 líneas `-` de la sección C (todas de `DESIGN.md`) se compararon con la l
 ## Verificación de la sección D [medido, por programa]
 
 Las 6 líneas `-` de la sección D (5 de `DESIGN.md` y 1 de `AGENTS.md`) se compararon con la línea completa de su archivo actual (sin el prefijo `- ` ni el fin de línea): las 6 existen **idénticas y con una única coincidencia**; ninguna es una línea de las secciones A a C. Líneas `+`: 46. Aplicarlas no cambia el sitio: son solo documentación.
+
+---
+
+## E. Cierre de la iteración (Fase D): decisiones D-22 a D-24, DT-64 y versión final de la documentación
+
+> **Aclaración sobre lo aplicado.** La línea de la It. 03 de `estado-actual.md` (Fase C) decía «propuestas de las secciones C y D de `propuestas-it03.md` por aplicar». **La sección C ya está aplicada** (`DESIGN.md` trae la fila `on-primary-brand` y «41 y 25 variables» [medido]); **la D no** (`DESIGN.md` no tiene §2.12 ni el marco en §2.7, y `AGENTS.md` no tiene la regla 11 reformulada). Esta sección E **no modifica A a D**: reemplaza el bloque D de la §2.12 por una versión final (**aplica el E.1 y no el D de la §2.12**; las demás de D, que no cambian, siguen vigentes: §2.7, §2.10 y `AGENTS.md`) y suma `DESIGN.md` §12.5 y `_planificacion/README.md`. Las líneas `-` de esta sección son las del estado actual de los archivos.
+
+### E.1 `DESIGN.md` (§2.12 final)
+
+### Propuesta de edición — `DESIGN.md`
+**Sección:** Nueva §2.12 «Temas de temporada», a continuación de §2.11 (REEMPLAZA al bloque D de `DESIGN.md` que crea esta misma sección: aplica este y no el otro)
+**Motivo:** Versión final de la sección: tabla completa de las 41 y 25 variables, las decisiones D-22 a D-24 en lugar de la lista de «fallas abiertas», la medición de la selección y la DT-64. Usa la misma línea `-` que el bloque D.
+```diff
+- - Una clase nueva de este tipo se agrega solo con tokens y sin estilo propio; el estilo lo da el tema, en `input.css`.
++ - Una clase nueva de este tipo se agrega solo con tokens y sin estilo propio; el estilo lo da el tema, en `input.css`.
++ 
++ ### 2.12 Temas de temporada («Vino y Oro», Épica 12)
++ 
++ Una segunda piel del sitio, activable con una constante de compilación (`src/data/temporada.js`, ADR-006; `AGENTS.md` §5, regla 11) y definida solo por variables de `tokens.css`: `.vino-oro` (41 variables, claro) y `.vino-oro.dark` (25, oscuro). Los dos modos son pieles de fondo oscuro (D-15) y las variantes `dark:` actúan en ambos (§2.1). Con `null` ninguna página referencia ni descarga un recurso de la temporada; el logotipo de temporada puede existir en `public/` y en `_site/` (§2.8). Las 41 variables (las 25 de `.vino-oro.dark` repiten las que cambian respecto del claro o que `.dark` también declara; el resto se hereda):
++ 
++ | Variable | Rol | Claro (`.vino-oro`) | Oscuro (`.vino-oro.dark`) |
++ |:--|:--|:--|:--|
++ | `--color-background` | Fondo de página | `#5B1421` | `#1C080C` |
++ | `--color-surface` | Tarjetas | `#6A1B2A` | `#2A0E14` |
++ | `--color-surface-container-low` | Secciones alternadas y footer | `#4D0F1B` | `#14060A` |
++ | `--color-surface-container` | Contenedores | `#7A2535` | `#3A121B` |
++ | `--color-surface-container-high` | Contenedores altos | `#8A2D40` | `#4A1822` |
++ | `--color-on-surface` | Texto principal | `#F7ECDF` | `#F3E8E0` |
++ | `--color-on-surface-variant` | Texto secundario | `#E6CFC4` | `#D4BDB4` |
++ | `--color-on-background` | Texto sobre el fondo | `#F7ECDF` | `#F3E8E0` |
++ | `--color-primary` | Acento, enlaces y etiquetas | `#E2C07E` | `#D4B06C` |
++ | `--color-selection-bg` | Selección de texto: fondo | `#E2C07E` | `#D4B06C` |
++ | `--selection-bg-pct` | Selección de texto: opacidad del fondo | `70%` | `85%` |
++ | `--color-selection-text` | Selección de texto: texto | `#3A0A13` | `#3A0A13` |
++ | `--color-primary-brand` | Botón principal e insignia | `#D9B46C` | `#C9A35E` |
++ | `--color-on-primary-brand` | Texto del botón principal e insignia | `#3A0A13` | ídem (hereda) |
++ | `--color-on-primary` | Texto sobre `primary` | `#3A0A13` | ídem (hereda) |
++ | `--color-primary-container` | Brillo `.bg-brillo` y relleno | `#D9B46C` | `#C9A35E` |
++ | `--color-primary-fixed` | Anillos de foco y precios | `#E8C987` | ídem (hereda) |
++ | `--color-on-primary-fixed` | Texto del botón «Agendar Reunión» | `#3A0A13` | ídem (hereda) |
++ | `--color-secondary` | Botón secundario | `#F7ECDF` | ídem (hereda) |
++ | `--color-on-secondary` | Texto del botón secundario | `#5B1421` | ídem (hereda) |
++ | `--color-secondary-container` | Acento rosa (comillas, «especial», medallón) | `#F4B9C0` | `#EBA9B1` |
++ | `--color-on-secondary-container` | Texto sobre el acento rosa | `#3A0A13` | ídem (hereda) |
++ | `--color-hero-accent` | Acento del titular del Hero | `#E8C987` | ídem (hereda) |
++ | `--color-primary-brand-block` | Banner del Inicio y franja de beneficios | `#3A0A13` | `#3A0E17` |
++ | `--color-banner-line` | Marco interior del banner y de la franja | `#E2C07E` | `#D4B06C` |
++ | `--banner-line-alpha` | Opacidad del marco | `100%` | ídem (hereda) |
++ | `--color-neutral-50` | Crema sobre bloques oscuros | `#F7ECDF` | ídem (hereda) |
++ | `--color-neutral-100` | Crema atenuado | `#E6CFC4` | ídem (hereda) |
++ | `--color-neutral-900` | Sombras y capa tenue del menú | `#14060A` | ídem (hereda) |
++ | `--color-outline` | Contorno | `#E2C07E` | `#D4B06C` |
++ | `--color-outline-variant` | Líneas y separadores | `#E2C07E` | `#D4B06C` |
++ | `--color-surface-dark` | Superficie de `dark:` (campos y velos) | `#4D0F1B` | `#14060A` |
++ | `--color-on-surface-dark` | Texto de `dark:` en tarjetas y campos | `#F7ECDF` | `#F3E8E0` |
++ | `--color-outline-dark` | Borde de los campos de Contacto | `#E2C07E` | `#D4B06C` |
++ | `--color-dark-surface-container-low` | Panel móvil y tarjetas de Contacto y Suscripción (`dark:`) | `#4D0F1B` | `#14060A` |
++ | `--color-dark-surface-variant` | Bordes de tarjetas (`dark:`) | `#E2C07E` | `#D4B06C` |
++ | `--color-dark-on-surface-variant` | Texto secundario (`dark:`) | `#E6CFC4` | `#D4BDB4` |
++ | `--color-dark-background` | Tinta del Hero y de los bloques fotográficos (D-16) | `#2E0810` | ídem (hereda) |
++ | `--color-dark-on-background` | Texto del Hero y de los bloques fotográficos | `#F7ECDF` | ídem (hereda) |
++ | `--color-dark-neutral-50` | Texto atenuado de «Novias MaGu» | `#E6CFC4` | ídem (hereda) |
++ | `--color-dark-neutral-100` | Texto de leyendas de «Novias MaGu» | `#D4BDB4` | ídem (hereda) |
++ 
++ **Qué no cambia de valor y por qué.** `--color-on-primary-container` no tiene valor de temporada y **queda verde** en ambos modos (`:root` `26 84 49`, `.dark` `180 241 193`); no lo usa ninguna clase, así que no se ve (DT-63). Tampoco tienen valor los tokens sin uso (`primary-fixed-dim`, `inverse-*`, `tertiary*`, `secondary-fixed*`, `secondary-light`, `secondary-hover`, `surface-dim` y afines), `surface-container-lowest`, `white` ni `black`.
++ 
++ **Contraste medido en render real (Épica 12 · It. 03, Fases C y D, 14-12-2026; temporada encendida, Edge sin cabeza).** Resultados con el protocolo de §2.10:
++ 
++ | Medición | Resultado | Umbral |
++ |:--|:--|--:|
++ | Hero del Inicio: 4 fotos × 7 viewports × 2 temas (808 mediciones) | 0 fallas; mínimos: «Florería» 5,08:1, «La Jardinera» 4,29:1 (texto grande), párrafo 4,96:1, borde del contorno 4,04:1, ícono de pausa 4,63:1 | 3 y 4,5 |
++ | Anillo de foco del botón de pausa con Tab real (24 escenas) | contra el botón 4,63:1, contra el entorno 4,04:1; 0 bajo 3:1 | 3 |
++ | Hero de Suscripción Floral (foto gris clara; 24 escenas) | 0 fallas; mínimo 7,81:1 | 4,5 |
++ | Banner y franja de beneficios (D-19; 28 capturas) | 0 fallas; mínimo 7,27:1; marco dorado: mediana 8,2:1, mínimo 4,87:1 | 3 y 4,5 |
++ | Pares de tokens en 6 páginas × 2 modos (85 pares) | 0 fallas; texto mínimo 5,49:1; marcador de posición 5,56:1 y 5,77:1; bordes de campo 8,63:1 y 9,65:1 | 3 y 4,5 |
++ | Selección de texto (regla del sitio), sobre los 5 fondos | claro 5,54 a 6,40:1; oscuro 6,14 a 6,46:1 | 4,5 |
++ | Header (D-21), 56 escenas | enlaces neutros 5,32:1; texto de marca iluminado 6,20:1 | 4,5 |
++ 
++ **Decisiones sobre las fallas de contraste (14-12-2026).** (D-22) El enlace activo del header en la temporada baja de 4,5:1 en una sola escena (4,47:1, foto 3, 1280×800, claro): excepción transitoria, resuelta junto con la DT-62 (§2.10), destino «Por decidir». (D-23) El texto de marca «La Jardinera» del header, en su tramo apagado (`--spotlight-unlit` al 32 %, 1,97 a 2,60:1 en las 56 escenas), se deja: es el nombre de marca, exento por WCAG 1.4.3, y la regla es la del diseño permanente. (D-24) La selección de texto de la Galería, que fallaba en claro (3,93:1 y 3,45:1 sobre `surface-container` y `surface-container-high`), se alineó a la regla del sitio (§12.5). Deuda nueva DT-64: el botón «Enviar por WhatsApp» de Contacto lleva un halo blanco fijo de 2 px entre el botón y su anillo de foco (`focus-visible:ring-offset-2` sin color de desplazamiento).
+```
+
+### E.2 `DESIGN.md` (§12.5)
+
+### Propuesta de edición — `DESIGN.md`
+**Sección:** §12.5 Superficies del navegador
+**Motivo:** D-24: la Galería deja de tener su propio estilo de selección. Documenta el cambio del diseño permanente (con los valores anteriores) y la regla para páginas nuevas.
+```diff
+- En `@layer base` de `input.css`, con tokens: una sola regla `::selection` que lee las variables `--color-selection-bg`,
+- `--selection-bg-pct` y `--color-selection-text` de `tokens.css` (claro: `secondary-container` al 70 % y texto `on-surface`; en
+- `.dark`, `secondary` al 85 % y `neutral-50`; la temporada las redefine); `caret-color` y `accent-color` en `primary`;
+- `scrollbar-color` del documento con `primary` al 35 %. Son colores estáticos del navegador: no animan.
++ En `@layer base` de `input.css`, con tokens: una sola regla `::selection` que lee las variables `--color-selection-bg`,
++ `--selection-bg-pct` y `--color-selection-text` de `tokens.css` (claro: `secondary-container` al 70 % y texto `on-surface`; en
++ `.dark`, `secondary` al 85 % y `neutral-50`; la temporada las redefine); `caret-color` y `accent-color` en `primary`;
++ `scrollbar-color` del documento con `primary` al 35 %. Son colores estáticos del navegador: no animan. **La Galería no tiene excepción** (Épica 12 · It. 03, D-24): hasta entonces su `<body>` pisaba la regla con `selection:bg-primary/20 selection:text-primary` (verde translúcido: `rgba(49, 105, 68, .2)` con texto `#316944` en claro y `rgba(140, 199, 154, .2)` con `#8CC79A` en oscuro); ahora usa la regla del sitio, igual que las demás páginas. Es un cambio deliberado del diseño permanente. Con la temporada, la selección mide 5,54 a 6,40:1 en claro y 6,14 a 6,46:1 en oscuro sobre los 5 fondos. Una página nueva no debe llevar utilidades `selection:`.
+```
+
+### E.3 `_planificacion/README.md`
+
+### Propuesta de edición — `_planificacion/README.md`
+**Sección:** §12 Registro de deuda técnica abierta (filas DT-62, DT-63 y DT-64) y §13 Historial (última fila)
+**Motivo:** D-21 y D-22 para la DT-62 (destino «Por decidir»); DT-63 con el texto de `propuestas-it01.md` (sección E, que no se aplicó) más `--color-on-primary-container`; DT-64 nueva (halo blanco). Verificado: el texto de la DT-62 de `propuestas-it01.md` coincide con la línea actual del archivo.
+```diff
+- | DT-62 | Enlace activo del header bajo el mínimo AA sobre la foto 4 del Hero, en tema claro, de 1024 a 1280 px (transitorio: solo mientras se muestra esa foto). Medido en la Épica 11 · It. 08 (10-12-2026, `scripts/medir-contraste-it04.mjs`): 4,17:1 a 1024×768 y 4,39:1 a 1280×800 (`text-primary` sobre `bg-surface/80` con desenfoque y follaje oscuro detrás); en tema oscuro pasa (mínimo 4,54:1) y con las fotos 1 a 3 pasa en ambos temas. Excepción D-09-I08 aceptada por el desarrollador; sin cambios en `SiteHeader.astro`. | Baja | Épica 12 (tema vino-oro, redefine la paleta del header) |
++ | DT-62 | Enlace activo del header bajo el mínimo AA sobre la foto 4 del Hero, en tema claro, de 1024 a 1280 px (transitorio: solo mientras se muestra esa foto). Medido en la Épica 11 · It. 08 (10-12-2026, `scripts/medir-contraste-it04.mjs`): 4,17:1 a 1024×768 y 4,39:1 a 1280×800 (`text-primary` sobre `bg-surface/80` con desenfoque y follaje oscuro detrás); en tema oscuro pasa (mínimo 4,54:1) y con las fotos 1 a 3 pasa en ambos temas. Excepción D-09-I08 aceptada por el desarrollador; sin cambios en `SiteHeader.astro`. D-21 (10-12-2026): la Épica 12 no la corrige en el diseño permanente; solo mide el header de temporada. Excepción D-22 (14-12-2026): con la temporada, el enlace activo (`text-primary` dorado) baja de 4,5:1 en una sola escena (4,47:1, foto 3, 1280×800, tema claro; Épica 12 · It. 03, Fase C, 56 escenas) y se trata como excepción transitoria, resuelta junto con esta deuda. | Baja | Por decidir |
++ | DT-63 | 27 tokens de color sin uso en el DOM se conservan como variables en `src/css/tokens.css` y como clases en `tailwind.config.js` (decisión del desarrollador, 10 a 14-12-2026, Épica 12 · It. 01): `surface-container-highest`, `surface-dim`, `surface-variant`, `surface-bright`, `surface-tint`, `inverse-surface`, `inverse-on-surface`, `primary-fixed-dim`, `on-primary-fixed-variant`, `inverse-primary`, `secondary-light`, `secondary-hover`, `secondary-fixed`, `secondary-fixed-dim`, `on-secondary-fixed`, `on-secondary-fixed-variant`, los 8 de la familia `tertiary` (`tertiary`, `tertiary-container`, `tertiary-fixed`, `tertiary-fixed-dim`, `on-tertiary`, `on-tertiary-container`, `on-tertiary-fixed`, `on-tertiary-fixed-variant`), `neutral-300`, `neutral-500` y `dark-neutral-300`. Revisar cuáles se eliminan de `tokens.css`, `tailwind.config.js` y `DESIGN.md` y cuáles se dejan reservados. Sin efecto visual [medido: 0 usos como clase en `src/` y 1 declaración cada uno, en `tokens.css`]. Además, `--color-on-primary-container` (0 usos como clase) no tiene valor de temporada y queda verde en `.vino-oro` y `.vino-oro.dark` (Épica 12 · It. 03, Fase B: `.dark` lo redeclara y se omitió por indicación; no se ve) [medido: 0 elementos con ese color en el barrido de la Fase B]. | Baja | Por decidir (revisión al cerrar la Épica 12) |
++ | DT-64 | Halo blanco fijo (`#FFFFFF`) de 2 px entre el botón «Enviar por WhatsApp» de Contacto y su anillo de foco dorado: `contacto.astro` pone `focus-visible:ring-offset-2` sin color de desplazamiento y Tailwind usa blanco. Medido en la Épica 12 · It. 03, Fase C [render: `box-shadow` `rgb(255, 255, 255) 0 0 0 2px, rgb(226, 192, 126) 0 0 0 4px`]: el anillo dorado contra el fondo cumple (8,63:1 claro y 9,65:1 oscuro), pero queda un doble anillo blanco y dorado; en el diseño permanente con fondo claro pasaba inadvertido. Candidato: un `ring-offset-*` con token del sitio. No se tocó `contacto.astro` (decisión del 14-12-2026). | Baja | Por decidir |
+```
+
+### Propuesta de edición — `_planificacion/README.md`
+**Sección:** §13 Historial de esta carpeta, al final de la tabla
+**Motivo:** Registrar el cambio.
+```diff
+- | 10-12-2026  | Épica 11 · It. 07 (cierre): DT-27, DT-32, DT-35, DT-49 y DT-50 resueltas y DT-43 certificada en producción; DT-52 pasa a «Por decidir»; se registran DT-57 a DT-61. |
++ | 10-12-2026  | Épica 11 · It. 07 (cierre): DT-27, DT-32, DT-35, DT-49 y DT-50 resueltas y DT-43 certificada en producción; DT-52 pasa a «Por decidir»; se registran DT-57 a DT-61. |
++ | 14-12-2026  | Épica 12 · It. 03 (cierre): se registran DT-63 (variables sin sustituto, con `--color-on-primary-container` verde y sin uso) y DT-64 (halo blanco del botón de envío de Contacto); DT-62 pasa a «Por decidir» (D-21) con la excepción D-22. |
+```
+
+---
+
+## Verificación de la sección E [medido, por programa]
+
+Las 7 líneas `-` de la sección E (1 + 4 de `DESIGN.md` y 2 de `_planificacion/README.md`) se compararon con la línea completa de su archivo actual (sin el prefijo `- ` ni el fin de línea): las 7 existen **idénticas y con una única coincidencia**. El texto de la DT-62 de `propuestas-it01.md` es idéntico a la línea actual de `_planificacion/README.md` (verificado por programa); el de la DT-63 se toma de esa propuesta (que no se aplicó) y se le agrega `--color-on-primary-container`. Líneas `+`: 74. Aplicarlas no cambia el sitio: son solo documentación.

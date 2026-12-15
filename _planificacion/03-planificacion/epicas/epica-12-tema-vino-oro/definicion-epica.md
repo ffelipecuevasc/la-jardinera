@@ -204,6 +204,9 @@ los hace siempre el desarrollador (`AGENTS.md` §3).
 | D-19 | Sin patrón dentro del banner ni de `FranjaBeneficios`; su sección contenedora lo lleva como las demás. | Decidido (10-12-2026) |
 | D-20 | Sello de temporada: copia exacta de `recursos/sello-valdivia-vino-oro.svg`, con el rosa fijo `#F4B9C0` como excepción documentada (igual que el `#FFC2C6` del sello permanente). | Decidido (10-12-2026) |
 | D-21 | DT-62 fuera del diseño permanente de esta épica (destino «Por decidir»); la It. 03 mide el header de temporada sobre las 4 fotos del Hero en ambos modos. | Decidido (10-12-2026) |
+| D-22 | Enlace activo del header en la temporada (4,47:1 con la foto 3 a 1280×800 en tema claro, Fase C de la It. 03): excepción transitoria, resuelta junto con la DT-62 (destino «Por decidir»); la Épica 12 no cambia el color del enlace. | Decidido (14-12-2026) |
+| D-23 | Texto de marca «La Jardinera» del header, tramo apagado (`--spotlight-unlit` al 32 %, 1,97 a 2,60:1): se deja como está; excepción justificada por la exención de la WCAG 1.4.3 para el texto de logotipos y nombres de marca. La regla es la misma del diseño permanente. | Decidido (14-12-2026) |
+| D-24 | Selección de texto de la Galería: se quita de `galeria.astro` (`bodyClass`) solo `selection:bg-primary/20 selection:text-primary`, para que use la regla del sitio (variables de selección). Cambio deliberado del diseño permanente: de verde translúcido al estilo del sitio. | Decidido (14-12-2026) |
 
 ---
 
